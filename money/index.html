@@ -275,7 +275,7 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
   #stocksContent,.stocks-pair{gap:18px}
   #stocksContent .stocks-pair>section{grid-column:auto}
   .stocks-pair{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}
-  .stocks-pair:has(> [hidden]){grid-template-columns:minmax(0,1fr)}
+  .stocks-pair:has(> [hidden]:not(#memory-prices)){grid-template-columns:minmax(0,1fr)}
 }
 @media(min-width:768px) and (max-width:1199px){
   .stocks-pair.stocks-session{grid-template-columns:minmax(0,1fr)}
@@ -283,6 +283,38 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
   .stocks-session .mkt-pred-item{border-top:0;justify-content:flex-start;padding:0 0 16px}
 }
 @media(min-width:1200px){#stocksContent,.stocks-pair{gap:20px}}
+@media(min-width:1200px){
+  .stocks-session:has(> #memory-prices:not([hidden])){grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"intra prediction" "memory prediction"}
+  .stocks-session.memory-under-prediction:has(> #memory-prices:not([hidden])){grid-template-areas:"intra prediction" "intra memory"}
+  .stocks-session:has(> #memory-prices:not([hidden])):has(> #prediction[hidden]){grid-template-areas:"intra memory"}
+  .stocks-session:has(> #memory-prices:not([hidden])) #intra{grid-area:intra}
+  .stocks-session:has(> #memory-prices:not([hidden])) #prediction{grid-area:prediction}
+  .stocks-session:has(> #memory-prices:not([hidden])) #memory-prices{grid-area:memory}
+}
+#memory-prices{container-type:inline-size}
+.memory-trend{margin-bottom:10px;font-size:15px;font-weight:650}
+.memory-table{border-collapse:collapse;width:100%;font-size:13px;text-align:right}
+.memory-table th,.memory-table td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+.memory-table thead th{color:var(--muted);font-size:12px;font-weight:500}
+.memory-table tr>:first-child{text-align:left;padding-left:0}
+.memory-table tr>:last-child{padding-right:0}
+.memory-table td{white-space:nowrap}
+.memory-product{display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px}
+.memory-group{padding:1px 5px;border-radius:5px;background:var(--surface);color:var(--muted);font-size:12px;font-weight:500}
+.memory-chart{width:clamp(48px,11cqi,85px)}
+.memory-chart .lp-wrap{margin-left:auto}
+.memory-mobile-label{display:none}
+.memory-foot{margin-top:12px;color:var(--muted);font-size:12px;line-height:1.65}
+@media(max-width:767px){
+  .memory-table,.memory-table tbody{display:block}
+  .memory-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .memory-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;align-items:center;gap:5px 8px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .memory-table tbody th,.memory-table tbody td{padding:0;border:0}
+  .memory-table tbody td:nth-child(4){text-align:left}
+  .memory-mobile-label{display:inline;margin-right:3px;color:var(--muted);font-size:12px;font-weight:400}
+  .memory-chart{width:auto}
+  .memory-chart .lp-wrap{max-width:64px}
+}
 @media(min-width:768px){
   .stock-metric-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
@@ -465,6 +497,14 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
 .digest-quotes dd {font-size:clamp(15px,1.45vw,20px);font-weight:680;margin:2px 0 0;letter-spacing:-.04em}
 .digest-quotes small {display:block;font-weight:600}
 .digest-quotes small.up {color:var(--up)} .digest-quotes small.down {color:var(--down)}
+.digest-memory {margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.digest-memory .digest-head {flex-wrap:wrap;gap:2px 8px;align-items:center}
+.digest-memory h3 {font-size:14px}
+.digest-memory .digest-meta {margin:0}
+.digest-memory a {margin-left:auto}
+.digest-memory-quote {display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;font-size:14px}
+.digest-memory-quote strong {margin-left:auto}
+.digest-memory-quote small {font-size:12px}
 .hero-meta {display:block;margin-top:6px}
 .schedule-layout {padding-top:clamp(14px,2vw,28px)}
 .schedule-layout .activity-alerts,.schedule-layout .activity-timeline {display:flex;flex-direction:column;flex:1}
@@ -817,6 +857,19 @@ function stockStats(c,flow){
 function cadence(frequency, asof) {
   return frequency + ' · ' + (dayText(asof) ? '기준 ' + dayText(asof) : '기준 시각 없음');
 }
+function memoryItems(dram) {
+  return Array.isArray(dram?.items) ? dram.items.filter(item => item && typeof item === 'object' && !Array.isArray(item)) : [];
+}
+const memoryUsd = new Intl.NumberFormat('en-US', {
+  style:'currency', currency:'USD', minimumFractionDigits:2, maximumFractionDigits:3
+});
+function memoryPrice(value) {
+  const price = num(value);
+  return price === null ? '—' : memoryUsd.format(price);
+}
+function memoryStamp(dram) {
+  return '3시간마다 · ' + (dayText(dram?.asof) || '기준 시각 없음');
+}
 function stockIntraSchedule(data) {
   return cadence('장중 2분마다 · 장외 1시간마다 · 사이트 2분 반영', data.intra?.asof);
 }
@@ -864,17 +917,60 @@ function stockIntraday(data) {
   return panelHead('activity','내 종목 장중 정보',stockIntraSchedule(data)) + (cards.length
     ? '<div class="intra-cards">' + cards.join('') + '</div>' : '<p class="panel-meta">장중 자료 없음</p>');
 }
+function renderMemoryPrices(dram) {
+  const panel = $('memory-prices'), items = memoryItems(dram);
+  panel.hidden = !items.length;
+  if (panel.hidden) {
+    panel.replaceChildren();
+    return;
+  }
+  const changes = items.filter(item => item.grp === 'D램 현물').map(item => num(item.chg)).filter(v => v !== null);
+  const mean = changes.length ? changes.reduce((sum,v) => sum + v,0) / changes.length : null;
+  const direction = mean === null || Math.abs(mean) <= .1 + Number.EPSILON ? '' : stockSide(mean);
+  const summary = mean === null ? 'D램 현물가 변동 자료 없음' : 'D램 현물가 ' +
+    (direction === 'up' ? '상승 흐름' : direction === 'down' ? '하락 흐름' : '보합');
+  const changeCell = (label,value) => '<td class="' + stockSide(value) + '"><small class="memory-mobile-label">' +
+    label + '</small>' + stockPercent(value) + '</td>';
+  const rows = items.map(item => {
+    const name = item.name || '품목명 없음';
+    const values = Array.isArray(item.spark) ? item.spark.slice(-30).map(num).filter(v => v !== null) : [];
+    let chart = '';
+    if (values.length >= 2) {
+      const tone = stockSide(values[values.length-1] - values[0]) || 'muted';
+      chart = linePlot({values,label:name + ' 평균가 추이',format:memoryPrice,height:20,area:false,color:'var(--' + tone + ')'});
+    }
+    return '<tr><th scope="row"><span class="memory-product">' + esc(name) +
+      (item.grp ? '<small class="memory-group">' + esc(item.grp) + '</small>' : '') + '</span></th><td><strong>' +
+      memoryPrice(item.avg) + '</strong></td>' + changeCell('직전',item.chg) + changeCell('7일',item.w1) +
+      changeCell('30일',item.m1) + '<td class="memory-chart">' + chart + '</td></tr>';
+  }).join('');
+  const source = [dram.src,dram.upd && '출처 갱신 ' + dram.upd].filter(Boolean).map(esc).join(' · ');
+  panel.innerHTML = panelHead('layers','반도체 업황 · 메모리 가격',memoryStamp(dram)) +
+    '<p class="memory-trend ' + direction + '">' + summary + '</p><table class="memory-table" aria-label="메모리 평균 현물가와 변동률">' +
+    '<thead><tr><th scope="col">품목</th><th scope="col">평균가</th><th scope="col" title="D램 현물은 직전 거래, 모듈·낸드·그래픽은 직전 주 대비">직전</th>' +
+    '<th scope="col">7일</th><th scope="col">30일</th><th scope="col">추이</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    (dram.note || source ? '<div class="memory-foot">' + (dram.note ? '<p>' + esc(dram.note) + '</p>' : '') +
+      (source ? '<p>' + source + '</p>' : '') + '</div>' : '');
+}
 function renderStocks(data) {
   const root = $('stocksContent');
   if (!root.querySelector('#intra')) {
     root.innerHTML = '<div class="stocks-pair stocks-session"><section class="panel" id="intra"></section>' +
-      '<section class="panel" id="prediction"></section></div><section class="panel" id="holdings"></section>' +
+      '<section class="panel" id="prediction"></section><section class="panel" id="memory-prices" hidden></section></div>' +
+      '<section class="panel" id="holdings"></section>' +
       '<div class="stocks-pair"><section class="panel" id="market"></section><section class="panel" id="indices"></section></div>' +
       '<div class="stocks-pair"><section class="panel" id="thesis"></section><section class="panel" id="plan"></section></div>';
+    const intra = $('intra'), prediction = $('prediction');
+    const observer = new ResizeObserver(() => {
+      intra.parentElement?.classList.toggle('memory-under-prediction', prediction.offsetHeight < intra.offsetHeight);
+    });
+    observer.observe(intra);
+    observer.observe(prediction);
   }
   $('intra').innerHTML = stockIntraday(data);
   renderHoldings(data);
   renderMarkets(data);
+  renderMemoryPrices(data.dram);
   const thesis = $('thesis'), plan = $('plan');
   thesis.innerHTML = activityThesis(data.thesis,thesis.querySelector('details')?.open,data.t);
   plan.innerHTML = activityPlan(data.plan,data.t);
@@ -1463,13 +1559,21 @@ function digestCard(id,title,target,meta,body) {
 function digestQuote(label,value,detail='',tone='') {
   return `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd>${detail ? `<small class="${tone}">${esc(detail)}</small>` : ''}</div>`;
 }
+function memoryDigest(dram) {
+  const quote = memoryItems(dram).find(item => item.name === 'DDR5 16Gb');
+  if (!quote) return '';
+  return `<section class="digest-memory"><div class="digest-head"><h3>메모리 가격</h3>
+    <span class="digest-meta">${esc(memoryStamp(dram))}</span><a href="#stocks" data-tab-link="stocks" aria-label="메모리 가격 더보기">더보기 →</a></div>
+    <p class="digest-memory-quote"><span>${esc(quote.name)}</span><strong>${memoryPrice(quote.avg)}</strong>
+    <small class="${stockSide(quote.chg)}">직전 ${stockPercent(quote.chg)}</small></p></section>`;
+}
 function renderDigest(data,upcoming,today) {
   const usItems = Array.isArray(data.us?.items) ? data.us.items : [];
   const us = [['MU','마이크론'],['^SOX','반도체지수'],['^IXIC','나스닥']].map(([sym,name]) => {
     const q = usItems.find(item => item?.sym === sym || item?.k === name);
     return digestQuote(name,fmt(q?.last,2),stockPercent(q?.chg),stockSide(q?.chg));
   });
-  digestCard('mini-us','밤사이 미국 핵심','stocks',cadence('10분마다',data.us?.asof),'<dl class="digest-quotes">'+us.join('')+'</dl>');
+  digestCard('mini-us','밤사이 미국 핵심','stocks',cadence('10분마다',data.us?.asof),'<dl class="digest-quotes">'+us.join('')+'</dl>'+memoryDigest(data.dram));
   digestCard('mini-intra','내 종목 장중','stocks',stockIntraSchedule(data),stockIntraMini(data));
   const market = data.coin || {};
   const btc = Array.isArray(market.krw) ? market.krw.find(q => q?.m === 'BTC') : null;
