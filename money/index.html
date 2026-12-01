@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#101420">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f9">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.upbit.com/v1/ticker; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.upbit.com/v1/ticker https://api.github.com/repos/megavj/money-dashboard/contents/d.json; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%233b347d'/%3E%3Cpath d='M9 28V21m10 7V15m10 13V8' fill='none' stroke='%23d7d5ff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>내 투자 현황</title>
 <style>
@@ -554,7 +554,7 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
     <div class="mast-inner shell">
       <div class="identity"><span class="brand-mark" aria-hidden="true"><svg><use href="#brand-glyph"/></svg></span><h1>내 투자 현황</h1><span id="sample-label" class="meta-tag" hidden>미리보기</span></div>
       <div class="header-tools">
-        <div class="asof"><span id="clock-icon" aria-hidden="true"></span><span>계좌 자료 시각 <b id="asof-time">—</b></span><span>· 화면 자동 새로고침 10분</span><span id="stale" role="status" class="meta-tag" hidden></span></div>
+        <div class="asof"><span id="clock-icon" aria-hidden="true"></span><span>계좌 자료 시각 <b id="asof-time">—</b></span><span>· 화면 자동 새로고침 2분</span><span id="stale" role="status" class="meta-tag" hidden></span></div>
         <div class="header-actions"><button id="refresh-button" class="tool-btn icon-only" type="button" title="새로고침" aria-label="새로고침"></button><button id="lock-button" class="tool-btn" type="button">잠그기</button></div>
       </div>
     </div>
@@ -595,7 +595,7 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
         <section id="alerts" class="panel"></section>
       </div>
     </div>
-    <footer class="footer" hidden>조회 전용 · 10분마다 자동 갱신<br>세부 조작은 텔레그램으로 워렌버핏에게</footer>
+    <footer class="footer" hidden>조회 전용 · 2분마다 자동 갱신<br>세부 조작은 텔레그램으로 워렌버핏에게</footer>
   </main>
 </div>
 <noscript>투자 현황을 보려면 브라우저의 자바스크립트를 켜 주세요.</noscript>
@@ -818,7 +818,7 @@ function cadence(frequency, asof) {
   return frequency + ' · ' + (dayText(asof) ? '기준 ' + dayText(asof) : '기준 시각 없음');
 }
 function stockIntraSchedule(data) {
-  return cadence('장중 2분마다 · 장외 1시간마다 · 사이트 10분 반영', data.intra?.asof);
+  return cadence('장중 2분마다 · 장외 1시간마다 · 사이트 2분 반영', data.intra?.asof);
 }
 function stockIntraItems(data) {
   return Array.isArray(data.intra?.items) ? data.intra.items.filter(item => item && typeof item === 'object') : [];
@@ -908,7 +908,7 @@ function renderHoldings(data){
     const weightBar=weight===null?'':'<i aria-hidden="true" style="--weight:'+Math.max(0,Math.min(100,weight)).toFixed(2)+'%"></i>';
     return '<details class="stock-item" data-stock="'+esc(key)+'"'+(opened.has(key)?' open':'')+'><summary class="stock-summary"><span class="stock-symbol"><b>'+esc(name)+'</b><small>'+esc(codeQty)+'</small></span>'+metric('stock-price','<b>'+stockWon(px)+'</b>'+delta)+metric('stock-value','<b>'+stockWon(value)+'</b>')+metric('stock-return','<b class="'+stockSide(ret)+'">'+stockPercent(ret)+'</b>')+metric('stock-weight','<b>'+(weight===null?'—':fmt(weight,1)+'%')+'</b>'+weightBar)+metric('stock-avg','<b>'+stockWon(avg)+'</b>')+'<i class="stock-chevron" aria-hidden="true"></i></summary><div class="stock-details">'+stockChart(h,c,chosen.get(key))+stockStats(c,flow)+'</div></details>';
   }).join('');
-  const meta=[rows.length?rows.length+'종목':'',cadence('맥미니 1분 계산 · 사이트 10분 반영',data.t)].filter(Boolean).join(' · ');
+  const meta=[rows.length?rows.length+'종목':'',cadence('맥미니 1분 계산 · 사이트 2분 반영',data.t)].filter(Boolean).join(' · ');
   root.innerHTML=panelHead('briefcase','보유 종목',meta)+'<div class="stock-list">'+(stocks?head+stocks:'<p class="muted">보유 종목 자료 없음</p>')+'</div>';
 }
 document.addEventListener('click',event=>{
@@ -1136,7 +1136,7 @@ function renderMarkets(data) {
   const predKeys = [[p => num(p.base) !== null,'mkt-key-base','기준가'],
     [p => ordered(p.lo,p.hi),'','예상'],[p => Array.isArray(p.band) && ordered(...p.band.slice(0,2)),'mkt-key-band','넓은 범위'],
     [p => num(p.actual) !== null,'mkt-key-actual','실제']];
-  put('prediction',panelHead('range','오늘 내 종목 예상',cadence('사이트 10분 반영',pred.made)),predictions.length ?
+  put('prediction',panelHead('range','오늘 내 종목 예상',cadence('사이트 2분 반영',pred.made)),predictions.length ?
     (pred.base || pred.basis ? '<p class="mkt-pred-basis">' + [pred.base ? '기준가 ' + pred.base : '',pred.basis].filter(Boolean).map(esc).join(' · ') + '</p>' : '') +
     '<div class="mkt-predictions">' + predictions.map(prediction).join('') + '</div><div class="mkt-range-key">' +
     predKeys.filter(([has]) => predictions.some(has)).map(([,css,name]) => '<span><i class="' + css + '"></i>' + name + '</span>').join('') +
@@ -1163,7 +1163,7 @@ function renderMarkets(data) {
   put('indices',panelHead('globe','지수·거시 지표',indices.length ? cadence('3개월 · 1시간마다',latestIndex) : ''),
     (indices.length ? '<div class="mkt-index-grid">' + indices.map(indexCard).join('') + '</div>' : '') +
     (macro.length ? '<div class="stock-subhead"><h3>거시 지표</h3><span class="panel-meta">' +
-      esc(cadence('사이트 10분 반영',data.t)) + '</span></div><div class="mkt-macro">' +
+      esc(cadence('사이트 2분 반영',data.t)) + '</span></div><div class="mkt-macro">' +
       macro.map(i => '<span>' + esc(i.k || '거시 지표') + '<b>' + esc(i.v) + esc(i.u || '') + '</b><small>' +
         esc([dayText(i.d),i.n].filter(Boolean).join(' · ')) + '</small></span>').join('') + '</div>' : ''));
 }
@@ -1234,9 +1234,9 @@ function renderCoin(data) {
   const quotes = Object.entries(coinNames).map(([symbol,name]) => `<article class="coin-quote" data-coin-quote="${symbol}"><h3>${symbol}<small>${name}</small></h3><strong data-price></strong><span class="coin-caption"><span data-change-label></span> <b data-change></b></span><p class="coin-caption">거래대금(24h) <b data-volume></b></p></article>`).join('');
   const news = newsArticles(data.news).filter(row => row.cat === '코인');
   $('coinContent').innerHTML = `<div class="coin-column"><section class="panel coin-prices">${panelHead('activity','업비트 원화 시세','탭 열람 시 5초마다 갱신')}<p id="coin-status" class="coin-status"></p><div class="coin-quote-grid">${quotes}</div></section>
-    <section class="panel coin-accounts">${panelHead('wallet','내 코인','맥미니 1분 계산 · 사이트 10분마다 · ' + siteTime)}${coinAccounts(data.accounts)}</section>
-    <section class="panel coin-bots">${panelHead('clock','자동매매 봇','사이트 10분마다 · ' + siteTime)}${coinBots(data.bots,data.t)}</section></div>
-    <div class="coin-column"><section class="panel coin-indicators">${panelHead('globe','코인 시장 지표','사이트 10분마다 · ' + stamp)}${coinIndicators(market)}</section>
+    <section class="panel coin-accounts">${panelHead('wallet','내 코인','맥미니 1분 계산 · 사이트 2분마다 · ' + siteTime)}${coinAccounts(data.accounts)}</section>
+    <section class="panel coin-bots">${panelHead('clock','자동매매 봇','사이트 2분마다 · ' + siteTime)}${coinBots(data.bots,data.t)}</section></div>
+    <div class="coin-column"><section class="panel coin-indicators">${panelHead('globe','코인 시장 지표','사이트 2분마다 · ' + stamp)}${coinIndicators(market)}</section>
     <section class="panel coin-news">${panelHead('bell','코인 뉴스','15분마다 · ' + coinStamp(data.news?.asof,data.t))}${newsRows(news)}</section></div>`;
   paintCoinQuotes(coinSnapshot,false);
 }
@@ -1393,7 +1393,7 @@ function activityThesis(thesis, open, asof) {
     `<li><strong>${esc(labels[i] || ('근거 ' + (i+1)))}</strong><span class="activity-sub activity-copy">${esc(item)}</span></li>` : '').join('');
   const warn = activityText(thesis.warn), line = activityText(thesis.line);
   if (!entries && !warn && !line) return '';
-  const date = cadence('사이트 10분 반영',thesis.date || asof);
+  const date = cadence('사이트 2분 반영',thesis.date || asof);
   return `<details class="activity-details"${open ? ' open' : ''}><summary><div class="activity-summary-head">${panelHead('checklist','투자근거 점검',date)}<span class="activity-chevron" aria-hidden="true"></span></div></summary><div class="activity-thesis-body">${entries ? `<ul class="activity-basis">${entries}</ul>` : ''}${warn ? `<p class="activity-warning"><b>경고 신호</b> · ${esc(warn)}</p>` : ''}${line ? `<p>${esc(line)}</p>` : ''}</div></details>`;
 }
 
@@ -1409,7 +1409,7 @@ function activityPlan(plan, asof) {
   }
   if (note) facts.push(note);
   if (!facts.length && status === '미확정') facts.push('매수 일정과 금액은 아직 정해지지 않았습니다.');
-  const meta = [status,cadence('사이트 10분 반영',asof)].filter(Boolean).join(' · ');
+  const meta = [status,cadence('사이트 2분 반영',asof)].filter(Boolean).join(' · ');
   return panelHead('layers','매수 계획',meta) + (facts.length ? `<p class="activity-plan-note">${esc(facts.join(' · '))}</p>` : '');
 }
 
@@ -1452,7 +1452,7 @@ function renderOverview(data) {
   const card = $('overview');
   card.style.gridTemplateColumns = trend ? '' : 'minmax(0,1fr)';
   card.innerHTML = '<div><div class="summary-label"><h2 class="readout-title">'+icon('wallet',20)+'총자산</h2>'+maturityChip(data.maturity)+'</div>'+
-    '<span class="panel-meta hero-meta">'+esc(cadence('맥미니 1분 계산 · 사이트 10분마다',data.t))+'</span>'+
+    '<span class="panel-meta hero-meta">'+esc(cadence('맥미니 1분 계산 · 사이트 2분마다',data.t))+'</span>'+
     '<div class="total"><span id="total-number">'+(total === null ? '자료 없음' : fmt(total))+'</span>'+(total === null ? '' : '<span class="won">원</span>')+'</div>'+
     '<div class="readouts">'+renderMetric('오늘 변동',change,change !== null && previous > 0 ? change / previous * 100 : null,'전일 대비')+
     renderMetric('주식 평가손익',num(data.pnl?.stock),value !== null && cost > 0 ? (value/cost-1)*100 : null,'원금 대비')+'</div></div>'+trend;
@@ -1476,10 +1476,10 @@ function renderDigest(data,upcoming,today) {
   const quotes = digestQuote('비트코인',stockWon(btc?.px),stockPercent(btc?.chg),stockSide(btc?.chg))+
     digestQuote('김치프리미엄',stockPercent(market.kimchi))+
     digestQuote('공포·탐욕',fmt(market.fng?.v),coinFearLabel(market.fng?.label));
-  digestCard('mini-coin','코인 시장','coin',cadence('사이트 10분마다',market.asof),'<dl class="digest-quotes">'+quotes+'</dl>');
+  digestCard('mini-coin','코인 시장','coin',cadence('사이트 2분마다',market.asof),'<dl class="digest-quotes">'+quotes+'</dl>');
   const news = newsArticles(data.news);
   digestCard('mini-news','최신 뉴스','news',cadence('15분마다',data.news?.asof),newsRows(news.slice(0,5)));
-  digestCard('mini-calendar','다음 일정','schedule',cadence('사이트 10분마다',data.t),calendarList(upcoming.slice(0,2),today));
+  digestCard('mini-calendar','다음 일정','schedule',cadence('사이트 2분마다',data.t),calendarList(upcoming.slice(0,2),today));
 }
 function setBadge(id,count,description) {
   const badge = $(id);
@@ -1490,7 +1490,7 @@ function setBadge(id,count,description) {
 function renderSchedule(data,rows,today) {
   const alerts = (Array.isArray(data.alerts) ? data.alerts : []).filter(a => activityText(a?.text))
     .sort((a,b) => dataTimestamp(b.t) - dataTimestamp(a.t));
-  const stamp = cadence('사이트 10분마다',data.t);
+  const stamp = cadence('사이트 2분마다',data.t);
   $('calendar').innerHTML = panelHead('calendar','투자 일정',rows.length + '건 · ' + stamp) + calendarList(rows,today);
   $('alerts').innerHTML = activityAlerts(alerts,stamp);
   $('calendar').toggleAttribute('data-empty',!rows.length);
@@ -1652,7 +1652,7 @@ async function load(fromForm=false) {
     try {
       const response = previewMode
         ? await fetch('sample_v4.json',{cache:'no-store'})
-        : await fetch('d.json?t='+Date.now(),{cache:'no-store'});
+        : await fetchLive();
       if (!response.ok) throw new Error();
       file = await response.json();
     } catch {
@@ -1693,10 +1693,23 @@ async function load(fromForm=false) {
     }
   }
 }
+// 2분 갱신 자료(GitHub live 브랜치, 시간당 60회 한도) → 실패하면 사이트 d.json(10분)
+const LIVE_URL='https://api.github.com/repos/megavj/money-dashboard/contents/d.json?ref=live';
+let liveBlockedUntil=0;
+async function fetchLive(){
+  if (Date.now()>liveBlockedUntil) {
+    try {
+      const r=await fetch(LIVE_URL+'&t='+Math.floor(Date.now()/60000),{headers:{Accept:'application/vnd.github.raw'}});
+      if (r.ok) return r;
+      liveBlockedUntil=Date.now()+15*60000;
+    } catch { liveBlockedUntil=Date.now()+5*60000; }
+  }
+  return fetch('d.json?t='+Date.now(),{cache:'no-store'});
+}
 function start(fromForm=false) {
   load(fromForm);
   clearInterval(refreshTimer);
-  refreshTimer = setInterval(()=>load(),600000);
+  refreshTimer = setInterval(()=>{ if(!document.hidden) load(); },120000);
 }
 function clearDashboard() {
   clearInterval(refreshTimer);
