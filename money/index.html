@@ -2483,7 +2483,7 @@ const estateFilterOptions = {
   hh:[['','제한 없음'],...[100,200,300,500,1000].map(n => [String(n),fmt(n)+'세대 초과'])],
   unknown:[['exclude','제외'],['include','포함']],
   age:[['all','전체'],['10','10년 이내'],['10-20','10~20년'],['20-30','20~30년'],['30','30년 이상 (재건축 연한)']],
-  kind:[['all','84㎡ 실거래 + 환산 추정 포함'],['84','84㎡급 실거래만']],
+  kind:[['all','국평 + 큰 평형 + 환산 추정 포함'],['real','실거래만 (국평·큰 평형)'],['84','34평 국평 실거래만']],
   area:[['all','전체'],['59','59㎡급 (55~62㎡)'],['84','84㎡급 (80~86㎡)'],['100','100㎡ 이상']]
 };
 function normalizeEstateFilter(value) {
@@ -2526,6 +2526,7 @@ function selectEstateRows(e,f = estateFilter) {
     } else if (f.hh && hh <= Number(f.hh)) continue;
     if (ageBand && !within(by > 0 ? year - by : null,ageBand)) continue;
     if (f.kind === '84' && estatePriceKind(row) !== '84') continue;
+    if (f.kind === 'real' && estatePriceKind(row) === 'est') continue;
     const currentPrice = estateCurrentPrice(row);
     eligible.set(estateKey(row),currentPrice);
     if (priceMatches(currentPrice)) complexes.push(row);
@@ -2993,7 +2994,7 @@ function estateTradeChart(group, current, stamp) {
   }
   const axis = (max,scale) => [max,max/2,0].map(v => `<span>${fmt(v/scale, Number.isInteger(v/scale) ? 0 : 1)}</span>`).join('');
   return `<div class="estate-trend-legend"><span><i class="estate-key-count"></i>거래량 (건)</span>
-    <span><i class="estate-key-price"></i>전용 84㎡ 중위가 (억 원)</span>
+    <span><i class="estate-key-price"></i>34평 국평(전용 84㎡) 중위가 (억 원)</span>
     <span><i class="estate-pending-key"></i>신고 진행 중(30일)</span>
     ${hasLowPrice ? '<span><i class="estate-key-low"></i>거래 적음 (10건 미만)</span>' : ''}</div>
     <div class="estate-trade-plot" role="img" aria-label="${esc(group.gu)} 월별 거래량과 전용 84㎡ 중위가. 월별 수치에서 상세 조회">
@@ -3052,7 +3053,7 @@ function estateTradeStat(value, detail = '', tone = '', detailClass = '') {
   return '<b class="' + tone + '">' + esc(value) + '</b>' + (detail ? '<small class="' + detailClass + '">' + esc(detail) + '</small>' : '');
 }
 
-const estateComplexLabels = ['현재 가격 (84㎡급)', '12개월 최고 대비', '최저 호가', '중간 호가−실거래', '전세가', '세대수', '매매 매물 수'];
+const estateComplexLabels = ['현재 가격 (34평 국평)', '12개월 최고 대비', '최저 호가', '중간 호가−실거래', '전세가', '세대수', '매매 매물 수'];
 const estateComplexPageSize = 10;
 const estateSortOptions = [
   ['volume', '12개월 거래 많은 순'], ['price', '가격 높은 순'],
@@ -3062,7 +3063,8 @@ const estateSortOptions = [
 function estateComplexCells(row,money = estateTradeMoney) {
   const dateFloor = [row.last84_d ? '계약 ' + dayText(row.last84_d) : '', row.last84_fl == null ? '' : row.last84_fl + '층'].filter(Boolean).join(' · ');
   const estimated = estatePriceKind(row) === 'est';
-  const price = '<b>' + esc(money(estateCurrentPrice(row))) + '</b>' + (estimated ? ' <span class="estate-price-estimate">추정</span>' : '') +
+  const bigAr = estatePriceKind(row) === 'big' && num(row.base_ar) !== null ? ' <span class="estate-price-estimate">전용 ' + esc(fmt(row.base_ar, 0)) + '㎡ 기준</span>' : '';
+  const price = '<b>' + esc(money(estateCurrentPrice(row))) + '</b>' + (estimated ? ' <span class="estate-price-estimate">추정</span>' : '') + bigAr +
     (!estimated && dateFloor ? '<small class="estate-contract-date">' + esc(dateFloor) + '</small>' : '');
   const gap = num(row.ask_gap), high = num(row.from_hi);
   const askMissing = num(row.ask84_med) === null ? '수집 전' : '자료 없음';
@@ -3384,7 +3386,7 @@ function estateMoveResults(choices,home) {
   const cost = estateMoveEstimate(price,home.median,$('estate-tax-case')?.value==='heavy');
   const amounts = [['매수 기준가',price],['매도 기준가 · 최근 '+home.count+'건 중간값',home.median],['매매 차액',cost.gap],
     ['취득세 ('+fmt(cost.rate,2)+'%)',cost.tax],['지방교육세',cost.education],['양쪽 중개보수 상한',cost.broker],['추가 필요 현금',cost.cash]];
-  return '<p>'+estateAptLinks(target)+' · '+(estatePriceKind(target)==='est'?'84㎡ 환산 추정가':'84㎡급 최근 실거래')+'</p><dl>'+amounts.map(([label,n]) =>
+  return '<p>'+estateAptLinks(target)+' · '+(estatePriceKind(target)==='est'?'34평 환산 추정가':estatePriceKind(target)==='big'?'국평 거래 없음 · 전용 '+fmt(target.base_ar,0)+'㎡ 최근 실거래':'34평 국평 최근 실거래')+'</p><dl>'+amounts.map(([label,n]) =>
     '<dt>'+label+'</dt><dd>'+esc(estateMoney(n))+'</dd>').join('')+'</dl>';
 }
 function estateMoveChoices(complexes) {
