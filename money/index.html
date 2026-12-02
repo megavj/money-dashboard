@@ -657,6 +657,19 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
 .subs-level {display:inline-block;border:1px solid currentColor;border-radius:12px;padding:0 8px;font-size:12px;font-weight:650;color:var(--accent)}
 .subs-level.level-1,.subs-level.level-2 {color:var(--warn)}
 .subs-level.level-3 {color:var(--muted)}
+.presale-item {border-top:1px solid var(--line);padding:15px 0;font-size:14px;overflow-wrap:anywhere}
+.presale-item:last-child {padding-bottom:0}
+.presale-item header {display:flex;align-items:baseline;gap:5px 10px;flex-wrap:wrap}
+.presale-item h3 {margin:0;font-size:16px}
+.presale-item .presale-location {color:var(--muted);font-size:13px;margin:3px 0 8px}
+.presale-certainty[data-certainty="예상"] {color:var(--warn)}
+.presale-certainty[data-certainty="불확실"] {color:var(--muted)}
+.presale-facts {margin:8px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:8px 18px}
+.presale-facts dt {font-size:12px;color:var(--muted)}
+.presale-facts dd {margin:2px 0 0}
+.presale-item p {margin:6px 0}
+.presale-sources {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.presale-sources a {color:var(--accent);text-underline-offset:3px}
 .estate-filter {min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .estate-filter > summary {display:flex;align-items:center;gap:10px;min-height:48px;padding:8px clamp(12px,2vw,24px);cursor:pointer;list-style:none;border-radius:inherit}
 .estate-filter > summary::-webkit-details-marker {display:none}
@@ -871,6 +884,27 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
 .estate-complex-table th:last-child {width:9%}
 .estate-complex-table b,.estate-complex-card b,.estate-trade-row b {font-weight:650}
 .estate-complex-table small,.estate-complex-card small,.estate-trade-row small {display:block}
+.estate-complex-badges {display:inline-flex;flex-wrap:wrap;gap:4px;vertical-align:middle}
+.estate-complex-badges span {border-radius:4px;padding:1px 5px;font-size:11px;line-height:1.6;font-weight:650;white-space:nowrap}
+.estate-rd-badge {background:var(--accent-soft);color:var(--accent)}
+.estate-rd-badge.secondary {background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.estate-hj-badge {color:var(--text);background:color-mix(in srgb,var(--accent) 10%,var(--panel));border:1px solid var(--line)}
+.estate-complex-table tr:has([data-complex-toggle]) {cursor:pointer}
+.estate-complex-table tr:has([data-complex-toggle]):is(:hover,:focus-within) {background:var(--surface)}
+.estate-complex-toggle {display:block;border:0;background:transparent;padding:5px 0;color:var(--accent);font:inherit;font-size:12px;font-weight:600}
+.estate-complex-toggle::after {content:'⌄';display:inline-block;margin-left:4px}
+.estate-complex-toggle[aria-expanded=true]::after {transform:rotate(180deg)}
+.estate-complex-table .estate-complex-detail-row td {text-align:left;padding:0 12px 14px;background:var(--surface)}
+.estate-complex-detail {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start;gap:12px 24px;padding:12px 0;font-size:13px;overflow-wrap:anywhere}
+.estate-complex-detail h4 {font-size:14px;margin:0 0 8px}
+.estate-complex-detail dl {display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 10px;margin:0}
+.estate-complex-detail dt,.estate-complex-detail footer {color:var(--muted)}
+.estate-complex-detail dd {margin:0}
+.estate-complex-detail ul {margin:0;padding-inline-start:16px}
+.estate-complex-detail li + li {margin-top:4px}
+.estate-complex-detail footer {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:9px;font-size:12px}
+.estate-complex-detail a {color:var(--accent);text-underline-offset:2px}
+.estate-complex-detail > p {grid-column:1/-1;margin:0;color:var(--muted)}
 .estate-complex-cards {display:none}
 .estate-recent-filter {display:flex;align-items:center;margin-bottom:8px}
 .estate-trade-count {margin:0 0 5px}
@@ -893,11 +927,13 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
   .estate-complex-card > summary {display:grid;grid-template-columns:minmax(0,1fr) 7px;align-items:center;gap:7px 10px;padding:10px 0;font-size:14px}
   .estate-complex-card > summary::after {grid-column:2;grid-row:1}
   .estate-complex-card > summary > b {grid-column:1;grid-row:1}
+  .estate-complex-card[open] .estate-rd-badge.secondary::after {content:' · ' attr(title);font-weight:500}
   .estate-complex-comparison {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.65fr) repeat(2,minmax(0,1fr));gap:8px}
   .estate-complex-comparison > span:not(:first-child) {text-align:right}
   .estate-complex-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 14px;border-top:1px solid var(--line);padding:11px 0;margin:0}
   .estate-complex-fields dt {font-size:12px;color:var(--muted)}
   .estate-complex-fields dd {font-size:14px;margin:1px 0 0}
+  .estate-complex-card .estate-complex-detail {border-top:1px solid var(--line)}
 }
 @media(max-width:599px) {
   .estate-trade-row {grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:3px 10px}
@@ -2414,6 +2450,40 @@ function v9SubsCard(estate) {
     '<div class="estate-filter-body"><p class="estate-market-note">청약홈 · 기준 '+esc(section?.asof || estate.asof || '시각 미상')+' · 6시간마다 갱신</p>'+
     estateFailure(section,'맞춤 청약')+list+subsProfileForm(profile)+subsRuleDetails()+'</div></details>';
 }
+function presaleItem(item,openKeys) {
+  const key = JSON.stringify([item.gu,item.dong,item.name]);
+  const unknown = '확인 필요';
+  const units = value => num(value) === null ? unknown : fmt(value)+'세대';
+  const applied = value => value === true ? '적용' : value === false ? '미적용' : unknown;
+  const over85 = typeof item.over85 === 'boolean' ? (item.over85 ? '있음' : '없음') :
+    num(item.over85) !== null ? units(item.over85) : item.over85 || unknown;
+  const fact = (label,value) => '<div><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>';
+  const links = (Array.isArray(item.src) ? item.src : []).map(activityUrl).filter(Boolean).map(url =>
+    subsLink(url,new URL(url).hostname.replace(/^www\./,''))).join('');
+  const certainty = esc(item.certainty || unknown);
+  return '<article class="presale-item"><header><h3>'+esc(item.name || '단지명 확인 필요')+'</h3>'+
+    '<span class="subs-level presale-certainty" data-certainty="'+certainty+'">'+certainty+'</span></header>'+
+    '<p class="presale-location">'+esc([item.gu,item.dong].filter(Boolean).join(' ') || '위치 확인 필요')+'</p>'+
+    '<p><b>예정 시기</b> '+esc(item.expect || unknown)+'</p><dl class="presale-facts">'+
+    fact('전체 세대 (일반분양)',units(item.units)+' (일반분양 '+units(item.general_units)+')')+
+    fact('85㎡ 초과 물량',over85)+fact('분양가상한제',applied(item.price_cap))+'</dl>'+
+    '<p><b>예상가</b> '+esc(item.est_price_84 ?? unknown)+'</p>'+
+    '<details class="subs-inner presale-more" data-presale-key="'+esc(key)+'"'+(openKeys.has(key) ? ' open' : '')+'>'+
+    '<summary>공급 정보와 출처</summary><dl class="presale-facts">'+
+    fact('사업주체·시공사',item.builder || unknown)+fact('주택형',item.types || unknown)+
+    fact('인근 역',item.station || unknown)+fact('규제지역',applied(item.regulated))+'</dl>'+
+    (item.note ? '<p>'+esc(item.note)+'</p>' : '')+'<div class="presale-sources"><b>출처</b> '+
+    (links || unknown)+'</div></details></article>';
+}
+function estatePresale(section) {
+  if (!section) return '';
+  const items = estateRows(section.items);
+  const expanded = $('estate-presale')?.querySelectorAll('[data-presale-key][open]') || [];
+  const openKeys = new Set(Array.from(expanded,details => details.dataset.presaleKey));
+  const body = (section.note ? '<p class="estate-market-note">'+esc(section.note)+'</p>' : '')+
+    (items.length ? items.map(item => presaleItem(item,openKeys)).join('') : '<p class="estate-empty">분양 예정 후보 자료 없음</p>');
+  return estatePanel('presale','calendar','분양 예정 후보','','기준 '+(section.asof || '시각 미상'),body);
+}
 function subsSave(form,reset) {
   try {
     if (reset) localStorage.removeItem(subsStorageKey());
@@ -2475,8 +2545,12 @@ function estateStarButton(row) {
 const estateDistricts = ['송파구','성동구','광진구','용산구','마포구','중구','종로구'];
 const estateFilterDefaults = {
   min:'13', max:'25', hh:'200', unknown:'exclude', gus:estateDistricts, age:'all',
-  kind:'all', area:'all', tradePrice:false, starsOnly:false, sort:'volume'
+  kind:'all', area:'all', tradePrice:false, starsOnly:false, rdOnly:false, sort:'volume'
 };
+const estateSortOptions = [
+  ['volume', '12개월 거래 많은 순'], ['price', '가격 높은 순'], ['hh', '세대수 많은 순'],
+  ['drop', '최고가 대비 하락 큰 순'], ['hjRank', '호재 많은 순']
+];
 const estatePriceOptions = limit => [['','제한 없음'],...Array.from({length:limit},(_,i) => [String(i+1),(i+1)+'억'])];
 const estateFilterOptions = {
   min:estatePriceOptions(40), max:estatePriceOptions(60),
@@ -2495,7 +2569,8 @@ function normalizeEstateFilter(value) {
   if (Array.isArray(value?.gus)) f.gus = estateDistricts.filter(gu => value.gus.includes(gu));
   f.tradePrice = value?.tradePrice === true;
   f.starsOnly = value?.starsOnly === true;
-  if (['volume','price','hh','drop'].includes(value?.sort)) f.sort = value.sort;
+  f.rdOnly = value?.rdOnly === true;
+  if (estateSortOptions.some(([key]) => key === value?.sort)) f.sort = value.sort;
   return f;
 }
 let estateFilter = normalizeEstateFilter(null);
@@ -2520,6 +2595,7 @@ function selectEstateRows(e,f = estateFilter) {
   for (const row of estateRows(e.trades?.complexes)) {
     if (!row.apt || !f.gus.includes(row.gu)) continue;
     if (f.starsOnly && !estateStars.has(estateKey(row))) continue;
+    if (f.rdOnly && !row.rd) continue;
     const hh = num(row.hh), by = num(row.by);
     if (hh === null || hh <= 0) {
       if (f.unknown !== 'include') continue;
@@ -2544,7 +2620,7 @@ function estateFilterPanel() {
   const price = [f.min && f.min+'억 초과', f.max && f.max+'억 미만'].filter(Boolean).join('~') || '가격 제한 없음';
   const district = f.gus.length === 4 ? '4개 구' : f.gus.join('·') || '구 선택 없음';
   const choiceLabel = key => estateFilterOptions[key].find(([value]) => value === f[key])[1];
-  const summary = [...(f.starsOnly ? ['별표 단지만'] : []),price,f.hh ? fmt(f.hh)+'세대 초과' : '세대수 제한 없음',district,
+  const summary = [...(f.starsOnly ? ['별표 단지만'] : []),...(f.rdOnly ? ['정비사업 진행 단지만'] : []),price,f.hh ? fmt(f.hh)+'세대 초과' : '세대수 제한 없음',district,
     '세대수 미상 '+choiceLabel('unknown'),'준공 '+choiceLabel('age'),choiceLabel('kind'),
     '거래 면적 '+choiceLabel('area'),f.tradePrice ? '거래 금액 기준' : '단지 현재 가격 기준'].join(' · ');
   function field(key,label) {
@@ -2562,6 +2638,8 @@ function estateFilterPanel() {
     field('min','최소 가격 (초과)')+field('max','최대 가격 (미만)')+field('hh','최소 세대수')+field('unknown','세대수 정보 없는 단지')+
     '<fieldset class="estate-filter-districts"><legend>지역 선택</legend><div>'+districts+'</div></fieldset>'+
     field('age','준공연도')+field('area','최근 실거래 면적')+field('kind','단지 가격 기준')+
+    '<label class="estate-filter-check"><input id="estate-filter-rdOnly" data-estate-field="rdOnly" type="checkbox"'+
+    (f.rdOnly ? ' checked' : '')+'>정비사업 진행 단지만</label>'+
     '</div><div class="estate-filter-footer"><div><label class="estate-filter-check"><input id="estate-filter-tradePrice" data-estate-field="tradePrice" type="checkbox"'+
     (f.tradePrice ? ' checked' : '')+'>거래 금액 기준으로 보기</label><small>실거래 목록의 가격 범위에 '+
     (f.tradePrice ? '각 거래 금액' : '단지 현재 가격')+'을 적용합니다.</small></div>'+
@@ -3055,10 +3133,6 @@ function estateTradeStat(value, detail = '', tone = '', detailClass = '') {
 
 const estateComplexLabels = ['현재 가격 (34평 국평)', '12개월 최고 대비', '최저 호가', '중간 호가−실거래', '전세가', '세대수', '매매 매물 수'];
 const estateComplexPageSize = 10;
-const estateSortOptions = [
-  ['volume', '12개월 거래 많은 순'], ['price', '가격 높은 순'],
-  ['hh', '세대수 많은 순'], ['drop', '최고가 대비 하락 큰 순']
-];
 
 function estateComplexCells(row,money = estateTradeMoney) {
   const dateFloor = [row.last84_d ? '계약 ' + dayText(row.last84_d) : '', row.last84_fl == null ? '' : row.last84_fl + '층'].filter(Boolean).join(' · ');
@@ -3069,46 +3143,110 @@ function estateComplexCells(row,money = estateTradeMoney) {
   const gap = num(row.ask_gap), high = num(row.from_hi);
   const askMissing = num(row.ask84_med) === null ? '수집 전' : '자료 없음';
   const askCount = num(row.ask84_n) === null ? '' : '84㎡ 호가 ' + fmt(row.ask84_n) + '건';
+  const shared = row.nv_shared === true ? '<span title="네이버 통합단지">통합단지</span>' : '';
   return [
     price,
     estateTradeStat(high === null ? '자료 없음' : stockSigned(high, 1) + '%', num(row.hi84) === null ? '' : '최고 ' + money(row.hi84), stockSide(high)),
-    estateTradeStat(money(row.ask84_min, '수집 전'), askCount),
-    estateTradeStat(gap === null ? askMissing : stockSigned(gap, 1) + '%', num(row.ask84_med) === null ? '' : '중간 ' + money(row.ask84_med), stockSide(gap)),
+    shared || estateTradeStat(money(row.ask84_min, '수집 전'), askCount),
+    shared || estateTradeStat(gap === null ? askMissing : stockSigned(gap, 1) + '%', num(row.ask84_med) === null ? '' : '중간 ' + money(row.ask84_med), stockSide(gap)),
     estateTradeStat(money(row.jeon84), num(row.jeon_ratio) === null ? '' : '전세가율 ' + fmt(row.jeon_ratio, 1) + '%'),
     estateTradeStat(estateTradeCount(row.hh, '세대')),
-    estateTradeStat(estateTradeCount(row.nv_deal, '건'))
+    shared || estateTradeStat(estateTradeCount(row.nv_deal, '건'))
   ];
 }
 
 function estateSortedComplexes(rows) {
   const sort = estateFilter.sort, field = {volume:'n12',hh:'hh',drop:'from_hi'}[sort];
-  const value = row => sort === 'price' ? estateCurrentPrice(row) : num(row[field]);
+  const value = row => {
+    if (sort === 'price') return estateCurrentPrice(row);
+    if (sort === 'hjRank') return num(row.hj?.rank);
+    return num(row[field]);
+  };
   return rows.sort((a, b) => {
     const left = value(a), right = value(b);
     if (left === null || right === null) return Number(left === null) - Number(right === null);
-    return sort === 'drop' ? left - right : right - left;
+    return sort === 'drop' || sort === 'hjRank' ? left - right : right - left;
   });
 }
 
-function estateComplexRows(rows,openCards) {
+function estateStation(hj) {
+  return [activityText(hj?.st), num(hj?.walk) === null ? '' : '도보 ' + fmt(hj.walk) + '분'].filter(Boolean).join(' · ');
+}
+
+function estateComplexBadges({rd,hj}) {
+  const badges = [];
+  if (rd) {
+    const stage = [rd.type,rd.stage || '단계 미확인'].filter(Boolean).join('·');
+    const muted = rd.level === '언론' || rd.level === '미확인';
+    badges.push('<span class="estate-rd-badge'+(muted ? ' secondary' : '')+'" title="'+esc(rd.level === '미확인' ? rd.level : (rd.level || '출처 미상')+' 기준')+'">'+esc(stage)+'</span>');
+  }
+  if (num(hj?.n) >= 1) badges.push('<span class="estate-hj-badge">호재 '+fmt(hj.n)+'</span>');
+  return badges.length ? '<span class="estate-complex-badges">'+badges.join('')+'</span>' : '';
+}
+
+function estateComplexSources(sources) {
+  const urls = (Array.isArray(sources) ? sources : [sources]).map(activityUrl).filter(Boolean);
+  if (!urls.length) return '';
+  return '출처 ' + urls.map(href => {
+    const url = new URL(href), host = url.hostname.replace(/^www\./,'');
+    const label = host === 'hogangnono.com' ? (url.pathname.startsWith('/apt/') ? '호갱노노 단지' : '호갱노노 호재') : host;
+    return '<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
+  }).join(' ');
+}
+
+function estateComplexDetail({rd,hj,nv_shared},stamp) {
+  const sections = [];
+  const field = (label,value) => value ? '<dt>'+label+'</dt><dd>'+esc(value)+'</dd>' : '';
+  const items = value => activityText(value).split('|').map(text => text.trim()).filter(Boolean);
+  const list = (label,entries) => entries.length ? '<dt>'+label+'</dt><dd><ul>'+entries.map(text => '<li>'+esc(text)+'</li>').join('')+'</ul></dd>' : '';
+  if (rd) {
+    const level = rd.level === '미확인' ? rd.level : rd.level && rd.level+' 기준';
+    sections.push('<section><h4>정비사업</h4><dl>'+
+      field('사업 단계',[rd.type,rd.stage || '단계 미확인'].filter(Boolean).join(' · '))+
+      field('단계 일자',rd.stage_date)+field('시공사',rd.builder)+
+      field('예정 세대',num(rd.plan_units) === null ? '' : fmt(rd.plan_units)+'세대')+
+      field('신속통합기획',rd.fast_track)+field('뉴스',rd.news)+'</dl><footer>'+
+      (level ? '<span>'+esc(level)+'</span>' : '')+estateComplexSources(rd.src)+
+      (stamp ? '<span>단지 자료 기준 '+esc(stamp)+'</span>' : '')+'</footer></section>');
+  }
+  if (hj) {
+    sections.push('<section><h4>교통·개발호재</h4><dl>'+field('최근접역',estateStation(hj))+
+      list('신설노선',items(hj.line))+list('개발호재',items(hj.dev))+field('학교',hj.school)+
+      field('호재 집계',[num(hj.n) === null ? '' : fmt(hj.n)+'건',num(hj.rank) === null ? '' : fmt(hj.rank)+'위'].filter(Boolean).join(' · '))+
+      '</dl><footer>'+estateComplexSources(hj.src)+(hj.asof ? '<span>기준 '+esc(hj.asof)+'</span>' : '')+'</footer></section>');
+  }
+  if (nv_shared === true) sections.push('<p>네이버 통합단지의 링크와 세대수입니다. 개별 단지의 매물·호가는 제공되지 않습니다.</p>');
+  return sections.length ? '<div class="estate-complex-detail">'+sections.join('')+'</div>' : '';
+}
+
+function estateDetailTableRow(detail) {
+  return '<tr class="estate-complex-detail-row"><td colspan="'+(estateComplexLabels.length+1)+'">'+detail+'</td></tr>';
+}
+
+function estateComplexRows(rows,openCards,openTable,stamp) {
   const table = [], cards = [];
   for (const row of rows) {
     const key = JSON.stringify([row.gu, row.dong, row.apt]);
-    const context = [row.dong, row.by ? row.by + '년 준공' : ''].filter(Boolean).join(' · ');
+    const context = [estateFilter.sort === 'hjRank' ? row.gu : '',row.dong,row.by ? row.by + '년 준공' : ''].filter(Boolean).join(' · ');
     const count = estateTradeCount(row.n12, '건');
     const cells = estateComplexCells(row);
     const linked = estateAptLinks(row), star = estateStarButton(row);
-    table.push(`<tr tabindex="-1" data-complex-key="${esc(key)}"><th scope="row"><b>${linked}</b>${star}<small>${esc(context)}</small><small>12개월 거래 ${count}</small></th>
+    const badges = estateComplexBadges(row), station = estateStation(row.hj);
+    const stationLine = station ? '<small class="estate-complex-station">'+esc(station)+'</small>' : '';
+    const detail = estateComplexDetail(row,stamp), expanded = openTable.has(key);
+    const toggle = detail ? '<button class="estate-complex-toggle" data-complex-toggle type="button" aria-label="'+esc(row.apt+' 상세')+'" aria-expanded="'+expanded+'">상세</button>' : '';
+    table.push(`<tr tabindex="-1" data-complex-key="${esc(key)}"><th scope="row"><b>${linked}</b>${star}${badges}<small>${esc(context)}</small>${stationLine}<small>12개월 거래 ${count}</small>${toggle}</th>
       ${estateComplexCells(row,estateTableMoney).map(value => '<td>' + value + '</td>').join('')}</tr>`);
+    if (detail && expanded) table.push(estateDetailTableRow(detail));
     const latest = estatePriceKind(row) === 'est' && num(row.last_p) !== null
       ? '<div><dt>최근 실거래</dt><dd>' + estateTradeStat(estateTradeMoney(row.last_p), [num(row.last_ar) === null ? '' : row.last_ar + '㎡', dayText(row.last_d)].filter(Boolean).join(' · ')) + '</dd></div>' : '';
     cards.push(`<details class="estate-complex-card" data-complex-key="${esc(key)}"${openCards.has(key) ? ' open' : ''}>
-      <summary><b>${linked}${star}</b><span class="estate-complex-comparison">
+      <summary><b>${linked}${star}${badges}${estateFilter.sort === 'hjRank' ? '<small>'+esc([row.gu,row.dong].filter(Boolean).join(' '))+'</small>' : ''}${stationLine}</b><span class="estate-complex-comparison">
         <span><small>${estateComplexLabels[0]}</small>${cells[0]}</span>
         <span><small>세대수</small>${cells[5]}</span><span><small>매매 매물 수</small>${cells[6]}</span></span></summary>
       <dl class="estate-complex-fields"><div><dt>위치 · 준공</dt><dd>${esc(context || '자료 없음')}</dd></div>
         <div><dt>12개월 거래</dt><dd>${count}</dd></div>${latest}
-        ${[1,2,3,4].map(i => '<div><dt>' + estateComplexLabels[i] + '</dt><dd>' + cells[i] + '</dd></div>').join('')}</dl></details>`);
+        ${[1,2,3,4].map(i => '<div><dt>' + estateComplexLabels[i] + '</dt><dd>' + cells[i] + '</dd></div>').join('')}</dl>${detail}</details>`);
   }
   return {table:table.join(''), cards:cards.join('')};
 }
@@ -3122,12 +3260,14 @@ function estateComplexes(e,complexes) {
   const groups = new Map();
   for (const row of complexes) {
     if (!activityText(row.apt)) continue;
-    if (!groups.has(row.gu)) groups.set(row.gu, []);
-    groups.get(row.gu).push(row);
+    const group = estateFilter.sort === 'hjRank' ? '전체' : row.gu;
+    if (!groups.has(group)) groups.set(group, []);
+    groups.get(group).push(row);
   }
   const previous = $('estate-complexes');
   const oldGroups = new Map(Array.from(previous?.querySelectorAll('[data-complex-gu]') || [], el => [el.dataset.complexGu, el]));
   const oldCards = new Set(Array.from(previous?.querySelectorAll('.estate-complex-card[open]') || [], el => el.dataset.complexKey));
+  const oldTable = new Set(Array.from(previous?.querySelectorAll('[data-complex-toggle][aria-expanded="true"]') || [], el => el.closest('tr').dataset.complexKey));
   const filterKey = JSON.stringify(estateFilter);
   const sameFilter = previous?.querySelector('[data-complex-filter]')?.dataset.complexFilter === filterKey;
   const sections = Array.from(groups, ([gu, rows], index) => {
@@ -3135,7 +3275,7 @@ function estateComplexes(e,complexes) {
     const open = oldGroup?.open ?? (index === 0);
     const expanded = sameFilter && oldGroup?.querySelector('[data-complex-more]')?.getAttribute('aria-expanded') === 'true';
     const sorted = estateSortedComplexes(rows);
-    const shown = estateComplexRows(expanded ? sorted : sorted.slice(0,estateComplexPageSize),oldCards);
+    const shown = estateComplexRows(expanded ? sorted : sorted.slice(0,estateComplexPageSize),oldCards,oldTable,e.asof);
     const dealCounts = rows.map(row => num(row.nv_deal)).filter(value => value !== null);
     const total = dealCounts.length ? fmt(dealCounts.reduce((sum, count) => sum + count, 0)) + '건' : '자료 없음';
     const listId = 'estate-complex-list-' + index;
@@ -3164,24 +3304,42 @@ function estateComplexes(e,complexes) {
 }
 
 $('estateContent').addEventListener('click', event => {
+  const tr = event.target.closest('tr[data-complex-key]');
+  if (!tr || event.target.closest('a,button:not([data-complex-toggle])')) return;
+  const toggle = tr.querySelector('[data-complex-toggle]');
+  if (!toggle) return;
+  const open = toggle.getAttribute('aria-expanded') === 'true';
+  if (open) tr.nextElementSibling.remove();
+  else {
+    const estate = portfolio?.estate;
+    const row = estate && estateComplexIndex(estate).get(JSON.parse(tr.dataset.complexKey).join('|'));
+    if (!row) return;
+    tr.insertAdjacentHTML('afterend',estateDetailTableRow(estateComplexDetail(row,estate.asof)));
+  }
+  toggle.setAttribute('aria-expanded',String(!open));
+});
+
+$('estateContent').addEventListener('click', event => {
   const button = event.target.closest?.('[data-complex-more]');
   if (!button || !portfolio?.estate) return;
   const group = button.closest('[data-complex-gu]');
-  const rows = selectEstateRows(portfolio.estate).complexes.filter(row => row.gu === group.dataset.complexGu && activityText(row.apt));
+  const rows = selectEstateRows(portfolio.estate).complexes.filter(row => (estateFilter.sort === 'hjRank' || row.gu === group.dataset.complexGu) && activityText(row.apt));
   const expanding = button.getAttribute('aria-expanded') !== 'true';
   const table = group.querySelector('tbody'), cards = group.querySelector('.estate-complex-cards');
   if (expanding) {
-    const rest = estateComplexRows(estateSortedComplexes(rows).slice(estateComplexPageSize),new Set());
+    const rest = estateComplexRows(estateSortedComplexes(rows).slice(estateComplexPageSize),new Set(),new Set(),portfolio.estate.asof);
     table.insertAdjacentHTML('beforeend',rest.table);
     cards.insertAdjacentHTML('beforeend',rest.cards);
   } else {
-    for (const parent of [table, cards]) {
-      for (const item of Array.from(parent.children).slice(estateComplexPageSize)) item.remove();
+    for (const row of Array.from(table.querySelectorAll('[data-complex-key]')).slice(estateComplexPageSize)) {
+      if (row.nextElementSibling?.matches('.estate-complex-detail-row')) row.nextElementSibling.remove();
+      row.remove();
     }
+    for (const card of Array.from(cards.children).slice(estateComplexPageSize)) card.remove();
   }
   button.setAttribute('aria-expanded',String(expanding));
   button.textContent = estateComplexMoreLabel(rows.length,expanding);
-  const next = matchMedia('(max-width:899px)').matches ? cards.children[estateComplexPageSize]?.querySelector('summary') : table.children[estateComplexPageSize];
+  const next = matchMedia('(max-width:899px)').matches ? cards.children[estateComplexPageSize]?.querySelector('summary') : table.querySelectorAll('[data-complex-key]')[estateComplexPageSize];
   (next || button).focus();
 });
 
@@ -3533,7 +3691,7 @@ function renderEstate(e,today,filterChange=false) {
     return;
   }
   const notes = [e.trades?.note,e.weekly?.note,'네이버 매물은 같은 집을 여러 중개사가 등록하면 중복 집계됩니다. 호가는 중개사 등록 가격입니다.'];
-  $('estateContent').innerHTML = activity + shortcuts + v9SubsCard(e) + estateSubs(e,estateToday) + panel + groups + deals +
+  $('estateContent').innerHTML = activity + shortcuts + v9SubsCard(e) + estatePresale(e.presale) + estateSubs(e,estateToday) + panel + groups + deals +
     v9LongCard(e) + estateTrends(e) + home + '<div class="estate-market-pair">' + estateWeekly(e) + listings + '</div>' +
     v9ListingHistoryCard(e) + v9MortgageCard(e) + estateNews(e) +
     '<aside class="estate-notes" aria-label="자료 주석">' + notes.filter(activityText).map(note => '<p>'+esc(note)+'</p>').join('') + '</aside>';
@@ -3743,7 +3901,7 @@ async function load(fromForm=false) {
     let file;
     try {
       const response = previewMode
-        ? await fetch('sample_v9.json',{cache:'no-store'})
+        ? await fetch('sample_v10.json',{cache:'no-store'})
         : await fetchLive();
       if (!response.ok) throw new Error();
       file = await response.json();
