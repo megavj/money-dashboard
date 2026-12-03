@@ -993,6 +993,21 @@ td,th,.meta-tag,.tab-badge {word-break:keep-all;overflow-wrap:anywhere}
   .loading-label {min-height:170px}
   summary {align-content:center}
 }
+
+/* The first reading level is the value used for today's decision. */
+.panel {box-shadow:none;border-color:color-mix(in srgb,var(--line) 70%,var(--panel))}
+#overview,#prediction,.coin-prices,#estate-reco {border-color:var(--hero-line)}
+#overview .total {font-weight:780}
+#overview .readouts > :first-child .metric-amount {font-size:clamp(21px,2vw,30px);font-weight:750}
+.mkt-pred-nums > :last-child dd {color:var(--accent);font-size:clamp(17px,1.5vw,22px);font-weight:720}
+.coin-quote [data-price] {font-size:clamp(19px,1.9vw,27px);font-weight:760}
+#estate-reco .reco-list:not(.reco-over *) > :nth-child(-n+3) .reco-score {font-size:15px;font-weight:720;opacity:1}
+#estate-reco .reco-list:not(.reco-over *) > :nth-child(-n+3) .reco-price {opacity:1}
+#estate-reco .reco-list:not(.reco-over *) > :nth-child(-n+3) .reco-price b {font-size:16px;font-weight:760}
+.reco-name{font-weight:700}
+.reco-nw{white-space:nowrap}
+#estate-reco .reco-list:not(.reco-over *) > :nth-child(-n+3) .reco-score {color:var(--accent)}
+.data-asof,.source-info,.range-dates,.reco-meta,.estate-market-note,.coin-status,.mkt-small {color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
@@ -2536,8 +2551,8 @@ function estateReco(section) {
   const zones = Object.entries(section.zones || {}).map(([z,n]) => esc(z)+' '+n).join(' · ');
   const row = (r,i) => {
     const area = r.price_kind === 'big' && num(r.base_ar) !== null ? ' <span class="estate-price-estimate">전용 '+esc(fmt(r.base_ar,0))+'㎡</span>' : '';
-    const ask = num(r.ask_min) !== null ? '최저 호가 <b>'+eok(r.ask_min)+'</b> · ' : '';
-    const deal = '실거래 '+eok(r.price)+(r.last_d ? ' ('+esc(String(r.last_d).slice(5).replace('-','/'))+(r.last_fl ? ' · '+esc(String(r.last_fl))+'층' : '')+')' : '');
+    const ask = num(r.ask_min) !== null ? '<span class="reco-nw">최저 호가 <b>'+eok(r.ask_min)+'</b></span> · ' : '';
+    const deal = '<span class="reco-nw">실거래 '+eok(r.price)+'</span>'+(r.last_d ? ' <span class="reco-nw">('+esc(String(r.last_d).slice(5).replace('-','/'))+(r.last_fl ? ' · '+esc(String(r.last_fl))+'층' : '')+')</span>' : '');
     const f = r.fl && typeof r.fl === 'object' ? r.fl : null;
     const floors = f ? '<p class="reco-floor"><span class="reco-hi'+(f.hi ? '' : ' none')+'">고층 '+esc(String(f.hi||0))+'건</span> · 중층 '+esc(String(f.mid||0))+' · 저층 '+esc(String(f.lo||0))+
       (f.unk ? ' · 미상 '+esc(String(f.unk)) : '')+(num(r.hi_min) !== null ? ' · 고층 최저 <b>'+eok(r.hi_min)+'</b>' : '')+'</p>' : '';
