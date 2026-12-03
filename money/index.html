@@ -58,7 +58,7 @@ h1,h2,h3,p {margin:0}
 .asof {color:var(--muted);font-size:13px;gap:7px;margin-right:4px;flex-wrap:wrap}
 .asof b {font-weight:600;color:var(--text)}
 .tool-btn {border:1px solid var(--line);border-radius:10px;min-height:38px;padding:0 12px;gap:6px;font-weight:600;font-size:13px;justify-content:center;background:var(--panel)}
-.tool-btn:hover {background:var(--surface)}
+@media (hover:hover) and (pointer:fine) {.tool-btn:hover {background:var(--surface)}}
 .icon-only {padding:0;min-width:38px}
 body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 @keyframes rotate {to {transform:rotate(360deg)}}
@@ -140,7 +140,7 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 .remember {display:flex;align-items:center;gap:7px;width:fit-content;min-height:30px;color:var(--muted)}
 .remember input {accent-color:var(--accent);width:16px;height:16px;margin:0}
 .unlock {width:100%;border:0;border-radius:10px;background:#6659ad;color:white;min-height:45px;margin-top:14px;font-weight:650}
-.unlock:hover {background:#57499b}
+@media (hover:hover) and (pointer:fine) {.unlock:hover {background:#57499b}}
 #gate-message {font-size:13px;color:var(--warn);margin-top:9px}
 #gate-message:empty {display:none}
 .preview-link {display:block;text-align:center;font-size:13px;margin-top:19px;text-underline-offset:3px}
@@ -161,7 +161,7 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 .news-legend,.news-chips {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .news-legend {justify-content:space-between;row-gap:5px;margin-top:9px}
 .news-legend a {display:inline-flex;align-items:center;gap:6px;font-size:13px;color:inherit;text-decoration:none;border-radius:6px;padding:5px 0}
-.news-legend a:hover {text-decoration:underline}
+@media (hover:hover) and (pointer:fine) {.news-legend a:hover {text-decoration:underline}}
 .news-dot {display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
 .news-note,.news-empty,.news-meta,.dart-meta {font-size:12px;color:var(--muted)}
 .news-note {margin-top:12px}
@@ -180,13 +180,13 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 .news-tone .news-dot {width:6px;height:6px;margin:0}
 .headline-chips {white-space:nowrap;vertical-align:middle;gap:5px}
 .headline-chip {color:var(--text);border:1px solid var(--line);border-radius:15px;font-size:12px;padding:2px 7px;text-decoration:none}
-.headline-chip:hover {border-color:var(--tone)}
+@media (hover:hover) and (pointer:fine) {.headline-chip:hover {border-color:var(--tone)}}
 .headline-chip .news-dot {width:6px;height:6px}
 .news-feed .news-note {margin:0 0 8px}
 .news-title {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:14px;line-height:1.5}
 .news-meta,.dart-meta {display:block;margin-top:3px;font-size:13px}
 .news-stamp {color:var(--text)}
-a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
+@media (hover:hover) and (pointer:fine) {a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}}
 .news-feed-count {margin:0 0 5px;color:var(--muted);font-size:13px}
 .dart-summary,.dart-link {display:block;padding:8px 0;color:var(--text);font-size:14px;text-decoration:none}
 .dart-summary {cursor:pointer;display:list-item}
@@ -466,7 +466,7 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
 .activity-alert-meta time {margin-left:auto;color:var(--text);font-size:13px}
 .activity-badge.warning {color:var(--warn);background:var(--surface);border:1px solid currentColor;padding:1px 5px}
 .activity-alerts .activity-copy {display:block;font-size:14px;line-height:1.6;margin:6px 0 0;color:inherit;text-decoration:none}
-.activity-alerts a.activity-copy:hover {text-decoration:underline;text-underline-offset:3px}
+@media (hover:hover) and (pointer:fine) {.activity-alerts a.activity-copy:hover {text-decoration:underline;text-underline-offset:3px}}
 .activity-alerts .external {display:inline-block;vertical-align:baseline;color:var(--accent);margin-left:4px}
 .activity-details summary {display:block;cursor:pointer;border-radius:6px;list-style:none}
 .activity-details summary::-webkit-details-marker {display:none}
@@ -486,7 +486,7 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
 .desk-tabs {position:sticky;top:0;z-index:50;background:var(--panel);border-bottom:1px solid var(--line)}
 .tab-list {display:flex;align-items:stretch;gap:6px}
 .desk-tab {position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:50px;padding:0 18px;border:0;border-bottom:3px solid transparent;color:var(--muted);font-size:15px;font-weight:650;white-space:nowrap}
-.desk-tab:hover {color:var(--text);background:var(--surface)}
+@media (hover:hover) and (pointer:fine) {.desk-tab:hover {color:var(--text);background:var(--surface)}}
 .desk-tab[aria-selected="true"] {color:var(--accent);border-bottom-color:currentColor}
 .desk-tab:focus-visible {outline-offset:-4px}
 .tab-badge {border-radius:7px;padding:0 5px;line-height:18px;min-width:18px;font-size:12px;background:var(--surface);color:var(--text)}
@@ -502,7 +502,7 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
 .digest-head {display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .digest-head h2 {font-size:clamp(17px,1.5vw,21px);letter-spacing:-.05em}
 .digest-head a {display:inline-flex;align-items:center;min-height:44px;flex:none;text-decoration:none;font-size:13px;font-weight:650}
-.digest-head a:hover {text-decoration:underline}
+@media (hover:hover) and (pointer:fine) {.digest-head a:hover {text-decoration:underline}}
 .digest-meta {display:block;color:var(--muted);font-size:12px;margin:2px 0 12px}
 .digest-quotes {flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:0;margin:0}
 .digest-quotes>div {min-width:0;padding-inline:12px;border-left:1px solid var(--line)}
@@ -603,7 +603,7 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
 .coin-bot-digest span{display:block}.coin-bot-digest small{font-size:13px;color:var(--muted)}
 .schedule-counts{display:flex;gap:0 7px;flex-wrap:wrap;align-items:center}
 .schedule-counts a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:13px;font-weight:650}
-.schedule-counts a:hover{text-decoration:underline}
+@media (hover:hover) and (pointer:fine) {.schedule-counts a:hover{text-decoration:underline}}
 .digest-head.schedule-digest-head{flex-wrap:wrap;align-items:center}
 .stock-detail-head small,.stock-caption,.stock-dates,.mkt-index-foot span:last-child,.mkt-futures small,.stock-metric .stock-basis,.mkt-macro small,.mkt-actual-price,.activity-date{font-size:13px;color:var(--text)}
 .collection-warning{font-size:13px;color:var(--warn);margin:6px 0}
@@ -639,7 +639,8 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
 #estateContent .panel-meta {color:color-mix(in srgb,var(--muted) 65%,var(--text))}
 .estate-shortcuts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .estate-shortcuts a {min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:2px 8px;flex-wrap:wrap;align-content:center;padding:6px 9px;background:var(--panel);font-size:14px;font-weight:650;text-align:center;text-decoration:none}
-.estate-shortcuts a:hover,.estate-shortcuts a:focus-visible {background:var(--accent-soft)}
+.estate-shortcuts a:focus-visible {background:var(--accent-soft)}
+@media (hover:hover) and (pointer:fine) {.estate-shortcuts a:hover {background:var(--accent-soft)}}
 .estate-shortcuts a:focus-visible {outline-offset:-3px}
 .estate-shortcuts small {font-size:12px;line-height:1.35;font-weight:500;color:var(--muted);text-wrap:balance}
 
@@ -751,7 +752,7 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
 .estate-sub-item {min-width:0;background:var(--surface);border-radius:10px;padding:15px}
 .estate-sub-item h3 {margin:8px 0 3px;font-size:16px;line-height:1.4}
 .estate-sub-item a {text-decoration:none;color:var(--text)}
-.estate-sub-item a:hover {text-decoration:underline}
+@media (hover:hover) and (pointer:fine) {.estate-sub-item a:hover {text-decoration:underline}}
 .estate-sub-item a span {color:var(--accent);font-size:13px}
 .estate-sub-status {display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 .estate-sub-status .activity-badge {font-weight:600}
@@ -841,7 +842,8 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
 .estate-complex-tools {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .estate-complex-tools > b {font-size:14px}
 .estate-apt-link {color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;overflow-wrap:anywhere}
-.estate-apt-link:hover,.estate-naver {color:var(--accent)}
+.estate-naver {color:var(--accent)}
+@media (hover:hover) and (pointer:fine) {.estate-apt-link:hover {color:var(--accent)}}
 .estate-naver {font-size:12px;white-space:nowrap;margin-inline:5px;text-underline-offset:2px}
 .estate-star {background:transparent;border:0;color:var(--muted);font-size:19px;min-width:32px;min-height:32px;padding:0 3px;vertical-align:middle}
 .estate-star[aria-pressed=true] {color:var(--accent)}
@@ -890,7 +892,8 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
 .estate-rd-badge.secondary {background:var(--surface);border:1px solid var(--line);color:var(--muted)}
 .estate-hj-badge {color:var(--text);background:color-mix(in srgb,var(--accent) 10%,var(--panel));border:1px solid var(--line)}
 .estate-complex-table tr:has([data-complex-toggle]) {cursor:pointer}
-.estate-complex-table tr:has([data-complex-toggle]):is(:hover,:focus-within) {background:var(--surface)}
+.estate-complex-table tr:has([data-complex-toggle]):focus-within {background:var(--surface)}
+@media (hover:hover) and (pointer:fine) {.estate-complex-table tr:has([data-complex-toggle]):hover {background:var(--surface)}}
 .estate-complex-toggle {display:block;border:0;background:transparent;padding:5px 0;color:var(--accent);font:inherit;font-size:12px;font-weight:600}
 .estate-complex-toggle::after {content:'⌄';display:inline-block;margin-left:4px}
 .estate-complex-toggle[aria-expanded=true]::after {transform:rotate(180deg)}
@@ -956,6 +959,40 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
 .reco-over>summary{font-weight:600}
 .reco-more{margin-top:10px}
 @media (min-width:900px){.reco-list{grid-template-columns:1fr 1fr;column-gap:24px}}
+
+/* Typography and interaction shared by both editions. */
+button,input,select,table,svg text {font-variant-numeric:tabular-nums}
+h1,h2,h3,h4 {text-wrap:balance}
+p {text-wrap:pretty}
+td,th,.meta-tag,.tab-badge {word-break:keep-all;overflow-wrap:anywhere}
+:is(button,summary,.headline-chip):active {transform:scale(.97)}
+#waiting {display:grid;gap:16px;padding:18px 0}
+.loading-label {display:flex;align-items:center;min-height:100px;font-size:14px;color:var(--muted)}
+.loading-overview,.loading-card {position:relative;overflow:hidden}
+.loading-overview {height:clamp(240px,23vw,320px)}
+.loading-card {height:210px}
+.loading-card::before,.loading-overview::before {
+  content:"";display:block;width:100%;height:100%;border-radius:5px;
+  background:linear-gradient(var(--line) 0 0) 0 4% / 24% 12px,
+    linear-gradient(var(--line) 0 0) 0 30% / 56% 26px,
+    linear-gradient(var(--line) 0 0) 0 66% / 78% 12px,
+    linear-gradient(var(--line) 0 0) 0 86% / 48% 12px;
+  background-repeat:no-repeat
+}
+@media (prefers-reduced-motion:no-preference) {
+  .loading-card::before,.loading-overview::before {animation:loading-pulse 1.3s ease-in-out infinite alternate}
+  @keyframes loading-pulse {to {opacity:.52}}
+  button,summary,.headline-chip {transition:transform .13s ease-out}
+  details::details-content {opacity:0;transition:opacity .16s ease-out,content-visibility .16s allow-discrete}
+  details[open]::details-content {opacity:1}
+}
+@media (max-width:767px) {
+  body :is(button,summary,select,a[href]),body label.estate-filter-check,body label:has(input) {min-height:44px;min-width:44px}
+  body a[href] {align-content:center}
+  body a[href]:not(:has(*)) {display:inline-block}
+  .loading-label {min-height:170px}
+  summary {align-content:center}
+}
 </style>
 </head>
 <body>
@@ -994,7 +1031,11 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
   </nav>
   <main class="shell">
     <div id="notice" role="status" hidden><span></span><button id="retry" type="button" class="tool-btn">다시 시도</button></div>
-    <p id="waiting" class="waiting" role="status">자료를 불러오는 중…</p>
+    <div id="waiting" role="status">
+      <span class="loading-label">자료를 불러오는 중…</span>
+      <div class="loading-overview panel" aria-hidden="true"></div>
+      <div class="summary-digest" aria-hidden="true"><div class="loading-card panel"></div><div class="loading-card panel"></div></div>
+    </div>
     <div id="dashboard" hidden>
       <div class="tab-page dashboard" role="tabpanel" id="page-summary" aria-labelledby="tab-summary" tabindex="0">
         <section id="overview" class="panel" aria-label="자산 요약"></section>
@@ -3930,6 +3971,7 @@ async function load(fromForm=false) {
   if (busy || (!previewMode && !passphrase)) return;
   const version = loadVersion;
   busy = true;
+  if (!portfolio && $('gate').hidden) { $('waiting').hidden = false; $('notice').hidden = true; }
   lastAttempt = Date.now();
   clearTimeout(retryTimer);
   document.body.classList.add('busy');
@@ -3941,7 +3983,7 @@ async function load(fromForm=false) {
     let file;
     try {
       const response = previewMode
-        ? await fetch('sample_v10.json',{cache:'no-store'})
+        ? await fetch('sample_v11.json',{cache:'no-store'})
         : await fetchLive();
       if (!response.ok) throw new Error();
       file = await response.json();
