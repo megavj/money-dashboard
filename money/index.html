@@ -11,7 +11,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.upbit.com/v1/ticker https://api.github.com/repos/megavj/money-dashboard/contents/d.json; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%233b347d'/%3E%3Cpath d='M9 28V21m10 7V15m10 13V8' fill='none' stroke='%23d7d5ff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-<title>내 투자 현황</title>
+<title>오늘도 버티는 중</title>
 <style>
 :root {
   color-scheme: dark;
@@ -50,8 +50,51 @@ h1,h2,h3,p {margin:0}
 .mast {border-bottom:1px solid var(--line);background:var(--panel)}
 .mast-inner {min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .identity,.header-tools,.asof,.tool-btn,.summary-label,.maturity-chip,.panel-name,.panel-head,.readout-title,.meta-tag {display:flex;align-items:center}
-.identity {gap:12px}
-.identity h1 {font-size:clamp(20px,2.2vw,25px);letter-spacing:-.055em;line-height:1.2}
+.identity {
+  --metal-top:#f4fdff;--metal-mid:#9ee8ff;--metal-band:#a8a5ff;--metal-end:#f0c9ff;
+  --metal-glint:#fff;--metal-rim:#7367b0;--metal-edge:#423762;--metal-shadow:#0a0b19;
+  min-width:0;gap:12px;
+}
+@media (prefers-color-scheme:light) {
+  .identity {
+    --metal-top:#352d65;--metal-mid:#235e76;--metal-band:#454095;--metal-end:#783e79;
+    --metal-glint:#506186;--metal-rim:#b9b1da;--metal-edge:#9789b1;--metal-shadow:#ccc8da;
+  }
+}
+.identity h1 {min-width:0;font-size:clamp(20px,2.35vw,34px);font-weight:850;letter-spacing:-.055em;line-height:1.24}
+.title-scene {
+  display:flex;align-items:center;flex-wrap:wrap;gap:0 .26em;
+  transform:perspective(520px) rotateX(5deg) rotateY(-2deg);
+}
+.title-face {
+  white-space:nowrap;
+  background-image:linear-gradient(112deg,transparent 43%,var(--metal-glint) 50%,transparent 57%),
+    linear-gradient(168deg,var(--metal-top) 8%,var(--metal-mid) 44%,var(--metal-band) 51%,var(--metal-end) 85%);
+  background-size:280% 100%,100% 100%;background-position:100% 0,center;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 var(--metal-rim)) drop-shadow(.5px 1px 0 var(--metal-edge)) drop-shadow(0 2px 2px var(--metal-shadow));
+}
+.title-charts {display:inline-flex;gap:.04em;font-size:.8em;line-height:1.2;letter-spacing:0;perspective:180px}
+.title-charts > span {transform-origin:50% 75%}
+@keyframes title-shine {0%,65% {background-position:100% 0,center} 92%,100% {background-position:0 0,center}}
+@keyframes title-seesaw {
+  from {transform:translateY(-.13em) rotateX(-12deg) rotate(-7deg)}
+  to {transform:translateY(.13em) rotateX(12deg) rotate(7deg)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .title-face {animation:title-shine 6s ease-in-out infinite}
+  .title-charts > span {animation:title-seesaw 1.5s ease-in-out infinite alternate}
+  .title-charts > span + span {animation-delay:-1.5s}
+}
+@media (min-width:768px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .title-scene {
+    transform:perspective(520px) rotateX(calc(5deg + var(--tilt-x,0deg))) rotateY(calc(-2deg + var(--tilt-y,0deg)));
+    transition:transform .14s ease-out;
+  }
+}
+@media (forced-colors:active) {
+  .title-face {background:none;color:CanvasText;filter:none}
+}
 .brand-mark {display:inline-grid;place-items:center;width:36px;height:36px;flex:none;border-radius:11px;background:linear-gradient(135deg,#65559d,#38365f);border:1px solid #8177b2;color:#eeeaff}
 .brand-mark svg {width:24px;height:24px}
 .header-tools {gap:10px}
@@ -111,7 +154,7 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 @media(max-width:767px) {
   .shell {padding:0 15px}
   .mast-inner {min-height:70px;display:grid;grid-template-columns:minmax(0,1fr) auto;padding-top:13px;padding-bottom:10px;gap:8px}
-  .identity {gap:8px;flex-wrap:wrap}
+  .identity {gap:1px 8px;flex-wrap:wrap}
   .brand-mark {width:29px;height:29px;border-radius:9px}
   .brand-mark svg {width:21px;height:21px}
   .header-tools {display:contents}
@@ -133,7 +176,7 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 .gate {display:grid;min-height:100vh;min-height:100svh;place-items:center;padding:18px;background:radial-gradient(ellipse at 50% 30%,var(--hero-a),transparent 66%),var(--bg)}
 .gate-box {width:min(100%,390px);background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:30px}
 .gate-box .brand-mark {width:43px;height:43px;border-radius:13px;margin-bottom:24px}
-.gate-box h1 {font-size:26px;letter-spacing:-.055em;line-height:1.3}
+.gate-box h1 {font-size:26px;letter-spacing:-.055em;line-height:1.3;text-shadow:0 2px 0 var(--accent-soft)}
 .gate-box p {font-size:14px;color:var(--muted);margin:7px 0 22px}
 .gate-box label {font-size:13px}
 #password {display:block;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 13px;margin:6px 0 13px;font-size:16px}
@@ -1014,6 +1057,33 @@ body.busy .total-refresh svg,.total-refresh.spinning svg{animation:rotate 1.1s l
 .total-asof{margin:2px 0 6px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .total-asof-time{color:var(--text);font-weight:600}
 .total-asof-old{color:#d97706;font-weight:600}
+
+/* v12+ 화려 3D 보강 */
+.identity{--x1:#7dfcd0;--x2:#8fd8ff;--x3:#d4a2ff;--x4:#ff9be3;--ex1:#6a55c9;--ex2:#3a2c86;--glow:rgba(150,110,255,.35)}
+@media (prefers-color-scheme:light){.identity{--x1:#0a8fb0;--x2:#5b2fe0;--x3:#c42a8c;--x4:#d0501a;--ex1:#ddd5fb;--ex2:#b9aced;--glow:transparent}}
+.identity h1{letter-spacing:-.02em;padding-top:2px}
+.title-scene{transform-style:preserve-3d}
+.title-charts{margin-left:.12em}
+.title-face{position:relative;background:none;color:var(--ex1);-webkit-text-fill-color:var(--ex1);filter:none;
+ text-shadow:1px 1px 0 var(--ex1),2px 2px 0 var(--ex2),3px 3px 0 var(--ex2),4px 5px 6px rgba(0,0,0,.35)}
+.title-face::after{content:attr(data-text);position:absolute;left:0;top:0;white-space:nowrap;text-shadow:none;
+ background-image:linear-gradient(112deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%),
+  linear-gradient(100deg,var(--x1),var(--x2) 30%,var(--x3) 55%,var(--x4) 80%,var(--x1));
+ background-size:280% 100%,300% 100%;background-position:100% 0,0 0;
+ -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 0 6px var(--glow))}
+@keyframes title-holo{0%{background-position:100% 0,0 0}60%{background-position:100% 0,100% 0}85%{background-position:0 0,150% 0}100%{background-position:0 0,200% 0}}
+@keyframes title-float{0%,100%{transform:perspective(520px) rotateX(6deg) rotateY(-7deg) translateY(0)}50%{transform:perspective(520px) rotateX(2deg) rotateY(5deg) translateY(-2px)}}
+@media (prefers-reduced-motion:no-preference){
+ .title-face{animation:none}
+ .title-face::after{animation:title-holo 7s linear infinite}
+ .title-scene{animation:title-float 6s ease-in-out infinite}
+}
+@media (min-width:768px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .title-scene:hover{animation:none}
+}
+@media (prefers-color-scheme:light){.title-face{text-shadow:1px 1px 0 var(--ex1),2px 2px 0 var(--ex2),3px 3px 0 #8f7fd6}}
+@media (forced-colors:active){.title-face{color:CanvasText;-webkit-text-fill-color:CanvasText;text-shadow:none}.title-face::after{display:none}}
 </style>
 </head>
 <body>
@@ -1021,7 +1091,7 @@ body.busy .total-refresh svg,.total-refresh.spinning svg{animation:rotate 1.1s l
 <div id="gate" class="gate" hidden>
   <form id="gate-form" class="gate-box">
     <span class="brand-mark" aria-hidden="true"><svg><use href="#brand-glyph"/></svg></span>
-    <h1>내 투자 현황</h1><p>비밀문구를 입력해 투자 현황을 확인하세요.</p>
+    <h1>오늘도 버티는 중</h1><p>비밀문구를 입력해 투자 현황을 확인하세요.</p>
     <label for="password">비밀문구</label><input type="password" id="password" autocomplete="current-password" required>
     <label class="remember"><input id="remember" type="checkbox" checked>이 기기에서 기억</label>
     <button id="unlock" class="unlock" type="submit">열기</button>
@@ -1032,7 +1102,10 @@ body.busy .total-refresh svg,.total-refresh.spinning svg{animation:rotate 1.1s l
 <div id="desk" hidden>
   <header class="mast">
     <div class="mast-inner shell">
-      <div class="identity"><span class="brand-mark" aria-hidden="true"><svg><use href="#brand-glyph"/></svg></span><h1>내 투자 현황</h1><span id="sample-label" class="meta-tag" hidden>미리보기</span></div>
+      <div class="identity">
+        <h1><span class="title-scene"><span class="title-face" data-text="오늘도 버티는 중">오늘도 버티는 중</span> <span class="title-charts" aria-hidden="true"><span>📈</span><span>📉</span></span></span></h1>
+        <span id="sample-label" class="meta-tag" hidden>미리보기</span>
+      </div>
       <div class="header-tools">
         <div class="asof"><span id="clock-icon" aria-hidden="true"></span><span>화면 갱신 2분</span></div>
         <div class="header-actions"><button id="refresh-button" class="tool-btn icon-only" type="button" title="새로고침" aria-label="새로고침"></button><button id="lock-button" class="tool-btn" type="button">잠그기</button></div>
@@ -4122,6 +4195,31 @@ $('gate-form').addEventListener('submit',event=>{
   start(true);
 });
 $('clock-icon').innerHTML = icon('clock',14);
+{
+  const heading = document.querySelector('.identity h1');
+  const tilt = matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  let frame = 0, x, y;
+  const reset = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    heading.style.removeProperty('--tilt-x');
+    heading.style.removeProperty('--tilt-y');
+  };
+  heading.addEventListener('pointermove',event => {
+    if (!tilt.matches || event.pointerType !== 'mouse') return;
+    x = event.clientX;
+    y = event.clientY;
+    if (!frame) frame = requestAnimationFrame(() => {
+      frame = 0;
+      const box = heading.getBoundingClientRect();
+      heading.style.setProperty('--tilt-x',((.5 - (y - box.top) / box.height) * 10) + 'deg');
+      heading.style.setProperty('--tilt-y',(((x - box.left) / box.width - .5) * 12) + 'deg');
+    });
+  });
+  heading.addEventListener('pointerleave',reset);
+  heading.addEventListener('pointercancel',reset);
+  tilt.addEventListener('change',reset);
+}
 $('refresh-button').innerHTML = icon('refresh',16);
 $('lock-button').insertAdjacentHTML('afterbegin',icon('lock',15));
 $('lock-button').addEventListener('click',lock);
