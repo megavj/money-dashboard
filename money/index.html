@@ -950,6 +950,10 @@ a.news-row:hover .news-title,a.dart-link:hover b {text-decoration:underline}
 .reco-score{font-size:12px;opacity:.75;white-space:nowrap}
 .reco-meta,.reco-price,.reco-why{margin:4px 0 0 30px;font-size:13px;word-break:keep-all}
 .reco-why{opacity:.75}
+.reco-floor{margin:4px 0 0 30px;font-size:13px}
+.reco-hi{font-weight:700;color:var(--accent)}
+.reco-hi.none{color:inherit;opacity:.6;font-weight:400}
+.reco-over>summary{font-weight:600}
 .reco-more{margin-top:10px}
 @media (min-width:900px){.reco-list{grid-template-columns:1fr 1fr;column-gap:24px}}
 </style>
@@ -2489,20 +2493,26 @@ function estateReco(section) {
   if (!section || !Array.isArray(section.items)) return '';
   const eok = v => num(v) === null ? '—' : (Math.round(num(v) / 1000) / 10).toLocaleString('ko-KR') + '억';
   const zones = Object.entries(section.zones || {}).map(([z,n]) => esc(z)+' '+n).join(' · ');
-  const rows = section.items.map((r,i) => {
+  const row = (r,i) => {
     const area = r.price_kind === 'big' && num(r.base_ar) !== null ? ' <span class="estate-price-estimate">전용 '+esc(fmt(r.base_ar,0))+'㎡</span>' : '';
     const ask = num(r.ask_min) !== null ? '최저 호가 <b>'+eok(r.ask_min)+'</b> · ' : '';
     const deal = '실거래 '+eok(r.price)+(r.last_d ? ' ('+esc(String(r.last_d).slice(5).replace('-','/'))+(r.last_fl ? ' · '+esc(String(r.last_fl))+'층' : '')+')' : '');
+    const f = r.fl && typeof r.fl === 'object' ? r.fl : null;
+    const floors = f ? '<p class="reco-floor"><span class="reco-hi'+(f.hi ? '' : ' none')+'">고층 '+esc(String(f.hi||0))+'건</span> · 중층 '+esc(String(f.mid||0))+' · 저층 '+esc(String(f.lo||0))+
+      (f.unk ? ' · 미상 '+esc(String(f.unk)) : '')+(num(r.hi_min) !== null ? ' · 고층 최저 <b>'+eok(r.hi_min)+'</b>' : '')+'</p>' : '';
     return '<li class="reco-item"><div class="reco-head"><span class="reco-rank">'+(i+1)+'</span><span class="reco-name">'+estateAptLinks(r,r)+'</span>'+
       '<span class="reco-score" title="추천 점수">'+esc(String(r.score))+'점</span></div>'+
       '<p class="reco-meta">'+esc(r.gu)+' '+esc(r.dong)+' · '+esc(r.zone)+area+'</p>'+
-      '<p class="reco-price">'+ask+deal+'</p>'+
-      '<p class="reco-why">'+(r.why || []).slice(1).map(esc).join(' · ')+'</p></li>';
-  }).join('');
+      '<p class="reco-price">'+ask+deal+'</p>'+floors+
+      '<p class="reco-why">'+(r.why || []).slice(1).filter(w => !/^고층 매물/.test(w)).map(esc).join(' · ')+'</p></li>';
+  };
+  const rows = section.items.map(row).join('');
+  const over = Array.isArray(section.over) && section.over.length ? '<details class="reco-more reco-over"'+($('reco-over')?.open ? ' open' : '')+' id="reco-over"><summary>예산 초과 참고 '+esc(String(section.n_over ?? section.over.length))+'곳</summary>'+
+    '<p class="estate-market-note">'+esc(section.over_note || '')+'</p><ol class="reco-list">'+section.over.map(row).join('')+'</ol></details>' : '';
   const body = '<p class="estate-market-note"><b>조건</b> '+esc(section.cond || '')+'</p>'+
     (zones ? '<p class="estate-market-note">조건 맞는 단지 '+esc(String(section.n))+'곳 · '+zones+'</p>' : '')+
-    (rows ? '<ol class="reco-list">'+rows+'</ol>' : '<p class="estate-empty">조건에 맞는 단지 없음</p>')+
-    '<details class="reco-more"><summary>점수 기준·대출 규제</summary><p class="estate-market-note">'+esc(section.note || '')+'</p><p class="estate-market-note">'+esc(section.loan || '')+'</p></details>';
+    (rows ? '<ol class="reco-list">'+rows+'</ol>' : '<p class="estate-empty">조건에 맞는 단지 없음</p>')+ over +
+    '<details class="reco-more"><summary>점수 기준·고층 기준·대출 규제</summary><p class="estate-market-note">'+esc(section.note || '')+'</p><p class="estate-market-note">'+esc(section.fl_note || '')+'</p><p class="estate-market-note">'+esc(section.loan || '')+'</p></details>';
   return estatePanel('reco','checklist','내 조건 추천 단지','','기준 '+(section.asof || '시각 미상'),body);
 }
 function estatePresale(section) {
