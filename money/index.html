@@ -1008,6 +1008,12 @@ td,th,.meta-tag,.tab-badge {word-break:keep-all;overflow-wrap:anywhere}
 .reco-nw{white-space:nowrap}
 #estate-reco .reco-list:not(.reco-over *) > :nth-child(-n+3) .reco-score {color:var(--accent)}
 .data-asof,.source-info,.range-dates,.reco-meta,.estate-market-note,.coin-status,.mkt-small {color:var(--muted);font-size:12px}
+.total-refresh{margin-left:4px;width:32px;height:32px;min-height:32px;padding:0;position:relative}
+.total-refresh::after{content:'';position:absolute;inset:-6px}
+body.busy .total-refresh svg,.total-refresh.spinning svg{animation:rotate 1.1s linear infinite}
+.total-asof{margin:2px 0 6px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.total-asof-time{color:var(--text);font-weight:600}
+.total-asof-old{color:#d97706;font-weight:600}
 </style>
 </head>
 <body>
@@ -2197,6 +2203,23 @@ wideOverview.addEventListener('change',() => {
   const trend = $('overview').querySelector('.hero-trend');
   if (trend) trend.open = wideOverview.matches;
 });
+function totalAsof(t) {
+  const d = t ? new Date(String(t).replace(' ','T')+'+09:00') : null;
+  if (!d || isNaN(d)) return '기준 시각 미상';
+  const sec = Math.max(0, Math.round((Date.now()-d)/1000));
+  const ago = sec < 60 ? sec+'초 전' : sec < 3600 ? Math.floor(sec/60)+'분 전' : Math.floor(sec/3600)+'시간 전';
+  const hms = String(t).slice(11,19) || String(t).slice(11,16);
+  return '<span class="total-asof-time">'+esc(hms)+' 기준</span> · '+ago+(sec > 300 ? ' <b class="total-asof-old">늦은 자료</b>' : '')+(Date.now()-totalRefreshAt < 120000 ? ' · 방금 새로고침' : '');
+}
+let totalRefreshAt = 0;
+setInterval(() => { const el = document.getElementById('total-asof'); if (el && !document.hidden) el.innerHTML = totalAsof(el.dataset.t); }, 15000);
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('#total-refresh');
+  if (!b || busy) return;
+  totalRefreshAt = Date.now(); liveBlockedUntil = 0; forceFreshLive = true;
+  load();
+});
+let forceFreshLive = false;
 function renderOverview(data) {
   const total = num(data.total), previous = num(data.prev_total);
   const change = total !== null && previous !== null ? total - previous : null;
@@ -2211,9 +2234,11 @@ function renderOverview(data) {
     linePlot({dates,values,height:120,color:'var(--hero-chart)',label:'총자산 추이',format:asWon,axis:true,axisFormat:v=>fmt(v)})+
     '<div class="range-dates"><span>'+esc(dayText(dated[0]))+'</span><span>'+esc(dayText(dated[dated.length-1]))+'</span></div></details>' : '';
   card.style.gridTemplateColumns = trend ? '' : 'minmax(0,1fr)';
-  card.innerHTML = '<div><div class="summary-label"><h2 class="readout-title">'+icon('wallet',20)+'총자산</h2>'+maturityChip(data.maturity)+'</div>'+
+  card.innerHTML = '<div><div class="summary-label"><h2 class="readout-title">'+icon('wallet',20)+'총자산</h2>'+
+    '<button id="total-refresh" class="tool-btn icon-only total-refresh" type="button" title="총자산 새로고침" aria-label="총자산 새로고침">'+icon('refresh',16)+'</button>'+maturityChip(data.maturity)+'</div>'+
     '<div class="hero-meta">'+accountInfo(data.t)+accountWarnings(data)+'</div>'+
     '<div class="total"><span id="total-number">'+(total === null ? '자료 없음' : fmt(total))+'</span>'+(total === null ? '' : '<span class="won">원</span>')+'</div>'+
+    '<p id="total-asof" class="total-asof" role="status" data-t="'+esc(String(data.t || ''))+'">'+totalAsof(data.t)+'</p>'+
     '<div class="readouts">'+renderMetric('오늘 변동',change,change !== null && previous > 0 ? change / previous * 100 : null,'전일 대비')+
     renderMetric('주식 평가손익',num(data.pnl?.stock),value !== null && cost > 0 ? (value/cost-1)*100 : null,'원금 대비')+'</div></div>'+trend;
 }
@@ -4046,7 +4071,8 @@ let liveBlockedUntil=0;
 async function fetchLive(){
   if (Date.now()>liveBlockedUntil) {
     try {
-      const r=await fetch(LIVE_URL+'&t='+Math.floor(Date.now()/60000),{headers:{Accept:'application/vnd.github.raw'}});
+      const r=await fetch(LIVE_URL+'&t='+(forceFreshLive ? Date.now() : Math.floor(Date.now()/60000)),{headers:{Accept:'application/vnd.github.raw'},cache:forceFreshLive?'no-store':'default'});
+      forceFreshLive=false;
       if (r.ok) return r;
       liveBlockedUntil=Date.now()+15*60000;
     } catch { liveBlockedUntil=Date.now()+5*60000; }
