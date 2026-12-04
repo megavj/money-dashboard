@@ -141,8 +141,7 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 .readouts > div+div {border-left:1px solid var(--hero-line);padding-left:clamp(14px,2vw,30px)}
 .ov-base {display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:12px;padding:10px 12px;border:1px solid var(--hero-line);border-radius:12px;font-size:13px;color:var(--muted)}
 .ov-base label {display:flex;align-items:center;gap:6px;font-weight:600;color:var(--text,inherit)}
-.ov-base select {font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--hero-line);background:transparent;color:inherit;font-variant-numeric:tabular-nums}
-.ov-base select option {color:#111}
+.ov-base input[type=date] {font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--hero-line);background:transparent;color:inherit;font-variant-numeric:tabular-nums;color-scheme:light dark;min-height:30px}
 .ov-base .base-amt {font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 .ov-base .base-rate {font-weight:650;font-variant-numeric:tabular-nums}
 .ov-base .base-note {flex-basis:100%;font-size:11px}
@@ -2462,20 +2461,33 @@ function baseHistory(data) {
   return [...map].sort(([a],[b]) => a.localeCompare(b));
 }
 function overviewBase(data) {
-  const rows = baseHistory(data), total = num(data.total);
-  if (!rows.length || total === null) return '';
+  const P = data.pure, total = num(data.total);
+  if (!P || !Array.isArray(P.d) || !P.d.length || num(P.now) === null) return '';
+  const iso = v => { const t = String(v); return t.slice(0,4)+'-'+t.slice(4,6)+'-'+t.slice(6,8); };
+  const days = P.d.map(iso), today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10);
   let saved = null;
   try { saved = localStorage.getItem('overviewBaseDate'); } catch {}
-  let pick = rows[0];
-  if (saved) { const le = rows.filter(r => r[0] <= saved); pick = le.length ? le.at(-1) : rows[0]; }
-  const [date,base] = pick, diff = total - base, rate = base > 0 ? diff / base * 100 : null;
-  const tone = diff > 0 ? 'up' : diff < 0 ? 'down' : '';
-  const opts = rows.map(([d,v]) => '<option value="'+d+'"'+(d===date?' selected':'')+'>'+d.slice(2).replace(/-/g,'.')+' · '+fmt(Math.round(v/10000))+'만</option>').join('');
-  const days = Math.round((Date.now() - new Date(date+'T00:00:00+09:00')) / 864e5);
-  return '<div class="ov-base" title="기준일 '+date+' 총자산 '+fmt(base)+'원 → 현재 '+fmt(total)+'원"><label>📌 기준일 <select id="base-date" aria-label="누적 수익 기준일">'+opts+'</select></label>'+
-    '<span>대비</span><span class="base-amt '+tone+'">'+(diff>0?'+':'')+fmt(diff)+'원</span>'+
-    (rate===null?'':'<span class="base-rate '+tone+'">'+(rate>0?'▲ ':rate<0?'▼ ':'')+fmt(Math.abs(rate),2)+'% 누적</span>')+
-    '<span class="base-note">'+(saved ? '고정됨' : '기본값(기록 첫날)')+' · '+days+'일 경과 · 입출금도 손익에 포함됨</span></div>';
+  const min = days[0] < '2026-01-02' ? '2026-01-01' : days[0];
+  const date = saved && saved >= min && saved <= today ? saved : (days.find(d => d >= '2026-11-26') || days[0]);
+  let k = -1;
+  for (let i = 0; i < days.length; i++) { if (days[i] <= date) k = i; else break; }
+  const p0 = k < 0 ? 0 : num(P.p[k]), v0 = k < 0 ? 0 : num(P.mv[k]);
+  const profit = num(P.now) - p0;
+  const T = new Date(today+'T00:00:00Z'), B = new Date(date+'T00:00:00Z'), span = Math.max(1,(T-B)/864e5);
+  let denom = v0, inflow = 0;
+  for (let i = k + 1; i < days.length; i++) {
+    const nb = num(P.nb[i]) || 0, w = Math.max(0,Math.min(1,(T - new Date(days[i]+'T00:00:00Z'))/864e5/span));
+    denom += w * nb; inflow += nb;
+  }
+  const rate = denom > 1e6 ? profit / denom * 100 : null;
+  const tone = profit > 0 ? 'up' : profit < 0 ? 'down' : '';
+  const md = x => x.slice(5).replace('-','/');
+  const used = k >= 0 && days[k] !== date ? ' '+md(days[k])+' 종가(직전 거래일)' : ' '+md(date)+' 종가';
+  const tip = '기준일'+used+' 대비 순수 투자손익. 주식 평가액 변화 − 순매수(매수−매도+수수료+세금) + 코인 매매손익. 입출금·예수금 제외. 수익률 = 손익 ÷ 투자금(기준일 평가액 + 이후 순매수, 기간 가중).';
+  return '<div class="ov-base" title="'+esc(tip)+'"><label>📌 기준일 <input type="date" id="base-date" aria-label="누적 수익 기준일" min="'+min+'" max="'+today+'" value="'+date+'"></label>'+
+    '<span>대비</span><span class="base-amt '+tone+'">'+(profit>0?'+':'')+fmt(profit)+'원</span>'+
+    (rate===null?'<span class="base-rate">수익률 —</span>':'<span class="base-rate '+tone+'">'+(rate>0?'▲ ':rate<0?'▼ ':'')+fmt(Math.abs(rate),2)+'% 누적</span>')+
+    '<span class="base-note">주식·코인 순수익(입출금 제외) · '+(saved ? '고정됨' : '기본값')+' · 기준'+used+(denom>1e6?' · 투자금 '+fmt(Math.round(denom/1e4))+'만':'')+'</span></div>';
 }
 function renderMetric(title,value,rate,comparison) {
   const text = value === null ? '자료 없음' : (value > 0 ? '+' : '') + fmt(value) + '원';
@@ -2628,6 +2640,7 @@ function renderOverview(data) {
   }
   const baseSel = $('base-date');
   if (baseSel) baseSel.onchange = () => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(baseSel.value)) return;
     try { localStorage.setItem('overviewBaseDate',baseSel.value); } catch {}
     renderOverview(data);
   };
