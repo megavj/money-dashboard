@@ -125,12 +125,12 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 }
 @media (min-width:1200px) {
   .dashboard {grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding-top:28px}
-  #overview:has(.hero-trend) {grid-template-columns:subgrid;column-gap:inherit}
-  #overview:has(.hero-trend) > :first-child {grid-column:span 7}
-  #overview > .hero-trend {grid-column:span 5}
 }
-#overview {background:linear-gradient(112deg,var(--hero-a),var(--hero-b) 85%);border-color:var(--hero-line);padding:clamp(20px,2.4vw,34px);display:grid;align-items:center;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:clamp(20px,4vw,64px)}
-.summary-label {justify-content:space-between;gap:8px;flex-wrap:wrap}
+#overview {background:linear-gradient(112deg,var(--hero-a),var(--hero-b) 85%);border-color:var(--hero-line);padding:clamp(20px,2.4vw,34px);display:grid;align-items:start;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.overview-side {align-self:stretch;border-left:1px solid var(--hero-line);padding-left:clamp(16px,2.4vw,34px);--plot-height:clamp(120px,13vw,188px)}
+.overview-insights,.overview-side .hero-trend {margin-top:14px;border-top:1px solid var(--hero-line);padding-top:6px}
+.summary-label {gap:8px;flex-wrap:wrap}
+.summary-label .maturity-chip {margin-left:auto}
 .readout-title {gap:8px;color:var(--text);font-size:16px;font-weight:650}
 .readout-title svg {color:var(--accent)}
 .total {font-size:clamp(34px,4.2vw,64px);line-height:1.12;letter-spacing:-.063em;margin:14px 0 23px;font-weight:720;white-space:nowrap}
@@ -139,10 +139,46 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 .maturity-chip b {font-weight:750}
 .readouts {display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--hero-line);padding-top:15px}
 .readouts > div+div {border-left:1px solid var(--hero-line);padding-left:clamp(14px,2vw,30px)}
+.ov-base {display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:12px;padding:10px 12px;border:1px solid var(--hero-line);border-radius:12px;font-size:13px;color:var(--muted)}
+.ov-base label {display:flex;align-items:center;gap:6px;font-weight:600;color:var(--text,inherit)}
+.ov-base select {font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--hero-line);background:transparent;color:inherit;font-variant-numeric:tabular-nums}
+.ov-base select option {color:#111}
+.ov-base .base-amt {font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.ov-base .base-rate {font-weight:650;font-variant-numeric:tabular-nums}
+.ov-base .base-note {flex-basis:100%;font-size:11px}
 .metric-name,.trend-caption,.range-dates {color:var(--muted);font-size:12px}
 .metric-amount {display:block;line-height:1.3;font-size:clamp(18px,1.6vw,23px);font-weight:660;letter-spacing:-.04em;margin:3px 0 2px}
 .metric-rate {font-size:12px;font-weight:600}
+#scrub-date:not([hidden]) + #total-asof {display:none}
+.readouts .metric-rate,.ov-contributions b,.ov-periods b {color:var(--muted);font-weight:550}
+#overview :is(.ov-contributions,.ov-periods) b.up::before {content:'▲ ';color:var(--up);font-size:.75em}
+#overview :is(.ov-contributions,.ov-periods) b.down::before {content:'▼ ';color:var(--down);font-size:.75em}
+.metric-rate i {font-style:normal}
 .hero-trend {min-width:0}
+.allocation {margin:12px 0;font-size:12px}
+.allocation header {display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:24px}
+.allocation h3 {font-size:13px;font-weight:650;flex:none}
+.allocation [role=tooltip] {font-size:11px;color:var(--text);background:var(--panel);border:1px solid var(--hero-line);border-radius:6px;padding:2px 6px}
+.allocation-rail {position:relative;display:flex;height:24px;align-items:stretch;background:linear-gradient(var(--hero-line) 0 0) center/100% 8px no-repeat}
+.allocation button {padding:0;border:0}
+.allocation .allocation-rail button {min-width:3px;min-height:0}
+.allocation-rail button::before {content:"";display:block;height:8px;background:var(--key);transform-origin:left}
+.allocation-rail button:first-child::before {border-radius:5px 0 0 5px}
+.allocation-rail button:last-of-type::before {border-radius:0 5px 5px 0}
+.alloc-intro button::before {animation:alloc-fill .35s ease-out var(--delay) backwards}
+@keyframes alloc-fill {from{transform:scaleX(0)}}
+.allocation-cut {position:absolute;top:8px;height:8px;right:0;pointer-events:none;background:repeating-linear-gradient(125deg,transparent 0 2px,var(--panel) 2px 4px)}
+.allocation [data-asset] {transition:opacity .15s}
+.allocation .alloc-muted {opacity:.42}
+.allocation dl>div {position:relative}
+.allocation dl dt button {min-width:0;min-height:0}
+@media (pointer:coarse) {.allocation dl>div {min-height:44px}}
+.allocation dt button::after {content:"";position:absolute;inset:0}
+.allocation dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));gap:8px 22px;margin:0}
+.allocation dt {display:flex;align-items:baseline;gap:5px;font-weight:600}
+.allocation dt::before {content:"";align-self:center;flex:0 0 7px;height:7px;border-radius:2px;background:var(--key)}
+.allocation dt small {margin-left:auto;padding-left:6px;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.allocation dd {margin:0 0 0 12px;color:var(--muted)}
 .trend-heading,.range-dates {display:flex;justify-content:space-between;align-items:center;gap:8px}
 .trend-heading {margin-bottom:10px}
 .trend-heading h3 {font-size:14px;letter-spacing:-.025em;font-weight:650}
@@ -165,6 +201,9 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
   .dashboard {padding-top:14px;gap:12px}
   .panel-head {margin-bottom:15px}
   #overview {grid-template-columns:minmax(0,1fr);gap:20px}
+  .overview-main,.overview-side {display:contents}
+  .overview-insights {order:1;margin:0;padding:0}
+  .overview-side .hero-trend {order:2;margin:0}
   .total {font-size:clamp(31px,9.65vw,48px);margin:11px 0 15px}
   .readouts {padding-top:11px}
   .hero-trend {--plot-height:84px;border-top:1px solid var(--hero-line);padding-top:12px}
@@ -563,10 +602,29 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 .digest-memory-quote {display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;font-size:14px}
 .digest-memory-quote strong {margin-left:auto}
 .digest-memory-quote small {font-size:12px}
-.hero-meta {display:block;margin-top:6px}
 .asset-disclosure {cursor:pointer;font-size:14px;font-weight:650;min-height:32px;align-content:center}
 .asset-disclosure::marker {color:var(--accent)}
+#overview .asset-disclosure:focus-visible {outline-offset:-2px;border-radius:4px}
 .hero-trend .trend-caption {font-size:13px}
+.ov-contributions,.ov-periods {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:12px;color:var(--muted);margin-top:8px}
+.ov-contributions span {overflow-wrap:anywhere}
+.ov-contributions strong {flex-basis:100%;font-weight:600}
+.ov-contributions b,.ov-periods b {font-variant-numeric:tabular-nums;white-space:nowrap}
+.ov-periods {align-items:center;gap:5px;list-style:none;padding:0}
+.ov-periods button,.ov-periods .ov-peak {border:1px solid var(--hero-line);border-radius:6px;padding:4px 7px;white-space:nowrap}
+.ov-periods button {min-height:30px}
+.ov-periods button[aria-pressed=true] {color:var(--text);background:var(--accent-soft);border-color:var(--accent)}
+.ov-periods b {font-weight:560}
+.ov-periods b i {font-style:normal;font-size:.73em}
+.ov-record {color:var(--warn)}
+.trend-selection {color:var(--text);font-size:12px}
+.hero-trend .lp-cross {border-color:currentColor}
+@media(prefers-reduced-motion:no-preference) {
+  .range-changed .lp-wrap {animation:range-fade .22s ease-out}
+  @keyframes range-fade {from {opacity:.25}}
+  .ov-glint {animation:record-glint .85s both;background:linear-gradient(110deg,transparent 34%,color-mix(in srgb,var(--warn) 24%,transparent) 50%,transparent 66%) 100% 0/300% 100%}
+  @keyframes record-glint {to {background-position:0 0}}
+}
 .morning-article {margin-top:12px;border-top:1px solid var(--line)}
 .morning-article .news-row {padding-bottom:0}
 .morning-article .news-title {display:block;overflow:visible}
@@ -996,6 +1054,12 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 .reco-score{font-size:12px;opacity:.75;white-space:nowrap}
 .reco-meta,.reco-price,.reco-why{margin:4px 0 0 30px;font-size:13px;word-break:keep-all}
 .reco-why{opacity:.75}
+.reco-sum {margin-top:8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--accent,#7c5cff) 7%,transparent);border:1px solid color-mix(in srgb,var(--accent,#7c5cff) 18%,transparent);font-size:12.5px;line-height:1.55}
+.reco-sum p {margin:0}
+.reco-sum p+p {margin-top:3px}
+.reco-kind {font-weight:700;font-size:12px}
+.reco-kind span {display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--accent,#7c5cff) 16%,transparent);font-weight:650}
+.reco-warn {color:var(--muted)}
 .reco-floor{margin:4px 0 0 30px;font-size:13px}
 .reco-hi{font-weight:700;color:var(--accent)}
 .reco-hi.none{color:inherit;opacity:.6;font-weight:400}
@@ -1056,7 +1120,24 @@ td,th,.meta-tag,.tab-badge {word-break:keep-all;overflow-wrap:anywhere}
 body.busy .total-refresh svg,.total-refresh.spinning svg{animation:rotate 1.1s linear infinite}
 .total-asof{margin:2px 0 6px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .total-asof-time{color:var(--text);font-weight:600}
-.total-asof-old{color:#d97706;font-weight:600}
+.total-asof-old{color:var(--warn);font-weight:600}
+.total-asof .account-stale{background:none}
+.total-asof-time::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;vertical-align:1px;border-radius:50%;background:#da9345}
+.total-asof-time.live::before{background:#3aab7d}
+@media(prefers-reduced-motion:no-preference){.total-asof-time.live::before{animation:live-dot 2.6s ease-out infinite}@keyframes live-dot{65%{box-shadow:0 0 0 4px transparent}0%{box-shadow:0 0 0 0 #3aab7d55}}}
+#total-number {display:inline-flex;font-variant-numeric:tabular-nums;letter-spacing:0}
+#total-number .digit {width:1ch;overflow:clip;text-align:center}
+#total-number i {display:block;position:relative;font-style:normal}
+@media (prefers-color-scheme:dark) and (forced-colors:none) {
+  #total-number i,#total-number i::before {background:linear-gradient(#fff 22%,#e9ecf6 61%,#c9cddb);background-clip:text;color:transparent}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #total-number {--roll:100%}
+  #total-number.rolling-down {--roll:-100%}
+  #total-number [data-from] {animation:digit-roll .34s cubic-bezier(.2,.7,.25,1)}
+  #total-number [data-from]::before {content:attr(data-from);position:absolute;inset-inline:0;top:calc(-1 * var(--roll))}
+  @keyframes digit-roll {from {transform:translateY(var(--roll))} to {transform:translateY(0)}}
+}
 
 /* v12+ 화려 3D 보강 */
 .identity{--x1:#7dfcd0;--x2:#8fd8ff;--x3:#d4a2ff;--x4:#ff9be3;--ex1:#6a55c9;--ex2:#3a2c86;--glow:rgba(150,110,255,.35)}
@@ -1198,10 +1279,12 @@ function sourceInfo(meta,asOf='') {
   const details = meta ? '<details class="source-info"><summary>자료 정보</summary><p>'+esc(meta)+'</p></details>' : '';
   return '<div class="data-info">'+stamp+details+'</div>';
 }
-function accountInfo(time) {
+function accountInfo(time,detailsOnly=false) {
+  const source = sourceInfo('계좌 집계 · 맥미니에서 1분마다 계산');
+  if (detailsOnly) return source;
   const stamp = dayText(time);
   return '<div class="account-info"><span class="data-asof">계좌 '+esc(stamp || '시각 미상')+'</span><span class="meta-tag account-stale" hidden></span>'+
-    sourceInfo('계좌 집계 · 맥미니에서 1분마다 계산')+'</div>';
+    source+'</div>';
 }
 function panelHead(iconName,title,meta='',asOf='') {
   return '<div class="panel-head"><div class="panel-name"><span class="panel-icon">'+icon(iconName)+'</span><h2>'+esc(title)+'</h2></div>'+sourceInfo(meta,asOf)+'</div>';
@@ -1209,9 +1292,18 @@ function panelHead(iconName,title,meta='',asOf='') {
 </script>
 <script>
 const lpRecords=new Map();
-let lpNext=0, lpCurrent=null, lpTooltip=null;
+let lpNext=0, lpCurrent=null, lpTooltip=null, overviewTouch=null;
 function closeLineTip(){
   if(lpCurrent){
+    if(lpRecords.get(Number(lpCurrent.dataset.plot))?.overview){
+      const track=lpCurrent, info=lpRecords.get(Number(track.dataset.plot)), end=info.valid.at(-1);
+      track.style.removeProperty('color');
+      track.closest('.hero-trend').querySelector('.trend-selection').textContent='';
+      track.setAttribute('aria-valuenow',end);
+      track.setAttribute('aria-valuetext',dayText(info.dates[end])+' · '+info.format(info.vals[end]));
+      delete track.dataset.focusIndex;
+      overviewScrub();
+    }
     lpCurrent.querySelector('.lp-pin').hidden=true;
     lpCurrent.querySelector('.lp-cross').hidden=true;
     lpCurrent=null;
@@ -1246,7 +1338,7 @@ function dayText(value, fallbackDate) {
   return shortDate ? shortDate[1].padStart(2,'0') + '/' + shortDate[2].padStart(2,'0') + (shortDate[3] ? ' ' + shortDate[3] : '') : '';
 }
 function lpPlain(value){return typeof value==='number'||typeof value==='string'&&value.trim()!==''?num(value):null}
-function linePlot({dates=[],values=[],label='추이',format=v=>fmt(v),height=90,color='var(--accent)',area=true,axis=false,axisFormat=format,grid=height>=72,ref=null,overlays=[]}={}){
+function linePlot({dates=[],values=[],label='추이',format=v=>fmt(v),height=90,color='var(--accent)',area=true,axis=false,axisFormat=format,grid=height>=72,ref=null,overlays=[],overview=false}={}){
   const h=Math.max(14,Math.min(450,lpPlain(height)??90));
   const vals=Array.isArray(values)?values.map(lpPlain):[];
   const valid=vals.flatMap((v,i)=>v===null?[]:[i]);
@@ -1258,6 +1350,14 @@ function linePlot({dates=[],values=[],label='추이',format=v=>fmt(v),height=90,
   consider(base);
   overlays.forEach(s=>s.values.forEach(v=>consider(lpPlain(v))));
   if(lo===hi){const pad=Math.abs(lo)*.015||1;lo-=pad;hi+=pad}
+  let ticks=[hi,(hi+lo)/2,lo];
+  if(overview){
+    const half=(hi-lo)/2, unit=10**Math.floor(Math.log10(half));
+    const step=[1,2,5,10].map(n=>n*unit).reduce((a,b)=>Math.abs(b-half)<Math.abs(a-half)?b:a);
+    const first=Math.round(((hi+lo)/2-step)/unit)*unit;
+    ticks=[first+2*step,first+step,first];
+    lo=Math.min(lo,first);hi=Math.max(hi,ticks[0]);
+  }
   const x=i=>vals.length===1?50:1.5+97*i/(vals.length-1);
   const y=v=>91-82*(v-lo)/(hi-lo);
   const f=v=>v.toFixed(3);
@@ -1276,26 +1376,37 @@ function linePlot({dates=[],values=[],label='추이',format=v=>fmt(v),height=90,
     return path;
   };
   const id=++lpNext;
-  const ticks=[hi,(hi+lo)/2,lo];
   const line=(v,style)=>'<line x1="0" x2="100" y1="'+f(y(v))+'" y2="'+f(y(v))+'" vector-effect="non-scaling-stroke" '+style+'/>';
   const guides=grid||axis?ticks.map(v=>line(v,'class="lp-grid"')).join(''):'';
   const baseline=base===null?'':line(base,'stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="5 4"');
   const ma=overlays.map(s=>'<path class="lp-ma" data-ma="'+esc(s.window)+'"'+(s.visible?'':' hidden')+' d="'+pathFor(s.values)+'" fill="none" stroke="'+esc(s.color)+'" stroke-width="1.5" vector-effect="non-scaling-stroke"/>').join('');
   const fill=area?'<defs><linearGradient id="lp-grad-'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity=".24"/><stop offset="100%" stop-color="currentColor" stop-opacity=".015"/></linearGradient></defs><path d="'+pathFor(vals,true)+'" fill="url(#lp-grad-'+id+')"/>':'';
   const end=valid[valid.length-1];
-  lpRecords.set(id,{vals,valid,dates:Array.isArray(dates)?dates:[],label,format,x,y});
-  return '<div class="lp-wrap'+(axis?' lp-axis':'')+'" style="height:var(--plot-height,'+h+'px);--lp-color:'+esc(color)+'"><div class="lp-track" data-plot="'+id+'" role="img" tabindex="0" aria-label="'+esc(label+' · '+format(vals[end])+' · 좌우 방향키로 조회')+'"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">'+guides+fill+baseline+ma+'<path d="'+pathFor(vals)+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i class="lp-end" style="left:'+f(x(end))+'%;top:'+f(y(vals[end]))+'%"></i><i class="lp-cross" hidden></i><i class="lp-pin" hidden></i>'+(axis?ticks.map(v=>'<span aria-hidden="true" class="lp-tick" style="top:'+f(y(v))+'%">'+esc(axisFormat(v))+'</span>').join(''):'')+'</div></div>';
+  lpRecords.set(id,{vals,valid,dates:Array.isArray(dates)?dates:[],label,format,x,y,overview});
+  const role=overview ? `role="slider" aria-valuemin="0" aria-valuemax="${end}" aria-valuenow="${end}" aria-valuetext="${esc(dayText(dates[end])+' · '+format(vals[end]))}"` : 'role="img"';
+  return '<div class="lp-wrap'+(axis?' lp-axis':'')+'" style="height:var(--plot-height,'+h+'px);--lp-color:'+esc(color)+'"><div class="lp-track" data-plot="'+id+'" '+role+' tabindex="0" aria-label="'+esc(label+(overview?'':' · '+format(vals[end]))+' · 좌우 방향키로 조회')+'"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">'+guides+fill+baseline+ma+'<path d="'+pathFor(vals)+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i class="lp-end" style="left:'+f(x(end))+'%;top:'+f(y(vals[end]))+'%"></i><i class="lp-cross" hidden></i><i class="lp-pin" hidden></i>'+(axis?ticks.map(v=>'<span aria-hidden="true" class="lp-tick" style="top:'+f(y(v))+'%">'+esc(axisFormat(v))+'</span>').join(''):'')+'</div></div>';
 }
 function showLineTip(track,index){
   const info=lpRecords.get(Number(track.dataset.plot));
   if(!info)return;
   if(track!==lpCurrent)closeLineTip();
+  else if(info.overview && Number(track.dataset.focusIndex)===index)return;
   lpCurrent=track;
   track.dataset.focusIndex=String(index);
   const xp=info.x(index),yp=info.y(info.vals[index]);
   const pin=track.querySelector('.lp-pin'),cross=track.querySelector('.lp-cross');
   pin.hidden=false;cross.hidden=false;
   pin.style.left=cross.style.left=xp+'%';pin.style.top=yp+'%';
+  if(info.overview){
+    const value=info.vals[index], start=info.vals[0], side=stockSide(value-start);
+    const text=dayText(info.dates[index])+' 기준 · '+info.format(value);
+    track.style.color=side?'var(--'+side+')':'var(--hero-chart)';
+    track.setAttribute('aria-valuenow',index);
+    track.setAttribute('aria-valuetext',text);
+    track.closest('.hero-trend').querySelector('.trend-selection').textContent=text;
+    overviewScrub(info.dates[index],Math.round(value*10000),Math.round(start*10000));
+    return;
+  }
   if(!lpTooltip){
     lpTooltip=document.createElement('div');lpTooltip.className='lp-tip';lpTooltip.setAttribute('role','status');
     lpTooltip.append(document.createElement('small'),document.createElement('span'));document.body.append(lpTooltip);
@@ -1314,6 +1425,19 @@ function linePointer(event){
   if(!track){if(event.type==='pointerdown')closeLineTip();return}
   const info=lpRecords.get(Number(track.dataset.plot));
   if(!info)return;
+  if(info.overview && event.pointerType==='touch'){
+    if(event.type==='pointerdown'){
+      overviewTouch=event.isPrimary?{x:event.clientX,y:event.clientY,id:event.pointerId}:null;
+      return;
+    }
+    if(!overviewTouch || event.pointerId!==overviewTouch.id)return;
+    if(!overviewTouch.dragging){
+      const dx=Math.abs(event.clientX-overviewTouch.x), dy=Math.abs(event.clientY-overviewTouch.y);
+      if(Math.max(dx,dy)<7)return;
+      if(dy>=dx){overviewTouch=null;return}
+      overviewTouch.dragging=true;
+    }
+  }
   const box=track.getBoundingClientRect();
   const idx=box.width?((event.clientX-box.left)/box.width*100-1.5)/97*(info.vals.length-1):0;
   const nearest=info.valid.reduce((a,b)=>Math.abs(idx-b)<Math.abs(idx-a)?b:a);
@@ -1322,7 +1446,11 @@ function linePointer(event){
 document.addEventListener('pointerdown',linePointer,{passive:true});
 document.addEventListener('pointermove',linePointer,{passive:true});
 document.addEventListener('pointerout',event=>{if(event.pointerType==='mouse'&&lpCurrent&&!lpCurrent.contains(event.relatedTarget))closeLineTip()});
-document.addEventListener('pointercancel',closeLineTip,{passive:true});
+document.addEventListener('pointercancel',()=>{overviewTouch=null;closeLineTip()},{passive:true});
+document.addEventListener('pointerup',()=>{
+  overviewTouch=null;
+  if(lpCurrent?.closest('.hero-trend'))closeLineTip();
+},{passive:true});
 window.addEventListener('scroll',closeLineTip,{passive:true});
 document.addEventListener('focusin',event=>{
   const track=trackOf(event);if(track&&track.matches(':focus-visible')){const info=lpRecords.get(Number(track.dataset.plot));if(info)showLineTip(track,info.valid[info.valid.length-1])}
@@ -2253,8 +2381,70 @@ const previewMode = new URLSearchParams(location.search).get('preview') === '1';
 const storageName = 'invest-pw';
 let portfolio = null, passphrase = null, cachedKey = null, cachedParams = '';
 let busy = false, lastAttempt = 0, refreshTimer = 0, retryTimer = 0, failedDecryptions = 0;
-let animationFrame = 0, loadVersion = 0;
+let loadVersion = 0;
 
+function overviewContributions(data,change) {
+  const quotes = stockIntraItems(data);
+  const parts = [];
+  let sum = 0;
+  const item = (name,gain) => `<span>${esc(name)} <b class="${stockSide(gain)}">${stockSigned(gain)}원</b></span>`;
+  for (const h of Array.isArray(data.holdings) ? data.holdings : []) {
+    if (!h) continue;
+    const quote = quotes.find(q => h.code && q.code ? String(h.code) === String(q.code) : h.name && h.name === q.name);
+    const qty = num(h.qty), px = num(h.px) ?? num(quote?.px), chg = num(quote?.chg);
+    if (qty === null || px === null || chg === null || chg <= -100) continue;
+    const gain = Math.round(qty * px * chg / (100 + chg));
+    if (Number.isFinite(gain)) {
+      parts.push(item(h.name || quote.name || h.code,gain));
+      sum += gain;
+    }
+  }
+  if (Number.isFinite(change)) parts.push(item('기타(코인·현금 등)',change-sum));
+  return parts.length ? '<div class="ov-contributions"><strong>종목별 기여 추정</strong>'+parts.join('')+'</div>' : '';
+}
+let overviewRange='all', lastOverviewPeak=null;
+try {
+  const saved=localStorage.getItem('overviewRange');
+  if(['week','month','all'].includes(saved)) overviewRange=saved;
+} catch {}
+function overviewPeriods(data) {
+  const {d,v} = data.trend || {};
+  if (!Array.isArray(d) || !Array.isArray(v)) return '';
+  const history = new Map();
+  d.forEach((day,i) => {
+    const date = stockDate(day), value = num(v[i]);
+    if (date && value !== null) history.set(date,value);
+  });
+  const rows = [...history].sort(([a],[b]) => a.localeCompare(b));
+  const n = rows.length;
+  if (!n) return '';
+  const [end,current] = rows[n-1];
+  const sessions = rows.slice(0,-1).filter(([date]) => {
+    const day = new Date(date).getUTCDay();
+    return day > 0 && day < 6;
+  });
+  const starts={week:sessions.at(-5) || rows[0],month:sessions.at(-20) || rows[0],all:rows[0]};
+  function chip(label,base,key) {
+    const partial=key==='week' && sessions.length<5 || key==='month' && sessions.length<20;
+    const rate=!partial && base[1]>0 && (n>1 || !key) ? (current/base[1]-1)*100 : null;
+    const basis=base[0]+' → '+end+(partial?' · 기간 자료 부족, 보유 기록 전체 표시':rate===null?' · 비교 자료 부족':'');
+    const sign=rate>0?'▲':rate<0?'▼':'';
+    const amount=rate===null?'—':fmt(Math.abs(rate),2)+'%';
+    const name=label+' '+(rate===null?'자료 없음':stockPercent(rate))+', '+basis;
+    const body=label+' <b><i aria-hidden="true" class="'+stockSide(rate)+'">'+sign+'</i> '+amount+'</b>';
+    return key ? `<li><button type="button" data-range="${key}" aria-controls="overview-chart" aria-pressed="${key===overviewRange}" title="${basis}" aria-label="${name}">${body}</button></li>`
+      : `<li class="ov-peak" title="${basis}" aria-label="${name}">${body}</li>`;
+  }
+  const high = rows.reduce((best,row) => row[1] >= best[1] ? row : best);
+  const peak = current>0 && current===high[1]
+    ? `<li class="ov-peak ov-record${lastOverviewPeak===current?'':' ov-glint'}" data-peak="${current}" title="${end} · 고점 대비 0.00%">🏆 최고 기록</li>`
+    : chip('고점 대비',high);
+  const visible=rows.slice(rows.indexOf(starts[overviewRange]));
+  const plot=linePlot({dates:visible.map(r=>r[0]),values:visible.map(r=>r[1]),height:120,color:'var(--hero-chart)',label:'총자산 추이',format:v=>fmt(v*10000)+'원',axis:true,axisFormat:v=>v.toLocaleString('ko-KR',{maximumFractionDigits:4}),overview:true});
+  return '<div class="trend-heading"><span class="trend-caption">금액(만원)</span><span class="trend-selection"></span></div>'+
+    '<div id="overview-chart">'+plot+'</div><div class="range-dates"><span>'+dayText(visible[0][0])+'</span><span>'+(visible.length>1?dayText(end):'')+'</span></div>'+
+    '<ul class="ov-periods" aria-label="기간 성과">'+chip('1주',starts.week,'week')+chip('1개월',starts.month,'month')+chip('전체',starts.all,'all')+peak+'</ul>';
+}
 function maturityChip(maturity) {
   const due = activityDate(maturity?.date);
   if (due === null) return '';
@@ -2264,28 +2454,69 @@ function maturityChip(maturity) {
   const title = [maturity.label || '예금 만기',dayText(maturity.date),num(maturity.krw) === null ? '' : fmt(maturity.krw) + '원'].filter(Boolean).join(' · ');
   return '<span class="maturity-chip" title="'+esc(title)+'" aria-label="'+esc(title+' '+distance)+'">'+icon('calendar',14)+'예금 만기 <b>'+distance+'</b></span>';
 }
+function baseHistory(data) {
+  const src = data.base_hist && Array.isArray(data.base_hist.d) ? {d:data.base_hist.d,v:data.base_hist.v,k:1} : {d:data.trend?.d,v:data.trend?.v,k:10000};
+  if (!Array.isArray(src.d) || !Array.isArray(src.v)) return [];
+  const map = new Map();
+  src.d.forEach((day,i) => { const date = stockDate(day), v = num(src.v[i]); if (date && v !== null && v > 0) map.set(date,v*src.k); });
+  return [...map].sort(([a],[b]) => a.localeCompare(b));
+}
+function overviewBase(data) {
+  const rows = baseHistory(data), total = num(data.total);
+  if (!rows.length || total === null) return '';
+  let saved = null;
+  try { saved = localStorage.getItem('overviewBaseDate'); } catch {}
+  let pick = rows[0];
+  if (saved) { const le = rows.filter(r => r[0] <= saved); pick = le.length ? le.at(-1) : rows[0]; }
+  const [date,base] = pick, diff = total - base, rate = base > 0 ? diff / base * 100 : null;
+  const tone = diff > 0 ? 'up' : diff < 0 ? 'down' : '';
+  const opts = rows.map(([d,v]) => '<option value="'+d+'"'+(d===date?' selected':'')+'>'+d.slice(2).replace(/-/g,'.')+' · '+fmt(Math.round(v/10000))+'만</option>').join('');
+  const days = Math.round((Date.now() - new Date(date+'T00:00:00+09:00')) / 864e5);
+  return '<div class="ov-base" title="기준일 '+date+' 총자산 '+fmt(base)+'원 → 현재 '+fmt(total)+'원"><label>📌 기준일 <select id="base-date" aria-label="누적 수익 기준일">'+opts+'</select></label>'+
+    '<span>대비</span><span class="base-amt '+tone+'">'+(diff>0?'+':'')+fmt(diff)+'원</span>'+
+    (rate===null?'':'<span class="base-rate '+tone+'">'+(rate>0?'▲ ':rate<0?'▼ ':'')+fmt(Math.abs(rate),2)+'% 누적</span>')+
+    '<span class="base-note">'+(saved ? '고정됨' : '기본값(기록 첫날)')+' · '+days+'일 경과 · 입출금도 손익에 포함됨</span></div>';
+}
 function renderMetric(title,value,rate,comparison) {
   const text = value === null ? '자료 없음' : (value > 0 ? '+' : '') + fmt(value) + '원';
   const tone = v => v > 0 ? 'up' : v < 0 ? 'down' : '';
-  const change = rate === null ? '' : (rate > 0 ? '▲ ' : rate < 0 ? '▼ ' : '') + fmt(Math.abs(rate),2) + '%';
+  const mark = rate > 0 ? '▲ ' : rate < 0 ? '▼ ' : '';
+  const change = rate === null ? '' : '<i class="'+tone(rate)+'">'+mark+'</i>'+fmt(Math.abs(rate),2)+'%';
   return '<div><span class="metric-name">'+title+'</span><strong class="metric-amount '+tone(value)+'">'+text+'</strong>'+
     (change ? '<span class="metric-rate '+tone(rate)+'">'+change+'</span> <span class="metric-name">'+comparison+'</span>' : '')+'</div>';
 }
 const wideOverview = matchMedia('(min-width:768px)');
+const overviewPrefs = Object.create(null);
+try { Object.assign(overviewPrefs,JSON.parse(localStorage.getItem('overviewDisclosures'))); } catch {}
+const overviewOpen = key => typeof overviewPrefs[key] === 'boolean' ? overviewPrefs[key] : wideOverview.matches;
+$('overview').addEventListener('toggle',({target}) => {
+  const key = target.dataset.disclosure;
+  if (!key || target.open === overviewOpen(key)) return;
+  overviewPrefs[key] = target.open;
+  try { localStorage.setItem('overviewDisclosures',JSON.stringify(overviewPrefs)); } catch {}
+},true);
 wideOverview.addEventListener('change',() => {
-  const trend = $('overview').querySelector('.hero-trend');
-  if (trend) trend.open = wideOverview.matches;
+  for (const panel of $('overview').querySelectorAll('[data-disclosure]')) panel.open = overviewOpen(panel.dataset.disclosure);
 });
 function totalAsof(t) {
-  const d = t ? new Date(String(t).replace(' ','T')+'+09:00') : null;
-  if (!d || isNaN(d)) return '기준 시각 미상';
-  const sec = Math.max(0, Math.round((Date.now()-d)/1000));
-  const ago = sec < 60 ? sec+'초 전' : sec < 3600 ? Math.floor(sec/60)+'분 전' : Math.floor(sec/3600)+'시간 전';
-  const hms = String(t).slice(11,19) || String(t).slice(11,16);
-  return '<span class="total-asof-time">'+esc(hms)+' 기준</span> · '+ago+(sec > 300 ? ' <b class="total-asof-old">늦은 자료</b>' : '')+(Date.now()-totalRefreshAt < 120000 ? ' · 방금 새로고침' : '');
+  const stamp = dataTimestamp(t);
+  if (!Number.isFinite(stamp)) return '기준 시각 미상';
+  const sec = Math.max(0,(Date.now()-stamp)/1000), hours = Math.floor(sec/3600);
+  const live = sec <= 120, ago = sec < 60 ? Math.floor(sec)+'초' : !hours ? Math.floor(sec/60)+'분' :
+    hours < 24 ? hours+'시간' : Math.floor(hours/24)+'일 '+hours%24+'시간';
+  const time = kstIso(t).slice(5,19).replace('-','/').replace('T',' ');
+  return '<span class="total-asof-time'+(live ? ' live">LIVE · ' : '">')+time+' 기준</span> · '+
+    (sec > 300 ? '<b class="total-asof-old'+(sec >= 1500 ? ' account-stale' : '')+'">늦은 자료</b> ' : '')+ago+' 전'+
+    (Date.now()-totalRefreshAt < 120000 ? ' · 방금 새로고침' : '');
 }
 let totalRefreshAt = 0;
-setInterval(() => { const el = document.getElementById('total-asof'); if (el && !document.hidden) el.innerHTML = totalAsof(el.dataset.t); }, 15000);
+function updateTotalAsof() {
+  const el = $('total-asof');
+  if (!el || document.hidden) return;
+  const label = totalAsof(el.dataset.t);
+  if (el.innerHTML !== label) el.innerHTML = label;
+}
+setInterval(updateTotalAsof,15000);
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('#total-refresh');
   if (!b || busy) return;
@@ -2293,27 +2524,115 @@ document.addEventListener('click', e => {
   load();
 });
 let forceFreshLive = false;
+function overviewAllocation(data) {
+  const a = data.accounts || {}, total = num(data.total), rows = [];
+  const add = (name,raw,color) => rows.push({name,value:num(raw),color:'var(--'+color+')'});
+  const stocks = ['accent','down','up'];
+  if (Array.isArray(data.holdings)) data.holdings.forEach((h,i) => {
+    if (h) add(h.name || h.code || '주식',h.value,stocks[i % stocks.length]);
+  });
+  add('현금',a.kis?.cash,'muted');
+  const coins = [a.upbit?.total,a.binance?.krw].map(num).filter(v => v !== null);
+  add(coins.length === 1 ? '코인(확인분)' : '코인',coins.length ? coins.reduce((x,y) => x+y) : null,'warn');
+  const known = rows.reduce((sum,r) => sum+(r.value || 0),0);
+  if (total !== null && total !== known) add('기타',total-known,'hero-line');
+  const gross = rows.reduce((sum,r) => sum+Math.max(0,r.value),0);
+  let running = 0, rounded = 0, bars = '', legend = '';
+  for (const [i,{name,value,color}] of rows.entries()) {
+    let share = '—';
+    if (total > 0 && value !== null) {
+      running += value;
+      const next = Math.round(running/total*1000);
+      share = fmt((next-rounded)/10,1)+'%';
+      rounded = next;
+    }
+    const amount = value === null ? '자료 없음' : fmt(value)+'원';
+    const label = esc([name,amount,share].join(' · '));
+    if (total > 0 && value > 0) bars += `<button type="button" data-asset="${i}" aria-label="${label}" style="flex:${value/gross} 1 0;--key:${color};--delay:${Math.min(i*75,450)}ms"></button>`;
+    legend += `<div data-asset="${i}" style="--key:${color}"><dt><button type="button" aria-label="${label}">${esc(name)}</button><small>${share}</small></dt><dd>${amount}</dd></div>`;
+  }
+  const cut = total > 0 && gross > total;
+  if (cut) bars += `<i class="allocation-cut" style="width:${(1-total/gross)*100}%"></i>`;
+  const label = '자산 구성'+(cut ? ' (빗금은 차감분)' : '');
+  return `<section class="allocation"><header><h3>${label}</h3><span id="allocation-tip" role="tooltip" hidden></span></header><div class="allocation-rail${portfolio ? '' : ' alloc-intro'}" role="group" aria-label="${label}">${bars}</div><dl>${legend}</dl></section>`;
+}
+function highlightAsset(target) {
+  const asset = target?.closest?.('[data-asset]'), tip = $('allocation-tip');
+  if (!tip || (!asset && tip.hidden)) return;
+  tip.hidden = !asset;
+  tip.textContent = asset ? (asset.matches('button') ? asset : asset.querySelector('button')).ariaLabel : '';
+  for (const el of tip.closest('.allocation').querySelectorAll('[data-asset]')) el.classList.toggle('alloc-muted',!!asset && el.dataset.asset !== asset.dataset.asset);
+}
+for (const type of ['pointerover','focusin','click']) {
+  document.addEventListener(type,e => {
+    if (e.pointerType !== 'touch' || type === 'click') highlightAsset(e.target);
+  });
+}
+for (const type of ['pointerout','focusout']) {
+  $('overview').addEventListener(type,e => {
+    if (e.target.closest('[data-asset]') && e.pointerType !== 'touch') highlightAsset(e.relatedTarget);
+  });
+}
+$('overview').addEventListener('keydown',e => { if (e.key === 'Escape') highlightAsset(null); });
 function renderOverview(data) {
   const total = num(data.total), previous = num(data.prev_total);
+  const before = num($('total-number')?.dataset.shown);
   const change = total !== null && previous !== null ? total - previous : null;
   const value = num(data.buckets?.long?.value), cost = num(data.buckets?.long?.cost);
-  const dates = Array.isArray(data.trend?.d) ? data.trend.d : [];
-  const values = Array.isArray(data.trend?.v) ? data.trend.v : [];
-  const dated = dates.slice(0,values.length);
-  const asWon = v => fmt(v * 10000) + '원';
   const card = $('overview');
-  const trendOpen = card.querySelector('.hero-trend')?.open ?? wideOverview.matches;
-  const trend = values.some(v => num(v) !== null) ? '<details class="hero-trend"'+(trendOpen ? ' open' : '')+'><summary class="asset-disclosure">자산 추이</summary><div class="trend-heading"><span class="trend-caption">금액(만원)</span></div>'+
-    linePlot({dates,values,height:120,color:'var(--hero-chart)',label:'총자산 추이',format:asWon,axis:true,axisFormat:v=>fmt(v)})+
-    '<div class="range-dates"><span>'+esc(dayText(dated[0]))+'</span><span>'+esc(dayText(dated[dated.length-1]))+'</span></div></details>' : '';
-  card.style.gridTemplateColumns = trend ? '' : 'minmax(0,1fr)';
-  card.innerHTML = '<div><div class="summary-label"><h2 class="readout-title">'+icon('wallet',20)+'총자산</h2>'+
-    '<button id="total-refresh" class="tool-btn icon-only total-refresh" type="button" title="총자산 새로고침" aria-label="총자산 새로고침">'+icon('refresh',16)+'</button>'+maturityChip(data.maturity)+'</div>'+
-    '<div class="hero-meta">'+accountInfo(data.t)+accountWarnings(data)+'</div>'+
-    '<div class="total"><span id="total-number">'+(total === null ? '자료 없음' : fmt(total))+'</span>'+(total === null ? '' : '<span class="won">원</span>')+'</div>'+
-    '<p id="total-asof" class="total-asof" role="status" data-t="'+esc(String(data.t || ''))+'">'+totalAsof(data.t)+'</p>'+
+  function disclosure(key) {
+    const open = card.querySelector('[data-disclosure="'+key+'"]')?.open ?? overviewOpen(key);
+    return ' data-disclosure="'+key+'"'+(open ? ' open' : '');
+  }
+  const active = document.activeElement;
+  const controls = ['#base-date','#total-refresh','.source-info summary','.hero-trend summary','.lp-track','.overview-insights summary'];
+  if (active?.dataset.range) controls.push('[data-range="'+CSS.escape(active.dataset.range)+'"]');
+  const asset = active?.closest('.allocation [data-asset]');
+  if (asset) {
+    const item = '[data-asset="'+asset.dataset.asset+'"]';
+    controls.push(asset===active ? 'button'+item : item+' button');
+  }
+  const focus = card.contains(active) && controls.find(s => active.matches(s));
+  const sourceOpen = card.querySelector('.source-info')?.open;
+  const periods=overviewPeriods(data), contributions=overviewContributions(data,change);
+  const trend=periods ? '<details class="hero-trend"'+disclosure('trend')+'><summary class="asset-disclosure">자산 추이</summary><div class="trend-body">'+periods+'</div></details>' : '';
+  const insights=contributions ? '<details class="overview-insights"'+disclosure('insights')+'><summary class="asset-disclosure">오늘 변동 상세</summary>'+contributions+'</details>' : '';
+  card.innerHTML = '<div class="overview-main"><div><div class="summary-label"><h2 class="readout-title">'+icon('wallet',20)+'총자산</h2>'+
+    '<button id="total-refresh" class="tool-btn icon-only total-refresh" type="button" title="총자산 새로고침" aria-label="총자산 새로고침">'+icon('refresh',16)+'</button>'+accountInfo(data.t,true)+maturityChip(data.maturity)+'</div>'+
+    accountWarnings(data)+
+    '<div class="total"><span id="total-number" role="img" data-total="'+(total ?? '')+'" data-previous="'+(previous ?? '')+'"></span><span class="won">원</span></div>'+
+    '<p id="scrub-date" class="total-asof" hidden></p><p id="total-asof" class="total-asof" role="status" data-t="'+esc(String(data.t || ''))+'">'+totalAsof(data.t)+'</p>'+
     '<div class="readouts">'+renderMetric('오늘 변동',change,change !== null && previous > 0 ? change / previous * 100 : null,'전일 대비')+
-    renderMetric('주식 평가손익',num(data.pnl?.stock),value !== null && cost > 0 ? (value/cost-1)*100 : null,'원금 대비')+'</div></div>'+trend;
+    renderMetric('주식 평가손익',num(data.pnl?.stock),value !== null && cost > 0 ? (value/cost-1)*100 : null,'원금 대비')+'</div>'+overviewBase(data)+'</div>'+insights+'</div><div class="overview-side">'+overviewAllocation(data)+trend+'</div>';
+  animateTotal(before,total);
+  const chart=card.querySelector('.hero-trend');
+  if(chart){
+    chart.onanimationstart=e=>{
+      if(e.animationName!=='record-glint')return;
+      const peak=Number(e.target.dataset.peak);
+      if(peak===lastOverviewPeak)e.target.classList.remove('ov-glint');
+      lastOverviewPeak=peak;
+    };
+    chart.onclick=e=>{
+      const key=e.target.closest('button[data-range]')?.dataset.range;
+      if(!key || key===overviewRange)return;
+      closeLineTip();
+      lpRecords.delete(Number(chart.querySelector('.lp-track').dataset.plot));
+      overviewRange=key;
+      try {localStorage.setItem('overviewRange',key)} catch {}
+      const body=chart.querySelector('.trend-body');
+      body.classList.add('range-changed');
+      body.innerHTML=overviewPeriods(data);
+      body.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+    };
+  }
+  const baseSel = $('base-date');
+  if (baseSel) baseSel.onchange = () => {
+    try { localStorage.setItem('overviewBaseDate',baseSel.value); } catch {}
+    renderOverview(data);
+  };
+  if (sourceOpen) card.querySelector('.source-info').open = true;
+  if (focus) (card.querySelector(focus) || $('total-refresh')).focus({preventScroll:true});
 }
 function digestCard(id,title,target,meta,body,asOf='',linkLabel='더보기',section='') {
   const label = linkLabel === '더보기' ? title + ' 더보기' : linkLabel;
@@ -2658,7 +2977,9 @@ function estateReco(section) {
       '<span class="reco-score" title="추천 점수">'+esc(String(r.score))+'점</span></div>'+
       '<p class="reco-meta">'+esc(r.gu)+' '+esc(r.dong)+' · '+esc(r.zone)+area+'</p>'+
       '<p class="reco-price">'+ask+deal+'</p>'+floors+
-      '<p class="reco-why">'+(r.why || []).slice(1).filter(w => !/^고층 매물/.test(w)).map(esc).join(' · ')+'</p></li>';
+      (r.sum_good || r.sum_warn ? '<div class="reco-sum"><p class="reco-kind">💡 추천 이유 <span>'+esc(r.kind || '')+'</span></p>'+
+        (r.sum_good ? '<p class="reco-good">✅ '+esc(r.sum_good)+'</p>' : '')+(r.sum_warn ? '<p class="reco-warn">⚠️ '+esc(r.sum_warn)+'</p>' : '')+'</div>' :
+        '<p class="reco-why">'+(r.why || []).slice(1).filter(w => !/^고층 매물/.test(w)).map(esc).join(' · ')+'</p>')+'</li>';
   };
   const rows = section.items.map(row).join('');
   const over = Array.isArray(section.over) && section.over.length ? '<details class="reco-more reco-over"'+($('reco-over')?.open ? ' open' : '')+' id="reco-over"><summary>예산 초과 참고 '+esc(String(section.n_over ?? section.over.length))+'곳</summary>'+
@@ -3988,22 +4309,38 @@ window.addEventListener('scroll',()=>{
 window.addEventListener('popstate',restoreVisit);
 window.addEventListener('hashchange',restoreVisit);
 function animateTotal(before,after) {
-  cancelAnimationFrame(animationFrame);
-  if (after === null || before === after || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const target = $('total-number'), start = performance.now(), from = before ?? 0;
-  function update(time) {
-    const p = Math.min(1,Math.max(0,(time - start)/400));
-    target.textContent = fmt(from + (after-from) * (1-Math.pow(1-p,3)));
-    if (p < 1) animationFrame = requestAnimationFrame(update);
+  const el = $('total-number'), label = after === null ? '자료 없음' : fmt(after);
+  const old = before === null ? '' : fmt(before);
+  el.setAttribute('aria-label',label);
+  el.dataset.shown = after ?? '';
+  el.nextElementSibling.hidden = after === null;
+  el.classList.toggle('rolling-down',after < before);
+  if (after === null) { el.textContent = label; return; }
+  function update(character,index) {
+    const digit = /\d/.test(character), prior = old.at(index-label.length);
+    const roll = digit && prior !== character && old ? ' data-from="'+(/\d/.test(prior) ? prior : '')+'"' : '';
+    return '<span'+(digit ? ' class="digit"' : '')+' aria-hidden="true"><i'+roll+'>'+character+'</i></span>';
   }
-  animationFrame = requestAnimationFrame(update);
+  el.innerHTML = [...label].map(update).join('');
+}
+function overviewScrub(date,won,baseWon) {
+  const el = $('total-number'), stamp = $('scrub-date');
+  if (!el || (!date && stamp.hidden)) return;
+  const amount = date ? won : num(el.dataset.total);
+  const base = date ? baseWon : num(el.dataset.previous);
+  const delta = amount !== null && base !== null ? amount-base : null;
+  stamp.hidden = !date;
+  stamp.textContent = date ? date.slice(5).replace('-','/')+' 과거 시점 · 손 떼면 현재로' : '';
+  animateTotal(num(el.dataset.shown),amount);
+  document.querySelector('#overview .readouts > div').outerHTML = renderMetric(date ? '기간 변동' : '오늘 변동',
+    delta,delta !== null && base > 0 ? delta/base*100 : null,date ? '기간 시작 대비' : '전일 대비');
 }
 function freshness() {
   if (!portfolio) return;
   const minutes = Math.floor((Date.now() - dataTimestamp(portfolio.t)) / 60000);
   const show = Number.isFinite(minutes) && minutes >= 25;
   const ago = minutes < 60 ? minutes+'분' : minutes < 1440 ? Math.floor(minutes/60)+'시간' : Math.floor(minutes/1440)+'일';
-  for (const badge of document.querySelectorAll('.account-stale')) {
+  for (const badge of document.querySelectorAll('.account-info .account-stale')) {
     badge.hidden = !show;
     badge.textContent = show ? ago+' 전' : '';
   }
@@ -4011,7 +4348,7 @@ function freshness() {
 let lastSuccessfulRead = '';
 function render(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) throw new TypeError('잘못된 자료 형식');
-  const first = portfolio === null, before = num(portfolio?.total);
+  const first = portfolio === null;
   resetLinePlots();
   const today = todayInKorea(), rows = scheduleRows(data.catalysts,today);
   const articles = newsArticles(data.news), counts = newsCounts(articles);
@@ -4040,7 +4377,6 @@ function render(data) {
     page.classList.add('intro');
     setTimeout(()=>page.classList.remove('intro'),850);
   }
-  animateTotal(before,num(data.total));
 }
 
 // 운영본의 키 도출 파라미터와 암호문 인코딩을 유지한다.
@@ -4160,7 +4496,6 @@ function start(fromForm=false) {
 function clearDashboard() {
   clearInterval(refreshTimer);
   clearCoin();
-  cancelAnimationFrame(animationFrame);
   resetLinePlots();
   portfolio = null;
   for (const panel of $('dashboard').querySelectorAll('.panel')) panel.replaceChildren();
@@ -4227,6 +4562,7 @@ for (const id of ['refresh-button','retry']) $(id).addEventListener('click',()=>
 document.addEventListener('visibilitychange',()=>{
   setCoinActive(!!portfolio && selectedTab() === 'coin' && !document.hidden);
   if (!document.hidden) {
+    updateTotalAsof();
     freshness();
     if ((previewMode || passphrase) && Date.now()-lastAttempt > 120000 && $('gate').hidden) load();
   }
