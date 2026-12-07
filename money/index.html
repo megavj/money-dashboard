@@ -1164,6 +1164,91 @@ body.busy .total-refresh svg,.total-refresh.spinning svg{animation:rotate 1.1s l
 }
 @media (prefers-color-scheme:light){.title-face{text-shadow:1px 1px 0 var(--ex1),2px 2px 0 var(--ex2),3px 3px 0 #8f7fd6}}
 @media (forced-colors:active){.title-face{color:CanvasText;-webkit-text-fill-color:CanvasText;text-shadow:none}.title-face::after{display:none}}
+
+/* 카드 바로가기 · 보기 밀도 · 탭 막대 도구 — 잠금 해제된 현황판에서만 보인다. */
+html {scroll-padding-top:64px}
+.tab-row {display:flex;align-items:stretch;width:min(100%,1480px);margin:0 auto}
+.tab-row > .tab-list {flex:1 1 auto;width:auto;min-width:0;margin:0;padding-right:0}
+.view-tools {flex:none;display:flex;align-items:center;gap:6px;padding:0 clamp(16px,3.6vw,54px) 0 12px}
+.view-tool {position:relative;min-height:36px;padding:0 11px;color:var(--muted);white-space:nowrap}
+.view-tool[aria-pressed="true"] {color:var(--accent);background:var(--accent-soft);border-color:var(--accent)}
+.view-tool kbd,.jump-hint kbd {font:inherit;font-size:11px;font-weight:650;line-height:1;padding:3px 5px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--muted)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
+  .desk-tabs {background:color-mix(in srgb,var(--panel) 84%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px)}
+}
+.jump-dialog {width:min(560px,calc(100vw - 24px));max-width:none;max-height:none;margin:min(12vh,96px) auto auto;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);box-shadow:0 24px 70px rgb(0 0 0 / .34)}
+.jump-dialog:not([open]) {display:none}
+.jump-dialog::backdrop {background:rgb(9 12 22 / .58)}
+.jump-box {display:flex;flex-direction:column;max-height:calc(var(--jump-vh,100vh) - min(12vh,96px) - 20px)}
+.jump-head {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 12px 10px 18px}
+.jump-head h2 {font-size:15px;font-weight:720;letter-spacing:-.03em}
+.jump-close {min-height:34px;color:var(--muted)}
+.jump-field {position:relative;margin:0 14px}
+.jump-field svg {position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.jump-input {display:block;width:100%;min-height:46px;padding:10px 14px 10px 40px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
+.jump-input::placeholder {color:var(--muted)}
+.jump-status {padding:9px 18px 5px;color:var(--muted);font-size:12px}
+.jump-list {flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:0 8px 8px}
+.jump-option {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;padding:7px 10px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600;line-height:1.35}
+.jump-option:active,.jump-option[aria-selected="true"] {background:var(--accent-soft);color:var(--accent)}
+.jump-option-title {min-width:0}
+.jump-option-tab {flex:none;padding:2px 8px;border:1px solid var(--line);border-radius:100px;color:var(--muted);font-size:12px;white-space:nowrap}
+.jump-option-tab.here {color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.jump-hint {display:flex;gap:14px;padding:9px 18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.jump-hint kbd {margin-right:3px}
+.jump-hit {box-shadow:0 0 0 2px var(--accent),0 0 0 7px var(--accent-soft)}
+@media (max-width:959px) {
+  .view-tool {min-width:38px;padding:0}
+  .view-tool-label {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .view-tool kbd {display:none}
+}
+@media (max-width:767px) {
+  html {scroll-padding-top:100px}
+  .tab-row {display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .view-tools {display:grid;grid-template-rows:1fr 1fr;gap:0;padding:0 4px;border-left:1px solid var(--line)}
+  .view-tool {border-color:transparent;background:none;color:var(--text)}
+  .jump-dialog {width:calc(100vw - 16px);margin-top:max(8px,env(safe-area-inset-top));border-radius:16px}
+  .jump-box {max-height:calc(var(--jump-vh,100vh) - max(8px,env(safe-area-inset-top)) - 12px)}
+}
+@media (max-width:350px) {.desk-tab {font-size:13px;padding-inline:4px}}
+@media (hover:none),(pointer:coarse) {
+  .view-tool kbd,.jump-hint {display:none}
+  .jump-option {min-height:48px}
+}
+@media (forced-colors:active) {.jump-option[aria-selected="true"] {outline:2px solid Highlight;outline-offset:-2px}}
+@media (prefers-reduced-motion:no-preference) {
+  .jump-dialog[open] {animation:jump-in .16s ease-out}
+  .jump-dialog[open]::backdrop {animation:jump-fade .16s ease-out}
+  .jump-hit {animation:jump-hit 1.8s ease-out both}
+  @keyframes jump-in {from {opacity:0;transform:translateY(-8px)}}
+  @keyframes jump-fade {from {opacity:0}}
+  @keyframes jump-hit {0%,50% {box-shadow:0 0 0 2px var(--accent),0 0 0 7px var(--accent-soft)} to {box-shadow:0 0 0 2px transparent,0 0 0 7px transparent}}
+}
+/* 촘촘히 보기: 글자 크기와 터치 영역은 그대로 두고 여백만 줄인다. */
+#dashboard[data-density="compact"] .panel {padding:clamp(12px,1.15vw,18px)}
+#dashboard[data-density="compact"] .panel > .panel-head:not(:only-child) {margin-bottom:11px}
+#dashboard[data-density="compact"] :is(.dashboard,.summary-digest,.digest-stack,.schedule-layout,.news-layout,#stocksContent,.stocks-pair,#coinContent,#estateContent) {gap:10px}
+#dashboard[data-density="compact"] :is(.dashboard,.schedule-layout,#newsContent,#stocksContent,#coinContent,#estateContent) {padding-top:clamp(10px,1.1vw,14px)}
+#dashboard[data-density="compact"] :is(.intra-card,.estate-sub-item) {padding:11px}
+#dashboard[data-density="compact"] :is(.mkt-hero,.mkt-index,.coin-quote,.coin-indicator) {padding-block:9px}
+#dashboard[data-density="compact"] .stock-summary {padding-block:11px}
+#dashboard[data-density="compact"] :is(.news-row,.intra-mini-row,.estate-trade-row) {padding-block:6px}
+#dashboard[data-density="compact"] .morning-article .news-row {padding-bottom:0}
+#dashboard[data-density="compact"] .activity-timeline li {padding-block:7px}
+#dashboard[data-density="compact"] .activity-timeline li::after {top:13px}
+#dashboard[data-density="compact"] .activity-timeline li:first-child::before {top:16px}
+#dashboard[data-density="compact"] .activity-timeline li:last-child::before {height:16px}
+#dashboard[data-density="compact"] .activity-alerts li:not(:first-child) {padding-top:8px}
+#dashboard[data-density="compact"] .activity-alerts li:not(:last-child) {padding-bottom:8px}
+@media (min-width:768px) {
+  #dashboard[data-density="compact"] #overview {padding:clamp(14px,1.6vw,22px);gap:clamp(14px,2vw,28px)}
+  #dashboard[data-density="compact"] .total {font-size:clamp(30px,3.4vw,50px);margin:8px 0 14px}
+}
+@media (max-width:767px) {
+  #dashboard[data-density="compact"] :is(.dashboard,.summary-digest,.digest-stack,.schedule-layout,.news-layout,#stocksContent,.stocks-pair,#coinContent,#estateContent) {gap:8px}
+  #dashboard[data-density="compact"] .panel > .panel-head:not(:only-child) {margin-bottom:9px}
+  #dashboard[data-density="compact"] #overview {padding:10px 12px 4px}
+}
 </style>
 </head>
 <body>
@@ -1194,14 +1279,17 @@ body.busy .total-refresh svg,.total-refresh.spinning svg{animation:rotate 1.1s l
   </header>
   <div class="shell headline" id="headline" hidden><span class="meta-tag" id="headline-when"></span><p id="headline-text"></p></div>
   <nav class="desk-tabs" id="tabbar" aria-label="현황판" hidden>
-    <div class="shell tab-list" role="tablist" aria-label="현황판 보기">
+    <div class="tab-row"><div class="shell tab-list" role="tablist" aria-label="현황판 보기">
       <button type="button" role="tab" class="desk-tab" id="tab-summary" aria-controls="page-summary" aria-selected="true">요약</button>
       <button type="button" role="tab" class="desk-tab" id="tab-news" aria-controls="page-news" aria-selected="false" tabindex="-1">뉴스 <span class="tab-badge" id="bad-count" aria-label="새 악재 0건">0</span></button>
       <button type="button" role="tab" class="desk-tab" id="tab-stocks" aria-label="반도체·주식" aria-controls="page-stocks" aria-selected="false" tabindex="-1"><span><span class="tab-stock-prefix">반도체·</span>주식</span></button>
       <button type="button" role="tab" class="desk-tab" id="tab-coin" aria-controls="page-coin" aria-selected="false" tabindex="-1">코인</button>
       <button type="button" role="tab" class="desk-tab" id="tab-schedule" aria-controls="page-schedule" aria-selected="false" tabindex="-1">일정·알림 <span class="tab-badge" id="due-count" aria-label="3일 내 일정과 주의 알림 0건">0</span></button>
       <button type="button" role="tab" class="desk-tab" id="tab-estate" aria-controls="page-estate" aria-selected="false" tabindex="-1">부동산</button>
-    </div>
+    </div><div class="view-tools" id="view-tools" role="group" aria-label="보기 도구">
+      <button type="button" id="jump-open" class="tool-btn view-tool" aria-haspopup="dialog" aria-controls="jump-dialog" aria-keyshortcuts="/ Control+K Meta+K" title="단축키 / 또는 Ctrl+K (⌘K)"><span class="view-tool-label">카드 찾기</span><kbd aria-hidden="true">/</kbd></button>
+      <button type="button" id="density-toggle" class="tool-btn view-tool" aria-pressed="false" title="카드 간격 촘촘히 보기"><span class="view-tool-label">촘촘히</span></button>
+    </div></div>
   </nav>
   <main class="shell">
     <div id="notice" role="status" hidden><span></span><button id="retry" type="button" class="tool-btn">다시 시도</button></div>
@@ -4589,6 +4677,211 @@ if (previewMode || passphrase) {
   $('sample-label').hidden = !previewMode;
   start();
 } else showGate();
+</script>
+<dialog id="jump-dialog" class="jump-dialog" aria-labelledby="jump-title">
+  <div class="jump-box">
+    <div class="jump-head"><h2 id="jump-title" tabindex="-1">카드 바로가기</h2><button type="button" id="jump-close" class="tool-btn jump-close">닫기</button></div>
+    <div class="jump-field"><input id="jump-input" class="jump-input" type="text" inputmode="search" enterkeyhint="go" role="combobox" aria-label="카드 검색" aria-expanded="true" aria-controls="jump-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="카드·탭 이름 또는 초성 (예: 보유, ㅋㅇ)"></div>
+    <p id="jump-status" class="jump-status" role="status"></p>
+    <ul id="jump-list" class="jump-list" role="listbox" aria-label="카드 목록"></ul>
+    <p id="jump-hint" class="jump-hint"><span><kbd>↑</kbd><kbd>↓</kbd> 이동</span><span><kbd>Enter</kbd> 열기</span><span><kbd>Esc</kbd> 닫기</span></p>
+  </div>
+</dialog>
+<script>
+'use strict';
+// 카드 바로가기 검색과 보기 밀도. 잠금 해제된 현황판에서만 동작하며 인증·자료 수신·탭 코드는 그대로 쓴다.
+{
+  const dashboard = $('dashboard'), desk = $('desk'), tabbar = $('tabbar');
+  const dialog = $('jump-dialog'), field = $('jump-input'), results = $('jump-list'), note = $('jump-status');
+  const jumpButton = $('jump-open'), densityButton = $('density-toggle');
+  const densityKey = 'deskDensity';
+  const touchFirst = matchMedia('(hover:none) and (pointer:coarse)');
+  const initials = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  const finals = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+  let cards = [], shown = [], active = -1, pressedBackdrop = false, hoverX = -1, hoverY = -1, flashTimer = 0;
+
+  glyphs.search = '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/>';
+  glyphs.rows = '<path d="M4 5.5h16M4 10h16M4 14.5h16M4 19h16"/>';
+  jumpButton.insertAdjacentHTML('afterbegin',icon('search',16));
+  densityButton.insertAdjacentHTML('afterbegin',icon('rows',16));
+  field.insertAdjacentHTML('beforebegin',icon('search',18));
+
+  const unlocked = () => !desk.hidden && !dashboard.hidden;
+
+  function setDensity(mode) {
+    const compact = mode === 'compact';
+    dashboard.dataset.density = compact ? 'compact' : 'comfortable';
+    densityButton.setAttribute('aria-pressed',String(compact));
+  }
+  function savedDensity() {
+    try { return localStorage.getItem(densityKey) === 'compact' ? 'compact' : 'comfortable'; } catch { return 'comfortable'; }
+  }
+  densityButton.addEventListener('click',() => {
+    if (!unlocked()) return;
+    const mode = dashboard.dataset.density === 'compact' ? 'comfortable' : 'compact';
+    // 간격이 바뀌어도 읽던 카드가 제자리에 있도록 맨 위 카드를 기준으로 스크롤을 보정한다.
+    const anchor = [...$('page-'+selectedTab()).querySelectorAll('.panel')].find(panel => panel.getBoundingClientRect().bottom > tabbar.offsetHeight);
+    const before = anchor?.getBoundingClientRect().top;
+    setDensity(mode);
+    try { localStorage.setItem(densityKey,mode); } catch {}
+    if (anchor) window.scrollBy({top:anchor.getBoundingClientRect().top - before,behavior:'instant'});
+  });
+
+  const squash = text => String(text).normalize('NFC').toLowerCase().replace(/[\s·ㆍ.,:;()[\]/|~_-]+/g,'');
+  const span = (from,size) => '['+String.fromCharCode(from)+'-'+String.fromCharCode(from+size-1)+']';
+  // 조합 중인 한글(초성, 받침 없는 글자, 다음 글자로 넘어갈 받침)에서도 결과가 끊기지 않게 맞춘다.
+  function matcher(query) {
+    const tests = query.split(/\s+/).map(squash).filter(Boolean).map(token => {
+      const letters = [...token];
+      return new RegExp(letters.map((letter,i) => {
+        const lead = initials.indexOf(letter), code = letter.charCodeAt(0) - 0xAC00;
+        if (lead >= 0) return '['+letter+span(0xAC00+lead*588,588).slice(1);
+        if (i < letters.length-1 || code < 0 || code > 11171) return letter.replace(/[\\^$.*+?()[\]{}|/-]/g,'\\$&');
+        const tail = code % 28, open = 0xAC00 + code - tail, next = initials.indexOf(finals[tail]);
+        if (!tail) return span(open,28);
+        return next < 0 ? letter : '(?:'+letter+'|'+String.fromCharCode(open)+span(0xAC00+next*588,588)+')';
+      }).join(''));
+    });
+    return text => tests.every(test => test.test(text));
+  }
+  const tabLabel = name => {
+    const tab = $('tab-'+name);
+    return tab.getAttribute('aria-label') || tab.firstChild.textContent.trim();
+  };
+  function collectCards() {
+    const found = [];
+    for (const tab of tabNames) {
+      const label = tabLabel(tab);
+      $('page-'+tab).querySelectorAll('.panel,.estate-filter').forEach((el,order) => {
+        if (el.hidden || !el.childElementCount) return;
+        const title = (el.querySelector(':scope > summary strong, h2')?.textContent || el.getAttribute('aria-label') || '').replace(/\s+/g,' ').trim();
+        if (!title) return;
+        // 렌더링마다 새로 만들어지는 뉴스·코인 카드에는 이동용 id를 임시로 붙인다.
+        if (!el.id) el.id = 'jump-card-'+tab+'-'+order;
+        found.push({tab,label,title,id:el.id,text:squash(title)+'\n'+squash(label)});
+      });
+    }
+    return found;
+  }
+  function setActive(index,reveal=true) {
+    active = shown.length ? (index + shown.length) % shown.length : -1;
+    for (const option of results.children) option.setAttribute('aria-selected',String(Number(option.dataset.index) === active));
+    if (active < 0) { field.removeAttribute('aria-activedescendant'); return; }
+    field.setAttribute('aria-activedescendant','jump-option-'+active);
+    if (reveal) results.children[active].scrollIntoView({block:'nearest'});
+  }
+  function showMatches() {
+    const query = field.value.trim(), match = matcher(query), here = selectedTab();
+    shown = cards.filter(card => match(card.text));
+    results.innerHTML = shown.map((card,i) => '<li class="jump-option" role="option" id="jump-option-'+i+'" data-index="'+i+'" aria-selected="false"><span class="jump-option-title">'+
+      esc(card.title)+'</span><span class="jump-option-tab'+(card.tab === here ? ' here' : '')+'">'+esc(card.label)+'</span></li>').join('');
+    note.textContent = shown.length ? (query ? '일치하는 카드 ' : '전체 카드 ')+shown.length+'개' : '일치하는 카드가 없습니다. 다른 이름이나 초성으로 찾아보세요.';
+    field.setAttribute('aria-expanded',String(shown.length > 0));
+    results.scrollTop = 0;
+    setActive(shown.length ? 0 : -1);
+  }
+  function fitDialog() {
+    // 화면 키보드가 올라오면 보이는 높이에 목록을 맞춘다.
+    dialog.style.setProperty('--jump-vh',Math.round(window.visualViewport?.height || innerHeight)+'px');
+  }
+  function openJump() {
+    if (!unlocked() || dialog.open) return;
+    const here = selectedTab(), all = collectCards();
+    cards = [...all.filter(card => card.tab === here),...all.filter(card => card.tab !== here)];
+    field.value = '';
+    showMatches();
+    fitDialog();
+    dialog.showModal();
+    // 터치 기기에서는 화면 키보드가 목록을 가리지 않도록 제목에 초점을 둔다.
+    (touchFirst.matches ? $('jump-title') : field).focus({preventScroll:true});
+  }
+  function flash(el) {
+    clearTimeout(flashTimer);
+    document.querySelector('.jump-hit')?.classList.remove('jump-hit');
+    if (!el) return;
+    void el.offsetWidth;
+    el.classList.add('jump-hit');
+    flashTimer = setTimeout(() => el.classList.remove('jump-hit'),1800);
+  }
+  function choose(index) {
+    const card = shown[index];
+    if (!card) return;
+    dialog.close();
+    if (!unlocked()) return;
+    if (!$(card.id)) collectCards(); // 화면 갱신으로 임시 id가 사라졌으면 다시 붙인다.
+    const prior = history.state, sameTab = prior?.tab === card.tab;
+    navigateTab(card.tab,true,card.id,sameTab ? prior.tone || '' : '');
+    if (sameTab && card.tab === 'news' && (prior.category || prior.tone)) {
+      setNewsFilters(prior.category,prior.tone);
+      rememberNewsFilters(prior.category,prior.tone);
+    }
+    flash($(card.id));
+  }
+
+  jumpButton.addEventListener('click',openJump);
+  $('jump-close').addEventListener('click',() => dialog.close());
+  field.addEventListener('input',showMatches);
+  field.addEventListener('keydown',event => {
+    if (event.isComposing || event.keyCode === 229) return;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      setActive(active + (event.key === 'ArrowDown' ? 1 : -1));
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      choose(active);
+    }
+  });
+  results.addEventListener('mousedown',event => event.preventDefault());
+  results.addEventListener('click',event => {
+    const option = event.target.closest('[role="option"]');
+    if (option) choose(Number(option.dataset.index));
+  });
+  results.addEventListener('pointermove',event => {
+    const option = event.pointerType === 'mouse' ? event.target.closest('[role="option"]') : null;
+    if (!option || (event.clientX === hoverX && event.clientY === hoverY)) return;
+    hoverX = event.clientX;
+    hoverY = event.clientY;
+    setActive(Number(option.dataset.index),false);
+  });
+  dialog.addEventListener('pointerdown',event => { pressedBackdrop = event.target === dialog; });
+  dialog.addEventListener('click',event => { if (pressedBackdrop && event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close',() => {
+    shown = [];
+    results.replaceChildren();
+    field.removeAttribute('aria-activedescendant');
+  });
+  window.visualViewport?.addEventListener('resize',() => { if (dialog.open) fitDialog(); });
+  $('view-tools').addEventListener('keydown',event => {
+    // 탭 막대의 방향키 탭 전환이 도구 버튼에서는 일어나지 않게 한다.
+    if (['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) event.stopPropagation();
+  });
+  document.addEventListener('keydown',event => {
+    if (event.defaultPrevented || event.isComposing || event.repeat || dialog.open || !unlocked()) return;
+    const typing = event.target.closest?.('input,textarea,select,[contenteditable]');
+    const letter = String(event.key || '').toLowerCase() === 'k' || event.code === 'KeyK';
+    // 입력 칸 안의 Ctrl+K는 macOS 줄 지우기와 겹치므로 ⌘K만 받는다.
+    const combo = letter && (event.metaKey || (event.ctrlKey && !typing)) && !event.altKey && !event.shiftKey;
+    const slash = event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !typing;
+    if (!combo && !slash) return;
+    event.preventDefault();
+    openJump();
+  });
+
+  // 잠금 화면에서는 밀도 설정을 걷어 내고 열려 있던 검색 창을 닫는다.
+  function syncLock() {
+    if (desk.hidden) {
+      delete dashboard.dataset.density;
+      densityButton.setAttribute('aria-pressed','false');
+    } else if (!dashboard.dataset.density) setDensity(savedDensity());
+    if (dialog.open && !unlocked()) {
+      dialog.close();
+      if (!$('gate').hidden) $('password').focus();
+    }
+  }
+  const lockWatcher = new MutationObserver(syncLock);
+  for (const node of [desk,dashboard]) lockWatcher.observe(node,{attributes:true,attributeFilter:['hidden']});
+  syncLock();
+}
 </script>
 </body>
 </html>
