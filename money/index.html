@@ -1205,7 +1205,7 @@ html {scroll-padding-top:64px}
 @media (max-width:767px) {
   html {scroll-padding-top:100px}
   .tab-row {display:grid;grid-template-columns:minmax(0,1fr) auto}
-  .view-tools {display:grid;grid-template-rows:1fr 1fr;gap:0;padding:0 4px;border-left:1px solid var(--line)}
+  .view-tools {display:grid;grid-template-rows:1fr;gap:0;padding:0 4px;border-left:1px solid var(--line)}
   .view-tool {border-color:transparent;background:none;color:var(--text)}
   .jump-dialog {width:calc(100vw - 16px);margin-top:max(8px,env(safe-area-inset-top));border-radius:16px}
   .jump-box {max-height:calc(var(--jump-vh,100vh) - max(8px,env(safe-area-inset-top)) - 12px)}
@@ -1288,7 +1288,6 @@ html {scroll-padding-top:64px}
       <button type="button" role="tab" class="desk-tab" id="tab-estate" aria-controls="page-estate" aria-selected="false" tabindex="-1">부동산</button>
     </div><div class="view-tools" id="view-tools" role="group" aria-label="보기 도구">
       <button type="button" id="jump-open" class="tool-btn view-tool" aria-haspopup="dialog" aria-controls="jump-dialog" aria-keyshortcuts="/ Control+K Meta+K" title="단축키 / 또는 Ctrl+K (⌘K)"><span class="view-tool-label">카드 찾기</span><kbd aria-hidden="true">/</kbd></button>
-      <button type="button" id="density-toggle" class="tool-btn view-tool" aria-pressed="false" title="카드 간격 촘촘히 보기"><span class="view-tool-label">촘촘히</span></button>
     </div></div>
   </nav>
   <main class="shell">
@@ -4693,8 +4692,7 @@ if (previewMode || passphrase) {
 {
   const dashboard = $('dashboard'), desk = $('desk'), tabbar = $('tabbar');
   const dialog = $('jump-dialog'), field = $('jump-input'), results = $('jump-list'), note = $('jump-status');
-  const jumpButton = $('jump-open'), densityButton = $('density-toggle');
-  const densityKey = 'deskDensity';
+  const jumpButton = $('jump-open');
   const touchFirst = matchMedia('(hover:none) and (pointer:coarse)');
   const initials = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
   const finals = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
@@ -4703,29 +4701,9 @@ if (previewMode || passphrase) {
   glyphs.search = '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/>';
   glyphs.rows = '<path d="M4 5.5h16M4 10h16M4 14.5h16M4 19h16"/>';
   jumpButton.insertAdjacentHTML('afterbegin',icon('search',16));
-  densityButton.insertAdjacentHTML('afterbegin',icon('rows',16));
   field.insertAdjacentHTML('beforebegin',icon('search',18));
 
   const unlocked = () => !desk.hidden && !dashboard.hidden;
-
-  function setDensity(mode) {
-    const compact = mode === 'compact';
-    dashboard.dataset.density = compact ? 'compact' : 'comfortable';
-    densityButton.setAttribute('aria-pressed',String(compact));
-  }
-  function savedDensity() {
-    try { return localStorage.getItem(densityKey) === 'compact' ? 'compact' : 'comfortable'; } catch { return 'comfortable'; }
-  }
-  densityButton.addEventListener('click',() => {
-    if (!unlocked()) return;
-    const mode = dashboard.dataset.density === 'compact' ? 'comfortable' : 'compact';
-    // 간격이 바뀌어도 읽던 카드가 제자리에 있도록 맨 위 카드를 기준으로 스크롤을 보정한다.
-    const anchor = [...$('page-'+selectedTab()).querySelectorAll('.panel')].find(panel => panel.getBoundingClientRect().bottom > tabbar.offsetHeight);
-    const before = anchor?.getBoundingClientRect().top;
-    setDensity(mode);
-    try { localStorage.setItem(densityKey,mode); } catch {}
-    if (anchor) window.scrollBy({top:anchor.getBoundingClientRect().top - before,behavior:'instant'});
-  });
 
   const squash = text => String(text).normalize('NFC').toLowerCase().replace(/[\s·ㆍ.,:;()[\]/|~_-]+/g,'');
   const span = (from,size) => '['+String.fromCharCode(from)+'-'+String.fromCharCode(from+size-1)+']';
@@ -4871,8 +4849,7 @@ if (previewMode || passphrase) {
   function syncLock() {
     if (desk.hidden) {
       delete dashboard.dataset.density;
-      densityButton.setAttribute('aria-pressed','false');
-    } else if (!dashboard.dataset.density) setDensity(savedDensity());
+    } else dashboard.dataset.density = 'compact';
     if (dialog.open && !unlocked()) {
       dialog.close();
       if (!$('gate').hidden) $('password').focus();
