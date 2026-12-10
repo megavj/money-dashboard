@@ -2041,10 +2041,10 @@ function renderMarkets(data) {
   const other = items.filter(i => i !== lead);
   const chip = other.find(i => i.sym === '^SOX' || i.k === '반도체지수');
   if (chip) other.unshift(other.splice(other.indexOf(chip),1)[0]);
-  const marketContent = (lead ? marketHero(lead) : '') +
+  const marketContent = usTradingNotice(market) + (lead ? marketHero(lead) : '') +
     (other.length ? '<div class="mkt-grid">' + other.map(marketCell).join('') + '</div>' : '') +
     futures(records(market.fut)) + buffettGauge(data.buffett);
-  put('market',panelHead('activity','밤사이 미국 시장 신호',cadence('Yahoo Finance · 10분마다',market.asof),market.session || dayText(market.asof)),marketContent);
+  put('market',panelHead('activity','미국 시장 신호 · 정규장 기준',cadence('Yahoo Finance · 10분마다',market.asof),market.session || dayText(market.asof)),marketContent);
 
   function ordered(a,b) {
     return num(a) !== null && num(b) !== null ? [Math.min(num(a),num(b)),Math.max(num(a),num(b))] : null;
@@ -2813,6 +2813,14 @@ function digestQuote(label,value,detail='',tone='',stamp='') {
 // 공급기 us.items 스키마(trade_date·source_time·session·stale·expected_trade_date)를 그대로 쓴다.
 // stale 표시 또는 거래일이 expected_trade_date보다 앞서면 '지연'. 시각 정보가 없으면 날짜를 만들지 않는다.
 const usSessionNames = {pre:'프리마켓',premarket:'프리마켓',regular:'정규장',post:'애프터마켓',postmarket:'애프터마켓',afterhours:'애프터마켓',closed:'장 마감'};
+function usTradingNotice(market) {
+  const h = market?.trading_hours;
+  if (!h?.label) return '<p class="mkt-small us-trading-hours">거래시간 확인 필요 · 아래 가격은 정규장 기준</p>';
+  const hours = [h.weekly_kst ? '주간 ' + h.weekly_kst : '',h.regular_kst ? '정규장 ' + h.regular_kst : '',h.maintenance_kst ? '점검 ' + h.maintenance_kst : ''].filter(Boolean);
+  return '<div class="mkt-small us-trading-hours"><strong>나스닥 23/5 · ' + esc(h.label) + '</strong><br>' +
+    esc(hours.join(' · ')) + ' (한국시간·미국 휴일 제외)<br>' + esc(h.price_scope || '아래 가격은 정규장 기준 · 확장시간 실시간 시세 아님') +
+    (h.asof ? '<br>거래 상태 확인 ' + esc(dayText(h.asof)) : '') + '</div>';
+}
 function usQuoteStamp(item) {
   if (!item) return '';
   const day = stockDate(item.trade_date), expected = stockDate(item.expected_trade_date), time = dayText(item.source_time);
@@ -2840,9 +2848,9 @@ function renderDigest(data,upcoming,today,news=newsArticles(data.news)) {
   });
   const chipTopic = /반도체|하이닉스|삼성전자|마이크론|엔비디아|메모리|D램|DDR[45]|HBM|GPU|DRAM|semiconductor|Micron|Nvidia|Hynix/i;
   const lead = news.find(row => chipTopic.test((row.cat || '') + ' ' + row.title));
-  const morning = '<dl class="digest-quotes digest-us">'+us.join('')+'</dl>'+memoryDigest(data.dram)+
+  const morning = usTradingNotice(data.us) + '<dl class="digest-quotes digest-us">'+us.join('')+'</dl>'+memoryDigest(data.dram)+
     (lead ? '<div class="morning-article" aria-label="최신 반도체 기사">'+newsRows([lead])+'</div>' : '<p class="news-empty morning-article">관련 기사 없음</p>');
-  digestCard('mini-us','밤사이 미국장','stocks',cadence('Yahoo Finance · 10분마다 갱신',data.us?.asof),morning,data.us?.session || '마감일 미상','미국장 상세',
+  digestCard('mini-us','미국장 · 정규장 기준','stocks',cadence('Yahoo Finance · 10분마다 갱신',data.us?.asof),morning,data.us?.session || '마감일 미상','미국장 상세',
     usItems.some(item => item?.sym === 'MU' || item?.k === '마이크론') ? 'market-micron' : 'market');
   digestCard('mini-intra',marketPhase(data.intra?.asof) === '장중' ? '내 종목 장중' : '내 종목 시세 · ' + (marketPhase(data.intra?.asof) || '시각 미상'),'stocks','한국투자증권 · 장중 2분마다 · 장외 1시간마다',stockIntraMini(data),dayText(data.intra?.asof) || '시각 미상','장중 상세','intra');
   const market = data.coin || {};
