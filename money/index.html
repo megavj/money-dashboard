@@ -263,6 +263,8 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 .headline-chip {color:var(--text);border:1px solid var(--line);border-radius:15px;font-size:12px;padding:2px 7px;text-decoration:none}
 @media (hover:hover) and (pointer:fine) {.headline-chip:hover {border-color:var(--tone)}}
 .headline-chip .news-dot {width:6px;height:6px}
+.schedule-chip {--tone:var(--accent);vertical-align:middle;white-space:nowrap}
+.schedule-chip svg {color:var(--accent);flex:none}
 .news-feed .news-note {margin:0 0 8px}
 .news-title {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:14px;line-height:1.5}
 .news-meta,.dart-meta {display:block;margin-top:3px;font-size:13px}
@@ -593,6 +595,11 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 .digest-quotes dd {font-size:clamp(15px,1.45vw,20px);font-weight:680;margin:2px 0 0;letter-spacing:-.04em}
 .digest-quotes small {display:block;font-weight:600}
 .digest-quotes small.up {color:var(--up)} .digest-quotes small.down {color:var(--down)}
+.digest-quotes.digest-us {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px;align-items:start}
+.digest-quotes.digest-us>div:nth-child(odd) {border-left:0;padding-left:0}
+.digest-quotes.digest-us>div:nth-child(even) {padding-right:0}
+.digest-quotes .digest-stamp {font-weight:500}
+.digest-quotes .digest-stamp b {color:var(--warn);font-weight:650}
 .digest-memory {margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 .digest-memory .digest-head {flex-wrap:wrap;gap:2px 8px;align-items:center}
 .digest-memory h3 {font-size:14px}
@@ -609,6 +616,8 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 .ov-contributions span {overflow-wrap:anywhere}
 .ov-contributions strong {flex-basis:100%;font-weight:600}
 .ov-contributions b,.ov-periods b {font-variant-numeric:tabular-nums;white-space:nowrap}
+.ov-contributions .ov-basis {flex-basis:100%;font-size:11px}
+.ov-contributions .ov-paused {flex-basis:100%;color:var(--warn);font-weight:600}
 .ov-periods {align-items:center;gap:5px;list-style:none;padding:0}
 .ov-periods button,.ov-periods .ov-peak {border:1px solid var(--hero-line);border-radius:6px;padding:4px 7px;white-space:nowrap}
 .ov-periods button {min-height:30px}
@@ -705,6 +714,11 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 .schedule-counts a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:13px;font-weight:650}
 @media (hover:hover) and (pointer:fine) {.schedule-counts a:hover{text-decoration:underline}}
 .digest-head.schedule-digest-head{flex-wrap:wrap;align-items:center}
+.schedule-day{font-size:14px;font-weight:700;margin:10px 0 0}
+.schedule-status{font-size:12px;color:var(--muted);margin:2px 0 0}
+.schedule-none{margin-top:4px}
+.schedule-later{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
+.schedule-later>summary{cursor:pointer;color:var(--accent);font-size:14px;font-weight:600;min-height:44px;align-content:center}
 .stock-detail-head small,.stock-caption,.stock-dates,.mkt-index-foot span:last-child,.mkt-futures small,.stock-metric .stock-basis,.mkt-macro small,.mkt-actual-price,.activity-date{font-size:13px;color:var(--text)}
 .collection-warning{font-size:13px;color:var(--warn);margin:6px 0}
 .coin-status.live {color:var(--accent)}
@@ -727,6 +741,10 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 .coin-history i {position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:var(--level);width:min(100%,24px);border-radius:3px 3px 0 0;background:var(--accent)}
 @keyframes coin-price-flash {from {background-color:var(--accent-soft);box-shadow:0 0 0 3px var(--accent-soft)} to {background-color:transparent;box-shadow:none}}
 @media(prefers-reduced-motion:no-preference) {.coin-flash {animation:coin-price-flash .65s ease-out}}
+/* 내 종목 시세·수급 갱신 강조: 코인 강조 키프레임 재사용, 동작 줄이기에서는 움직임 없이 2초 정적 표시 */
+.quote-flash {border-radius:4px}
+@media(prefers-reduced-motion:no-preference) {.quote-flash {animation:coin-price-flash 1.6s ease-out}}
+@media(prefers-reduced-motion:reduce) {.quote-flash {background-color:var(--accent-soft);box-shadow:0 0 0 3px var(--accent-soft)}}
 @media(min-width:768px) {
   #coinContent {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
   .coin-column {display:flex;min-width:0;flex-direction:column;gap:inherit}
@@ -1642,12 +1660,17 @@ function holdingReturn(holding) {
   const px = num(holding?.px), avg = num(holding?.avg);
   return num(holding?.pnl_pct) ?? (px !== null && avg > 0 ? (px/avg-1)*100 : null);
 }
+// 갱신 강조 대상 표시: 종목 키와 비교 필드(공개 시세·수급)만 둔다.
+function quoteWatch(item,fields) {
+  const key = String(item?.code || item?.name || '');
+  return key ? ' data-quote="' + esc(key) + '" data-quote-fields="' + fields + '"' : '';
+}
 function stockIntraMini(data) {
   const items = stockIntraItems(data);
   return items.map(item =>
     '<div class="intra-mini-row"><div><strong>' + esc(item.name || item.code || '종목') +
-    '</strong><small>외국인 순매수 <b class="' + stockSide(item.frgn_krw) + '">' + stockFlowAmount(item.frgn_krw) +
-    '</b></small></div><div><strong>' + stockWon(item.px) + '</strong><b class="' + stockSide(item.chg) + '">' +
+    '</strong><small>외국인 순매수 <b class="' + stockSide(item.frgn_krw) + '"' + quoteWatch(item,'frgn_krw') + '>' + stockFlowAmount(item.frgn_krw) +
+    '</b></small></div><div><strong' + quoteWatch(item,'px') + '>' + stockWon(item.px) + '</strong><b class="' + stockSide(item.chg) + '"' + quoteWatch(item,'chg') + '>' +
     stockPercent(item.chg) + '</b></div></div>'
   ).join('') || '<p class="panel-meta">장중 자료 없음</p>';
 }
@@ -1659,12 +1682,12 @@ function stockIntraday(data) {
   const accountDay = dayText(accountStamp).split(' ')[0], marketDay = dayText(data.intra?.asof).split(' ')[0];
   const accountTime = accountDay && marketDay && accountDay !== marketDay ? [accountDay,quoteClock(accountStamp)].join(' ') : quoteClock(accountStamp);
   const largest = Math.max(0,...items.flatMap(item => [Math.abs(num(item.frgn_krw) || 0), Math.abs(num(item.prog_krw) || 0)]));
-  function flow(label, amount, shares) {
+  function flow(label, amount, shares, watch='') {
     const won = num(amount), qty = num(shares);
     const width = largest && won !== null ? Math.min(50, Math.abs(won) / largest * 50) : 0;
     const tone = stockSide(won);
     const shareText = qty === null ? '' : stockSigned(qty) + '주 · ';
-    return '<div class="intra-flow"><div class="intra-flow-label"><span>' + label + '</span><b class="' + tone + '">' +
+    return '<div class="intra-flow"><div class="intra-flow-label"><span>' + label + '</span><b class="' + tone + '"' + watch + '>' +
       shareText + stockFlowAmount(won) + '</b></div><div class="intra-flow-bar" aria-hidden="true"><i class="' +
       tone + '" style="width:' + width + '%"></i></div></div>';
   }
@@ -1677,11 +1700,11 @@ function stockIntraday(data) {
     const drawdown = price !== null && high > 0 ? (price / high - 1) * 100 : null;
     return '<article class="intra-card"><div class="intra-name"><h3>' + esc(item.name || item.code || '종목') + '</h3>' +
       (item.code && item.name ? '<small>' + esc(item.code) + '</small>' : '') + '</div><dl class="intra-compare">' +
-      '<div><dt>' + ((marketPhase(data.intra?.asof) || '장중') === '장중' ? '장중 시세' : marketPhase(data.intra?.asof) + ' 시세') + ' <span class="asof-clock">' + quoteClock(data.intra?.asof) + '</span></dt><dd class="quote-primary">' + stockWon(price) + '</dd></div>' +
-      '<div><dt>전일 대비</dt><dd class="' + stockSide(item.chg) + '">' + stockPercent(item.chg) + '</dd></div>' +
+      '<div><dt>' + ((marketPhase(data.intra?.asof) || '장중') === '장중' ? '장중 시세' : marketPhase(data.intra?.asof) + ' 시세') + ' <span class="asof-clock">' + quoteClock(data.intra?.asof) + '</span></dt><dd class="quote-primary"' + quoteWatch(item,'px') + '>' + stockWon(price) + '</dd></div>' +
+      '<div><dt>전일 대비</dt><dd class="' + stockSide(item.chg) + '"' + quoteWatch(item,'chg') + '>' + stockPercent(item.chg) + '</dd></div>' +
       '<div><dt>계좌 평가가 <span class="asof-clock">' + (holding ? accountTime : '시각 미상') + '</span></dt><dd>' + stockWon(holding?.px) + '</dd></div>' +
       '<div><dt>매입 원금 대비 수익률</dt><dd class="' + stockSide(ret) + '">' + stockPercent(ret) + '</dd></div></dl>' +
-      flow('외국인 순매수',item.frgn_krw,item.frgn) + flow('프로그램 순매수',item.prog_krw) + '<dl class="intra-stats">' +
+      flow('외국인 순매수',item.frgn_krw,item.frgn,quoteWatch(item,'frgn_krw frgn')) + flow('프로그램 순매수',item.prog_krw,undefined,quoteWatch(item,'prog_krw')) + '<dl class="intra-stats">' +
       stat('거래량',unit(item.vol,'주')) + stat('거래량 전일 대비',unit(item.vol_rate,'%',2)) +
       stat('외국인 지분율',unit(item.frgn_own,'%',2)) + stat('52주 고점 대비',stockPercent(drawdown),stockSide(drawdown)) +
       stat('PER',unit(item.per,'배',2)) + stat('PBR',unit(item.pbr,'배',2)) + '</dl></article>';
@@ -1805,17 +1828,19 @@ function newsCounts(items) {
   for (const row of items) counts[newsTone(row)]++;
   return counts;
 }
-function renderHeadline(headline, counts, hasFeed) {
+function renderHeadline(headline, counts, hasFeed, todayCount=null) {
   const narrative = activityText(headline?.text)
     .split('·').map(part => part.trim()).filter(part => part &&
       !/^(?:뉴스\s*)?(?:호재|중립|악재)\s*\d+\s*(?:건)?(?:\s*[,/|]\s*(?:호재|중립|악재)\s*\d+\s*(?:건)?)*$/.test(part)).join(' · ');
   const chips = hasFeed ? ['good','bad'].map(tone =>
     `<a class="headline-chip news-${tone}" data-tab-link="news" data-section="filtered-news" data-tone="${tone}" href="#news" aria-label="${newsTones[tone]} 기사 ${counts[tone]}건 보기"><i class="news-dot" aria-hidden="true"></i>${newsTones[tone]} ${counts[tone]}</a>`
   ).join('') : '';
-  $('headline-text').innerHTML = esc(narrative) + (chips ? ` <span class="headline-chips">${chips}</span>` : '');
+  // 오늘(한국시간) 일정 수 칩: 기존 일정 탭으로 이동한다.
+  const schedule = Number.isInteger(todayCount) ? ` <a class="headline-chip schedule-chip" data-tab-link="schedule" data-section="calendar" href="#schedule" aria-label="오늘 일정 ${todayCount}건 보기">${icon('calendar',13)}오늘 일정 ${todayCount}</a>` : '';
+  $('headline-text').innerHTML = esc(narrative) + (chips ? ` <span class="headline-chips">${chips}</span>` : '') + schedule;
   $('headline-when').textContent = activityText(headline?.when);
   $('headline-when').hidden = !$('headline-when').textContent;
-  $('headline').hidden = !narrative && !chips;
+  $('headline').hidden = !narrative && !chips && !schedule;
 }
 function newsSource(value) {
   const source = activityText(value);
@@ -2377,7 +2402,14 @@ function scheduleCounts(rows,alerts,today) {
   const warnings = alerts.filter(a => a.lvl === 'warn');
   return {near,warnings};
 }
-function calendarList(rows,today) {
+// 일정의 time(HH:MM, 한국시간)이 있을 때만 시각을 표시한다. 없으면 '시간 미상'이며 추정하지 않는다.
+function scheduleClock(c) {
+  const time = activityText(c.time);
+  const known = /^([01]\d|2[0-3]):[0-5]\d$/.test(time);
+  const passed = known && time < new Date(Date.now() + 9 * 3600000).toISOString().slice(11,16);
+  return {known,passed,label:known ? time + (passed ? ' · 지남' : '') : '시간 미상'};
+}
+function calendarList(rows,today,clock=false) {
   if (!rows.length) return '<p class="activity-sub">예정된 일정 없음</p>';
   const daysUntilSunday = (7 - new Date(today).getUTCDay()) % 7;
   const list = rows.map(({c, date, start, end}) => {
@@ -2389,6 +2421,8 @@ function calendarList(rows,today) {
       when = today < start ? 'D-' + (start-today)/activityDayMs + '부터' :
         today <= end ? '예상 기간 중' : '종료 D+' + (today-end)/activityDayMs;
     }
+    const time = clock ? scheduleClock(c) : null;
+    if (time) when = time.label;
     const weekday = c.until ? '~ ' + dayText(c.until) : date === null ? '' : '일월화수목금토'[new Date(date).getUTCDay()] + '요일';
     const stamp = date === null ? '<span class="activity-sub">날짜 미정</span>' :
       `<time class="activity-date" datetime="${esc(c.date)}">${dayText(c.date)}<small>${weekday}</small></time>`;
@@ -2400,13 +2434,14 @@ function calendarList(rows,today) {
     }).replace(/\s+/g, ' ').trim();
     const subtitle = [...(title ? details : []), activityText(c.why),activityText(c.feedNote)].filter(Boolean).join(' · ');
     const src = activityUrl(c.src);
-    const meta = [c.cat ? '<span>'+esc(c.cat)+'</span>' : '', c.confirmed === false ? '<span class="activity-badge">예상</span>' : '',
+    const meta = [c.cat ? '<span>'+esc(c.cat)+'</span>' : '', c.confirmed === false ? '<span class="activity-badge">'+(clock ? '예상 · 확정 아님' : '예상')+'</span>' : '',
       src ? '<a target="_blank" rel="noopener noreferrer" href="'+esc(src)+'" aria-label="'+esc(event)+' 공식 출처">공식 출처 ↗</a>' : ''].filter(Boolean).join('');
     const result = activityText(c.result);
 
-    return `<li class="${soon ? 'soon' : n !== null && n < 0 ? 'past' : ''}">${stamp}<div><div class="activity-when"><strong>${esc(title || event)}</strong>${when ? `<span class="activity-day">${when}</span>` : ''}</div>${subtitle ? `<span class="activity-sub activity-copy">${esc(subtitle)}</span>` : ''}${result ? `<span class="activity-sub calendar-result">결과 · ${esc(result)}</span>` : ''}${meta ? `<div class="calendar-row-meta">${meta}</div>` : ''}</div></li>`;
+    const state = time ? (time.passed ? 'past' : 'soon') : soon ? 'soon' : n !== null && n < 0 ? 'past' : '';
+    return `<li class="${state}">${stamp}<div><div class="activity-when"><strong>${esc(title || event)}</strong>${when ? `<span class="activity-day">${when}</span>` : ''}</div>${subtitle ? `<span class="activity-sub activity-copy">${esc(subtitle)}</span>` : ''}${result ? `<span class="activity-sub calendar-result">결과 · ${esc(result)}</span>` : ''}${meta ? `<div class="calendar-row-meta">${meta}</div>` : ''}</div></li>`;
   }).join('');
-  return `<ol class="activity-timeline">${list}</ol>`;
+  return `<ol class="activity-timeline${clock ? ' schedule-today' : ''}">${list}</ol>`;
 }
 
 function activityUrl(value) {
@@ -2469,10 +2504,25 @@ let portfolio = null, passphrase = null, cachedKey = null, cachedParams = '';
 let busy = false, lastAttempt = 0, refreshTimer = 0, retryTimer = 0, failedDecryptions = 0;
 let loadVersion = 0;
 
+// data.t는 계좌 스냅샷, intra.asof는 시세 시각. 계좌 수집 실패·stale 표시·25분 이상 지연(freshness()·totalAsof()와 같은 기준)이면
+// 종목 기여 추정을 멈추고 마지막 정상 시각을 보인다. 공급기 계좌 필드는 더 늘리지 않는다.
+const accountStaleMs = 25 * 60000;
+function contributionBasis(data) {
+  const kis = data.accounts?.kis, check = accountCheck(data,'kis'), stamp = dataTimestamp(data.t);
+  const account = dayText(data.t) || '시각 미상', quote = dayText(data.intra?.asof) || '시각 미상';
+  const times = account === quote ? '계좌·시세 ' + account : '계좌 ' + account + ' · 시세 ' + quote;
+  if (check.failed) return {paused:'계좌 수집 실패',last:check.last,times};
+  if (kis?.stale === true || (Number.isFinite(stamp) && Date.now() - stamp >= accountStaleMs))
+    return {paused:'계좌 자료 지연',last:dayText(kis?.last_success || kis?.last_ok) || account,times};
+  return {paused:'',last:account,times};
+}
 function overviewContributions(data,change) {
   const quotes = stockIntraItems(data);
   const parts = [];
   let sum = 0;
+  const basis = contributionBasis(data), times = '<small class="ov-basis">' + esc(basis.times) + '</small>';
+  if (basis.paused) return '<div class="ov-contributions" data-paused="true"><strong>종목별 기여 추정</strong><span class="ov-paused">추정 중지 · ' +
+    esc(basis.paused) + ' · 마지막 정상 ' + esc(basis.last) + '</span>' + times + '</div>';
   const item = (name,gain) => `<span>${esc(name)} <b class="${stockSide(gain)}">${stockSigned(gain)}원</b></span>`;
   for (const h of Array.isArray(data.holdings) ? data.holdings : []) {
     if (!h) continue;
@@ -2485,8 +2535,8 @@ function overviewContributions(data,change) {
       sum += gain;
     }
   }
-  if (Number.isFinite(change)) parts.push(item('기타(코인·현금 등)',change-sum));
-  return parts.length ? '<div class="ov-contributions"><strong>종목별 기여 추정</strong>'+parts.join('')+'</div>' : '';
+  if (Number.isFinite(change)) parts.push(item('나머지 차이(코인·현금·시차 등)',change-sum));
+  return parts.length ? '<div class="ov-contributions"><strong>종목별 기여 추정</strong>'+parts.join('')+times+'</div>' : '';
 }
 let overviewRange='all', lastOverviewPeak=null;
 try {
@@ -2738,8 +2788,20 @@ function digestCard(id,title,target,meta,body,asOf='',linkLabel='더보기',sect
   const label = linkLabel === '더보기' ? title + ' 더보기' : linkLabel;
   $(id).innerHTML = `<div class="digest-head"><h2>${esc(title)}</h2><a href="#${target}" data-tab-link="${target}" data-section="${section}" aria-label="${esc(label)}">${esc(linkLabel)} →</a></div>${sourceInfo(meta,asOf)}${body}`;
 }
-function digestQuote(label,value,detail='',tone='') {
-  return `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd>${detail ? `<small class="${tone}">${esc(detail)}</small>` : ''}</div>`;
+function digestQuote(label,value,detail='',tone='',stamp='') {
+  return `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd>${detail ? `<small class="${tone}">${esc(detail)}</small>` : ''}${stamp}</div>`;
+}
+// 공급기 us.items 스키마(trade_date·source_time·session·stale·expected_trade_date)를 그대로 쓴다.
+// stale 표시 또는 거래일이 expected_trade_date보다 앞서면 '지연'. 시각 정보가 없으면 날짜를 만들지 않는다.
+const usSessionNames = {pre:'프리마켓',premarket:'프리마켓',regular:'정규장',post:'애프터마켓',postmarket:'애프터마켓',afterhours:'애프터마켓',closed:'장 마감'};
+function usQuoteStamp(item) {
+  if (!item) return '';
+  const day = stockDate(item.trade_date), expected = stockDate(item.expected_trade_date), time = dayText(item.source_time);
+  const session = activityText(item.session), sessionName = usSessionNames[session.toLowerCase().replace(/[\s_-]/g,'')] || session;
+  const stale = item.stale === true || Boolean(day && expected && day < expected);
+  const parts = [day ? dayText(day) + ' 거래일' : time ? time + ' 기준' : '',sessionName].filter(Boolean).map(esc);
+  if (stale) parts.push('<b>지연</b>' + (expected && expected !== day ? ' (기대 ' + esc(dayText(expected)) + ')' : ''));
+  return parts.length ? '<small class="digest-stamp' + (stale ? ' stale' : '') + '">' + parts.join(' · ') + '</small>' : '';
 }
 function memoryDigest(dram) {
   const items = memoryItems(dram);
@@ -2752,13 +2814,14 @@ function memoryDigest(dram) {
 }
 function renderDigest(data,upcoming,today,news=newsArticles(data.news)) {
   const usItems = Array.isArray(data.us?.items) ? data.us.items : [];
-  const us = [['MU','마이크론'],['^SOX','반도체지수'],['^IXIC','나스닥']].map(([sym,name]) => {
+  // 2x2: 윗줄 종목(마이크론·엔비디아), 아랫줄 지수(반도체지수·나스닥). 자료에 없으면 추정 없이 —.
+  const us = [['MU','마이크론'],['NVDA','엔비디아'],['^SOX','반도체지수'],['^IXIC','나스닥']].map(([sym,name]) => {
     const q = usItems.find(item => item?.sym === sym || item?.k === name);
-    return digestQuote(name,marketQuote(q),stockPercent(q?.chg),stockSide(q?.chg));
+    return digestQuote(name,marketQuote(q),stockPercent(q?.chg),stockSide(q?.chg),usQuoteStamp(q));
   });
   const chipTopic = /반도체|하이닉스|삼성전자|마이크론|엔비디아|메모리|D램|DDR[45]|HBM|GPU|DRAM|semiconductor|Micron|Nvidia|Hynix/i;
   const lead = news.find(row => chipTopic.test((row.cat || '') + ' ' + row.title));
-  const morning = '<dl class="digest-quotes">'+us.join('')+'</dl>'+memoryDigest(data.dram)+
+  const morning = '<dl class="digest-quotes digest-us">'+us.join('')+'</dl>'+memoryDigest(data.dram)+
     (lead ? '<div class="morning-article" aria-label="최신 반도체 기사">'+newsRows([lead])+'</div>' : '<p class="news-empty morning-article">관련 기사 없음</p>');
   digestCard('mini-us','밤사이 미국장','stocks',cadence('Yahoo Finance · 10분마다 갱신',data.us?.asof),morning,data.us?.session || '마감일 미상','미국장 상세',
     usItems.some(item => item?.sym === 'MU' || item?.k === '마이크론') ? 'market-micron' : 'market');
@@ -2778,15 +2841,31 @@ function setBadge(id,count,description) {
   badge.setAttribute('aria-label',description + ' ' + count + '건');
   badge.title = description + ' ' + count + '건';
 }
+// 한국시간 오늘 날짜로 정해진 일정(예상 기간형 제외). 시각을 아는 일정을 먼저, 나머지는 기존 순서.
+function scheduleToday(rows,today) {
+  const order = ({c}) => { const time = scheduleClock(c); return time.known ? activityText(c.time) : '99:99'; };
+  return rows.filter(({c,date}) => !c.until && date === today).sort((a,b) => order(a).localeCompare(order(b)));
+}
 function renderScheduleDigest(data,upcoming,today) {
   const {near,warnings} = scheduleCounts(upcoming,sortedAlerts(data.alerts),today);
   const latest = warnings[0];
+  const laterOpen = $('mini-calendar').querySelector('.schedule-later')?.open;
+  const todays = scheduleToday(upcoming,today), later = upcoming.filter(row => !todays.includes(row));
+  const clocks = todays.map(({c}) => scheduleClock(c));
+  const status = [['지남',clocks.filter(t => t.passed).length],['시간 미상',clocks.filter(t => !t.known).length],
+    ['확정 아님',todays.filter(({c}) => c.confirmed === false).length]].filter(([,n]) => n).map(([label,n]) => label + ' ' + n).join(' · ');
+  const day = new Date(today), md = value => dayText(new Date(value).toISOString().slice(0,10));
+  const todayBlock = '<h3 class="schedule-day">오늘 ' + md(today) + ' (' + '일월화수목금토'[day.getUTCDay()] + ')' + (todays.length ? ' · ' + todays.length + '건' : '') + '</h3>' +
+    (todays.length ? (status ? '<p class="schedule-status">' + status + '</p>' : '') + calendarList(todays,today,true) : '<p class="activity-sub schedule-none">오늘 일정 없음</p>');
+  const dates = later.map(({date}) => date), first = Math.min(...dates), last = Math.max(...dates);
+  const laterBlock = later.length ? '<details class="schedule-later"' + (laterOpen ? ' open' : '') + '><summary>이후 일정 ' + later.length + '건 · ' +
+    md(first) + (last > first ? ' ~ ' + md(last) : '') + '</summary>' + calendarList(later,today) + '</details>' : '<p class="activity-sub">이후 예정 일정 없음</p>';
   const counts = '<div class="schedule-counts"><a href="#schedule" data-tab-link="schedule" data-section="calendar">3일 내 일정 ' + near +
     '</a><span aria-hidden="true">·</span><a href="#schedule" data-tab-link="schedule" data-section="alerts">주의 ' + warnings.length + '</a></div>';
   const warning = latest ? '<p class="digest-warn-date"><b>주의 · ' + esc(dayText(latest.t) || '날짜 미상') +
     '</b> ' + esc(latest.text) + '</p>' : '';
   $('mini-calendar').innerHTML = '<div class="digest-head schedule-digest-head"><h2>다음 일정</h2>' + counts + '</div>' +
-    sourceInfo('기관 발표 달력·기업 IR 및 계정 일정 · 공개 일정은 공지 변경에 따라 수동 갱신','공개 일정 확인 2026.12.02 KST') + calendarList(upcoming.slice(0,2),today) + warning;
+    sourceInfo('기관 발표 달력·기업 IR 및 계정 일정 · 공개 일정은 공지 변경에 따라 수동 갱신','공개 일정 확인 2026.12.02 KST') + todayBlock + laterBlock + warning;
 }
 function renderCalendar(rows,today) {
   const calendar = $('calendar');
@@ -4444,6 +4523,47 @@ function freshness() {
     badge.hidden = !show;
     badge.textContent = show ? ago+' 전' : '';
   }
+  // 같은 30초 점검에서 기여 추정 중지 여부가 바뀌면 자산 요약만 다시 그린다.
+  const shown = $('overview').querySelector('.ov-contributions');
+  if (shown && (shown.dataset.paused === 'true') !== Boolean(contributionBasis(portfolio).paused)) renderOverview(portfolio);
+}
+// 내 종목 시세·수급 갱신 강조. 같은 종목의 직전 정상 관측값(화면 표시 문자열)과 비교하며 첫 로딩·같은 값·결측은 강조하지 않는다.
+// 같은 시각이나 더 이전 시각의 시세(예: 대체 자료)는 새 관측으로 보지 않는다. 타이머는 하나만 두고 렌더마다 교체한다.
+const quoteFormats = {px:stockWon,chg:stockPercent,frgn_krw:stockFlowAmount,frgn:v => stockSigned(v),prog_krw:stockFlowAmount};
+const quoteMemory = new Map();
+let quoteMemoryStamp = -Infinity, quoteFlashTimer = 0;
+function quoteChanges(data) {
+  const intra = data.intra, changed = new Set(), stamp = dataTimestamp(intra?.asof);
+  if (!intra || intra.err || intra.error || intra.ok === false || stamp <= quoteMemoryStamp) return changed;
+  for (const item of stockIntraItems(data)) {
+    const key = String(item.code || item.name || '');
+    if (!key) continue;
+    for (const [field,format] of Object.entries(quoteFormats)) {
+      if (num(item[field]) === null) continue;
+      const id = key + '|' + field, shown = format(item[field]);
+      if (quoteMemory.has(id) && quoteMemory.get(id) !== shown) changed.add(id);
+      quoteMemory.set(id,shown);
+    }
+  }
+  if (Number.isFinite(stamp)) quoteMemoryStamp = stamp;
+  return changed;
+}
+function flashQuotes(changed) {
+  clearTimeout(quoteFlashTimer);
+  let flashed = false;
+  for (const el of document.querySelectorAll('[data-quote]')) {
+    if (!el.dataset.quoteFields.split(' ').some(field => changed.has(el.dataset.quote + '|' + field))) continue;
+    el.classList.add('quote-flash');
+    flashed = true;
+  }
+  if (flashed) quoteFlashTimer = setTimeout(() => {
+    for (const el of document.querySelectorAll('.quote-flash')) el.classList.remove('quote-flash');
+  },2000);
+}
+function resetQuoteMemory() {
+  clearTimeout(quoteFlashTimer);
+  quoteMemory.clear();
+  quoteMemoryStamp = -Infinity;
 }
 let lastSuccessfulRead = '';
 function render(data) {
@@ -4452,15 +4572,18 @@ function render(data) {
   resetLinePlots();
   const today = todayInKorea(), rows = scheduleRows(data.catalysts,today);
   const articles = newsArticles(data.news), counts = newsCounts(articles);
+  const upcoming = rows.filter(row => row.date !== null && row.date >= today);
+  const changedQuotes = quoteChanges(data);
   renderOverview(data);
-  renderDigest(data,rows.filter(row => row.date !== null && row.date >= today),today,articles);
+  renderDigest(data,upcoming,today,articles);
   renderNews(data,articles,counts);
   renderStocks(data);
   renderCoin(data);
   renderSchedule(data,rows,today);
   renderEstate(data.estate || {},today);
+  flashQuotes(changedQuotes);
   setBadge('bad-count',counts.bad,'악재 기사');
-  renderHeadline(data.headline,counts,Array.isArray(data.news?.items));
+  renderHeadline(data.headline,counts,Array.isArray(data.news?.items),scheduleToday(upcoming,today).length);
   $('tabbar').hidden = false;
   portfolio = data;
   freshness();
@@ -4597,6 +4720,7 @@ function clearDashboard() {
   clearInterval(refreshTimer);
   clearCoin();
   resetLinePlots();
+  resetQuoteMemory();
   portfolio = null;
   for (const panel of $('dashboard').querySelectorAll('.panel')) panel.replaceChildren();
   for (const id of ['newsContent','stocksContent','estateContent','headline-text','headline-when','bad-count','due-count']) $(id).replaceChildren();
