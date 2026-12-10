@@ -477,33 +477,61 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 .mkt-range-key{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;color:var(--muted);font-size:12px;line-height:1.6}
 .mkt-range-key span{display:inline-flex;align-items:center;gap:5px}
 .mkt-small{color:var(--muted);font-size:12px;line-height:1.6;margin:7px 0 0;overflow-wrap:anywhere}
+/* ── 요소23 '오늘 내 종목 예상'(#prediction) 전용 시작 ──
+   공용 선택자 목록(.mkt-pred-h·.mkt-range-actual·.mkt-actual-price·.mkt-pred-nums·.mkt-small 등)은 병합 충돌을 피하려 원래 자리에 둔다. */
 @media(min-width:768px){
   #prediction{display:flex;flex-direction:column}
-  .mkt-predictions{flex:1;display:grid}
-  .mkt-pred-item{display:flex;flex-direction:column;justify-content:center}
+  .mkt-predictions{flex:1;align-content:start}
 }
-.mkt-pred-basis{margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.6}
-.mkt-pred-item{padding:16px 0;border-top:1px solid var(--line)}
-.mkt-pred-item:first-child{border-top:0;padding-top:1px}
-.mkt-pred-h h3{font-size:16px}
-.mkt-status{font-size:12px;border-radius:6px;padding:3px 6px;font-weight:620;background:var(--accent-soft);color:var(--accent)}
-.mkt-pred-nums{margin:12px 0 0;display:flex;gap:7px 20px;flex-wrap:wrap}
-.mkt-pred-nums>div{display:grid;gap:3px}
-.mkt-pred-nums dt,.mkt-band-label,.mkt-actual-price{color:var(--muted);font-size:12px}
-.mkt-pred-nums dd{margin:0;font-weight:600;font-size:14px;letter-spacing:-.02em}
-.mkt-range-wrap{position:relative;margin:15px 9px 10px;height:16px}
-.mkt-range-axis,.mkt-range-band,.mkt-range-main{position:absolute;top:50%;transform:translateY(-50%);border-radius:5px}
-.mkt-range-axis{height:1px;left:0;right:0;background:var(--line)}
-.mkt-range-band{height:7px;background:var(--muted);opacity:.6}
-.mkt-range-main{height:11px;background:var(--accent);min-width:2px}
-.mkt-range-base{position:absolute;top:50%;transform:translate(-50%,-50%);height:18px;width:0;border-left:2px dashed var(--muted)}
-.mkt-range-actual{width:15px;height:15px;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--text)}
-.mkt-band-label{display:grid;gap:3px;line-height:1.6}
-.mkt-actual-price b{color:var(--text);font-weight:620}
-.mkt-range-key i{display:inline-block;width:14px;height:5px;background:var(--accent);border-radius:4px}
-.mkt-range-key .mkt-key-band{height:4px;background:var(--muted);opacity:.6}
-.mkt-range-key .mkt-key-base{height:11px;width:0;background:none;border-left:2px dashed var(--muted);border-radius:0}
-.mkt-range-key .mkt-key-actual{height:7px;width:7px;border-radius:50%;background:var(--text)}
+.mkt-predictions{display:grid}
+.mkt-pred-alert{margin:0 0 14px;padding:9px 11px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13px;font-weight:600;line-height:1.55}
+.mkt-pred-item{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0;padding:16px 0;border-top:1px solid var(--line)}
+.mkt-pred-item:first-child{border-top:0;padding-top:0}
+.mkt-pred-h{align-items:flex-start}
+.mkt-pred-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 7px;min-width:0}
+.mkt-pred-h h3{font-size:16px;line-height:1.35}
+.mkt-pred-code{color:var(--muted);font-size:12px}
+.mkt-pred-flag{flex:none;padding:3px 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-size:12px;font-weight:620;line-height:1.4;white-space:nowrap}
+.mkt-pred-flag.is-error{border-color:transparent;background:var(--warn-soft);color:var(--warn)}
+.mkt-pred-range{display:grid;gap:2px;min-width:0}
+.mkt-pred-label{color:var(--muted);font-size:12px;font-weight:600}
+.mkt-pred-big{font-size:clamp(21px,7.5cqi,28px);font-weight:760;line-height:1.22;letter-spacing:-.035em;color:var(--text)}
+.mkt-pred-num{white-space:nowrap}
+.mkt-pred-big.is-missing{font-size:17px;font-weight:680;color:var(--muted)}
+.mkt-predictions.is-unconfirmed .mkt-pred-big:not(.is-missing){color:var(--muted)}
+.mkt-pred-rangenote{color:var(--warn);font-size:12px;line-height:1.5}
+.mkt-pred-pct{color:var(--muted);font-size:12px}
+.mkt-pred-pct b{font-weight:680}
+.mkt-pred-viz{position:relative;height:28px;margin:0 2px}
+.mkt-pred-viz i{position:absolute;top:50%;display:block}
+.mkt-pred-axis{left:0;right:0;height:2px;margin-top:-1px;border-radius:2px;background:var(--line)}
+.mkt-pred-band{height:8px;margin-top:-4px;border-radius:4px;background:color-mix(in srgb,var(--muted) 40%,transparent)}
+.mkt-pred-main{height:14px;margin-top:-7px;min-width:3px;border-radius:7px;background:var(--accent)}
+.mkt-pred-main.is-flat{width:4px!important;transform:translateX(-50%)}
+.mkt-pred-base{width:0;height:28px;margin-top:-14px;border-left:2px dashed var(--text);transform:translateX(-1px)}
+.mkt-pred-actual{width:14px;height:14px;margin-top:-7px;border-radius:50%;border:3px solid var(--text);background:var(--panel);transform:translateX(-50%)}
+.mkt-pred-facts{display:grid;gap:7px;margin:0}
+.mkt-pred-facts>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;min-width:0}
+.mkt-pred-facts dt{color:var(--muted);font-size:13px}
+.mkt-pred-facts dd{margin:0}
+.mkt-pred-facts .mkt-pred-value{margin-left:auto;font-size:15px;font-weight:660;text-align:right}
+.mkt-pred-facts .mkt-pred-sub{flex:1 0 100%;color:var(--muted);font-size:12px;line-height:1.5}
+.mkt-range-key{margin-top:12px}
+.mkt-range-key i{display:inline-block;flex:none}
+.mkt-range-key .mkt-key-main{width:14px;height:8px;border-radius:4px;background:var(--accent)}
+.mkt-range-key .mkt-key-band{width:14px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--muted) 40%,transparent)}
+.mkt-range-key .mkt-key-base{width:0;height:12px;border-left:2px dashed var(--text)}
+.mkt-range-key .mkt-key-actual{width:10px;height:10px;border-radius:50%;border:2px solid var(--text);background:var(--panel)}
+.mkt-pred-dates{display:flex;flex-wrap:wrap;gap:3px 14px;margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.55}
+.mkt-pred-dates b{color:var(--text);font-weight:620}
+.mkt-pred-disclaimer{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
+.mkt-pred-more{margin-top:10px;border-top:1px solid var(--line)}
+.mkt-pred-more>summary{min-height:44px;padding:8px 0;align-content:center;color:var(--accent);font-size:13px;font-weight:640;cursor:pointer}
+.mkt-pred-more-body{display:grid;gap:6px;padding:2px 0 4px;color:var(--muted);font-size:12px;line-height:1.6}
+.mkt-pred-more h4{margin:4px 0 0;color:var(--text);font-size:12px;font-weight:680}
+.mkt-pred-more ul{margin:0;padding-left:18px}
+.mkt-pred-more li+li{margin-top:2px}
+/* ── 요소23 끝 ── */
 .mkt-index-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:9px}
 .mkt-index{min-width:0;background:var(--surface);padding:13px;border-radius:10px}
 .mkt-index-h h3{font-size:13px}.mkt-index-h small{font-size:12px;color:var(--muted)}
@@ -2046,44 +2074,124 @@ function renderMarkets(data) {
     futures(records(market.fut)) + buffettGauge(data.buffett);
   put('market',panelHead('activity','미국 시장 신호 · 정규장 기준',cadence('Yahoo Finance · 10분마다',market.asof),market.session || dayText(market.asof)),marketContent);
 
-  function ordered(a,b) {
-    return num(a) !== null && num(b) !== null ? [Math.min(num(a),num(b)),Math.max(num(a),num(b))] : null;
-  }
-  function rangeText(pair) {
-    return pair ? fmt(pair[0]) + ' ~ ' + fmt(pair[1]) + '원' : '—';
-  }
-  function prediction(item) {
-    const main = ordered(item.lo,item.hi);
-    const wide = Array.isArray(item.band) ? ordered(item.band[0],item.band[1]) : null;
-    const base = num(item.base), actual = num(item.actual);
-    const all = [base,actual,...(main || []),...(wide || [])].filter(v => v !== null);
-    const min = Math.min(...all), max = Math.max(...all);
-    const pos = v => min === max ? 50 : (v-min) / (max-min) * 100;
-    const segment = (pair,style) => pair ? '<i class="' + style + '" style="left:' + pos(pair[0]) + '%;width:' + (pos(pair[1])-pos(pair[0])) + '%"></i>' : '';
-    const point = (v,style) => v === null ? '' : '<i class="' + style + '" style="left:' + pos(v) + '%"></i>';
-    const verdict = actual !== null && main ? '예상 범위 ' + (actual < main[0] ? '아래' : actual > main[1] ? '위' : '안') : '';
-    const chart = data.charts?.[item.code];
-    const lastDate = chart?.d?.[chart.d.length-1] || chart?.asof;
-    const compareTime = [dayText(lastDate),quoteClock(lastDate) === '시각 미상' ? '시각 미상' : ''].filter(Boolean).join(' · ');
-    return '<article class="mkt-pred-item"><div class="mkt-pred-h"><h3>' + esc(item.name || item.code || '종목') +
-      '</h3>' + (verdict ? '<span class="mkt-status">' + verdict + '</span>' : '') +
-      '</div><dl class="mkt-pred-nums"><div><dt>예측 기준가 · ' + esc(pred.base || '일봉 종가') + '</dt><dd>' + money(base) +
-      '</dd></div><div><dt>예상 범위</dt><dd>' + rangeText(main) + '</dd></div></dl>' +
-      (all.length ? '<div class="mkt-range-wrap" aria-hidden="true"><i class="mkt-range-axis"></i>' +
-        segment(wide,'mkt-range-band') + segment(main,'mkt-range-main') + point(base,'mkt-range-base') +
-        point(actual,'mkt-range-actual') + '</div>' : '') + '<div class="mkt-band-label">' +
-      (wide ? '<span>넓은 범위 ' + rangeText(wide) + '</span>' : '') +
-      (actual !== null ? '<span class="mkt-actual-price">실제 비교가 <b>' + money(actual) + '</b> · 당일 일봉 마지막 가격 · ' + esc(compareTime) + '</span>' : '') + '</div></article>';
-  }
+  // ── 요소23 '오늘 내 종목 예상'(#prediction) 시작 ──
+  // 자료: pred.{made 산출 시각, base 기준가 종류, basis, note, items[{name, code, lo, hi, band[2], base, actual}]},
+  //       charts[code].{d, asof} = 실제 비교가(그 일봉의 마지막 가격)의 자료 날짜. 날짜만 있으면 시각 미상.
+  // 예측 대상 거래일·미국 지표 기준일 필드는 자료에 없다 → '미상'으로 알리고 실제 비교가로 범위 안·밖을 판정하지 않는다.
+  // 날짜는 자료 날짜를 한국 달력의 오늘과 비교만 한다(화면 시계로 거래일·휴장·지연을 추정하지 않는다).
   const pred = data.pred || {}, predictions = records(pred.items);
-  const predKeys = [[p => num(p.base) !== null,'mkt-key-base','기준가'],
-    [p => ordered(p.lo,p.hi),'','예상'],[p => Array.isArray(p.band) && ordered(...p.band.slice(0,2)),'mkt-key-band','넓은 범위'],
-    [p => num(p.actual) !== null,'mkt-key-actual','실제']];
-  put('prediction',panelHead('range','오늘 내 종목 예상','Yahoo Finance 미국장 지표와 국내 종목 일봉으로 계산 · 미국장 지표 10분, 일봉 1시간마다 갱신','예측 기준 ' + (dayText(pred.made) || '시각 미상')),predictions.length ?
-    (pred.basis ? '<p class="mkt-pred-basis">' + esc(pred.basis) + '</p>' : '') +
-    '<div class="mkt-predictions">' + predictions.map(prediction).join('') + '</div><div class="mkt-range-key">' +
-    predKeys.filter(([has]) => predictions.some(has)).map(([,css,name]) => '<span><i class="' + css + '"></i>' + name + '</span>').join('') +
-    '</div>' + (pred.note ? '<p class="mkt-small">' + esc(pred.note) + '</p>' : '') : '');
+  const predHost = document.getElementById('prediction');
+  const predFocus = predHost ? [...predHost.querySelectorAll('summary')].indexOf(document.activeElement) : -1;
+  const predOpen = Boolean(predHost?.querySelector('details.mkt-pred-more')?.open);
+  const predToday = new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10);
+  const predDrawn = new Set();
+  const predPrice = value => {
+    const n = num(value);
+    return n !== null && n > 0 ? n : null;
+  };
+  const predWon = value => value === null ? '자료 없음' : fmt(value) + '원';
+  const predLabel = value => ['string','number'].includes(typeof value) ? String(value).trim() : '';
+  function predRange(lo,hi) {
+    const low = predPrice(lo), high = predPrice(hi);
+    const state = low === null && high === null ? 'missing' : low === null || high === null ? 'partial' :
+      low > high ? 'inverted' : low === high ? 'flat' : 'ok';
+    return {state, low, high, drawn:state === 'ok' || state === 'flat'};
+  }
+  function predRangeNote(range) {
+    if (range.state === 'flat') return '하단·상단 같음(폭 0)';
+    if (range.state === 'inverted') return '자료상 하단 ' + fmt(range.low) + '원이 상단 ' + fmt(range.high) + '원보다 큽니다. 뒤바꿔 표시하지 않습니다.';
+    return range.state === 'partial' ? '하단 ' + predWon(range.low) + ' · 상단 ' + predWon(range.high) : '';
+  }
+  function predDay(value) {
+    const date = stockDate(value), text = dayText(value);
+    if (!date || !text) return {state:'missing', text:'', timed:false};
+    const state = date > predToday || dataTimestamp(value) > Date.now() + 300000 ? 'future' : date === predToday ? 'today' : 'past';
+    return {state, text, timed:quoteClock(value) !== '시각 미상'};
+  }
+  const made = predDay(pred.made);
+  const madeText = made.state === 'missing' ? '시각 미상' : made.text + (made.timed ? '' : ' · 시각 미상');
+  const madeAlert = made.state === 'missing' ? '산출 시각이 자료에 없어 오늘 예측인지 확인할 수 없습니다.' :
+    made.state === 'past' ? '산출일(' + made.text.slice(0,5) + ')이 오늘(' + dayText(predToday) + ')과 다릅니다. 오늘 예측인지 확인할 수 없습니다.' :
+    made.state === 'future' ? '산출 시각(' + made.text + ')이 현재 시각보다 늦습니다. 자료 시각을 확인하세요.' : '';
+  const predPct = change => '<b class="' + tone(change) + '">' + signed(change) + '</b>';
+  const predChange = (value,base) => Math.round((value / base - 1) * 10000) / 100;
+  const predFact = (label,value,note) => '<div><dt>' + label + '</dt><dd class="mkt-pred-value">' + value + '</dd>' +
+    (note ? '<dd class="mkt-pred-sub">' + esc(note) + '</dd>' : '') + '</div>';
+  function prediction(item) {
+    const main = predRange(item.lo,item.hi);
+    const hasBand = item.band !== undefined && item.band !== null;
+    const band = Array.isArray(item.band) ? predRange(item.band[0],item.band[1]) : {state:'missing', low:null, high:null, drawn:false};
+    const base = predPrice(item.base), actual = predPrice(item.actual);
+    const code = predLabel(item.code), name = predLabel(item.name) || code || '종목명 없음';
+    const chart = code ? data.charts?.[code] : null;
+    const day = predDay((Array.isArray(chart?.d) ? chart.d[chart.d.length-1] : '') || chart?.asof);
+    const flag = main.state === 'inverted' ? '범위 오류' : actual !== null && main.drawn ? '비교 기준 불명' : '';
+    const values = [...(band.drawn ? [band.low,band.high] : []),...(main.drawn ? [main.low,main.high] : []),base,actual].filter(v => v !== null);
+    let visual = '';
+    if (values.length) {
+      // 범위 밖 값까지 모두 넣고 양쪽 10% 여백을 둔 축: 가장 바깥 표식도 사라지거나 잘리지 않는다.
+      const low = Math.min(...values), high = Math.max(...values);
+      const pad = high > low ? (high - low) * .1 : Math.max(high * .01,1), from = low - pad, span = high - low + pad * 2;
+      const at = v => ((v - from) / span * 100).toFixed(2) + '%';
+      const bar = (range,css,key) => {
+        if (!range.drawn) return '';
+        predDrawn.add(key);
+        return '<i class="' + css + (range.state === 'flat' ? ' is-flat' : '') + '" style="left:' + at(range.low) +
+          ';width:' + ((range.high - range.low) / span * 100).toFixed(2) + '%"></i>';
+      };
+      const mark = (value,css,key) => {
+        if (value === null) return '';
+        predDrawn.add(key);
+        return '<i class="' + css + '" style="left:' + at(value) + '"></i>';
+      };
+      visual = '<div class="mkt-pred-viz" aria-hidden="true"><i class="mkt-pred-axis"></i>' + bar(band,'mkt-pred-band','band') +
+        bar(main,'mkt-pred-main','main') + mark(base,'mkt-pred-base','base') + mark(actual,'mkt-pred-actual','actual') + '</div>';
+    }
+    const big = main.drawn ? '<span class="mkt-pred-num">' + fmt(main.low) +
+      (main.state === 'flat' ? '' : '</span> ~ <span class="mkt-pred-num">' + fmt(main.high)) + '원</span>' :
+      main.state === 'inverted' ? '범위 오류' : main.state === 'partial' ? '범위 일부 없음' : '자료 없음';
+    const pct = main.drawn && base !== null ? '<span class="mkt-pred-pct">기준가 대비 ' + predPct(predChange(main.low,base)) +
+      (main.state === 'flat' ? '' : ' ~ ' + predPct(predChange(main.high,base))) + '</span>' : '';
+    const actualNote = actual === null ? '' : ['당일 일봉 마지막 가격',
+      day.state === 'missing' ? '자료 날짜 미상' : day.text + (day.state === 'today' ? '(오늘)' : ''),
+      day.state !== 'missing' && !day.timed ? '시각 미상' : '',
+      day.state === 'past' ? '오늘(' + dayText(predToday) + ') 자료 아님' : day.state === 'future' ? '오늘보다 늦은 날짜' : ''].filter(Boolean).join(' · ');
+    const bandValue = band.drawn ? fmt(band.low) + (band.state === 'flat' ? '' : ' ~ ' + fmt(band.high)) + '원' :
+      band.state === 'inverted' ? '범위 오류' : band.state === 'partial' ? '일부 없음' : '자료 없음';
+    const bandNote = band.drawn && main.drawn && band.low === main.low && band.high === main.high ? '예상 범위와 같음' : predRangeNote(band);
+    const rangeNote = predRangeNote(main);
+    return '<article class="mkt-pred-item"><div class="mkt-pred-h"><div class="mkt-pred-name"><h3>' + esc(name) + '</h3>' +
+      (code && code !== name ? '<small class="mkt-pred-code">' + esc(code) + '</small>' : '') + '</div>' +
+      (flag ? '<span class="mkt-pred-flag' + (main.state === 'inverted' ? ' is-error' : '') + '">' + flag + '</span>' : '') + '</div>' +
+      '<div class="mkt-pred-range"><span class="mkt-pred-label">예상 범위</span><strong class="mkt-pred-big' + (main.drawn ? '' : ' is-missing') + '">' +
+      big + '</strong>' + (rangeNote ? '<span class="mkt-pred-rangenote">' + esc(rangeNote) + '</span>' : '') + pct + '</div>' + visual +
+      '<dl class="mkt-pred-facts">' + predFact('예측 기준가',predWon(base),pred.base || '일봉 종가') + predFact('실제 비교가',predWon(actual),actualNote) +
+      (hasBand ? predFact('넓은 참고 범위',bandValue,bandNote) : '') + '</dl></article>';
+  }
+  const predItems = predictions.map(prediction).join('');
+  const predKeys = [['main','mkt-key-main','예상 범위'],['band','mkt-key-band','넓은 참고 범위'],['base','mkt-key-base','기준가'],['actual','mkt-key-actual','실제 비교가']];
+  const predBasis = (Array.isArray(pred.basis) ? pred.basis : [pred.basis]).map(predLabel).filter(Boolean);
+  const predLimits = ['산출 시각은 예측을 계산한 시각입니다. 예측 대상 거래일과 미국 지표 기준일은 자료에 없습니다.',
+    '기준가는 종류(예: 일봉 종가)만 자료에 있고, 어느 날의 가격인지 알려 주는 날짜 필드는 없습니다.',
+    '갱신 주기(미국장 지표 10분, 일봉 1시간)는 자료 정보 기준이며 산출 시각과 다를 수 있습니다.',
+    '실제 비교가는 일봉 자료의 마지막 가격이라 장중 시세와 다를 수 있습니다.',
+    '넓은 참고 범위는 참고용으로만 표시합니다. 산출 방식 정보는 자료에 없습니다.',
+    '하단이 상단보다 큰 범위는 뒤바꾸지 않고 범위 오류로 표시합니다.'];
+  put('prediction',panelHead('range','오늘 내 종목 예상','Yahoo Finance 미국장 지표와 국내 종목 일봉으로 계산 · 미국장 지표 10분, 일봉 1시간마다 갱신','산출 ' + madeText),predictions.length ?
+    (madeAlert ? '<p class="mkt-pred-alert">' + esc(madeAlert) + '</p>' : '') +
+    '<div class="mkt-predictions' + (made.state === 'today' ? '' : ' is-unconfirmed') + '">' + predItems + '</div>' +
+    (predDrawn.size ? '<div class="mkt-range-key" aria-hidden="true">' + predKeys.filter(([key]) => predDrawn.has(key))
+      .map(([,css,label]) => '<span><i class="' + css + '"></i>' + label + '</span>').join('') + '</div>' : '') +
+    '<p class="mkt-pred-dates"><span>산출 <b>' + esc(madeText) + '</b></span><span>예측 대상 거래일 <b>미상</b></span><span>미국 지표 기준일 <b>미상</b></span></p>' +
+    '<p class="mkt-pred-disclaimer">대상 거래일을 확인할 수 없어 실제 비교가로 범위 안·밖을 판정하지 않습니다. 회귀·과거 변동 기반 참고 추정이며 확정 목표가·매수 신호·보장 확률이 아닙니다.</p>' +
+    '<details class="mkt-pred-more"' + (predOpen ? ' open' : '') + '><summary>근거와 한계</summary><div class="mkt-pred-more-body">' +
+    (predBasis.length ? '<h4>근거</h4>' + (predBasis.length === 1 ? '<p class="mkt-pred-basis">' + esc(predBasis[0]) + '</p>' :
+      '<ul class="mkt-pred-basis">' + predBasis.map(text => '<li>' + esc(text) + '</li>').join('') + '</ul>') : '') +
+    '<h4>한계</h4><ul class="mkt-pred-limits">' + predLimits.map(text => '<li>' + text + '</li>').join('') + '</ul>' +
+    (pred.note ? '<p class="mkt-pred-note">' + esc(pred.note) + '</p>' : '') + '</div></details>' : '');
+  // 2분 자동 갱신으로 다시 그려도 키보드 초점은 같은 접기 제목에 남긴다(열림 상태는 위 predOpen).
+  if (predFocus >= 0) predHost.querySelectorAll('summary')[predFocus]?.focus({preventScroll:true});
+  // ── 요소23 끝 ──
 
   const indexNames = {KS11:'코스피',IXIC:'나스닥',USDKRW:'원/달러',SOX:'반도체지수'};
   const indices = Object.keys(indexNames).filter(k => {
