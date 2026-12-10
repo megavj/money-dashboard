@@ -1156,32 +1156,51 @@ body.busy .total-refresh svg,.total-refresh.spinning svg{animation:rotate 1.1s l
   @keyframes digit-roll {from {transform:translateY(var(--roll))} to {transform:translateY(0)}}
 }
 
-/* v12+ 화려 3D 보강 */
-.identity{--x1:#7dfcd0;--x2:#8fd8ff;--x3:#d4a2ff;--x4:#ff9be3;--ex1:#6a55c9;--ex2:#3a2c86;--glow:rgba(150,110,255,.35)}
-@media (prefers-color-scheme:light){.identity{--x1:#0a8fb0;--x2:#5b2fe0;--x3:#c42a8c;--x4:#d0501a;--ex1:#ddd5fb;--ex2:#b9aced;--glow:transparent}}
-.identity h1{letter-spacing:-.02em;padding-top:2px}
-.title-scene{transform-style:preserve-3d}
-.title-charts{margin-left:.12em}
-.title-face{position:relative;background:none;color:var(--ex1);-webkit-text-fill-color:var(--ex1);filter:none;
- text-shadow:1px 1px 0 var(--ex1),2px 2px 0 var(--ex2),3px 3px 0 var(--ex2),4px 5px 6px rgba(0,0,0,.35)}
-.title-face::after{content:attr(data-text);position:absolute;left:0;top:0;white-space:nowrap;text-shadow:none;
- background-image:linear-gradient(112deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%),
-  linear-gradient(100deg,var(--x1),var(--x2) 30%,var(--x3) 55%,var(--x4) 80%,var(--x1));
- background-size:280% 100%,300% 100%;background-position:100% 0,0 0;
- -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
- filter:drop-shadow(0 0 6px var(--glow))}
-@keyframes title-holo{0%{background-position:100% 0,0 0}60%{background-position:100% 0,100% 0}85%{background-position:0 0,150% 0}100%{background-position:0 0,200% 0}}
-@keyframes title-float{0%,100%{transform:perspective(520px) rotateX(6deg) rotateY(-7deg) translateY(0)}50%{transform:perspective(520px) rotateX(2deg) rotateY(5deg) translateY(-2px)}}
+/* ===== TITLE-BRANDING:E01 BEGIN — 상단 제목·브랜딩 (element01, 2026-12-10) =====
+   범위: .identity h1 · .title-scene · .title-face(+::before/::after) · .title-charts 전용. 위쪽 원본 제목 규칙(.identity 변수~
+   forced-colors)을 같은 선택자로 뒤에서 덮어쓰므로 이 블록은 반드시 그 뒤에 둔다. 본체=불투명 단색+1px 계단 text-shadow 압출.
+   색·빛=가상층 그라데이션(대체텍스트 ""로 낭독 제외): ::after=압출 모서리 홀로그램(lighten/darken 혼합이라 본체 글자색 불변),
+   ::before=반짝임 전용(정지 시 글자 밖이라 투명). 움직임은 진입·탭 1회 반짝임과 PC hover 깊이뿐, reduced-motion이면 모두 정지. */
+.identity{--tb-face:#eef0fb;--tb-e1:#2b246a;--tb-e2:#4636a8;--tb-drop:rgb(3 4 12/.6);--tb-d:1;--tb-mix:lighten;
+ --tb-h1:#7fe3f0;--tb-h2:#aa9cf7;--tb-h3:#eea2dc;--tb-h4:#eed39a;--tb-shine:#fff;--tb-sheen:#fff}
+@media (prefers-color-scheme:light){.identity{--tb-face:#1b1546;--tb-e1:#f0edff;--tb-e2:#c5bcf4;--tb-drop:rgb(60 45 150/.16);
+ --tb-mix:darken;--tb-h1:#1f8fb8;--tb-h2:#6a58ee;--tb-h3:#cc3b95;--tb-h4:#c97a4a;--tb-shine:#f0edff;--tb-sheen:#5446b8}}
+@media (min-width:1024px){.identity{--tb-d:2}}
+.identity h1{letter-spacing:-.02em;padding-top:2px;-webkit-tap-highlight-color:transparent}
+.title-scene{transform:none;transition:none;animation:none}
+.title-charts{margin-left:.12em;perspective:none;text-shadow:calc(var(--tb-d)*1px) calc(var(--tb-d)*1px) 0 var(--tb-e2)}
+.title-charts>span{animation:none}
+.title-face{--tb-k:var(--tb-d);position:relative;isolation:isolate;animation:none;transform:none;background:none;filter:none;
+ color:var(--tb-face);-webkit-text-fill-color:var(--tb-face);
+ text-shadow:1px 1px 0 var(--tb-e1),max(1px,calc(var(--tb-k)*1px - 1px)) max(1px,calc(var(--tb-k)*1px - 1px)) 0 var(--tb-e1),
+  calc(var(--tb-k)*1px) calc(var(--tb-k)*1px) 0 var(--tb-e1),calc(var(--tb-k)*1px + 1px) calc(var(--tb-k)*1px + 1px) 0 var(--tb-e2),
+  calc(var(--tb-k)*1px) calc(var(--tb-k)*1px + 2px) 2px var(--tb-drop)}
+.title-face::before,.title-face::after{content:attr(data-text);content:attr(data-text)/"";position:absolute;left:0;top:0;
+ white-space:nowrap;pointer-events:none;text-shadow:none;color:transparent;-webkit-text-fill-color:transparent;
+ background:linear-gradient(104deg,transparent 42%,var(--tb-sheen) 50%,transparent 58%) 100% 0/250% 100% no-repeat;
+ -webkit-background-clip:text;background-clip:text;mix-blend-mode:lighten}
+.title-face::after{left:calc(var(--tb-k)*1px);top:calc(var(--tb-k)*1px);mix-blend-mode:var(--tb-mix);
+ background:linear-gradient(104deg,transparent 42%,var(--tb-shine) 50%,transparent 58%) 100% 0/250% 100% no-repeat,
+  linear-gradient(90deg,var(--tb-h1),var(--tb-h2) 35%,var(--tb-h3) 68%,var(--tb-h4));-webkit-background-clip:text;background-clip:text}
 @media (prefers-reduced-motion:no-preference){
- .title-face{animation:none}
- .title-face::after{animation:title-holo 7s linear infinite}
- .title-scene{animation:title-float 6s ease-in-out infinite}
+ .tb-pop .title-face::before,.tb-pop .title-face::after{animation:tb-glint 1.1s cubic-bezier(.45,0,.2,1)}
+ .tb-pop .title-charts>span{animation:tb-up .8s cubic-bezier(.3,.6,.3,1)}
+ .tb-pop .title-charts>span+span{animation-name:tb-down}
+ @keyframes tb-glint{to{background-position:0 0,0 0}}
+ @keyframes tb-up{35%{transform:translateY(-.14em) rotate(-9deg)}70%{transform:translateY(.03em) rotate(2deg)}}
+ @keyframes tb-down{35%{transform:translateY(.1em) rotate(9deg)}70%{transform:translateY(-.03em) rotate(-2deg)}}
 }
 @media (min-width:768px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .title-scene:hover{animation:none}
+ .title-face{transition:text-shadow .22s ease-out}
+ .title-face::after{transition:left .22s ease-out,top .22s ease-out}
+ .title-charts>span{transition:transform .22s ease-out}
+ .title-scene:hover .title-face{--tb-k:calc(var(--tb-d) + 1)}
+ .title-scene:hover .title-charts>span{transform:translateY(-.06em) rotate(-5deg)}
+ .title-scene:hover .title-charts>span+span{transform:translateY(.05em) rotate(5deg)}
 }
-@media (prefers-color-scheme:light){.title-face{text-shadow:1px 1px 0 var(--ex1),2px 2px 0 var(--ex2),3px 3px 0 #8f7fd6}}
-@media (forced-colors:active){.title-face{color:CanvasText;-webkit-text-fill-color:CanvasText;text-shadow:none}.title-face::after{display:none}}
+@media (forced-colors:active){.title-face{color:CanvasText;-webkit-text-fill-color:CanvasText;text-shadow:none}
+ .title-face::before,.title-face::after{display:none}.title-charts{text-shadow:none}}
+/* ===== TITLE-BRANDING:E01 END ===== */
 
 /* 카드 바로가기 · 보기 밀도 · 탭 막대 도구 — 잠금 해제된 현황판에서만 보인다. */
 html {scroll-padding-top:64px}
@@ -4754,31 +4773,19 @@ $('gate-form').addEventListener('submit',event=>{
   start(true);
 });
 $('clock-icon').innerHTML = icon('clock',14);
+/* TITLE-BRANDING:E01 JS BEGIN — 제목 반짝임: 진입 1회 + 탭/클릭 재생(장식 전용, 포커스·탭순서·버튼 무관, reduced-motion이면 CSS가 정지) */
 {
   const heading = document.querySelector('.identity h1');
-  const tilt = matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-  let frame = 0, x, y;
-  const reset = () => {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    heading.style.removeProperty('--tilt-x');
-    heading.style.removeProperty('--tilt-y');
-  };
-  heading.addEventListener('pointermove',event => {
-    if (!tilt.matches || event.pointerType !== 'mouse') return;
-    x = event.clientX;
-    y = event.clientY;
-    if (!frame) frame = requestAnimationFrame(() => {
-      frame = 0;
-      const box = heading.getBoundingClientRect();
-      heading.style.setProperty('--tilt-x',((.5 - (y - box.top) / box.height) * 10) + 'deg');
-      heading.style.setProperty('--tilt-y',(((x - box.left) / box.width - .5) * 12) + 'deg');
-    });
+  const still = matchMedia('(prefers-reduced-motion:reduce)');
+  heading.classList.add('tb-pop');
+  heading.addEventListener('animationend',event => { if (event.animationName === 'tb-glint') heading.classList.remove('tb-pop'); });
+  heading.addEventListener('click',() => {
+    if (still.matches) return;
+    if (heading.classList.contains('tb-pop')) { heading.classList.remove('tb-pop'); void heading.offsetWidth; }
+    heading.classList.add('tb-pop');
   });
-  heading.addEventListener('pointerleave',reset);
-  heading.addEventListener('pointercancel',reset);
-  tilt.addEventListener('change',reset);
 }
+/* TITLE-BRANDING:E01 JS END */
 $('refresh-button').innerHTML = icon('refresh',16);
 $('lock-button').insertAdjacentHTML('afterbegin',icon('lock',15));
 $('lock-button').addEventListener('click',lock);
