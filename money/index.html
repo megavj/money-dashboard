@@ -1405,6 +1405,42 @@ html {scroll-padding-top:64px}
   #dashboard[data-density="compact"] .panel > .panel-head:not(:only-child) {margin-bottom:9px}
   #dashboard[data-density="compact"] #overview {padding:10px 12px 4px}
 }
+/* ── 요소03 '시장 한 줄 브리핑'(#headline) 전용 시작 ──
+   범위: #headline 안(문장·원문 표기·바로가기 줄)만. 위쪽 공용 .headline·.headline-chip 규칙은 그대로 두고 #headline 선택자로 덮는다.
+   순서: 문장(먼저, 자연 줄바꿈 · 줄임표/접기 없음) → 원문 when·'산출시각 미상'(작게) → 바로가기 줄(뉴스 분류 건수·오늘 일정).
+   767px 이하: 바로가기 줄을 문장 아래 한 줄로, 칩 높이 44px. 768px 이상: 문장 끝에 이어 붙고(공간 없으면 통째로 다음 줄) 28px 칩 +
+   위아래 8px·좌우 2px 투명 터치 영역(칩 간격 6px 이상이라 이웃과 겹치지 않음). 새 움직임 없음. 호재=--up·악재=--down + 모양 기호 + 글자. */
+#headline {display:block;padding-block:8px 4px}
+#headline-text {min-width:0;font-size:14px;font-weight:600;line-height:1.45;color:var(--text)}
+#headline .hl-empty {color:var(--muted);font-weight:500}
+#headline .hl-meta {margin-left:2px;font-size:12px;font-weight:500;color:var(--muted)}
+#headline .hl-when {color:var(--accent);font-weight:650}
+#headline .hl-basis,#headline .hl-label {white-space:nowrap}
+#headline .hl-links {display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin-top:2px}
+#headline .hl-news {display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+#headline .hl-label {font-size:12px;color:var(--muted)}
+#headline .headline-chip {position:relative;display:inline-flex;align-items:center;min-width:44px;min-height:28px;padding:0;border:0;border-radius:999px;color:var(--text);font-size:12px;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+#headline .headline-chip::after {content:"";position:absolute;inset:-8px -2px}
+#headline .hl-pill {display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:var(--surface);line-height:1.35}
+#headline .hl-glyph {flex:none;color:var(--tone)}
+#headline .schedule-chip svg {flex:none;color:var(--accent)}
+#headline .headline-chip:focus-visible {outline:none}
+#headline .headline-chip:focus-visible .hl-pill {outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:hover) and (pointer:fine) {#headline .headline-chip:hover .hl-pill {border-color:var(--tone)}}
+@media (min-width:768px) {
+  #headline {padding-block:6px}
+  #headline-text {display:inline}
+  #headline .hl-links {display:inline-flex;vertical-align:middle;margin:0 0 0 12px}
+}
+@media (max-width:767px) {
+  #headline .headline-chip {min-height:44px}
+  #headline .headline-chip::after {inset:0}
+}
+@media (forced-colors:active) {
+  #headline .hl-pill {border-color:CanvasText}
+  #headline .headline-chip:focus-visible .hl-pill {outline-color:Highlight}
+}
+/* ── 요소03 끝 ── */
 </style>
 </head>
 <body>
@@ -1433,7 +1469,7 @@ html {scroll-padding-top:64px}
       </div>
     </div>
   </header>
-  <div class="shell headline" id="headline" hidden><span class="meta-tag" id="headline-when"></span><p id="headline-text"></p></div>
+  <div class="shell headline" id="headline" hidden><p id="headline-text"></p><div id="headline-when" class="hl-links" role="group" aria-label="브리핑 바로가기"></div></div>
   <nav class="desk-tabs" id="tabbar" aria-label="현황판" hidden>
     <div class="tab-row"><div class="shell tab-list" role="tablist" aria-label="현황판 보기">
       <button type="button" role="tab" class="desk-tab" id="tab-summary" aria-controls="page-summary" aria-selected="true">요약</button>
@@ -1966,20 +2002,46 @@ function newsCounts(items) {
   for (const row of items) counts[newsTone(row)]++;
   return counts;
 }
+// ── 요소03 '시장 한 줄 브리핑'(#headline) 시작 ──
+// 자료 headline{when,text}(공급기 원문). text는 기존 규칙대로 호재/악재 건수 중복 문구만 빼고 escape해 문장으로 먼저 보인다(요약·줄임표 없음).
+// when은 뜻이 확인되지 않은 원문 표기라 그대로 두고, 자료에 브리핑 산출 시각 필드가 없으므로 '산출시각 미상'이라 적는다.
+// data.t·news/us/intra 시각을 브리핑 시각으로 쓰지 않고 날짜·장 상태·지연을 추정하지 않는다(브라우저 현재 시각과 섞지 않음).
+// 바로가기: 호재/악재 = 뉴스 기사 분류 건수(시장 강약·확률 아님) → 기존 뉴스 탭 필터, 오늘 일정 → 기존 일정 탭(위임 data-tab-link).
+// 건수가 0 이상 정수가 아니면 '미상'(0건과 구별), 뉴스 목록 자체가 없으면 '뉴스 미수집'. 색 + 모양 기호 + 글자로 구분한다.
+// 마크업: #headline-text = 문장 + 원문 표기, #headline-when(기존 id 유지) = 바로가기 줄. 둘 다 잠금 때 clearDashboard가 비운다.
+// 2분 갱신: 같은 내용이면 다시 그리지 않고, 바뀌면 #headline 안에 있던 초점만 같은 칩으로 되돌린다(바깥 초점은 그대로, aria-live 없음).
+const headlineDrawn = new WeakMap();
+const headlineGlyphs = {good:'<path d="M3.6 6h4.8M6 3.6v4.8"/>', bad:'<path d="M3.6 6h4.8"/>'};
+function headlineCount(value) {
+  return Number.isSafeInteger(value) && value >= 0 ? value : null;
+}
 function renderHeadline(headline, counts, hasFeed, todayCount=null) {
   const narrative = activityText(headline?.text)
     .split('·').map(part => part.trim()).filter(part => part &&
       !/^(?:뉴스\s*)?(?:호재|중립|악재)\s*\d+\s*(?:건)?(?:\s*[,/|]\s*(?:호재|중립|악재)\s*\d+\s*(?:건)?)*$/.test(part)).join(' · ');
-  const chips = hasFeed ? ['good','bad'].map(tone =>
-    `<a class="headline-chip news-${tone}" data-tab-link="news" data-section="filtered-news" data-tone="${tone}" href="#news" aria-label="${newsTones[tone]} 기사 ${counts[tone]}건 보기"><i class="news-dot" aria-hidden="true"></i>${newsTones[tone]} ${counts[tone]}</a>`
-  ).join('') : '';
-  // 오늘(한국시간) 일정 수 칩: 기존 일정 탭으로 이동한다.
-  const schedule = Number.isInteger(todayCount) ? ` <a class="headline-chip schedule-chip" data-tab-link="schedule" data-section="calendar" href="#schedule" aria-label="오늘 일정 ${todayCount}건 보기">${icon('calendar',13)}오늘 일정 ${todayCount}</a>` : '';
-  $('headline-text').innerHTML = esc(narrative) + (chips ? ` <span class="headline-chips">${chips}</span>` : '') + schedule;
-  $('headline-when').textContent = activityText(headline?.when);
-  $('headline-when').hidden = !$('headline-when').textContent;
-  $('headline').hidden = !narrative && !chips && !schedule;
+  const when = activityText(headline?.when);
+  const pill = (glyph, label) => `<span class="hl-pill">${glyph}<span>${label}</span></span>`;
+  const meta = narrative || when ? ` <span class="hl-meta">${when ? `<span class="hl-when">${esc(when)}</span> <span class="hl-sep" aria-hidden="true">·</span> ` : ''}<span class="hl-basis">산출시각 미상</span></span>` : '';
+  const text = (narrative ? `<span class="hl-sentence">${esc(narrative)}</span>` : '<span class="hl-sentence hl-empty">브리핑 문장 없음</span>') + meta;
+  const news = hasFeed ? '<span class="hl-label" aria-hidden="true">뉴스</span>' + ['good','bad'].map(tone => {
+    const n = headlineCount(counts?.[tone]);
+    const glyph = `<svg class="hl-glyph" aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="6" r="4.9"/>${headlineGlyphs[tone]}</svg>`;
+    return `<a class="headline-chip news-${tone}" data-tab-link="news" data-section="filtered-news" data-tone="${tone}" data-hl="${tone}" href="#news" aria-label="뉴스 ${newsTones[tone]} ${n === null ? '미상' : n + '건'} 보기">${pill(glyph, newsTones[tone] + ' ' + (n ?? '미상'))}</a>`;
+  }).join('') : '<span class="hl-label">뉴스 미수집</span>';
+  const today = headlineCount(todayCount);
+  const schedule = `<a class="headline-chip schedule-chip" data-tab-link="schedule" data-section="calendar" data-hl="schedule" href="#schedule" aria-label="${today === null ? '오늘 일정 미상 · 일정 보기' : '오늘 일정 ' + today + '건 보기'}">${pill(icon('calendar',13), '오늘 일정 ' + (today ?? '미상'))}</a>`;
+  const root = $('headline');
+  const focused = root.contains(document.activeElement) ? document.activeElement.closest('[data-hl]')?.dataset.hl : '';
+  for (const [id, html] of [['headline-text', text], ['headline-when', `<span class="hl-news">${news}</span>${schedule}`]]) {
+    const box = $(id);
+    if (box.firstChild && headlineDrawn.get(box) === html) continue;
+    box.innerHTML = html;
+    headlineDrawn.set(box, html);
+  }
+  if (focused && !root.contains(document.activeElement)) root.querySelector(`[data-hl="${focused}"]`)?.focus({preventScroll:true});
+  root.hidden = false;
 }
+// ── 요소03 끝 ──
 function newsSource(value) {
   const source = activityText(value);
   if (!/^(?:https?:\/\/|www\.)/i.test(source)) return source;
