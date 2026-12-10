@@ -282,6 +282,52 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
   .news-feed .news-list {display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(20px,3vw,48px)}
   .news-feed .news-list li:nth-child(2) {border-top:0}
 }
+/* ── 요소20·21 '뉴스 목록·필터'(#newsContent) 전용 시작 ──
+   범위: 뉴스 탭 필터(.news-mood .news-filters)·뉴스 목록 카드(#filtered-news)·목록(#newsResults)만. 위 공용 .news-* 규칙(요약·코인·부동산·일정 칩이
+   함께 씀)은 그대로 두고 #newsContent·#filtered-news·#newsResults 선택자로만 덮는다. 새 움직임·외부 자원 없음, 다크/라이트는 기존 변수.
+   칩: 눌림 전후 글자 굵기·크기 같음(폭·줄바꿈 흔들림 없음) → 배경·두꺼운 테두리로 구분, 강제 색상 모드는 Highlight 테두리+밑줄.
+   767px 이하: 두 칩 그룹이 같은 열 격자(auto-fill 76px)에 맞춰 여러 줄 정렬, 긴 이름 칩은 두 칸(.nf-wide). 상태 줄은 초기화 버튼 높이를 늘 확보.
+   목록: 제목 먼저·줄임 없이 전체, 링크 있는 기사만 ↗(hover 밑줄은 기존 규칙), 링크 없는 기사는 기본 커서. */
+#newsContent .nf-group + .nf-group {margin-top:11px}
+#newsContent .nf-group-head {display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-bottom:7px}
+#newsContent .nf-group-head h3 {margin:0}
+#newsContent .nf-hint {font-size:12px;color:var(--muted)}
+#newsContent .nf-chip {display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 9px;font-weight:500}
+#newsContent .nf-chip[aria-pressed="true"] {font-weight:500;box-shadow:inset 0 0 0 1px var(--accent)}
+#newsContent .nf-chip .news-dot {width:7px;height:7px}
+#newsContent .nf-n {font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+#newsContent .nf-chip[aria-pressed="true"] .nf-n {color:inherit}
+#newsContent .nf-chip:disabled {cursor:default;opacity:.6}
+#newsContent .nf-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#newsContent .nf-missing {font-size:13px;color:var(--muted);padding:5px 0}
+#filtered-news .nf-status {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;min-height:32px;margin:0 0 4px}
+#filtered-news .nf-status .news-feed-count {margin:0}
+#filtered-news :is(.nf-cond,.nf-result) {color:var(--text)}
+#filtered-news .nf-result {font-weight:650;font-variant-numeric:tabular-nums}
+#filtered-news .nf-gone {color:var(--warn)}
+#filtered-news .nf-reset {min-height:32px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--accent);font-size:13px;font-weight:600}
+@media (hover:hover) and (pointer:fine) {#filtered-news .nf-reset:hover {background:var(--surface)}}
+#filtered-news .news-note {margin:10px 0 0}
+#filtered-news .nf-excluded {margin-top:2px}
+#newsResults .nf-row {display:block}
+#newsResults div.nf-row {cursor:default}
+#newsResults .nf-head {display:block;font-size:14px;font-weight:600;line-height:1.5}
+#newsResults .news-title {display:inline;-webkit-line-clamp:none;overflow:visible}
+#newsResults .nf-ext {margin-left:4px;color:var(--accent)}
+#newsResults .nf-unknown {color:var(--muted)}
+#newsResults .nf-flag {color:var(--warn);font-weight:600}
+#newsResults .nf-empty {margin:0;padding:10px 0 4px;font-size:13px}
+@media (max-width:767px) {
+  #newsContent .nf-chips {display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:7px}
+  #newsContent .nf-chip {min-width:0;padding:6px}
+  #newsContent .nf-wide {grid-column:span 2}
+  #filtered-news .nf-status,#filtered-news .nf-reset {min-height:44px}
+}
+@media (forced-colors:active) {
+  #newsContent .nf-chip[aria-pressed="true"] {border-color:Highlight}
+  #newsContent .nf-chip[aria-pressed="true"] .nf-label {text-decoration:underline 2px;text-underline-offset:3px}
+}
+/* ── 요소20·21 끝 ── */
 .lp-wrap{display:block;position:relative;min-width:0;width:100%;box-sizing:border-box;color:var(--lp-color,var(--accent))}
 .lp-wrap.lp-axis{padding-right:65px}
 .lp-track{display:block;position:relative;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
@@ -1665,6 +1711,51 @@ html {scroll-padding-top:64px}
   #holdings .stock-symbol .e25-flags {grid-area:flag}
 }
 /* ── 요소14·15·22·25 끝 ── */
+/* ===== E02456 BEGIN — 상단 연결 4요소(2 새로고침 상태 · 4 탭·배지 · 5 카드 찾기 · 6 잠금 화면), 2026-12-10 =====
+   위쪽 원래 규칙은 그대로 두고 같은 선택자로 뒤에서 덮는다. 범위: .asof·#refresh-*·.desk-tab·.tab-badge·#jump-*·#gate* 뿐
+   (제목 .identity·#headline·본문 카드 선택자 없음). 움직임은 기존 reduced-motion 전역 규칙이 멈춘다. */
+/* E00 공동: 화면에 안 보이는 낭독 영역 */
+.e-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* E02 새로고침 상태: 가장 긴 문구 폭을 미리 잡아(.rf-size, 보이지 않음) 상태가 바뀌어도 버튼·주변이 움직이지 않는다. */
+.rf-state {display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--muted)}
+.rf-stack {display:inline-grid}
+.rf-stack > * {grid-area:1/1}
+.rf-size {visibility:hidden}
+.rf-state[data-state="idle"] .rf-dot {visibility:hidden}
+.rf-state[data-state="busy"] .rf-text {color:var(--text)}
+.rf-state:is([data-state="stale"],[data-state="fail"]) .rf-text {color:var(--warn);font-weight:650}
+#refresh-button[aria-disabled="true"] {cursor:progress}
+@media (min-width:768px) {
+  .asof {display:grid;grid-template-columns:auto auto;column-gap:7px;row-gap:1px;line-height:1.35}
+  .rf-state {grid-column:2;font-size:12px}
+  .rf-dot {display:none}
+}
+/* E04 탭: 선택 = 아래 막대(모양) + 옅은 바탕 + 색. 굵기는 그대로(탭 폭 흔들림 없음). forced-colors에서는 선택만 Highlight 막대. */
+.desk-tab[aria-selected="true"] {background:linear-gradient(to top,color-mix(in srgb,var(--accent) 12%,transparent),transparent 75%)}
+.tab-badge {font-weight:700}
+.tab-badge:empty {display:none}
+.tab-badge[data-state="zero"],.desk-tab[aria-selected="true"] .tab-badge[data-state="zero"] {background:none;color:var(--muted);font-weight:600}
+.tab-badge[data-state="unknown"],.desk-tab[aria-selected="true"] .tab-badge[data-state="unknown"] {background:none;color:var(--muted);font-weight:600;outline:1px dashed var(--line);outline-offset:-1px}
+@media (forced-colors:active) {
+  .desk-tab {border-bottom-color:Canvas}
+  .desk-tab[aria-selected="true"] {border-bottom-color:Highlight;color:Highlight}
+  .tab-badge {outline:1px solid CanvasText;outline-offset:-1px}
+}
+/* E05 카드 찾기: 일치 강조는 밑줄+굵기(색만으로 구분하지 않음) */
+.jump-option mark {background:none;color:inherit;font-weight:800;text-decoration:underline 2px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--accent) 75%,transparent)}
+.jump-status {overflow-wrap:anywhere}
+@media (forced-colors:active) {.jump-option mark {text-decoration-color:CanvasText}}
+/* E06 잠금 화면: Caps Lock 안내·잘못된 값 테두리·진행 표시(버튼 높이 그대로) */
+.gate-caps {margin:-7px 0 11px;font-size:12px;font-weight:650;color:var(--warn)}
+.gate-caps:empty {display:none}
+#password[aria-invalid="true"] {border-color:var(--warn)}
+#gate-message {display:flex;align-items:baseline;gap:7px}
+#gate-message[data-kind]::before {content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor;transform:translateY(-1px)}
+#gate-message[data-kind="network"]::before {border-radius:2px}
+#gate-form[aria-busy="true"] .unlock {display:flex;align-items:center;justify-content:center;gap:8px}
+#gate-form[aria-busy="true"] .unlock::before {content:"";width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rotate .9s linear infinite}
+@media (forced-colors:active) {#gate-message[data-kind]::before {background:CanvasText}}
+/* ===== E02456 END ===== */
 </style>
 </head>
 <body>
@@ -1673,7 +1764,7 @@ html {scroll-padding-top:64px}
   <form id="gate-form" class="gate-box">
     <span class="brand-mark" aria-hidden="true"><svg><use href="#brand-glyph"/></svg></span>
     <h1>오늘도 버티는 중</h1><p>비밀문구를 입력해 투자 현황을 확인하세요.</p>
-    <label for="password">비밀문구</label><input type="password" id="password" autocomplete="current-password" required>
+    <label for="password">비밀문구</label><input type="password" id="password" autocomplete="current-password" required aria-describedby="caps-note gate-message"><p id="caps-note" class="gate-caps" role="status"></p>
     <label class="remember"><input id="remember" type="checkbox" checked>이 기기에서 기억</label>
     <button id="unlock" class="unlock" type="submit">열기</button>
     <div id="gate-message" role="alert"></div>
@@ -1688,8 +1779,8 @@ html {scroll-padding-top:64px}
         <span id="sample-label" class="meta-tag" hidden>미리보기</span>
       </div>
       <div class="header-tools">
-        <div class="asof"><span id="clock-icon" aria-hidden="true"></span><span>화면 갱신 2분</span></div>
-        <div class="header-actions"><button id="refresh-button" class="tool-btn icon-only" type="button" title="새로고침" aria-label="새로고침"></button><button id="lock-button" class="tool-btn" type="button">잠그기</button></div>
+        <div class="asof"><span id="clock-icon" aria-hidden="true"></span><span>화면 갱신 2분</span><span id="refresh-state" class="rf-state" data-state="idle"><span class="rf-dot" aria-hidden="true">·</span><span class="rf-stack"><span id="refresh-text" class="rf-text"></span><span class="rf-size" aria-hidden="true">00/00 00:00 자료 · 받기 실패</span></span></span><span id="refresh-help" hidden>게시된 최신 자료를 다시 받습니다. 시세 기준 시각은 카드마다 다릅니다.</span><span id="refresh-live" class="e-sr" role="status"></span></div>
+        <div class="header-actions"><button id="refresh-button" class="tool-btn icon-only" type="button" title="새로고침 · 최신 게시 자료 다시 받기" aria-label="새로고침" aria-describedby="refresh-text refresh-help"></button><button id="lock-button" class="tool-btn" type="button">잠그기</button></div>
       </div>
     </div>
   </header>
@@ -2476,57 +2567,176 @@ function dartList(dart, expanded) {
     return `<li><details data-dart="${esc(title)}"${expanded.has(title) ? ' open' : ''}><summary class="dart-summary"><b>${esc(label)} ×${rows.length}</b><span class="dart-meta">${meta}</span></summary><ul class="dart-members">${rows.map(row => `<li>${link(row)}</li>`).join('')}</ul></details></li>`;
   }).join('') + '</ul>';
 }
-function setNewsFilters(category='',tone='',items=newsArticles(portfolio?.news)) {
-  const host = $('newsContent');
-  if (!host.querySelector('#newsResults')) return;
-  if (!Array.from(host.querySelectorAll('[data-news-cat]')).some(chip => chip.dataset.newsCat === category)) category = '';
+// ── 요소20·21 '뉴스 목록·필터'(#newsContent) 시작 ──
+// 범위: 뉴스 탭 '오늘 뉴스 분위기'의 분류·호재/악재 필터(21)와 '뉴스 목록'(#filtered-news, 20)만. 공용 newsRows·newsSource·newsTone·newsArticles·
+// newsCounts·dayText는 요약·코인·부동산에서도 쓰므로 고치지 않고 호출만 한다(뉴스 탭 전용 newsTab* helper). DART 카드 출력 줄은 그대로.
+// 자료 계약: news.items가 배열이 아니면 '뉴스 미수집'(수집됨 0건과 구별). 목록·건수는 기존 newsArticles 계약(제목 있는 항목, 기존 정렬, 중복 그대로).
+// 건수: 칩 숫자는 늘 '전체 자료 기준'(호재·중립·악재 = newsCounts = 범례·브리핑 칩·악재 배지와 같은 수, 분류 = 앞뒤 공백 뺀 분류 이름별 수).
+// 상태 줄(role=status)만 '현재 조건 결과 N건 / 전체 M건'. 서로 다른 뜻의 숫자를 한 자리에 섞지 않는다.
+// 시각: 수집 시각(news.asof)은 '수집 …', 기사 시각(t)은 행에 원문 그대로 KST로 읽어 표시. HH:MM만 있으면 '날짜 미상 HH:MM'(오늘로 추정 안 함),
+// 날짜만 있으면 시각을 만들지 않음, 연도가 기준과 다르면 연도 표시, 수집 시각(없으면 현재 시각)보다 늦으면 '미래 시각'. 숫자·알 수 없는 글자는 '시각 미상'.
+// 링크: activityUrl(http/https)만 새 창 링크(↗, 화면낭독 '새 창'), 그 밖은 링크 모양 없음. 자동 호재·악재는 기존 분류이며 투자 판단 아님(짧게 안내).
+// 2분 갱신: 고른 필터·초점(칩·초기화·기사·섹션·자료 정보)·자료 정보 펼침·읽던 기사 위치를 유지. 고른 분류가 새 자료에 없으면 전체로 바꾸고 안내.
+const newsTabContext = new WeakMap();
+function newsTabCategory(row) {
+  return activityText(row?.cat);
+}
+function newsTabYear(stamp) {
+  return new Date(stamp + 9 * 3600000).toISOString().slice(0,4);
+}
+function newsTabWhen(value,reference,year) {
+  const raw = activityText(value);
+  const clock = /^([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?$/.exec(raw);
+  if (clock) return {text:'날짜 미상 ' + clock[1].padStart(2,'0') + ':' + clock[2], iso:'', future:false, unknown:true};
+  const stamp = dataTimestamp(raw);
+  if (!Number.isFinite(stamp)) {
+    const loose = dayText(raw);
+    return {text:loose || '시각 미상', iso:'', future:false, unknown:!loose};
+  }
+  const local = kstIso(raw), timed = raw.includes(':');
+  const day = (local.slice(0,4) === year ? '' : local.slice(0,4) + '/') + local.slice(5,10).replace('-','/');
+  return {text:day + (timed ? ' ' + local.slice(11,16) : ''), iso:timed ? local.slice(0,16) + '+09:00' : local.slice(0,10),
+    future:Number.isFinite(reference) && stamp > reference, unknown:false};
+}
+function newsTabRow(row,context) {
+  const tone = newsTone(row), url = activityUrl(row.url), category = newsTabCategory(row);
+  const when = newsTabWhen(row.t,context.reference,context.year);
+  const stamp = when.iso ? `<time class="news-stamp" datetime="${when.iso}">${esc(when.text)}</time>`
+    : `<span class="news-stamp${when.unknown ? ' nf-unknown' : ''}">${esc(when.text)}</span>`;
+  const meta = [`<span class="news-tone"><i class="news-dot news-${tone}" aria-hidden="true"></i>${newsTones[tone]}</span>`,
+    category ? `<span class="nf-cat">${esc(category)}</span>` : '', esc(newsSource(row.src) || '출처 미상'),
+    stamp + (when.future ? ' <span class="nf-flag">미래 시각</span>' : '')].filter(Boolean).join(' · ');
+  const body = `<span class="nf-head"><span class="news-title">${esc(row.title)}</span>${url ? '<span class="nf-ext" aria-hidden="true">↗</span><span class="nf-sr"> (새 창)</span>' : ''}</span> <span class="news-meta nf-meta">${meta}</span>`;
+  return url ? `<li><a class="news-row nf-row" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${body}</a></li>` : `<li><div class="news-row nf-row">${body}</div></li>`;
+}
+// 다시 그리기 전: 뉴스 탭 안 초점·자료 정보 펼침·읽던 기사 위치(목록 윗부분이 화면 위로 지나간 경우만)를 기억한다.
+function newsTabSnapshot(host) {
+  const results = host.querySelector('#newsResults'), context = results && newsTabContext.get(results);
+  const rows = results ? [...results.querySelectorAll(':scope > ul > li')] : [];
+  const key = li => context?.keys[rows.indexOf(li)];
+  const focused = host.contains(document.activeElement) ? document.activeElement : null;
+  const info = host.querySelectorAll('.news-mood > .panel-head .source-info[open], #filtered-news > .panel-head .source-info[open]');
+  const kept = {focus:null, open:[...info].map(el => el.closest('#filtered-news') ? 'feed' : 'mood'), anchor:null};
+  if (focused?.matches('.news-filters [data-news-cat]')) kept.focus = {cat:focused.dataset.newsCat};
+  else if (focused?.matches('.news-filters [data-news-tone]')) kept.focus = {tone:focused.dataset.newsTone};
+  else if (focused?.matches('[data-news-reset]')) kept.focus = {reset:true};
+  else if (focused?.id === 'filtered-news') kept.focus = {section:true};
+  else if (focused?.matches('.panel-head .source-info > summary') && focused.closest('.news-mood, #filtered-news')) kept.focus = {info:focused.closest('#filtered-news') ? 'feed' : 'mood'};
+  else if (focused?.closest('#newsResults li')) kept.focus = {row:key(focused.closest('#newsResults li'))};
+  if (results && !$('page-news').hidden && rows.length) {
+    const top = $('tabbar').getBoundingClientRect().bottom;
+    const near = results.getBoundingClientRect().top < top ? rows.find(li => li.getBoundingClientRect().bottom > top) : null;
+    if (near) kept.anchor = {key:key(near), top:near.getBoundingClientRect().top};
+  }
+  return kept;
+}
+function newsTabRestore(host,kept) {
+  const results = host.querySelector('#newsResults'), context = newsTabContext.get(results);
+  const rows = [...results.querySelectorAll(':scope > ul > li')];
+  const row = key => (key ? rows[context.keys.indexOf(key)] : null) || null;
+  for (const which of kept.open) host.querySelector((which === 'feed' ? '#filtered-news' : '.news-mood') + ' > .panel-head .source-info')?.setAttribute('open','');
+  const anchor = kept.anchor && row(kept.anchor.key);
+  const shift = anchor ? anchor.getBoundingClientRect().top - kept.anchor.top : 0;
+  if (Math.abs(shift) >= 1) window.scrollBy({top:shift, behavior:'instant'});
+  const focus = kept.focus, section = $('filtered-news');
+  if (!focus) return;
+  const chip = (attr,value) => [...host.querySelectorAll('.news-filters [' + attr + ']')].find(el => el.getAttribute(attr) === value);
+  let target = focus.section ? section
+    : focus.info ? host.querySelector((focus.info === 'feed' ? '#filtered-news' : '.news-mood') + ' > .panel-head .source-info > summary')
+    : focus.reset ? host.querySelector('[data-news-reset]:not([hidden])') || chip('data-news-cat','')
+    : 'row' in focus ? row(focus.row)?.querySelector('a') || section
+    : 'cat' in focus ? chip('data-news-cat',focus.cat) || chip('data-news-cat','')
+    : chip('data-news-tone',focus.tone);
+  if (!target || target.disabled) target = section;
+  if (target === section) section.tabIndex = -1;
+  target.focus({preventScroll:true});
+}
+function setNewsFilters(category='',tone='',items=newsArticles(portfolio?.news),carry='') {
+  const host = $('newsContent'), results = host.querySelector('#newsResults');
+  if (!results) return;
+  const context = newsTabContext.get(results) || {collected:Array.isArray(portfolio?.news?.items), reference:Date.now(), year:newsTabYear(Date.now()), keys:[]};
+  const known = value => [...host.querySelectorAll('.news-filters [data-news-cat]')].some(chip => chip.dataset.newsCat === value);
+  let gone = '';
+  if (typeof category !== 'string') category = '';
+  if (category && !known(category)) { gone = category; category = ''; }
+  else if (!category && carry && !known(carry)) gone = carry;
   if (!Object.hasOwn(newsTones,tone)) tone = '';
-  for (const chip of host.querySelectorAll('.news-chip')) {
+  for (const chip of host.querySelectorAll('.news-filters .news-chip')) {
     chip.setAttribute('aria-pressed',String(chip.hasAttribute('data-news-cat') ? chip.dataset.newsCat === category : chip.dataset.newsTone === tone));
   }
-  const visible = items.filter(row => (!category || row.cat === category) && (!tone || newsTone(row) === tone));
-  host.querySelector('.news-feed-count').textContent = `${category || '전체'}${tone ? ' · ' + newsTones[tone] : ''} ${visible.length}건`;
-  host.querySelector('#newsResults').innerHTML = newsRows(visible);
+  const visible = items.filter(row => (!category || newsTabCategory(row) === category) && (!tone || newsTone(row) === tone));
+  const filtered = context.collected && Boolean(category || tone);
+  const condition = [category,tone && newsTones[tone]].filter(Boolean).join(' · ');
+  host.querySelector('.news-feed-count').innerHTML = !context.collected ? '<strong class="nf-result">뉴스 미수집</strong>' :
+    (filtered ? `<span class="nf-cond">${esc(condition)}</span> <strong class="nf-result">${visible.length}건</strong> / 전체 ${items.length}건` : `<strong class="nf-result">전체 ${items.length}건</strong>`) +
+    (gone ? `<span class="nf-gone" data-gone="${esc(gone)}"> · ‘${esc(gone)}’ 분류 기사가 이번 자료에 없어 전체를 표시합니다</span>` : '');
+  host.querySelector('[data-news-reset]').hidden = !filtered;
+  const seen = new Map(), keys = new Map();
+  for (const row of items) {
+    const base = (activityUrl(row.url) || '') + '\n' + row.title, n = (seen.get(base) || 0) + 1;
+    seen.set(base,n);
+    keys.set(row,base + '\n' + n);
+  }
+  context.keys = visible.map(row => keys.get(row));
+  results.innerHTML = !context.collected ? '<p class="news-empty nf-empty">뉴스 미수집 · 기사 목록 자료가 없습니다.</p>'
+    : !items.length ? '<p class="news-empty nf-empty">수집된 기사가 없습니다 (0건).</p>'
+    : !visible.length ? '<p class="news-empty nf-empty">조건에 맞는 기사가 없습니다.</p>'
+    : '<ul class="news-list nf-list">' + visible.map(row => newsTabRow(row,context)).join('') + '</ul>';
 }
 function renderNews(data,items=newsArticles(data?.news),counts=newsCounts(items)) {
   const host = $('newsContent');
-  const news = data?.news;
+  const news = data?.news, collected = Array.isArray(news?.items);
   const cats = [...new Set([...(Array.isArray(news?.cats) ? news.cats : []), ...items.map(row => row.cat)].map(activityText).filter(Boolean))];
   const active = key => host.querySelector(`[data-news-${key}][aria-pressed="true"]`)?.getAttribute('data-news-' + key) || '';
-  const category = active('cat'), tone = active('tone');
+  const category = active('cat'), tone = active('tone'), carry = host.querySelector('.nf-gone')?.dataset.gone || '';
   const expanded = new Set([...host.querySelectorAll('[data-dart][open]')].map(el => el.dataset.dart));
-  const stamp = dayText(news?.asof) || '시각 미상';
+  const kept = newsTabSnapshot(host);
+  const now = Date.now(), asof = newsTabWhen(news?.asof,now,newsTabYear(now)), asofStamp = dataTimestamp(news?.asof);
+  const reference = Number.isFinite(asofStamp) ? asofStamp : now;
+  const stamp = asof.text === '시각 미상' ? '수집 시각 미상' : '수집 ' + asof.text + (asof.future ? ' · 미래 시각' : '');
   const dartStamp = dayText(data?.t) || '시각 미상';
   const meter = Object.keys(counts).filter(key => counts[key] > 0).map(key => `<i class="news-${key}" style="flex:${counts[key]}"></i>`).join('');
-  const legend = Object.entries(counts).map(([key,n]) => `<a href="#news" data-tab-link="news" data-section="filtered-news" data-tone="${key}" aria-label="${newsTones[key]} 기사 ${n}건 보기"><i class="news-dot news-${key}" aria-hidden="true"></i>${newsTones[key]} ${n}건</a>`).join('');
+  const legend = collected ? Object.entries(counts).map(([key,n]) => `<a href="#news" data-tab-link="news" data-section="filtered-news" data-tone="${key}" aria-label="${newsTones[key]} 기사 ${n}건 보기"><i class="news-dot news-${key}" aria-hidden="true"></i>${newsTones[key]} ${n}건</a>`).join('')
+    : '<span class="nf-missing">뉴스 미수집</span>';
   const note = activityText(news?.note);
   const classification = note.includes('제목') && note.includes('자동') ? note :
     ['호재·중립·악재는 기사 제목을 기준으로 자동 분류합니다.',note].filter(Boolean).join(' ');
-  const chip = (key,value,label,active) => `<button type="button" class="news-chip" data-news-${key}="${esc(value)}" aria-pressed="${active}" aria-controls="newsResults">${esc(label)}</button>`;
-  const categories = ['',...cats].map(cat => chip('cat',cat,cat || '전체',cat === category)).join('');
-  const tones = Object.keys(counts).map(key => chip('tone',key,newsTones[key] + '만',key === tone)).join('');
+  const excluded = collected ? news.items.length - items.length : 0;
+  // 767px 이하 칩 격자에서 이름+숫자가 한 칸(약 4글자)을 넘으면 두 칸을 쓴다(글자 수로만 판단, 화면 측정 없음).
+  const wide = (label,n,dot) => [...label].reduce((em,ch) => em + (/[ㄱ-ㆎ가-힣一-鿿]/.test(ch) ? 1 : .6),String(n).length * .55 + (dot ? 1 : 0)) > 4.2;
+  const chip = (key,value,label,n,dot='') => `<button type="button" class="news-chip nf-chip${collected && wide(label,n,dot) ? ' nf-wide' : ''}" data-news-${key}="${esc(value)}" aria-pressed="false" aria-controls="newsResults"${collected ? '' : ' disabled'}>${dot}<span class="nf-label">${esc(label)}</span>${collected ? ` <span class="nf-n">${n}<span class="nf-sr">건</span></span>` : ''}</button>`;
+  const categories = ['',...cats].map(cat => chip('cat',cat,cat || '전체',cat ? items.filter(row => newsTabCategory(row) === cat).length : items.length)).join('');
+  const tones = chip('tone','','전체',items.length) + Object.keys(counts).map(key => chip('tone',key,newsTones[key],counts[key],`<i class="news-dot news-${key}" aria-hidden="true"></i>`)).join('');
   host.innerHTML = `<div class="news-layout">
     <section class="panel news-mood">${panelHead('activity','오늘 뉴스 분위기','구글 뉴스 수집 기사 · 15분마다 갱신',stamp)}
       <div class="news-meter" aria-hidden="true">${meter}</div><div class="news-legend">${legend}</div>
-      <div class="news-filters"><h3 id="newsCatLabel">분류</h3><div class="news-chips" role="group" aria-labelledby="newsCatLabel">${categories}</div>
-        <h3 id="newsToneLabel">호재·악재</h3><div class="news-chips" role="group" aria-labelledby="newsToneLabel">${tones}</div></div>
+      <div class="news-filters"><div class="nf-group"><div class="nf-group-head"><h3 id="newsCatLabel">분류</h3></div><div class="news-chips nf-chips" role="group" aria-labelledby="newsCatLabel">${categories}</div></div>
+        <div class="nf-group"><div class="nf-group-head"><h3 id="newsToneLabel">호재·악재</h3><span class="nf-hint" id="newsToneHint">제목 기준 자동 분류 · 투자 판단 아님</span></div><div class="news-chips nf-chips" role="group" aria-labelledby="newsToneLabel" aria-describedby="newsToneHint">${tones}</div></div></div>
     </section>
     <section class="panel news-feed" id="filtered-news">${panelHead('globe','뉴스 목록','구글 뉴스 · 15분마다 갱신',stamp)}
-      <p class="news-note">${esc(classification)}</p>
-      <p class="news-feed-count" role="status"></p><div id="newsResults"></div></section>
+      <div class="nf-status"><p class="news-feed-count" role="status"></p><button type="button" class="nf-reset" data-news-reset aria-controls="newsResults" hidden>조건 초기화</button></div>
+      <div id="newsResults"></div><p class="news-note">${esc(classification)}</p>${excluded > 0 ? `<p class="news-note nf-excluded">제목 없는 항목 ${excluded}건은 목록·건수에서 제외했습니다.</p>` : ''}</section>
     <section class="panel news-disclosures">${panelHead('checklist','공시 (DART)','금융감독원 DART · 최근 14일 · 1시간마다 갱신',dartStamp)}${dartList(data?.dart,expanded)}</section>
   </div>`;
+  newsTabContext.set(host.querySelector('#newsResults'),{collected, reference, year:newsTabYear(reference), keys:[]});
   host.querySelector('.news-filters').addEventListener('click',event => {
     const button = event.target.closest('.news-chip');
-    if (!button) return;
+    if (!button || button.disabled) return;
     const category = button.dataset.newsCat ?? active('cat');
     let tone = active('tone');
     if (button.hasAttribute('data-news-tone')) tone = tone === button.dataset.newsTone ? '' : button.dataset.newsTone;
     setNewsFilters(category,tone,items);
     rememberNewsFilters(category,tone);
   });
-  setNewsFilters(category,tone,items);
+  host.querySelector('[data-news-reset]').addEventListener('click',() => {
+    setNewsFilters('','',items);
+    rememberNewsFilters('','');
+    host.querySelector('.news-filters [data-news-cat=""]').focus({preventScroll:true});
+  });
+  setNewsFilters(category,tone,items,carry);
+  newsTabRestore(host,kept);
 }
+// ── 요소20·21 끝 ──
 </script>
 <script>
 function marketQuote(item,value=item?.last) {
@@ -3900,12 +4110,16 @@ function renderDigest(data,upcoming,today,news=newsArticles(data.news)) {
   digestCard('mini-news','최신 뉴스','news','구글 뉴스 · 15분마다 갱신',newsRows(news.slice(0,5)),dayText(data.news?.asof) || '시각 미상');
   renderScheduleDigest(data,upcoming,today);
 }
+/* E04 BADGE BEGIN — 탭 배지: 집계값은 호출부 그대로. 0=흐리게, 집계 없음(null)=미상, 100 이상=화면만 '99+'(aria-label·title은 정확한 건수). */
 function setBadge(id,count,description) {
-  const badge = $(id);
-  badge.textContent = count;
-  badge.setAttribute('aria-label',description + ' ' + count + '건');
-  badge.title = description + ' ' + count + '건';
+  const badge = $(id), known = Number.isSafeInteger(count) && count >= 0;
+  const label = known ? description + ' ' + count.toLocaleString('ko-KR') + '건' : description + ' 집계 미상';
+  badge.textContent = !known ? '미상' : count > 99 ? '99+' : count;
+  badge.dataset.state = !known ? 'unknown' : !count ? 'zero' : count > 99 ? 'many' : 'count';
+  badge.setAttribute('aria-label',label);
+  badge.title = label;
 }
+/* E04 BADGE END */
 // 한국시간 오늘 날짜로 정해진 일정(예상 기간형 제외). 시각을 아는 일정을 먼저, 나머지는 기존 순서.
 function scheduleToday(rows,today) {
   const order = ({c}) => { const time = scheduleClock(c); return time.known ? activityText(c.time) : '99:99'; };
@@ -5648,7 +5862,7 @@ function render(data) {
   renderSchedule(data,rows,today);
   renderEstate(data.estate || {},today);
   flashQuotes(changedQuotes);
-  setBadge('bad-count',counts.bad,'악재 기사');
+  setBadge('bad-count',Array.isArray(data.news?.items) ? counts.bad : null,'악재 기사'); // E04: 뉴스 목록 자체가 없으면 0이 아니라 미상
   renderHeadline(data.headline,counts,Array.isArray(data.news?.items),scheduleToday(upcoming,today).length);
   $('tabbar').hidden = false;
   portfolio = data;
@@ -5695,6 +5909,7 @@ function showGate(message='') {
   $('unlock').textContent = '열기';
   $('gate-message').textContent = message;
   if (message) $('password').focus();
+  gateStatus(message); // E06: 표시 상태만(종류·aria-invalid·진행 해제·Caps 안내 지움)
 }
 function loadError(message) {
   if (!$('gate').hidden) {
@@ -5846,6 +6061,114 @@ document.addEventListener('visibilitychange',()=>{
   }
 });
 setInterval(freshness,30000);
+/* E00 SHARED-WATCH BEGIN — 공동(2·4·6). load·lock·clearDashboard·showGate 흐름은 그대로 두고 화면 상태 변화만 읽어 알린다.
+   'start'/'end' = body.busy 붙음/떨어짐(load 시작/끝), 'lock'/'unlock' = #desk 숨김/보임. 잠금 화면에서 떨어진 busy는 'end'가 아니라 'lock'. */
+const uiWatchers = [];
+function uiWatch(listener) { uiWatchers.push(listener); }
+{
+  const desk = $('desk');
+  let busyNow = document.body.classList.contains('busy'), lockedNow = desk.hidden;
+  const emit = event => { for (const listener of uiWatchers) listener(event); };
+  const watch = new MutationObserver(records => records.forEach((record,i) => {
+    // 같은 묶음 안에서 붙었다 떨어진 경우도 순서대로: 기록마다 '그 직후 값' = 같은 대상의 다음 기록 oldValue 또는 현재 값
+    const next = records.slice(i+1).find(r => r.target === record.target && r.attributeName === record.attributeName);
+    const value = next ? next.oldValue : record.target.getAttribute(record.attributeName);
+    if (record.target === desk) {
+      if ((value !== null) !== lockedNow) { lockedNow = value !== null; emit(lockedNow ? 'lock' : 'unlock'); }
+    } else if (/(^|\s)busy(\s|$)/.test(value || '') !== busyNow) {
+      busyNow = !busyNow;
+      emit(busyNow ? 'start' : desk.hidden ? 'lock' : 'end');
+    }
+  }));
+  watch.observe(document.body,{attributes:true,attributeFilter:['class'],attributeOldValue:true});
+  watch.observe(desk,{attributes:true,attributeFilter:['hidden'],attributeOldValue:true});
+}
+/* E00 SHARED-WATCH END */
+/* E02 REFRESH-STATUS BEGIN — 상단 새로고침 상태 표시 전용. 기존 클릭 처리(load)·캐시 키·no-store·순서·백오프는 그대로.
+   시각은 '이 화면이 자료를 받은/확인한 시각'(lastSuccessfulRead)이며 시세·계좌·브리핑 시각이 아니다. 같은 자료 판정은 평문을 보관하지 않고
+   32비트 요약값만 비교한다(잠금 때 지움). 자동 갱신(2분·화면 복귀·총자산 버튼)은 글만 조용히 바꾸고, 상단 버튼·'다시 시도'만 진행 글과 결과 낭독. 타이머 없음. */
+{
+  const slot = $('refresh-state'), text = $('refresh-text'), live = $('refresh-live'), button = $('refresh-button');
+  let manual = false, before = null, lastSeal = 0;
+  const clockText = iso => {
+    const local = kstIso(iso);
+    if (!local) return '미상';
+    return (local.slice(0,10) === kstIso(new Date().toISOString()).slice(0,10) ? '' : local.slice(5,10).replace('-','/') + ' ') + local.slice(11,16);
+  };
+  const seal = value => {
+    const json = JSON.stringify(value) || '';
+    let hash = 2166136261;
+    for (let i = 0; i < json.length; i++) hash = Math.imul(hash ^ json.charCodeAt(i),16777619);
+    return (hash >>> 0) || 1;
+  };
+  const show = (state,message='') => { slot.dataset.state = state; text.textContent = message; };
+  const say = message => { live.textContent = live.textContent === message ? message + ' ' : message; };
+  uiWatch(event => {
+    if (event === 'lock') {
+      manual = false; before = null; lastSeal = 0;
+      show('idle'); live.textContent = ''; button.removeAttribute('aria-disabled');
+    } else if (event === 'start') {
+      before = portfolio;
+      button.setAttribute('aria-disabled','true');
+      if (manual) show('busy','받는 중…');
+    } else if (event === 'end') {
+      button.removeAttribute('aria-disabled');
+      if (portfolio && portfolio !== before) {
+        const now = seal(portfolio), same = now === lastSeal;
+        lastSeal = now;
+        show(same ? 'same' : 'new',clockText(lastSuccessfulRead) + (same ? ' 확인 · 변경 없음' : ' 받음'));
+        if (manual) say(same ? '바뀐 자료가 없습니다.' : '새 자료를 받았습니다.');
+      } else show(portfolio ? 'stale' : 'fail',portfolio ? clockText(lastSuccessfulRead) + ' 자료 · 받기 실패' : '받기 실패');
+      manual = false; before = null;
+    }
+  });
+  // 기존 클릭 처리(load) 다음에 돈다. 진행 중이면(이번 클릭으로 시작했든 이미 돌던 것이든) 그 결과를 수동 결과로 알린다. 실패 낭독은 기존 #notice.
+  for (const id of ['refresh-button','retry']) $(id).addEventListener('click',() => {
+    if (!document.body.classList.contains('busy')) return;
+    manual = true;
+    show('busy','받는 중…');
+  });
+}
+/* E02 REFRESH-STATUS END */
+/* E04 BADGE-LOCK BEGIN — 잠금 뒤 배지 상태 속성도 남기지 않는다(글·aria-label·title은 기존 clearDashboard가 비움). */
+uiWatch(event => { if (event === 'lock') for (const id of ['bad-count','due-count']) delete $(id).dataset.state; });
+/* E04 BADGE-LOCK END */
+/* E06 GATE-UI BEGIN — 잠금·로그인 화면 표시 전용. 인증·복호화·저장(submit 처리·load·lock·decrypt·clearSavedPassphrase)은 그대로 쓰고
+   기존 메시지 글자로만 종류를 나눈다(새 오류 판정 없음). 비밀문구 값은 읽지도 복제하지도 않는다(빈 칸은 브라우저 required 검증 결과). */
+function gateStatus(message) {
+  const field = $('password'), note = $('gate-message');
+  const kind = message === '비밀문구를 확인해 주세요.' ? 'phrase' : message.includes('불러오지 못했습니다') ? 'network'
+    : message.includes('HTTPS') ? 'setup' : message ? 'format' : '';
+  if (kind) note.dataset.kind = kind; else delete note.dataset.kind;
+  $('gate-form').removeAttribute('aria-busy');
+  $('caps-note').textContent = '';
+  if (kind === 'phrase') { field.setAttribute('aria-invalid','true'); field.select(); }
+  else field.removeAttribute('aria-invalid');
+  if (kind === 'network') $('unlock').textContent = '다시 시도';
+}
+{
+  const field = $('password'), note = $('gate-message'), caps = $('caps-note'), form = $('gate-form');
+  field.addEventListener('invalid',event => {
+    event.preventDefault();
+    note.textContent = '비밀문구를 입력해 주세요.';
+    note.dataset.kind = 'empty';
+    field.setAttribute('aria-invalid','true');
+    field.focus();
+  });
+  field.addEventListener('input',() => {
+    field.removeAttribute('aria-invalid');
+    if (note.dataset.kind === 'empty') { note.textContent = ''; delete note.dataset.kind; }
+  });
+  // Caps Lock: 실제 키 이벤트의 getModifierState로만 판단(추정 없음), 칸을 떠나면 지움
+  const capsCheck = event => { if (typeof event.getModifierState === 'function') caps.textContent = event.getModifierState('CapsLock') ? 'Caps Lock이 켜져 있습니다.' : ''; };
+  field.addEventListener('keydown',capsCheck);
+  field.addEventListener('keyup',capsCheck);
+  field.addEventListener('blur',() => { caps.textContent = ''; });
+  // 진행 중 표시는 기존 submit 처리가 버튼을 잠갔을 때(요청이 실제로 시작됐을 때)만. 열리면 해제.
+  form.addEventListener('submit',() => { if ($('unlock').disabled) form.setAttribute('aria-busy','true'); });
+  uiWatch(event => { if (event === 'unlock') { form.removeAttribute('aria-busy'); caps.textContent = ''; } });
+}
+/* E06 GATE-UI END */
 if (!previewMode) {
   try { passphrase = localStorage.getItem(storageName) || sessionStorage.getItem(storageName); } catch {}
 }
@@ -5860,7 +6183,7 @@ if (previewMode || passphrase) {
     <div class="jump-head"><h2 id="jump-title" tabindex="-1">카드 바로가기</h2><button type="button" id="jump-close" class="tool-btn jump-close">닫기</button></div>
     <div class="jump-field"><input id="jump-input" class="jump-input" type="text" inputmode="search" enterkeyhint="go" role="combobox" aria-label="카드 검색" aria-expanded="true" aria-controls="jump-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="카드·탭 이름 또는 초성 (예: 보유, ㅋㅇ)"></div>
     <p id="jump-status" class="jump-status" role="status"></p>
-    <ul id="jump-list" class="jump-list" role="listbox" aria-label="카드 목록"></ul>
+    <ul id="jump-list" class="jump-list" role="listbox" aria-label="카드 목록" tabindex="-1"></ul>
     <p id="jump-hint" class="jump-hint"><span><kbd>↑</kbd><kbd>↓</kbd> 이동</span><span><kbd>Enter</kbd> 열기</span><span><kbd>Esc</kbd> 닫기</span></p>
   </div>
 </dialog>
@@ -5886,8 +6209,13 @@ if (previewMode || passphrase) {
   const squash = text => String(text).normalize('NFC').toLowerCase().replace(/[\s·ㆍ.,:;()[\]/|~_-]+/g,'');
   const span = (from,size) => '['+String.fromCharCode(from)+'-'+String.fromCharCode(from+size-1)+']';
   // 조합 중인 한글(초성, 받침 없는 글자, 다음 글자로 넘어갈 받침)에서도 결과가 끊기지 않게 맞춘다.
+  // E05: 같은 정규식을 일치 강조에도 쓰도록 patterns()로 분리(규칙 자체는 그대로).
   function matcher(query) {
-    const tests = query.split(/\s+/).map(squash).filter(Boolean).map(token => {
+    const tests = patterns(query);
+    return text => tests.every(test => test.test(text));
+  }
+  function patterns(query) {
+    return query.split(/\s+/).map(squash).filter(Boolean).map(token => {
       const letters = [...token];
       return new RegExp(letters.map((letter,i) => {
         const lead = initials.indexOf(letter), code = letter.charCodeAt(0) - 0xAC00;
@@ -5898,18 +6226,38 @@ if (previewMode || passphrase) {
         return next < 0 ? letter : '(?:'+letter+'|'+String.fromCharCode(open)+span(0xAC00+next*588,588)+')';
       }).join(''));
     });
-    return text => tests.every(test => test.test(text));
+  }
+  // E05: 제목 안 일치 부분 강조. 글자마다 squash 결과 위치를 원래 글자에 대응시키고, 조각마다 esc로 escape한다.
+  function marked(title,query) {
+    const chars = [...String(title)], map = [], hit = chars.map(() => false);
+    let flat = '';
+    chars.forEach((c,i) => { const s = squash(c); for (let k = 0; k < s.length; k++) { flat += s[k]; map.push(i); } });
+    for (const pattern of patterns(query)) {
+      const found = pattern.exec(flat);
+      if (found) for (let k = found.index; k < found.index + found[0].length; k++) hit[map[k]] = true;
+    }
+    let html = '', open = false;
+    chars.forEach((c,i) => {
+      if (hit[i] !== open) { html += hit[i] ? '<mark>' : '</mark>'; open = hit[i]; }
+      html += esc(c);
+    });
+    return html + (open ? '</mark>' : '');
   }
   const tabLabel = name => {
     const tab = $('tab-'+name);
     return tab.getAttribute('aria-label') || tab.firstChild.textContent.trim();
   };
+  // E05: 지금 DOM에서 실제로 그려지는 카드만(자기·조상 hidden/display:none 제외, 탭 페이지 자체의 숨김은 보지 않음).
+  const drawn = (el,page) => {
+    for (let node = el; node && node !== page; node = node.parentElement) if (node.hidden || getComputedStyle(node).display === 'none') return false;
+    return true;
+  };
   function collectCards() {
     const found = [];
     for (const tab of tabNames) {
-      const label = tabLabel(tab);
-      $('page-'+tab).querySelectorAll('.panel,.estate-filter').forEach((el,order) => {
-        if (el.hidden || !el.childElementCount) return;
+      const label = tabLabel(tab), page = $('page-'+tab);
+      page.querySelectorAll('.panel,.estate-filter').forEach((el,order) => {
+        if (el.hidden || !el.childElementCount || !drawn(el,page)) return; // E05: 그려진 카드만
         const title = (el.querySelector(':scope > summary strong, h2')?.textContent || el.getAttribute('aria-label') || '').replace(/\s+/g,' ').trim();
         if (!title) return;
         // 렌더링마다 새로 만들어지는 뉴스·코인 카드에는 이동용 id를 임시로 붙인다.
@@ -5926,16 +6274,36 @@ if (previewMode || passphrase) {
     field.setAttribute('aria-activedescendant','jump-option-'+active);
     if (reveal) results.children[active].scrollIntoView({block:'nearest'});
   }
-  function showMatches() {
+  // E05: keep = 다시 맞출 때 유지할 카드(탭+제목). 없어졌으면 선택을 비우고 알린다. 상태 글은 textContent(검색어 그대로, 길면 20자+…).
+  const keyOf = card => card ? card.tab+'\n'+card.title : '';
+  function showMatches(keep='',gone='') {
     const query = field.value.trim(), match = matcher(query), here = selectedTab();
     shown = cards.filter(card => match(card.text));
     results.innerHTML = shown.map((card,i) => '<li class="jump-option" role="option" id="jump-option-'+i+'" data-index="'+i+'" aria-selected="false"><span class="jump-option-title">'+
-      esc(card.title)+'</span><span class="jump-option-tab'+(card.tab === here ? ' here' : '')+'">'+esc(card.label)+'</span></li>').join('');
-    note.textContent = shown.length ? (query ? '일치하는 카드 ' : '전체 카드 ')+shown.length+'개' : '일치하는 카드가 없습니다. 다른 이름이나 초성으로 찾아보세요.';
+      marked(card.title,query)+'</span><span class="jump-option-tab'+(card.tab === here ? ' here' : '')+'">'+esc(card.label)+'</span></li>').join('');
+    const kept = keep ? shown.findIndex(card => keyOf(card) === keep) : -1, echo = [...query];
+    note.textContent = keep && kept < 0 ? (gone || '선택한 카드가 지금 화면에 없습니다. 목록을 새로 맞췄어요.')
+      : !query ? '전체 카드 '+shown.length+'개 · 이름이나 초성으로 좁혀 보세요'
+      : shown.length ? '일치하는 카드 '+shown.length+'개'
+      : '“'+(echo.length > 20 ? echo.slice(0,20).join('')+'…' : query)+'” 일치 카드 없음 · 다른 이름이나 초성으로 찾아보세요';
     field.setAttribute('aria-expanded',String(shown.length > 0));
-    results.scrollTop = 0;
-    setActive(shown.length ? 0 : -1);
+    if (!keep) results.scrollTop = 0;
+    setActive(keep ? kept : shown.length ? 0 : -1);
   }
+  // E05: 열린 동안 화면이 다시 그려지면(2분 갱신 등) 카드 목록을 다시 모아 같은 카드 기준으로 선택을 유지한다(낡은 인덱스 방지).
+  let refit = 0;
+  function refreshList(gone='') {
+    const here = selectedTab(), all = collectCards();
+    const next = [...all.filter(card => card.tab === here),...all.filter(card => card.tab !== here)];
+    if (!gone && next.length === cards.length && next.every((card,i) => keyOf(card) === keyOf(cards[i]))) return;
+    const keep = keyOf(shown[active]);
+    cards = next;
+    showMatches(keep || (gone ? '\n' : ''),gone);
+  }
+  const rerender = new MutationObserver(() => {
+    if (refit || !dialog.open) return;
+    refit = requestAnimationFrame(() => { refit = 0; if (dialog.open && unlocked()) refreshList(); });
+  });
   function fitDialog() {
     // 화면 키보드가 올라오면 보이는 높이에 목록을 맞춘다.
     dialog.style.setProperty('--jump-vh',Math.round(window.visualViewport?.height || innerHeight)+'px');
@@ -5948,6 +6316,7 @@ if (previewMode || passphrase) {
     showMatches();
     fitDialog();
     dialog.showModal();
+    rerender.observe(dashboard,{childList:true,subtree:true}); // E05
     // 터치 기기에서는 화면 키보드가 목록을 가리지 않도록 제목에 초점을 둔다.
     (touchFirst.matches ? $('jump-title') : field).focus({preventScroll:true});
   }
@@ -5960,11 +6329,14 @@ if (previewMode || passphrase) {
     flashTimer = setTimeout(() => el.classList.remove('jump-hit'),1800);
   }
   function choose(index) {
-    const card = shown[index];
-    if (!card) return;
+    const picked = shown[index];
+    if (!picked) return;
+    // E05: 이동 직전에 같은 카드(탭+제목)가 지금도 그려져 있는지 확인한다. 사라졌으면(자료 없음·숨김) 이동하지 않고 목록을 새로 맞춘다.
+    // collectCards()가 다시 그려진 카드에 임시 id도 다시 붙인다.
+    const card = collectCards().find(found => keyOf(found) === keyOf(picked));
+    if (!card) { refreshList('선택한 카드가 지금 화면에 없습니다. 목록을 새로 맞췄어요.'); return; }
     dialog.close();
     if (!unlocked()) return;
-    if (!$(card.id)) collectCards(); // 화면 갱신으로 임시 id가 사라졌으면 다시 붙인다.
     const prior = history.state, sameTab = prior?.tab === card.tab;
     navigateTab(card.tab,true,card.id,sameTab ? prior.tone || '' : '');
     if (sameTab && card.tab === 'news' && (prior.category || prior.tone)) {
@@ -5976,7 +6348,7 @@ if (previewMode || passphrase) {
 
   jumpButton.addEventListener('click',openJump);
   $('jump-close').addEventListener('click',() => dialog.close());
-  field.addEventListener('input',showMatches);
+  field.addEventListener('input',() => showMatches()); // E05: 이벤트 객체가 keep 인자로 들어가지 않게
   field.addEventListener('keydown',event => {
     if (event.isComposing || event.keyCode === 229) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -6005,6 +6377,14 @@ if (previewMode || passphrase) {
     shown = [];
     results.replaceChildren();
     field.removeAttribute('aria-activedescendant');
+    rerender.disconnect(); cancelAnimationFrame(refit); refit = 0; active = -1; // E05: 닫힌 뒤 목록 갱신·선택이 남지 않게
+  });
+  // E05: Tab/Shift+Tab은 대화상자 안(닫기 ↔ 입력)에서만 돈다. 목록은 aria-activedescendant로 고르므로 탭 정지가 아니다.
+  dialog.addEventListener('keydown',event => {
+    if (event.key !== 'Tab' || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+    const stops = [$('jump-close'),field], at = stops.indexOf(document.activeElement);
+    event.preventDefault();
+    stops[event.shiftKey ? (at <= 0 ? stops.length-1 : at-1) : (at < 0 || at === stops.length-1 ? 0 : at+1)].focus();
   });
   window.visualViewport?.addEventListener('resize',() => { if (dialog.open) fitDialog(); });
   $('view-tools').addEventListener('keydown',event => {
@@ -6031,6 +6411,13 @@ if (previewMode || passphrase) {
     if (dialog.open && !unlocked()) {
       dialog.close();
       if (!$('gate').hidden) $('password').focus();
+    }
+    // E05: 잠겼거나 아직 그려지지 않았으면 닫힌 뒤에도 검색어·상태 글·목록·선택·모은 카드 제목을 남기지 않는다.
+    if (!unlocked()) {
+      field.value = ''; note.textContent = ''; cards = []; shown = []; active = -1;
+      results.replaceChildren();
+      field.removeAttribute('aria-activedescendant');
+      field.setAttribute('aria-expanded','false');
     }
   }
   const lockWatcher = new MutationObserver(syncLock);
