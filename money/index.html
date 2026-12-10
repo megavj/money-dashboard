@@ -1771,6 +1771,23 @@ html {scroll-padding-top:64px}
 .coin-indicators .e33-src b {font-weight:650;color:var(--warn)}
 .coin-indicators .e33-time {margin:-6px 0 12px;font-size:12px;font-weight:650;color:var(--warn)}
 /* ── 요소16·30·33 끝 ── */
+/* ── 요소31·32·34 전용 시작 ── .coin-accounts·.coin-bots·.coin-news 아래만(공용 카드·그리드·코인 탭·뉴스 목록 규칙 무수정), 새 애니메이션·전환 없음 */
+.coin-accounts .e31-basis {margin:-2px 0 10px;font-size:12px;line-height:1.5;color:var(--muted)}
+.coin-accounts .e31-flag {margin:-6px 0 10px;font-size:12px;font-weight:650;color:var(--warn)}
+.coin-accounts .e31-total {display:inline-flex;align-items:baseline;flex-wrap:wrap;justify-content:flex-end;gap:0 6px;min-width:0;text-align:right}
+.coin-accounts .e31-total strong {font-size:17px;overflow-wrap:anywhere}
+.coin-accounts .e31-k {font-size:12px;font-weight:600;color:var(--muted)}
+.coin-accounts .e31-cash {margin-top:2px}
+.coin-accounts .coin-account-row b,.coin-accounts .coin-field b,.coin-bots .e32-note,.coin-news .e34-meta {overflow-wrap:anywhere}
+.coin-accounts .e31-notes,.coin-bots .e32-notes,.coin-news .e34-notes {margin:4px 0 6px;padding-left:18px;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.coin-bots .e32-q {font-size:12px;color:var(--muted)}
+.coin-bots .e32-k {font-weight:650;color:var(--text)}
+.coin-bots .e32-flag {margin:4px 0 0;font-size:12px;font-weight:650;color:var(--warn)}
+.coin-bots .e32-stats {margin-top:4px}
+.coin-news .e34-count {margin:-2px 0 2px;font-size:12px;color:var(--muted)}
+.coin-news .e34-flag {font-weight:650;color:var(--warn)}
+.coin-news .e34-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* ── 요소31·32·34 끝 ── */
 </style>
 </head>
 <body>
@@ -3334,7 +3351,7 @@ function coinAccounts(data) {
   const holdings = Array.isArray(upbit?.coins) ? upbit.coins : [];
   const positions = Array.isArray(binance?.positions) ? binance.positions : [];
   const fields = holdings.filter(c => c && activityText(c.coin)).map(c =>
-    `<div class="coin-account-row"><b>${esc(c.coin)}</b> <small>${coinAmount(c.qty,'개')}</small><div class="coin-fields"><span class="coin-field">평균단가 <b>${coinAmount(c.avg,'원')}</b></span><span class="coin-field">평가금액 <b>${stockWon(c.value)}</b></span>${num(c.avg) > 0 ? `<span class="coin-field" data-coin-return="${esc(c.coin)}" data-average="${num(c.avg)}" hidden>실시간 수익률 <strong></strong></span>` : ''}</div></div>`).join('');
+    `<div class="coin-account-row"><b>${esc(c.coin)}</b> <small>${coinAmount(c.qty,'개')}</small><div class="coin-fields"><span class="coin-field">평균단가 <b>${coinAmount(c.avg,'원')}</b></span><span class="coin-field">평가금액 <b>${stockWon(c.value)}</b></span>${num(c.avg) > 0 ? `<span class="coin-field" data-coin-return="${esc(c.coin)}" data-average="${num(c.avg)}" hidden>공개 시세 수익률 <strong></strong></span>` : ''}</div></div>`).join('');
   const openPositions = positions.filter(p => p && activityText(p.sym)).map(p => {
     const amount = num(p.amt), pnl = num(p.upnl);
     const side = amount > 0 ? '롱' : amount < 0 ? '숏' : '';
@@ -3342,12 +3359,14 @@ function coinAccounts(data) {
   }).join('');
   const usdt = num(binance?.usdt);
   const krw = num(binance?.krw);
-  const balance = [krw === null ? '' : stockWon(krw),usdt === null ? '' : (krw === null ? coinAmount(usdt,' USDT') : '(' + coinAmount(usdt,' USDT') + ')')].filter(Boolean).join(' ');
+  // 31: 원화 금액·USDT 잔고는 따로 적는다(괄호 묶음·합산·환산 없음). 원화가 없을 때만 USDT가 머리, 둘 다 없으면 —(기준본 값 순서 그대로)
+  const binanceTop = binanceWarning => binanceWarning ? e31Total('원화 금액','—') : krw !== null ? e31Total('원화 금액',stockWon(krw)) : usdt !== null ? e31Total('USDT 잔고',coinAmount(usdt,' USDT')) : e31Total('원화 금액','—');
+  const usdtField = krw !== null && usdt !== null ? `<div class="coin-fields e31-cash"><span class="coin-field">USDT 잔고 <b>${coinAmount(usdt,' USDT')}</b></span></div>` : '';
   const upWarning = accountWarnings(data,['upbit']), binanceWarning = accountWarnings(data,['binance']);
-  return `<section class="coin-account"><div class="coin-account-top"><h3 class="coin-section-title">업비트</h3><strong>${upWarning ? '—' : stockWon(upbit?.total)}</strong></div>
-    ${upWarning || (upbit ? `<p class="coin-caption">보유 원화 ${stockWon(upbit.krw)}</p>${fields || '<p class="coin-caption">보유 코인 자료 없음</p>'}` : '')}
-    </section><section class="coin-account"><div class="coin-account-top"><h3 class="coin-section-title">바이낸스</h3><strong>${binanceWarning ? '—' : balance || '—'}</strong></div>
-    ${binanceWarning || (binance ? openPositions || `<p class="coin-caption">${Array.isArray(binance.positions) ? '열린 포지션 없음' : '포지션 자료 없음'}</p>` : '')}</section>`;
+  return e31Top(data) + `<section class="coin-account"><div class="coin-account-top"><h3 class="coin-section-title">업비트</h3>${e31Total('계좌 합계',upWarning ? '—' : stockWon(upbit?.total))}</div>
+    ${upWarning || (upbit ? `<div class="coin-fields e31-cash"><span class="coin-field">보유 원화 <b>${stockWon(upbit.krw)}</b></span></div>${fields || '<p class="coin-caption">보유 코인 자료 없음</p>'}` : e31Missing('업비트'))}
+    </section><section class="coin-account"><div class="coin-account-top"><h3 class="coin-section-title">바이낸스</h3>${binanceTop(binanceWarning)}</div>
+    ${binanceWarning || (binance ? usdtField + (openPositions || `<p class="coin-caption">${Array.isArray(binance.positions) ? '열린 포지션 없음' : '포지션 자료 없음'}</p>`) : e31Missing('바이낸스'))}</section>`;
 }
 function botRecords(bots) {
   return [['upbit','업비트'],['binance','바이낸스']].map(([key,name]) => {
@@ -3371,10 +3390,67 @@ function coinBotDigest(bots) {
 }
 function coinBots(bots) {
   return botRecords(bots).map(({name,bot,state,note,failed,timeLabel,stamp}) => {
-    return `<section class="coin-bot"><div class="coin-bot-top"><h3 class="coin-section-title">${name}</h3><span class="activity-badge">${state}</span></div>${note ? '<p class="coin-caption">' + esc(note) + '</p>' : ''}<div class="coin-fields">
-      <span class="coin-field">${failed ? '조회 실패 · ' : ''}${timeLabel} 시각 <b>${esc(stamp)}</b></span><span class="coin-field">누적 거래 <b>${coinAmount(bot.trades,'회')}</b></span><span class="coin-field">수익률 <strong class="${stockSide(num(bot.pnl_pct))}">${stockPercent(bot.pnl_pct)}</strong></span></div></section>`;
+    const confirmed = timeLabel === '확인';
+    return `<section class="coin-bot"><div class="coin-bot-top"><h3 class="coin-section-title">${name}</h3><span class="activity-badge">${state}</span></div>${note ? '<p class="coin-caption e32-note"><span class="e32-k e32-x">중지 메모</span> ' + esc(note) + '</p>' : ''}<div class="coin-fields e32-when">
+      <span class="coin-field">${failed ? '조회 실패 · ' : ''}${timeLabel} 시각 <b>${esc(stamp)}</b></span> ${e32Basis(confirmed,stamp)}</div>${e32Flag(confirmed ? e1633Age(bot.t) : '')}<div class="coin-fields e32-stats"><span class="coin-field">누적 거래 <b>${coinAmount(bot.trades,'회')}</b></span> <span class="coin-field">수익률 <strong class="${stockSide(num(bot.pnl_pct))}">${stockPercent(bot.pnl_pct)}</strong></span> <small class="e32-q e32-x">기간·실현/평가 구분 미제공</small></div></section>`;
   }).join('');
 }
+// ── 요소31·32·34 보조 함수 시작 ── .coin-accounts·.coin-bots·.coin-news 전용. 공용 helper는 호출만, 금액·수량·수익률 계산·반올림·단위·필드 선택·경고 판정·정렬·링크 정책·시각 값은 기준본 그대로.
+// 새 판정·경계값 없음: 시각 표식은 ③·④ 기존 판정(e1633Age: 지금+5분 초과=미래, 한국 날짜 오늘 아님), 34 기사 시각은 20/21 뉴스 탭 newsTabWhen·newsTabYear 호출만(상태·DOM·저장 키 공유 없음).
+// 새 글은 class e31-x·e32-x·e34-x(설명)로 표시한다. 새 저장 키·타이머·요청·리스너·버튼 없음.
+const e31Notes = '<ul class="e31-notes"><li>계좌 시각: 공급기가 계좌 자료를 집계·저장한 시각입니다. 거래소별 조회·성공 시각은 자료에 없어 미상이며, 25분 이상 지나면 옆에 ‘n분 전’이 붙습니다.</li>' +
+  '<li>업비트 계좌 합계·보유 원화·코인 수량·평균단가·평가금액, 바이낸스 원화 금액·USDT 잔고·포지션(수량·진입가·미실현 손익)은 모두 계좌 시각의 저장값이며 공개 시세로 다시 계산하지 않습니다.</li>' +
+  '<li>공개 시세 수익률 = 업비트 공개 시세 ÷ 평균단가 − 1. 코인 탭을 보는 동안 5초마다 바뀌고(받은 시각은 ‘업비트 원화 시세’ 상태줄), 조회 전·실패·탭 이동 때는 숨깁니다. 계좌를 다시 조회했다는 뜻이 아닙니다.</li>' +
+  '<li>바이낸스 원화 금액과 USDT 잔고는 자료의 두 값을 따로 적은 것입니다. 서로 환산한 값인지와 환율·시각이 자료에 없어 합치지 않습니다.</li>' +
+  '<li>가용·주문 중 수량, 원금, 평가손익 금액은 자료에 없어 만들지 않습니다. 값이 없으면 —, 수집 실패면 금액 대신 실패와 마지막 성공 시각, 계좌 자체가 없으면 ‘계좌 자료 없음’입니다.</li></ul>';
+function e31Top(data) {
+  return '<p class="e31-basis e31-x">금액·수량은 ‘계좌’ 시각 저장값 · 공개 시세 수익률만 5초마다 바뀜</p>' +
+    (e1633Age(data.t) === 'future' ? '<p class="e31-flag e31-x">계좌 시각이 지금보다 늦음 · 자료 확인</p>' : '');
+}
+function e31Total(label,value) {
+  return '<span class="e31-total"><small class="e31-k e31-x">' + label + '</small> <strong>' + value + '</strong></span>';
+}
+function e31Missing(name) {
+  return '<p class="coin-caption e31-missing e31-x">' + name + ' 계좌 자료 없음</p>';
+}
+const e32Notes = '<ul class="e32-notes"><li>상태 문구(자동매매 가동·중지·상태 미확인)는 자료의 running 값 그대로입니다. 이 화면은 봇 프로세스를 직접 확인하거나 제어하지 않습니다(시작·중지·주문 버튼 없음).</li>' +
+  '<li>‘확인’ 시각은 자료에 기록된 봇 상태 시각입니다. 마지막 체결·거래·신호 시각이나 자료 수집 시각과 같지 않고, 오래된 자료면 그 시점 보고값일 뿐 지금도 가동 중이라는 확인이 아닙니다.</li>' +
+  '<li>조회 실패이거나 running 값이 없으면 ‘상태 미확인’과 마지막 성공 시각만 적고 가동·중지로 추정하지 않습니다. 중지 메모는 중지 상태일 때 자료의 메모 원문입니다.</li>' +
+  '<li>누적 거래 횟수·수익률은 자료 값 그대로(수익률 소수 둘째 자리 %)입니다. 기간·통화·실현/평가 구분·실거래/모의 여부는 자료에 없어 적지 않으며, 수익 보장·매매 신호가 아닙니다.</li></ul>';
+function e32Basis(confirmed,stamp) {
+  return '<small class="e32-q e32-x">' + (!confirmed ? '가동·중지 추정 안 함' : stamp === '시각 미상' ? '지금 가동 확인 아님' : '그 시각 보고 상태') + '</small>';
+}
+function e32Flag(age) {
+  return age === 'future' ? '<p class="e32-flag e32-x">확인 시각이 지금보다 늦음 · 자료 확인</p>' : age === 'old' ? '<p class="e32-flag e32-x">오늘 자료 아님 · 지금 가동 여부는 알 수 없음</p>' : '';
+}
+const e34Notes = '<ul class="e34-notes"><li>‘수집’은 뉴스 묶음을 저장한 시각이며 기사 발표 시각이 아닙니다. 행의 시각은 자료의 기사 시각을 한국시간으로 적은 것입니다.</li>' +
+  '<li>기사 시각이 HH:MM뿐이면 ‘날짜 미상’, 읽을 수 없으면 ‘시각 미상’, 다른 해면 연도를 붙이고 수집 시각보다 늦으면 ‘미래 시각’으로 적습니다. 오늘·올해로 채우지 않습니다.</li>' +
+  '<li>목록은 뉴스 자료 중 분류가 ‘코인’인 기사 전부이며 기존 순서(기사 시각 최근순, 시각 없는 기사는 뒤)·건수·중복을 그대로 둡니다. 출처가 없으면 ‘출처 미상’.</li>' +
+  '<li>호재·중립·악재는 자료의 기존 분류이며 투자 판단이나 매매 신호가 아닙니다. 원문은 http(s) 주소만 새 창 링크(↗)로 열고 그 밖의 주소는 링크로 만들지 않습니다.</li>' +
+  '<li>뉴스 목록 자체가 없으면 ‘미수집’, 목록은 있지만 코인 기사가 없으면 ‘0건’으로 구별합니다.</li></ul>';
+// 34 행: 제목 → 보조 줄(출처 · 기사 시각 · 분류 · 톤 · 원문 표식). 행 목록·순서·건수·중복·링크(activityUrl)·escape는 newsRows와 같다.
+function e34Rows(items,feed) {
+  const rows = Array.isArray(items) ? items.filter(row => activityText(row?.title)) : [];
+  if (!rows.length) return '<p class="news-empty e34-empty">' + (Array.isArray(feed?.items) ? '코인 분류 기사 0건' : '코인 뉴스 미수집 · 자료에 뉴스 목록 없음') + '</p>';
+  const asof = dataTimestamp(feed?.asof), reference = Number.isFinite(asof) ? asof : Date.now(), year = newsTabYear(reference);
+  return '<p class="e34-count e34-x">코인 분류 ' + rows.length + '건 · 기사 시각 최근순</p><ul class="news-list e34-list">' + rows.map(row => {
+    const tone = newsTone(row), url = activityUrl(row.url), when = newsTabWhen(row.t,reference,year), cat = activityText(row.cat);
+    const stamp = when.iso ? `<time class="news-stamp" datetime="${when.iso}">${esc(when.text)}</time>` : `<span class="news-stamp">${esc(when.text)}</span>`;
+    const meta = esc(newsSource(row.src) || '출처 미상') + ' · ' + stamp + (when.future ? ' <b class="e34-flag e34-x">미래 시각</b>' : '') + (cat ? ' · ' + esc(cat) : '') +
+      ` · <span class="news-tone"><i class="news-dot news-${tone}" aria-hidden="true"></i>${newsTones[tone]}</span> · ` +
+      (url ? '<span class="e34-ext e34-x">원문<span aria-hidden="true"> ↗</span><span class="e34-sr"> (새 창)</span></span>' : '<span class="e34-nolink e34-x">원문 링크 없음</span>');
+    const body = `<span class="news-title">${esc(row.title)}</span><span class="news-meta e34-meta">${meta}</span>`;
+    return `<li data-e1425="${esc(url + '\n' + row.title)}">` + (url ? `<a class="news-row" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${body}</a>` : `<div class="news-row">${body}</div>`) + '</li>';
+  }).join('') + '</ul>';
+}
+// 2분 갱신(renderCoin 재생성) 때 31·32·34 안 접기 열림·초점(접기 요약·기사 링크)만 되돌림(30·33은 e1633Keep 그대로)
+function e3134Keep() {
+  return ['.coin-accounts','.coin-bots','.coin-news'].map(s => { const root = $('coinContent').querySelector(':scope > .coin-column > ' + s); return [s,e1425Folds(root),e1425Focus(root)]; });
+}
+function e3134Restore(kept) {
+  for (const [s,folds,focus] of kept) e1425Return($('coinContent').querySelector(':scope > .coin-column > ' + s),folds,focus);
+}
+// ── 요소31·32·34 보조 함수 끝 ──
 function renderCoin(data) {
   coinData = data;
   const market = data.coin || {};
@@ -3384,13 +3460,14 @@ function renderCoin(data) {
   const savedWarning = savedCheck.failed ? '<p class="collection-warning">저장 시세 수집 실패 · 마지막 성공 ' + esc(savedCheck.last) + '</p>' : '';
   const quotes = Object.entries(coinNames).map(([symbol,name]) => `<article class="coin-quote" data-coin-quote="${symbol}"><h3>${symbol}<small>${name}</small></h3><strong data-price></strong><small class="e30-flag" data-e30-flag hidden>가격 확인 필요</small><span class="coin-caption"><span data-change-label></span> <b data-change></b></span><p class="coin-caption">거래대금(24h) <b data-volume></b></p></article>`).join('');
   const news = newsArticles(data.news).filter(row => row.cat === '코인');
-  const e1633Kept = e1633Keep();
+  const e1633Kept = e1633Keep(), e3134Kept = e3134Keep();
   $('coinContent').innerHTML = `<div class="coin-column"><section class="panel coin-prices">${e1633Head(panelHead('activity','업비트 원화 시세','업비트 시세를 탭 열람 중 5초마다 조회합니다.','저장 '+stamp),e30Notes)}<p id="coin-status" class="coin-status"></p>${savedWarning}<div class="coin-quote-grid">${quotes}</div></section>
-    <section class="panel coin-accounts">${panelHead('wallet','내 코인')}${accountInfo(data.t)}${coinAccounts(data)}</section>
-    <section class="panel coin-bots">${panelHead('clock','자동매매 봇','거래소별 봇의 상태 기록을 표시합니다.')}${coinBots(data.bots)}</section></div>
+    <section class="panel coin-accounts">${panelHead('wallet','내 코인')}${e1633Head(accountInfo(data.t),e31Notes)}${coinAccounts(data)}</section>
+    <section class="panel coin-bots">${e1633Head(panelHead('clock','자동매매 봇','거래소별 봇의 상태 기록을 표시합니다.'),e32Notes)}${coinBots(data.bots)}</section></div>
     <div class="coin-column"><section class="panel coin-indicators">${e1633Head(panelHead('globe','코인 시장 지표','업비트·바이낸스, Yahoo Finance 환율, Alternative.me 공포·탐욕 지수 · 1분마다 수집','수집 ' + stamp),e33Notes(market))}${e33Top(market,savedCheck)}${coinIndicators(market)}</section>
-    <section class="panel coin-news">${panelHead('bell','코인 뉴스','구글 뉴스 · 코인 분류 · 15분마다','수집 ' + coinStamp(data.news?.asof,data.t))}${newsRows(news)}</section></div>`;
+    <section class="panel coin-news">${e1633Head(panelHead('bell','코인 뉴스','구글 뉴스 · 코인 분류 · 15분마다','수집 ' + coinStamp(data.news?.asof,data.t)),e34Notes)}${e34Rows(news,data.news)}</section></div>`;
   e1633Restore(e1633Kept);
+  e3134Restore(e3134Kept);
   paintCoinQuotes(coinSnapshot,false);
 }
 function paintCoinQuotes(quotes, live, failed=false) {
