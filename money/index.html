@@ -1566,6 +1566,46 @@ html {scroll-padding-top:64px}
 #overview .e10-metric .e10-basis {display:block;flex-basis:100%;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 #overview .e10-metric .e10-basis > span {white-space:nowrap}
 /* ── 요소10 끝 ── */
+/* ── 요소11 '기준일·순수익/누적 수익률'(#overview .ov-base) 전용 시작 ── 위계·투자금 단위 묶음·사유 줄(막대+본문색) */
+#overview .ov-base .e11-used {font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+#overview .ov-base .e11-pnl {display:inline-flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+#overview .ov-base .e11-k {font-size:12px;font-weight:600;color:var(--text)}
+#overview .ov-base .e11-warn {flex-basis:100%;font-size:11px;color:var(--text);border-left:2px solid var(--warn);padding-left:6px}
+#overview .ov-base .e11-how {flex-basis:100%;min-width:0}
+#overview .ov-base .e11-how > summary {cursor:pointer;color:var(--muted)}
+#overview .ov-base .e11-how > summary:focus-visible {outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+#overview .ov-base .e11-how > p {margin:4px 0 0;font-size:11px;line-height:1.45;color:var(--muted)}
+#overview .ov-base .e11-nw {white-space:nowrap}
+#overview .ov-base.e11-none {font-size:12px}
+/* ── 요소11 끝 ── */
+/* ── 요소12 '자산 구성'(#overview .allocation) 전용 시작 ── 현재 기준 표시(과거 조회 중 전환)·구분선·선택 테두리/밑줄·긴 이름 줄바꿈·접기 */
+#overview .allocation .e12-basis {margin-right:auto;font-size:11px;color:var(--muted);white-space:nowrap}
+#overview .allocation .e12-basis b {font-weight:650;color:var(--text)}
+#overview .allocation header:has(#allocation-tip:not([hidden])) .e12-basis {display:none}
+#overview .allocation .e12-past {display:none}
+#overview:has(#scrub-date:not([hidden])) .allocation .e12-time {display:none}
+#overview:has(#scrub-date:not([hidden])) .allocation .e12-past {display:inline}
+#overview .allocation-rail button + button::before {box-shadow:inset 1px 0 0 var(--panel)}
+#overview .allocation:has(.alloc-muted) .allocation-rail button:not(.alloc-muted)::before {outline:1.5px solid var(--text);outline-offset:1px}
+#overview .allocation:has(.alloc-muted) dl div:not(.alloc-muted) > dt button {text-decoration:underline 2px;text-underline-offset:3px}
+#overview .allocation-rail button:focus-visible,#overview .allocation dt button:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+#overview .allocation dt button {overflow-wrap:anywhere}
+#overview .allocation .e12-more > summary {cursor:pointer;min-height:24px;margin:6px 0;font-size:12px;color:var(--muted)}
+#overview .allocation .e12-more > summary:focus-visible {outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+#overview .allocation .e12-more + dl {margin-top:8px}
+/* ── 요소12 끝 ── */
+/* ── 요소13 '자산 추이'(#overview .hero-trend 본문) 전용 시작 ── 읽기 안내(대기/조회 중)·선택 칩·기록 범위·자료 확인·긴 과거 금액 글자 상한(--e13-len) */
+#overview .range-dates .e13-how {flex:1 1 auto;min-width:0;text-align:center;font-size:11px;color:var(--muted);white-space:nowrap}
+#overview .e13-live {display:none}
+#overview:has(#scrub-date:not([hidden])) .e13-idle {display:none}
+#overview:has(#scrub-date:not([hidden])) .e13-live {display:inline}
+#overview .trend-selection:not(:empty) {padding:0 6px;border-radius:6px;background:var(--accent-soft);font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+#overview .ov-periods button:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+#overview .e13-range,#overview .e13-warn {margin:6px 0 0;font-size:11px;color:var(--muted)}
+#overview .e13-warn {color:var(--text);border-left:2px solid var(--warn);padding-left:6px}
+@media (max-width:767px) {#overview .total[style*="--e13-len"] {font-size:min(clamp(31px,9.65vw,48px),calc((100vw - 56px) / (var(--e13-len) * .6 + .55)))}}
+@media (min-width:768px) {#dashboard[data-density="compact"] #overview .total[style*="--e13-len"] {font-size:min(clamp(30px,3.4vw,50px),calc((100vw - 80px) * .46 / (var(--e13-len) * .6 + .55)))}}
+/* ── 요소13 끝 ── */
 </style>
 </head>
 <body>
@@ -3321,6 +3361,30 @@ try {
   const saved=localStorage.getItem('overviewRange');
   if(['week','month','all'].includes(saved)) overviewRange=saved;
 } catch {}
+// ── 요소13 '자산 추이'(#overview .hero-trend 본문) 시작 ── 계산·linePlot 호출 원문 그대로. 표현만: 기록 범위·자료 확인(세기만)·읽기 안내.
+function e13Notes(d,v) {
+  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10), seen = new Set();
+  let undated = Math.max(0,v.length-d.length), empty = 0, dup = 0, back = 0, future = 0, prev = '';
+  d.forEach((day,i) => {
+    const date = stockDate(day);
+    if (!date) { undated++; return; }
+    if (num(v[i]) === null) { empty++; return; }
+    if (seen.has(date)) dup++;
+    else if (date > today) future++;
+    if (prev && date < prev) back++;
+    seen.add(date); prev = date;
+  });
+  const parts = [undated && '날짜 없는 값 '+undated+'개 제외',empty && '값 없는 날짜 '+empty+'개 제외',dup && '같은 날짜 '+dup+'개(마지막 값 사용)',
+    back && '날짜 역순 '+back+'곳(날짜순 정렬)',future && '미래 날짜 '+future+'개 포함'].filter(Boolean);
+  return parts.length ? '<p class="e13-warn">자료 확인: '+parts.join(' · ')+'</p>' : '';
+}
+// 13 스크럽 표시 전용: 과거 금액이 현재보다 길 때만 --e13-len·직전 높이를 더하고 해제 시 원래 '--e08-len:N'으로 복원(값·animateTotal 불변).
+function e13FitTotal(el,past) {
+  const line = el.parentElement, now = num(el.dataset.total), len = now === null ? 0 : fmt(now).length;
+  const kept = /;height:[\d.]+px$/.exec(line.getAttribute('style') || '');
+  const style = '--e08-len:'+len+(past !== null && fmt(past).length > len ? ';--e13-len:'+fmt(past).length+(kept ? kept[0] : ';height:'+line.getBoundingClientRect().height+'px') : '');
+  if (line.getAttribute('style') !== style) line.setAttribute('style',style);
+}
 function overviewPeriods(data) {
   const {d,v} = data.trend || {};
   if (!Array.isArray(d) || !Array.isArray(v)) return '';
@@ -3355,10 +3419,15 @@ function overviewPeriods(data) {
     : chip('고점 대비',high);
   const visible=rows.slice(rows.indexOf(starts[overviewRange]));
   const plot=linePlot({dates:visible.map(r=>r[0]),values:visible.map(r=>r[1]),height:120,color:'var(--hero-chart)',label:'총자산 추이',format:v=>fmt(v*10000)+'원',axis:true,axisFormat:v=>v.toLocaleString('ko-KR',{maximumFractionDigits:4}),overview:true});
+  const short = [sessions.length<5 && '1주',sessions.length<20 && '1개월'].filter(Boolean);
+  const range = '기록 '+dayText(rows[0][0])+(n>1?'~'+dayText(end):'')+' · 관측 '+n+'개'+(short.length?' · '+short.join('·')+' 기록 부족(—)':'')+
+    (overviewRange==='week' && sessions.length<5 || overviewRange==='month' && sessions.length<20 ? ' · 선택 기간 대신 전체 기록 표시' : '');
   return '<div class="trend-heading"><span class="trend-caption">금액(만원)</span><span class="trend-selection"></span></div>'+
-    '<div id="overview-chart">'+plot+'</div><div class="range-dates"><span>'+dayText(visible[0][0])+'</span><span>'+(visible.length>1?dayText(end):'')+'</span></div>'+
-    '<ul class="ov-periods" aria-label="기간 성과">'+chip('1주',starts.week,'week')+chip('1개월',starts.month,'month')+chip('전체',starts.all,'all')+peak+'</ul>';
+    '<div id="overview-chart">'+plot+'</div><div class="range-dates"><span>'+dayText(visible[0][0])+'</span><span class="e13-how" aria-hidden="true"><span class="e13-idle">←→·끌어서 과거 조회</span><span class="e13-live">Esc·손 떼면 현재로</span></span><span>'+(visible.length>1?dayText(end):'')+'</span></div>'+
+    '<ul class="ov-periods" aria-label="기간 성과">'+chip('1주',starts.week,'week')+chip('1개월',starts.month,'month')+chip('전체',starts.all,'all')+peak+'</ul>'+
+    '<p class="e13-range">'+range+'</p>'+e13Notes(d,v);
 }
+// ── 요소13 끝 ──
 function maturityChip(maturity) {
   const due = activityDate(maturity?.date);
   if (due === null) return '';
@@ -3375,17 +3444,22 @@ function baseHistory(data) {
   src.d.forEach((day,i) => { const date = stockDate(day), v = num(src.v[i]); if (date && v !== null && v > 0) map.set(date,v*src.k); });
   return [...map].sort(([a],[b]) => a.localeCompare(b));
 }
+// ── 요소11 '기준일·순수익/누적 수익률'(#overview .ov-base) 시작 ── 계산문 원문 그대로. 표현만: 비교 거래일·저장 상태 → 순수익 → 접기 근거, 미제공·사유 표기.
+function e11None(text) {
+  return '<div class="ov-base e11-none">📌 기준일 수익 · '+text+'</div>';
+}
 function overviewBase(data) {
   const P = data.pure, total = num(data.total);
-  if (!P || !Array.isArray(P.d) || !P.d.length || num(P.now) === null) return '';
+  if (!P || !Array.isArray(P.d) || !P.d.length || num(P.now) === null) return e11None('순수익 기록 미제공');
   const iso = v => { const t = String(v); return t.slice(0,4)+'-'+t.slice(4,6)+'-'+t.slice(6,8); };
   const days = P.d.map(iso), today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10);
-  let saved = null;
-  try { saved = localStorage.getItem('overviewBaseDate'); } catch {}
+  let saved = null, denied = false;
+  try { saved = localStorage.getItem('overviewBaseDate'); } catch { denied = true; }
   const min = days[0] < '2026-01-02' ? '2026-01-01' : days[0];
   const date = saved && saved >= min && saved <= today ? saved : (days.find(d => d >= '2026-11-26') || days[0]);
   let k = -1;
   for (let i = 0; i < days.length; i++) { if (days[i] <= date) k = i; else break; }
+  if (k >= 0 && (P.p == null || P.mv == null) || k + 1 < days.length && P.nb == null) return e11None('순수익 기록 일부 미제공');
   const p0 = k < 0 ? 0 : num(P.p[k]), v0 = k < 0 ? 0 : num(P.mv[k]);
   const profit = num(P.now) - p0;
   const T = new Date(today+'T00:00:00Z'), B = new Date(date+'T00:00:00Z'), span = Math.max(1,(T-B)/864e5);
@@ -3399,11 +3473,22 @@ function overviewBase(data) {
   const md = x => x.slice(5).replace('-','/');
   const used = k >= 0 && days[k] !== date ? ' '+md(days[k])+' 종가(직전 거래일)' : ' '+md(date)+' 종가';
   const tip = '기준일'+used+' 대비 순수 투자손익. 주식 평가액 변화 − 순매수(매수−매도+수수료+세금) + 코인 매매손익. 입출금·예수금 제외. 수익률 = 손익 ÷ 투자금(기준일 평가액 + 이후 순매수, 기간 가중).';
-  return '<div class="ov-base" title="'+esc(tip)+'"><label>📌 기준일 <input type="date" id="base-date" aria-label="누적 수익 기준일" min="'+min+'" max="'+today+'" value="'+date+'"></label>'+
-    '<span>대비</span><span class="base-amt '+tone+'">'+(profit>0?'+':'')+fmt(profit)+'원</span>'+
-    (rate===null?'<span class="base-rate">수익률 —</span>':'<span class="base-rate '+tone+'">'+(rate>0?'▲ ':rate<0?'▼ ':'')+fmt(Math.abs(rate),2)+'% 누적</span>')+
-    '<span class="base-note">주식·코인 순수익(입출금 제외) · '+(saved ? '고정됨' : '기본값')+' · 기준'+used+(denom>1e6?' · 투자금 '+fmt(Math.round(denom/1e4))+'만':'')+'</span></div>';
+  const valid = x => /^\d{4}-\d{2}-\d{2}$/.test(x) && !Number.isNaN(Date.parse(x));
+  const compare = k < 0 ? '비교 거래일 없음(기록 전 · 0 기준)' : !valid(days[k]) ? '비교 날짜 미상' : md(days[k])+' 종가'+(days[k] !== date ? '(직전 거래일)' : '')+' 비교';
+  const state = saved && date === saved ? '고정됨' : denied ? '저장 불가 → 기본값' : saved ? '저장값 범위 밖 → 기본값' : '기본값';
+  const warns = [k >= 0 && p0 === null ? '기준일 손익 기록 없음 → 0으로 계산됨' : '',days.some((d,i) => !valid(d) || i && d < days[i-1]) ? '기록 날짜 형식·순서 확인 필요' : ''].filter(Boolean);
+  const basis = rate !== null ? '<span class="e11-nw">기간가중 투자금 '+fmt(Math.round(denom/1e4))+'만</span> 대비' :
+    (k >= 0 && v0 === null ? '<span class="e11-nw">기준일 평가액 기록 없음</span>으로' : !Number.isFinite(denom) ? '<span class="e11-nw">투자금 자료 없음</span>으로' : '<span class="e11-nw">투자금 100만 이하</span>라')+' 표시 안 함';
+  const open = $('overview').querySelector('.e11-how')?.open ? ' open' : '';
+  return '<div class="ov-base" title="'+esc(tip)+'"><label>📌 기준일 <input type="date" id="base-date" aria-label="누적 수익 기준일" aria-describedby="e11-used" min="'+min+'" max="'+today+'" value="'+date+'"></label>'+
+    '<span class="e11-used" id="e11-used">'+compare+' · '+state+'</span>'+
+    '<span class="e11-pnl"><span class="e11-k">순수익</span> <span class="base-amt '+tone+'">'+(profit>0?'+':'')+fmt(profit)+'원</span> '+
+    (rate===null?'<span class="base-rate">수익률 —</span>':'<span class="base-rate '+tone+'">'+(rate>0?'▲ ':rate<0?'▼ ':'')+fmt(Math.abs(rate),2)+'% 누적</span>')+'</span>'+
+    warns.map(w => '<span class="e11-warn">'+w+'</span>').join('')+
+    '<details class="e11-how"'+open+'><summary class="base-note">입출금·예수금 제외 주식·코인 순수익(총자산 차이 아님) · 수익률은 '+basis+'</summary>'+
+    '<p>'+esc(k < 0 || valid(days[k]) ? tip : tip.replace(used,' (날짜 미상)'))+'</p><p>기간가중 투자금은 위 ‘주식 평가손익’의 원금과 다른 기준이라 값이 다를 수 있습니다.</p></details></div>';
 }
+// ── 요소11 끝 ──
 function renderMetric(title,value,rate,comparison) {
   const text = value === null ? '자료 없음' : (value > 0 ? '+' : '') + fmt(value) + '원';
   const tone = v => v > 0 ? 'up' : v < 0 ? 'down' : '';
@@ -3463,6 +3548,7 @@ document.addEventListener('click', e => {
   load();
 });
 let forceFreshLive = false;
+// ── 요소12 '자산 구성'(#overview .allocation) 시작 ── 계산·막대/범례 마크업 원문 그대로. 표현만: 현재 계좌 기준 시각, 7종목 이상이면 6번째 종목부터 접기(순서 유지).
 function overviewAllocation(data) {
   const a = data.accounts || {}, total = num(data.total), rows = [];
   const add = (name,raw,color) => rows.push({name,value:num(raw),color:'var(--'+color+')'});
@@ -3477,6 +3563,7 @@ function overviewAllocation(data) {
   if (total !== null && total !== known) add('기타',total-known,'hero-line');
   const gross = rows.reduce((sum,r) => sum+Math.max(0,r.value),0);
   let running = 0, rounded = 0, bars = '', legend = '';
+  const ends = [];
   for (const [i,{name,value,color}] of rows.entries()) {
     let share = '—';
     if (total > 0 && value !== null) {
@@ -3489,12 +3576,18 @@ function overviewAllocation(data) {
     const label = esc([name,amount,share].join(' · '));
     if (total > 0 && value > 0) bars += `<button type="button" data-asset="${i}" aria-label="${label}" style="flex:${value/gross} 1 0;--key:${color};--delay:${Math.min(i*75,450)}ms"></button>`;
     legend += `<div data-asset="${i}" style="--key:${color}"><dt><button type="button" aria-label="${label}">${esc(name)}</button><small>${share}</small></dt><dd>${amount}</dd></div>`;
+    ends.push(legend.length);
   }
   const cut = total > 0 && gross > total;
   if (cut) bars += `<i class="allocation-cut" style="width:${(1-total/gross)*100}%"></i>`;
   const label = '자산 구성'+(cut ? ' (빗금은 차감분)' : '');
-  return `<section class="allocation"><header><h3>${label}</h3><span id="allocation-tip" role="tooltip" hidden></span></header><div class="allocation-rail${portfolio ? '' : ' alloc-intro'}" role="group" aria-label="${label}">${bars}</div><dl>${legend}</dl></section>`;
+  const held = Array.isArray(data.holdings) ? data.holdings.filter(Boolean).length : 0, time = dayText(data.t);
+  const prev = $('overview').querySelector('.e12-more'), open = (prev ? prev.open : wideOverview.matches) ? ' open' : '';
+  const list = held > 6 ? `<dl>${legend.slice(0,ends[4])}</dl><details class="e12-more"${open}><summary>종목 ${held-5}개 더 보기 · 전체 ${held}개</summary><dl>${legend.slice(ends[4],ends[held-1])}</dl></details><dl>${legend.slice(ends[held-1])}</dl>` : `<dl>${legend}</dl>`;
+  const basis = '<small class="e12-basis"><b>현재 계좌</b><span class="e12-time">'+(time ? ' '+esc(time)+' 기준' : ' 기준 · 시각 미상')+'</span><span class="e12-past"> 기준 · 차트 과거값 아님</span></small>';
+  return `<section class="allocation"><header><h3>${label}</h3>${basis}<span id="allocation-tip" role="tooltip" hidden></span></header><div class="allocation-rail${portfolio ? '' : ' alloc-intro'}" role="group" aria-label="${label}">${bars}</div>${list}</section>`;
 }
+// ── 요소12 끝 ──
 function highlightAsset(target) {
   const asset = target?.closest?.('[data-asset]'), tip = $('allocation-tip');
   if (!tip || (!asset && tip.hidden)) return;
@@ -3524,7 +3617,7 @@ function renderOverview(data) {
     return ' data-disclosure="'+key+'"'+(open ? ' open' : '');
   }
   const active = document.activeElement;
-  const controls = ['#base-date','#total-refresh','.source-info summary','.hero-trend summary','.lp-track','.overview-insights summary'];
+  const controls = ['#base-date','#total-refresh','.source-info summary','.hero-trend summary','.lp-track','.overview-insights summary','.e11-how > summary','.e12-more > summary'];
   if (active?.dataset.range) controls.push('[data-range="'+CSS.escape(active.dataset.range)+'"]');
   const asset = active?.closest('.allocation [data-asset]');
   if (asset) {
@@ -5309,6 +5402,7 @@ function overviewScrub(date,won,baseWon) {
   stamp.hidden = !date;
   stamp.textContent = date ? date.slice(5).replace('-','/')+' 과거 시점 · 손 떼면 현재로' : '';
   animateTotal(num(el.dataset.shown),amount);
+  e13FitTotal(el,date ? amount : null);
   document.querySelector('#overview .readouts > div').outerHTML = renderMetric(date ? '기간 변동' : '오늘 변동',
     delta,delta !== null && base > 0 ? delta/base*100 : null,date ? '기간 시작 대비' : '전일 대비');
 }
