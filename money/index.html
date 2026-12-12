@@ -2615,7 +2615,11 @@ function dartList(dart, expanded) {
     if (!groups.has(title)) groups.set(title, []);
     groups.get(title).push(row);
   }
-  if (!groups.size) return '<p class="news-empty">최근 14일 공시가 없습니다.</p>';
+  if (!groups.size) {
+    const message = dart == null ? '공시 목록 미제공' : !Array.isArray(dart) ? '공시 목록 형식 확인 필요' :
+      dart.length ? '표시할 공시 제목이 없습니다.' : '최근 14일 공시가 없습니다.';
+    return '<p class="news-empty">' + message + '</p>';
+  }
   const link = row => {
     const url = activityUrl(row.url);
     const receipt = url && new URL(url).searchParams.get('rcpNo');
@@ -3766,7 +3770,9 @@ function activityAlerts(rows,feed) {
     const s = dataTimestamp(a.t), when = e1718When(a.t,now), pre = when.pre ? '<span class="e36-x">' + esc(when.pre) + '</span>' : '';
     let stamp = '<span class="activity-sub">' + pre + (dayText(a.t) || '날짜 미상') + '</span>';
     if (Number.isFinite(s)) {
-      stamp = `<time datetime="${new Date(s).toISOString()}" title="한국시간">${pre}${dayText(a.t)}</time>`;
+      // 날짜만 받은 알림에는 정렬용 자정 시각을 붙이지 않는다.
+      const iso = String(a.t).includes(':') ? new Date(s).toISOString() : stockDate(a.t);
+      stamp = `<time datetime="${iso}" title="한국시간">${pre}${dayText(a.t)}</time>`;
     }
     if (when.future) stamp += '<b class="e36-flag e36-x">미래 시각</b>';
     const warn = a.lvl === 'warn', lvl = activityText(a.lvl);
@@ -4472,8 +4478,10 @@ function renderDigest(data,upcoming,today,news=newsArticles(data.news)) {
   });
   const chipTopic = /반도체|하이닉스|삼성전자|마이크론|엔비디아|메모리|D램|DDR[45]|HBM|GPU|DRAM|semiconductor|Micron|Nvidia|Hynix/i;
   const lead = news.find(row => chipTopic.test((row.cat || '') + ' ' + row.title));
+  const noLead = !Array.isArray(data.news?.items) ? '뉴스 미수집' :
+    !news.length && data.news.items.length ? '표시할 기사 없음' : '관련 기사 없음';
   const morning = e14Hours(data.us) + '<dl class="digest-quotes digest-us">'+us.join('')+'</dl>'+e14Days(usItems)+memoryDigest(data.dram)+
-    (lead ? '<div class="morning-article" aria-label="최신 반도체 기사">'+newsRows([lead])+'</div>' : '<p class="news-empty morning-article">관련 기사 없음</p>');
+    (lead ? '<div class="morning-article" aria-label="최신 반도체 기사">'+newsRows([lead])+'</div>' : '<p class="news-empty morning-article">'+noLead+'</p>');
   const e14Kept = [e1425Folds($('mini-us')), e1425Focus($('mini-us'))], e15Kept = [e1425Folds($('mini-intra')), e1425Focus($('mini-intra'))];
   digestCard('mini-us','미국장 · 정규장 기준','stocks',cadence('Yahoo Finance · 10분마다 갱신',data.us?.asof),morning,data.us?.session || '마감일 미상','미국장 상세',
     usItems.some(item => item?.sym === 'MU' || item?.k === '마이크론') ? 'market-micron' : 'market');
