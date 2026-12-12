@@ -1042,6 +1042,9 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 .estate-filter > summary::-webkit-details-marker {display:none}
 .estate-filter > summary svg {width:19px;height:19px;flex:none;color:var(--accent)}
 .estate-filter-summary {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600}
+#estate-filter .estate-filter-summary {white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+#estate-filter:not([open]) .estate-filter-summary > :nth-child(2) {display:none}
+#estate-filter:not([open]) .estate-filter-summary > :last-child {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .estate-filter-action {flex:none;margin-left:auto;color:var(--accent);font-size:13px;font-weight:650}
 .estate-filter:not([open]) .estate-filter-close,.estate-filter[open] .estate-filter-open {display:none}
 .estate-filter-body {padding:0 clamp(12px,2vw,24px) 14px}
@@ -1695,6 +1698,20 @@ html {scroll-padding-top:64px}
 #intra .e22-row.e22-key dd {font-size:clamp(18px,1.5vw,22px);letter-spacing:-.04em;line-height:1.3}
 #intra .e22-none,#intra .e22-flag {margin:5px 0 0;font-size:12px;font-weight:650;color:var(--warn)}
 #intra .e22-time {margin:0 0 10px;font-size:12px;font-weight:650;color:var(--warn)}
+#intra .e22-groups {container-type:inline-size;row-gap:0}
+#intra .e22-group {display:grid;grid-row:span 4;grid-template-rows:subgrid}
+#intra .e22-group dl {grid-row:span 2;grid-template-rows:subgrid}
+#intra .e22-row:first-child {align-self:start}
+@container (max-width:390px) {
+  @media (width < 900px) {
+    #intra .e22-row:last-child {align-content:end;row-gap:1px}
+    #intra .e22-row:last-child dt {flex-basis:100%}
+    #intra .e22-row dd {min-width:0;white-space:normal;overflow-wrap:anywhere}
+  }
+  @media (width >= 900px) {
+    #intra .e22-group {display:block;grid-row:auto}
+  }
+}
 #intra .intra-flow-label b {margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
 #intra .intra-stat dd {font-variant-numeric:tabular-nums}
 #intra .e22-more,#holdings .e25-more {margin-top:12px;border-top:1px solid var(--line);padding-top:4px;font-size:12px;color:var(--muted)}
@@ -2770,7 +2787,7 @@ function renderNews(data,items=newsArticles(data?.news),counts=newsCounts(items)
   const legend = collected ? Object.entries(counts).map(([key,n]) => `<a href="#news" data-tab-link="news" data-section="filtered-news" data-tone="${key}" aria-label="${newsTones[key]} 기사 ${n}건 보기"><i class="news-dot news-${key}" aria-hidden="true"></i>${newsTones[key]} ${n}건</a>`).join('')
     : '<span class="nf-missing">뉴스 미수집</span>';
   const note = activityText(news?.note);
-  const classification = note.includes('제목') && note.includes('자동') ? note :
+  const classification = !note ? '기사 제목으로 호재·중립·악재 자동 분류' : note.includes('제목') && note.includes('자동') ? note :
     ['호재·중립·악재는 기사 제목을 기준으로 자동 분류합니다.',note].filter(Boolean).join(' ');
   const excluded = collected ? news.items.length - items.length : 0;
   // 767px 이하 칩 격자에서 이름+숫자가 한 칸(약 4글자)을 넘으면 두 칸을 쓴다(글자 수로만 판단, 화면 측정 없음).
@@ -3431,7 +3448,7 @@ function coinBots(bots) {
   return botRecords(bots).map(({name,bot,state,note,failed,timeLabel,stamp}) => {
     const confirmed = timeLabel === '확인';
     return `<section class="coin-bot"><div class="coin-bot-top"><h3 class="coin-section-title">${name}</h3><span class="activity-badge">${state}</span></div>${note ? '<p class="coin-caption e32-note"><span class="e32-k e32-x">중지 메모</span> ' + esc(note) + '</p>' : ''}<div class="coin-fields e32-when">
-      <span class="coin-field">${failed ? '조회 실패 · ' : ''}${timeLabel} 시각 <b>${esc(stamp)}</b></span> ${e32Basis(confirmed,stamp)}</div>${e32Flag(confirmed ? e1633Age(bot.t) : '')}<div class="coin-fields e32-stats"><span class="coin-field">누적 거래 <b>${coinAmount(bot.trades,'회')}</b></span> <span class="coin-field">수익률 <strong class="${stockSide(num(bot.pnl_pct))}">${stockPercent(bot.pnl_pct)}</strong></span> <small class="e32-q e32-x">기간·실현/평가 구분 미제공</small></div></section>`;
+      <span class="coin-field">${failed ? '조회 실패 · ' : ''}${timeLabel}${timeLabel === '마지막 성공' && stamp === '시각 미상' ? '' : ' 시각'} <b>${esc(stamp)}</b></span> ${e32Basis(confirmed,stamp)}</div>${e32Flag(confirmed ? e1633Age(bot.t) : '')}<div class="coin-fields e32-stats"><span class="coin-field">누적 거래 <b>${coinAmount(bot.trades,'회')}</b></span> <span class="coin-field">수익률 <strong class="${stockSide(num(bot.pnl_pct))}">${stockPercent(bot.pnl_pct)}</strong></span> <small class="e32-q e32-x">기간·실현/평가 구분 미제공</small></div></section>`;
   }).join('');
 }
 // ── 요소31·32·34 보조 함수 시작 ── .coin-accounts·.coin-bots·.coin-news 전용. 공용 helper는 호출만, 금액·수량·수익률 계산·반올림·단위·필드 선택·경고 판정·정렬·링크 정책·시각 값은 기준본 그대로.
@@ -4418,7 +4435,7 @@ function e35Grid(rows,filtered,today,open) {
   }).join('');
   const move = (step,text,off) => `<button type="button" class="e35-move" data-e35-move="${step}"${off ? ' aria-disabled="true"' : ''}>${text}</button>`;
   const total = days.reduce((n,iso) => n + (counts.get(iso) || 0),0);
-  return `<details class="e35-month e35-x"${open ? ' open' : ''}><summary>달력 보기 · ${label} · 일정 ${total}건${e35Pick ? ' · ' + e35Md(e35Pick) + ' 선택' : ''}</summary>` +
+  return `<details class="e35-month e35-x"${open ? ' open' : ''}><summary>${label} 달력 · 일정 ${total}건${e35Pick ? ' · ' + e35Md(e35Pick) + ' 선택' : ''}</summary>` +
     `<div class="e35-nav">${move(-1,'‹ 이전 달',view <= lo)}<strong class="e35-title">${label}</strong>${move(1,'다음 달 ›',view >= hi)}${move(0,'오늘',false)}</div>` +
     `<div class="e35-grid" role="group" aria-label="${label} · 날짜를 고르면 아래 목록이 그날 일정으로 바뀝니다">` +
     [...'일월화수목금토'].map(d => `<span class="e35-wd" aria-hidden="true">${d}</span>`).join('') + '<span class="e35-blank" aria-hidden="true"></span>'.repeat(lead) + cells + '</div></details>';
@@ -5006,9 +5023,11 @@ function estateFilterPanel() {
   const price = [f.min && f.min+'억 초과', f.max && f.max+'억 미만'].filter(Boolean).join('~') || '가격 제한 없음';
   const district = f.gus.length === 4 ? '4개 구' : f.gus.join('·') || '구 선택 없음';
   const choiceLabel = key => estateFilterOptions[key].find(([value]) => value === f[key])[1];
-  const summary = [...(f.starsOnly ? ['별표 단지만'] : []),...(f.rdOnly ? ['정비사업 진행 단지만'] : []),price,f.hh ? fmt(f.hh)+'세대 초과' : '세대수 제한 없음',district,
+  const lead = [...(f.starsOnly ? ['별표 단지만'] : []),...(f.rdOnly ? ['정비사업 진행 단지만'] : []),price,
+    '실거래 목록: '+(f.tradePrice ? '거래 금액 기준' : '단지 현재 가격 기준')].join(' · ');
+  const rest = [f.hh ? fmt(f.hh)+'세대 초과' : '세대수 제한 없음',district,
     '세대수 미상 '+choiceLabel('unknown'),'준공 '+choiceLabel('age'),choiceLabel('kind'),
-    '거래 면적 '+choiceLabel('area'),f.tradePrice ? '거래 금액 기준' : '단지 현재 가격 기준'].join(' · ');
+    '거래 면적 '+choiceLabel('area')].join(' · ');
   function field(key,label) {
     const options = estateFilterOptions[key].map(([value,text]) =>
       '<option value="'+esc(value)+'"'+(value === f[key] ? ' selected' : '')+'>'+esc(text)+'</option>').join('');
@@ -5018,7 +5037,7 @@ function estateFilterPanel() {
   const districts = estateDistricts.map((gu,i) => '<label class="estate-filter-check"><input type="checkbox" id="estate-filter-gu-'+i+
     '" data-estate-gu value="'+esc(gu)+'"'+(f.gus.includes(gu) ? ' checked' : '')+'>'+esc(gu)+'</label>').join('');
   return '<details class="estate-filter" id="estate-filter" aria-label="부동산 필터"'+($('estate-filter')?.open ? ' open' : '')+'>'+
-    '<summary title="'+esc(summary)+'">'+icon('range')+'<span class="estate-filter-summary">'+esc(summary)+'</span>'+
+    '<summary title="'+esc(lead+' · '+rest)+'">'+icon('range')+'<span class="estate-filter-summary"><span>'+esc(lead)+'</span><span> · </span><span>'+esc(rest)+'</span></span>'+
     '<span class="estate-filter-action estate-filter-open">바꾸기</span><span class="estate-filter-action estate-filter-close">접기</span></summary>'+
     '<div class="estate-filter-body"><div class="estate-filter-grid">'+
     field('min','최소 가격 (초과)')+field('max','최대 가격 (미만)')+field('hh','최소 세대수')+field('unknown','세대수 정보 없는 단지')+
