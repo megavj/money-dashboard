@@ -1840,6 +1840,23 @@ html {scroll-padding-top:64px}
 #alerts .e36-dropped {margin-top:10px}
 @media (forced-colors:active) {#calendar .e35-day[aria-pressed="true"] {border-color:Highlight} #calendar .e35-day.e35-today {border-color:CanvasText}}
 /* ── 요소17·18·35·36 끝 ── */
+/* ── F01 '총자산 카드 보조 글자' 전용 시작 ── #overview 아래만, 위쪽 원래 규칙은 그대로 두고 뒤에서 덮는다.
+   11px → 12px(다른 카드 보조 글자와 같은 단). 자산 구성 비중 %는 값이므로 본문 값 색. 문구·굵기·정렬·DOM 변화 없음. */
+#overview .allocation dt small {font-size:12px;color:var(--text)}
+#overview .allocation .e12-basis,
+#overview .ov-base .base-note,
+#overview .ov-base .e11-warn,
+#overview .ov-base .e11-how > p,
+#overview .e09-asset small,
+#overview .ov-contributions .e09-tag,
+#overview .ov-contributions .ov-basis,
+#overview .range-dates .e13-how,
+#overview .e13-range,
+#overview .e13-warn {font-size:12px}
+/* ── F01 끝 ── */
+/* ── F02 '요약 내 종목 현재가' 전용 시작 ── 768px 이상: 이웃 카드 값과 같은 글자 크기, 줄 상자는 기존 22.5px(15px×1.5) 그대로. 390은 변화 없음. */
+@media (min-width:768px) {#mini-intra .e15-px {font-size:clamp(15px,1.45vw,20px);line-height:22.5px}}
+/* ── F02 끝 ── */
 </style>
 </head>
 <body>
