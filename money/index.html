@@ -11,7 +11,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.upbit.com/v1/ticker https://api.github.com/repos/megavj/money-dashboard/contents/d.json; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%233b347d'/%3E%3Cpath d='M9 28V21m10 7V15m10 13V8' fill='none' stroke='%23d7d5ff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-<title>FOLIO · 프라이빗 자산 저널</title>
+<title>투자 대시보드</title>
 <style>
 :root {
   color-scheme: dark;
@@ -1999,7 +1999,7 @@ html {scroll-padding-top:64px}
 <div id="gate" class="gate" hidden>
   <form id="gate-form" class="gate-box">
     <span class="brand-mark" aria-hidden="true"><svg><use href="#brand-glyph"/></svg></span>
-    <h1>FOLIO</h1><p>비밀문구를 입력해 투자 현황을 확인하세요.</p>
+    <p>비밀문구를 입력해 투자 현황을 확인하세요.</p>
     <label for="password">비밀문구</label><input type="password" id="password" autocomplete="current-password" required aria-describedby="caps-note gate-message"><p id="caps-note" class="gate-caps" role="status"></p>
     <label class="remember"><input id="remember" type="checkbox" checked>이 기기에서 기억</label>
     <button id="unlock" class="unlock" type="submit">열기</button>
@@ -2010,8 +2010,8 @@ html {scroll-padding-top:64px}
 <div id="desk" hidden>
   <header class="mast">
     <div class="mast-inner shell">
-      <div class="identity"><p class="folio-kicker">프라이빗 자산 저널</p>
-        <h1><span class="title-scene"><span class="title-face folio-wordmark" data-text="FOLIO">FOLIO</span> <span class="title-charts" aria-hidden="true"><span>📈</span><span>📉</span></span></span></h1>
+      <div class="identity">
+        <h1 aria-label="투자 대시보드"><span class="title-scene"><span class="title-charts" aria-hidden="true"><span>📈</span><span>📉</span></span></span></h1>
         <span id="sample-label" class="meta-tag" hidden>미리보기</span>
       </div>
       <div class="header-tools">
