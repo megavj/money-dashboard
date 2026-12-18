@@ -1992,6 +1992,9 @@ html {scroll-padding-top:64px}
 .view-tools{padding:0}
 .view-tool{min-width:44px;min-height:44px;padding:0}
 }
+/* 134 */
+#dashboard .sig134{grid-column:1/-1;display:block;min-width:0;max-width:100%;margin:14px 0;padding:16px;border-block:1px solid #98826766;text-align:left;line-height:1.55;font-size:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.sig134 h3,.sig134 summary{font-size:17px;letter-spacing:-.03em;font-weight:720;margin:0;cursor:pointer}.sig134 summary{padding:11px 0}.sig134 article{padding:14px 0;border-top:1px solid #98826755;min-width:0}.sig134 article summary{font-size:14px}.sig134 .info134{font-size:13px;opacity:.84;margin:7px 0}.sig134 .pair134,.sig134 .pick134{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;padding:5px 0}.sig134 .pair134>span:last-child{margin-left:auto;font-weight:650}.sig134 .pick134{justify-content:flex-start}.sig134 button{color:inherit;background:transparent;border:1px solid #98826788;padding:8px 13px;min-height:44px;border-radius:9px;font:inherit;cursor:pointer}.sig134 button[aria-pressed=true]{background:#4c5641;color:white}.sig134 .tiles134{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 24px}.sig134 meter{display:block;width:100%;height:10px;margin-bottom:8px}.sig134 mark{padding:3px 7px;font-size:12px;background:#ffe5ba;color:#743c08;border-radius:5px}.sig134 .rise134{color:#b33129}.sig134 .fall134{color:#205da9}.sig134 a{color:inherit;text-decoration:underline}@media(prefers-color-scheme:dark){.sig134 .rise134{color:#ff998d}.sig134 .fall134{color:#89bfff}}@media(max-width:520px){#dashboard .sig134{font-size:13px;padding:10px}.sig134 .pick134{gap:6px}.sig134 button{padding-inline:10px}}
 </style>
 </head>
 <body>
@@ -2044,7 +2047,7 @@ html {scroll-padding-top:64px}
       <div class="tab-page dashboard" role="tabpanel" id="page-summary" aria-labelledby="tab-summary" tabindex="0">
 <header class="folio-heading"><p class="folio-no">No. 01 — Overview</p><h2>자산의 흐름</h2></header>
         <section id="overview" class="panel" aria-label="자산 요약"></section>
-        <div class="summary-digest">
+        <section class="panel sig134" id="contrib134"></section><div class="summary-digest">
           <div class="digest-stack digest-markets">
             <section id="mini-us" class="panel digest-card"></section>
             <section id="mini-intra" class="panel digest-card"></section>
@@ -2060,12 +2063,12 @@ html {scroll-padding-top:64px}
       <div class="tab-page" role="tabpanel" id="page-news" aria-labelledby="tab-news" tabindex="0" hidden>
 <header class="folio-heading"><p class="folio-no">No. 02 — News</p><h2>뉴스</h2></header><div id="newsContent"></div></div>
       <div class="tab-page" role="tabpanel" id="page-stocks" aria-labelledby="tab-stocks" tabindex="0" hidden>
-<header class="folio-heading"><p class="folio-no">No. 03 — Equities</p><h2>주식</h2></header><div id="stocksContent"></div></div>
+<header class="folio-heading"><p class="folio-no">No. 03 — Equities</p><h2>주식</h2></header><section class="panel sig134" id="market134"></section><div id="stocksContent"></div></div>
       <div class="tab-page" role="tabpanel" id="page-coin" aria-labelledby="tab-coin" tabindex="0" hidden>
 <header class="folio-heading"><p class="folio-no">No. 04 — Digital Assets</p><h2>코인</h2></header><div id="coinContent"></div></div>
       <div class="tab-page schedule-layout" role="tabpanel" id="page-schedule" aria-labelledby="tab-schedule" tabindex="0" hidden>
 <header class="folio-heading"><p class="folio-no">No. 05 — Agenda</p><h2>일정</h2></header>
-        <section id="calendar" class="panel"></section>
+        <section class="panel sig134" id="reports134"></section><section id="calendar" class="panel"></section>
         <section id="alerts" class="panel"></section>
       </div>
       <div class="tab-page" role="tabpanel" id="page-estate" aria-labelledby="tab-estate" tabindex="0" hidden>
@@ -6436,6 +6439,52 @@ function resetQuoteMemory() {
   quoteMemoryStamp = -Infinity;
 }
 let lastSuccessfulRead = '';
+let span134=0;
+function draw134(data){
+ const {market:m,profit:p}=data.signals134||{},q=m?.quotes||{},reports=m?.reports||{};
+ const ok=Number.isFinite,n=(x,d=2)=>ok(x)?x.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—',sign=(x,d=2)=>ok(x)?(x>0?'+':'')+n(x,d):'—';
+ const pct=x=>ok(x)?`<b class="${x>0?'rise134':x<0?'fall134':''}">${sign(x)}%</b>`:'—';
+ const row=(l,r)=>`<div class="pair134"><span>${l}</span><span>${r}</span></div>`,note=x=>`<div class="info134">${x}</div>`;
+ const names={MU:'마이크론',NVDA:'엔비디아',AVGO:'브로드컴',TSM:'TSMC'},kr=(data.intra?.items||[]).filter(i=>['005930','000660'].includes(i.code)),future=data.us?.fut?.find(i=>i.k?.includes('나스닥'));
+ const local=kr.map(i=>row(esc(i.name),pct(i.chg))).join('')||'국내 시세 대기';
+ const market=$('market134'),report=$('reports134'),con=$('contrib134');
+ const card=(name,x)=>{if(!x)return note(name+' · 자료 대기');
+ const tag=x.tag==='pre'?'프리마켓':'애프터마켓';
+ return `<article><strong>${name}</strong> ${x.cross?'<mark>누적 등락 역전</mark>':x.flip?'<mark>방향 반전</mark>':''}`+
+ row('정규장 · '+esc(x.at?.slice(5)),`$${n(x.price)}　${pct(x.reg)}`)+
+ (x.tag?row(tag+' · '+esc(x.when?.slice(5)),`$${n(x.ext)}　${pct(x.move)}`)+row('표시 정규장 직전 종가 대비',pct(x.net)):note('시간외 후속 체결 미확인'))+'</article>'};
+ market.innerHTML='<h3>미국 시간외 · 방향 전환</h3>'+note(`Yahoo Finance · KST ${esc(m?.asof||'수집 대기')} ${m&&Date.now()/1000-m.epoch>900?'· 갱신 지연':''}`)+row('나스닥 선물 '+esc(future?.source_time?.slice(5,16).replace('T',' ')||future?.t||'시각 미확인'),pct(future?.chg))+
+ `<div class="tiles134">${Object.entries(names).map(([k,v])=>card(v,q[k])).join('')}</div>`+
+ note('정규장 등락은 직전 종가 대비, 시간외는 표시된 정규장 가격 대비입니다. 두 구간의 방향이 달라도 누적 손익은 반대가 아닐 수 있습니다.')+
+ note(`국내 반도체 · ${esc(data.intra?.asof)}　${local}`)+'<button type="button">실적과 발표 후 흐름 보기 →</button>';
+ market.querySelector('button').onclick=()=>navigateTab('schedule',true,'reports134');
+ function earnings(k){const a=reports[k],raw=a?.events?.[0];if(!raw)return note(names[k]+' · 실적 수집 대기');
+ const verified={'NVDA2026-11-17':[1158.44,1300,'https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/'],'AVGO2026-12-09':[354,387,'https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026']};
+ const ref=verified[k+raw.date],e=ref?{...raw,rev:ref[0],guide:ref[1]}:raw;
+ const f=a.forecast||{},mismatch=ok(a.trend?.[2])&&ok(f.eps)&&Math.abs(a.trend[2]-f.eps)>.01,diff=(x,y)=>ok(x)&&ok(y)?' ('+sign(x-y)+')':'';
+ return `<article><strong>${names[k]} · ${esc(e.date)}</strong>`+note('미국 발표일 · 예상 → 발표 (차이)')+
+ row('조정 EPS $',n(e.est)+' → '+n(e.eps)+diff(e.eps,e.est))+row('매출 억 달러',n(e.revEst,1)+' → '+n(e.rev,1)+diff(e.rev,e.revEst))+
+ (ok(e.guide)?note(`회사 전망 중심값 · 매출 ${n(e.guide,0)}억 달러${ok(e.gEps)?' / EPS $'+n(e.gEps):''} · <a href="${ref?.[2]||'https://investingnews.com/micron-technology-inc-reports-record-results-for-the-first-quarter-of-fiscal-2027/'}" target="_blank" rel="noopener noreferrer">발표문</a>`):note('회사 전망 미확인'))+
+ (q[k]?.tag?row('최근 시간외 '+esc(q[k].when.slice(5)),pct(q[k].move)):'')+
+ note('다음 발표 예정 · '+(a.next?`<time data-next134="${Number(a.next)}"></time>`:esc(a.days?.join(' ~ ')||'일정 미확정')))+
+ row('다음 분기 예상 · EPS / 매출',mismatch?'집계 불일치 · 확인 중':`$${n(f.eps)} / ${n(f.rev,1)}억 달러`)+note('집계 EPS 추이 · 30일 전 → 7일 전 → 최근<br>'+a.trend.map(v=>n(v)).join(' → '))+
+ '<details><summary>발표 후 미국·국내 반응</summary>'+note('발표 후 첫 거래일 등락률(장중 잠정) · 미국 종목 / 삼성전자 / SK하이닉스')+a.events.map(x=>row(esc(x.date),[x.us,...x.kr].map(pct).join(' / '))).join('')+'</details>'+note('자료 기준 '+esc(a.updated)+' KST'+(Date.now()/1000-a.epoch>7200?' · 갱신 지연':''))+'</article>'}
+ const rumors=(data.news?.items||[]).filter(i=>/마이크론|엔비디아|브로드컴/.test(i.title)&&/루머|소문|설이 |미확인|찌라시/.test(i.title)).slice(0,3);
+ report.innerHTML='<h3>반도체 실적 상황판</h3>'+note('회사 발표·Yahoo Finance 집계 / 일정은 변경 가능 · — 는 미확인')+'<div class="tiles134">'+['MU','NVDA','AVGO'].map(earnings).join('')+'</div>'+note('미확인 보도 · 실적 수치에서 제외')+(rumors.length?rumors.map(i=>note(esc(i.title)+' · '+esc(i.src))).join(''):note('현재 뉴스에서 소문·루머로 명시된 기사 없음'));
+ clock134();
+ const opened=con.querySelector('details')?.open;
+ function rank(list,unit,d){if(!list?.length)return note('해당 기간 집계 자료 없음');const max=Math.max(1,...list.map(v=>Math.abs(v[1])));
+ return list.map(([name,v],i)=>row(`${i+1}. ${esc(name)}`,`<b class="${v<0?'fall134':v>0?'rise134':''}">${sign(v,d)} ${unit}</b>`)+`<meter aria-label="${esc(name)} 기여 규모 절댓값" min="0" max="${max}" value="${Math.abs(v)}"></meter>`).join('')}
+ function paint(open){const z=p?.periods?.[span134];con.innerHTML='<details '+(open?'open':'')+'><summary>기간별 수익 기여도</summary><div class="pick134">'+['오늘','최근 7일','이번 달','올해','투자 시작 이후'].map((v,i)=>`<button type="button" data-span134="${i}" aria-pressed="${i===span134}">${v}</button>`).join('')+'</div>'+
+ (z?note(esc(z.start)+'부터 · 체결 장부 '+esc(p.book)+' KST'+(span134===4?' · 수집 시작 전 제외':''))+
+ (ok(z.total)?row('국내주식 순기여',sign(z.total,0)+'원')+rank(z.rows,'원',0)+note(`거래비용 ${n(z.cost,0)}원 차감 완료 · 평가액 변화에서 순매수를 뺀 금액입니다. 입출금·배당 제외. 막대는 절댓값입니다.`):note('종가 또는 거래 장부 대조 필요'))+
+ '<article><strong>코인 · 별도 보관 기록</strong>'+note('2026.11.27 저장분까지 · 이후 미집계 · 주식과 합산하지 않음')+note('업비트 · 원화마켓 수량 일치 거래 (USDT 매매 제외)')+rank(z.up?.rows,'원',0)+(z.up?.excluded?.length?note('수량 불일치 제외: '+esc(z.up.excluded.join(', '))):'')+note('바이낸스 · 실현손익과 수수료·펀딩·청산 정산')+rank(z.bn?.rows,'USDT',4)+'</article>':note('거래 장부 갱신 또는 수량 대조 중 · 기여도 계산 보류'))+'</details>';
+ con.querySelectorAll('[data-span134]').forEach(btn=>btn.onclick=()=>{span134=Number(btn.dataset.span134);paint(true);con.querySelector('[aria-pressed=true]').focus({preventScroll:true})})}
+ paint(opened);
+}
+function clock134(){document.querySelectorAll('[data-next134]').forEach(el=>{const t=Number(el.dataset.next134)*1000,m=Math.ceil((t-Date.now())/60000);el.textContent=new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'short',timeStyle:'short'})+' KST · '+(m>0?`${Math.floor(m/1440)}일 ${Math.floor(m%1440/60)}시간 ${m%60}분 남음`:'발표 확인 중')})}
+setInterval(clock134,60000);
+
 function render(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) throw new TypeError('잘못된 자료 형식');
   const first = portfolio === null;
@@ -6445,6 +6494,7 @@ function render(data) {
   const upcoming = rows.filter(row => row.date !== null && row.date >= today);
   const changedQuotes = quoteChanges(data);
   renderOverview(data);
+  try{draw134(data)}catch{for(const id of ["market134","reports134","contrib134"])$(id).textContent="추가 자료 확인 필요";}
   renderDigest(data,upcoming,today,articles);
   renderNews(data,articles,counts);
   renderStocks(data);
