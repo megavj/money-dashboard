@@ -2433,6 +2433,91 @@ html[data-private] :is(.estate-digest-high,.estate-shortcuts [data-section=estat
   #overview .readouts>div>.metric-name:first-child {flex-basis:auto}
   #overview .readouts small {flex-basis:100%}
 }
+
+/* No. 02 · 선택 사건과 독립 누적 기록 */
+#newsContent .news-unknown {--tone:var(--olive)}
+#news02 .n02-controls {display:grid;grid-template-columns:minmax(0,1fr) auto}
+#news02 .n02-selects {justify-content:flex-end}
+#news02 .n02-selects select {max-width:10em}
+#news02 [data-n02-jump] {justify-self:end;border:0;padding:5px 0;color:var(--accent);font-size:14px;font-weight:650;min-height:36px;text-decoration:underline;text-underline-offset:4px}
+#news02 :is(select,button):focus-visible,#news02Lab select:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+#news02 .n02-range {margin-top:10px}
+#news02 .n02-tip {margin-top:7px;font-size:12px;color:var(--muted)}
+#news02 .n02-intro {border-left:3px solid var(--accent);margin-bottom:10px}
+#news02 .n02-intro p + p {margin-top:4px}
+#news02 .n02-distribution {display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;margin-bottom:20px;font-size:13px}
+#news02 .news-meter {flex:1 1 110px;max-width:200px;height:7px}
+#news02 .n02-trust {color:var(--olive);font-size:13px;margin-top:4px}
+#news02 .n02-cues b,#news02 .n02-watch {color:var(--accent)}
+#news02 .n02-watch {margin-top:5px}
+#news02 .n02-detail p + p {margin-top:6px}
+#news02 .n02-detail p:has(b) {border-top:1px solid var(--line);padding-top:6px}
+#news02 .n02-event {padding-block:14px}
+#newsContent .n02-read {color:var(--accent);font-size:12px;font-weight:600}
+#newsContent .n02-read[data-seen=true] {color:var(--muted);font-weight:400}
+#newsContent .n02-read::before {content:'•';margin-inline:4px}
+#newsResults .news-title a {color:var(--text);text-decoration:none}
+#newsResults .news-title a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:3px}
+#newsResults .news-meta {font-size:12px}
+#newsResults .news-dot {margin:0 2px 1px 0}
+#newsContent .n02-supplement {margin-top:16px;grid-template-areas:"mood" "dart"}
+#news02Legacy .nf-row {display:block}
+#news02Legacy .news-title {display:inline;overflow:visible}
+#news02Lab {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-block:16px}
+#news02Lab .panel-head {margin-bottom:12px}
+#news02Lab label {display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;min-width:0}
+#news02Lab :is(select,button) {min-width:0;min-height:36px;max-width:14em;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--text);font:inherit;font-size:13px;padding:5px 10px}
+#news02Lab [aria-pressed=true] {color:var(--accent);background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+#news02Lab .n02-periods {display:flex;gap:5px;margin-bottom:10px}
+#news02Lab summary {color:var(--accent);font-size:13px;font-weight:600;cursor:pointer;padding-block:10px}
+#news02Lab .n02-day-list {font-size:13px;line-height:1.8;padding:0;list-style:none;margin:0}
+#news02Lab .n02-day-list li {border-top:1px solid var(--line);padding-block:3px}
+#news02Alerts {grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;border-left:3px solid var(--olive);padding-block:13px;font-size:13px}
+#news02Alerts h2 {font-size:15px}
+#news02Alerts b {color:var(--olive)}
+#news02Alerts span {color:var(--muted);margin-left:auto}
+#news02Sentiment .n02-legend {display:flex;gap:4px 16px;flex-wrap:wrap;font-size:13px;margin:16px 0 10px}
+#news02Sentiment .n02-chart {height:146px;display:flex;gap:clamp(1px,.2vw,3px);justify-content:space-around;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,var(--surface) 0 1px,transparent 1px 25%)}
+#news02Sentiment .n02-bar {flex:1;min-width:0;max-width:42px;display:flex;flex-direction:column-reverse}
+#news02Sentiment .n02-bar i {background:var(--tone)}
+#news02Sentiment [data-state=missing] {background:repeating-linear-gradient(-45deg,transparent 0 4px,var(--line) 4px 5px)}
+#news02Sentiment [data-state=zero] {border-bottom:3px solid var(--text)}
+#news02Sentiment .n02-axis {display:flex;justify-content:space-between;gap:5px;margin:6px 0 12px;color:var(--muted);font-size:12px}
+#news02Reactions h3 {font-size:15px;margin:13px 0 4px}
+#news02Reactions table {width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px;margin-top:10px}
+#news02Reactions :is(td,th) {text-align:right;border-bottom:1px solid var(--line);padding:6px 0}
+#news02Reactions th {color:var(--muted);font-weight:500}
+#news02Reactions th:first-child {text-align:left;width:16%}
+#news02Reactions :is(th,td):nth-child(2) {text-align:left;width:40%}
+@media (min-width:768px) {
+  #newsContent .n02-supplement {grid-template-areas:"mood dart"}
+}
+@media (max-width:1140px) {
+  #news02 .n02-times:first-child,#news02 .n02-selects {grid-column:1/-1;justify-content:flex-start}
+}
+@media (max-width:850px) {
+  #news02Lab {grid-template-columns:minmax(0,1fr)}
+  #news02Lab :is(button,select,summary),#news02 [data-n02-jump] {min-height:44px}
+  #news02Alerts span {width:100%}
+}
+@media (max-width:767px) {
+  #news02 .n02-controls {grid-template-columns:minmax(0,1fr);gap:7px}
+  #news02 [data-n02-jump] {justify-self:stretch;border-bottom:1px solid var(--line)}
+  #news02 .n02-selects select {max-width:100%}
+  #news02 .n02-distribution {gap:4px 10px;font-size:12px}
+  #news02 .news-meter {flex-basis:100%;max-width:none}
+  #news02 .n02-detail {padding:9px}
+  #news02Sentiment .n02-chart {gap:1px}
+}
+@media (max-width:420px) {
+  #news02 .n02-pair {grid-template-columns:minmax(0,1fr)}
+  #news02Reactions table {font-size:12px}
+  #news02Reactions :is(th,td):nth-child(2) {width:35%}
+}
+@media (forced-colors:active) {
+  #news02Lab [aria-pressed=true] {outline:2px solid Highlight}
+  #news02Sentiment .n02-chart {display:none}
+}
 </style>
 </head>
 <body>
@@ -3693,210 +3778,465 @@ function dartList(dart, expanded) {
   }).join('') + '</ul>';
 }
 // ── 요소20·21 '뉴스 목록·필터'(#newsContent) 시작 ──
-// 범위: 뉴스 탭 '오늘 뉴스 분위기'의 분류·호재/악재 필터(21)와 '뉴스 목록'(#filtered-news, 20)만. 공용 newsRows·newsSource·newsTone·newsArticles·
-// newsCounts·dayText는 요약·코인·부동산에서도 쓰므로 고치지 않고 호출만 한다(뉴스 탭 전용 newsTab* helper). DART 카드 출력 줄은 그대로.
-// 자료 계약: news.items가 배열이 아니면 '뉴스 미수집'(수집됨 0건과 구별). 목록·건수는 기존 newsArticles 계약(제목 있는 항목, 기존 정렬, 중복 그대로).
-// 건수: 칩 숫자는 늘 '전체 자료 기준'(호재·중립·악재 = newsCounts = 범례·브리핑 칩·악재 배지와 같은 수, 분류 = 앞뒤 공백 뺀 분류 이름별 수).
-// 상태 줄(role=status)만 '현재 조건 결과 N건 / 전체 M건'. 서로 다른 뜻의 숫자를 한 자리에 섞지 않는다.
-// 시각: 수집 시각(news.asof)은 '수집 …', 기사 시각(t)은 행에 원문 그대로 KST로 읽어 표시. HH:MM만 있으면 '날짜 미상 HH:MM'(오늘로 추정 안 함),
-// 날짜만 있으면 시각을 만들지 않음, 연도가 기준과 다르면 연도 표시, 수집 시각(없으면 현재 시각)보다 늦으면 '미래 시각'. 숫자·알 수 없는 글자는 '시각 미상'.
-// 링크: activityUrl(http/https)만 새 창 링크(↗, 화면낭독 '새 창'), 그 밖은 링크 모양 없음. 자동 호재·악재는 기존 분류이며 투자 판단 아님(짧게 안내).
-// 2분 갱신: 고른 필터·초점(칩·초기화·기사·섹션·자료 정보)·자료 정보 펼침·읽던 기사 위치를 유지. 고른 분류가 새 자료에 없으면 전체로 바꾸고 안내.
-// 사건판은 대표 기사 필터·배지와 독립적이다. 상태는 newsContent 안에서만 유지한다.
+// 사건 자료는 뉴스 탭 전용 분류·목록을 쓰고 공용 newsTone·newsCounts 및 다른 탭은 그대로 둔다.
+// 뉴스 탭. 수집 시각은 사건의 기준점이고, 브리핑의 유효 시간은 실제 시계로 확인한다.
 const news02Times = [1,3,6,12,24,168];
 const news02Grades = {S:'핵심',A:'중요',B:'주시',C:'동향',D:'참고'};
 function news02Stamp(ts,year=false) {
   if (!Number.isFinite(ts) || ts <= 0 || ts > 1e11) return '시각 미상';
   return new Date(ts*1000+32400000).toISOString().slice(year ? 0 : 5,16).replaceAll('-','/').replace('T',' ');
 }
-function news02Ai(feed,top) {
+function news02Ai(feed,top,now=Date.now()) {
   const ai = feed.ai02;
-  const same = ids => Array.isArray(ids) && ids.length === top.length && top.every((e,i)=>e.id === ids[i]);
+  const same = ids => Array.isArray(ids) && ids.length===top.length && top.every((e,i)=>e.id===ids[i]);
   if (!ai || !top.length || !same(feed.topIds) || !same(ai.ids) ||
+      top.some(e=>!/^[a-zA-Z0-9_-]{1,128}$/.test(e.id)) ||
       typeof feed.fingerprint !== 'string' || !/^[a-f0-9]{64}$/.test(feed.fingerprint) ||
       ai.fingerprint !== feed.fingerprint || !activityText(ai.text) || ai.text.length > 600 ||
-      typeof ai.asof !== 'string' || !/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)$/.test(ai.asof) ||
-      !Number.isFinite(dataTimestamp(ai.asof))) return null;
-  const date = ai.asof.slice(0,10);
-  if (new Date(date+'T00:00:00Z').toISOString().slice(0,10)!==date) return null;
+      feed.coverage?.failed?.length || now < feed.asofTs*1000 || now-feed.asofTs*1000 > 25*60000 ||
+      typeof ai.asof !== 'string' || !/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)$/.test(ai.asof)) return null;
+  const date=ai.asof.slice(0,10), stamp=dataTimestamp(ai.asof);
+  if (!Number.isFinite(stamp) || new Date(date+'T00:00:00Z').toISOString().slice(0,10)!==date ||
+      stamp>now || now-stamp>6*3600000 || news02Day(stamp)!==news02Day(now)) return null;
   return ai;
 }
+const news02Day = ms => new Date(ms+32400000).toISOString().slice(0,10);
+const news02Tones = {...newsTones,unknown:'미분류'};
+const news02Names = ['삼성전자','SK하이닉스'];
+const news02Array = value => Array.isArray(value) ? value : [];
+const news02Texts = value => news02Array(value).map(activityText).filter(Boolean);
+function news02Tone(row) {
+  return typeof row?.tone==='string' && Object.hasOwn(news02Tones,row.tone) ? row.tone : 'unknown';
+}
+function news02Counts(rows) {
+  const counts={good:0,neutral:0,bad:0,unknown:0};
+  for (const row of rows) counts[news02Tone(row)]++;
+  return counts;
+}
+function news02Related(e,name) {
+  return ['긍정','부정','관찰','주의'].includes(e.stocks?.[name]?.impact);
+}
+function news02Url(row) {
+  const url=activityUrl(activityText(row?.url));
+  if (!url) return '';
+  const parsed=new URL(url);
+  return parsed.username || parsed.password ? '' : url;
+}
+function news02Links(rows) {
+  // 한 URL의 모든 소속 사건은 남기되 목록에는 가장 최근 보도 한 줄만 쓴다.
+  const links=new Map();
+  for (const e of rows) for (const a of e.articles) {
+    const url=news02Url(a);
+    if (!url) continue;
+    if (!links.has(url)) links.set(url,{url,article:a,events:new Set()});
+    const link=links.get(url);
+    link.events.add(e);
+    if ((a.ts||0)>(link.article.ts||0)) link.article=a;
+  }
+  return [...links.values()].sort((a,b)=>(b.article.ts||0)-(a.article.ts||0));
+}
+function news02Unlinked(view,items) {
+  const linked=new Set(view.available.flatMap(e=>e.articles.map(news02Url)).filter(Boolean));
+  return items.filter(a=>!linked.has(news02Url(a)));
+}
 function news02View(feed,opts={}) {
-  if (!Number.isFinite(feed?.asofTs) || !Array.isArray(feed.events)) return null;
-  const seen = new Set(), available = [];
+  if (!Number.isFinite(feed?.asofTs) || feed.asofTs<=0 || feed.asofTs>1e11 || !Array.isArray(feed.events)) return null;
+  const seen=new Set(), available=[];
   for (const e of feed.events) {
     if (!activityText(e?.id) || seen.has(e.id) || !activityText(e.title) ||
         typeof e.grade !== 'string' || !Object.hasOwn(news02Grades,e.grade) ||
         !Array.isArray(e.cats) || !Array.isArray(e.articles) || !e.articles.length ||
         !e.articles.every(a=>activityText(a?.title)) || !Number.isFinite(e.changedAt) ||
-        e.changedAt > feed.asofTs || feed.asofTs-e.changedAt >= 604800) continue;
+        e.changedAt>feed.asofTs || feed.asofTs-e.changedAt>=604800) continue;
     seen.add(e.id);
-    available.push(e);
+    const articles=[...e.articles].sort((a,b)=>(a.ts||0)-(b.ts||0));
+    const lead=articles.findLast(a=>a.change!=='반복') || articles[0];
+    available.push({...e,cats:news02Texts(e.cats),tone:news02Tone(e),articles,lead});
   }
   if (!available.length) return null;
-  const cats = [...new Set(available.flatMap(e=>e.cats).filter(c=>activityText(c)))];
-  const hours = news02Times.includes(opts.hours) ? opts.hours : 24;
-  const cat = cats.includes(opts.cat) ? opts.cat : '';
-  const grade = Object.hasOwn(news02Grades,opts.grade) ? opts.grade : '';
-  const tone = Object.hasOwn(newsTones,opts.tone) ? opts.tone : '';
-  const rows = available.filter(e=>feed.asofTs-e.changedAt < hours*3600 &&
-    (!cat || e.cats.includes(cat)) && (!grade || grade === e.grade) && (!tone || tone === e.tone));
-  const themes=new Set();
-  const top=rows.filter(e=>{const key=e.topic02||e.id;if(e.grade==='D'||themes.has(key))return false;themes.add(key);return true}).slice(0,5);
-  const ai = hours===24 && !cat && !grade && !tone ? news02Ai(feed,top) : null;
-  return {feed, cats, hours, cat, grade, tone, rows, top, ai};
+  const cats=[...new Set(available.flatMap(e=>e.cats))];
+  const hours=news02Times.includes(opts.hours) ? opts.hours : 24;
+  const cat=cats.includes(opts.cat) ? opts.cat : '';
+  const grade=Object.hasOwn(news02Grades,opts.grade) ? opts.grade : '';
+  const tone=Object.hasOwn(news02Tones,opts.tone) ? opts.tone : '';
+  const stock=news02Names.includes(opts.stock) ? opts.stock : '';
+  // 각 선택지의 건수는 다른 조건을 적용하고 이 조건만 바꿀 때의 사건 수다.
+  const matching=({hours:h=hours,cat:c=cat,grade:g=grade,tone:t=tone,stock:name=stock}={})=>
+    available.filter(e=>feed.asofTs-e.changedAt<h*3600 && (!c || e.cats.includes(c)) &&
+      (!g || e.grade===g) && (!t || e.tone===t) && (!name || news02Related(e,name)));
+  const rows=matching(), themes=new Set();
+  const top=rows.filter(e=>{
+    const key=e.topic02 || e.id;
+    if (e.grade==='D' || themes.has(key)) return false;
+    themes.add(key);
+    return true;
+  }).slice(0,5);
+  const ai=hours===24 && !cat && !grade && !tone && !stock ? news02Ai(feed,top) : null;
+  const counts=(key,value)=>matching({[key]:value}).length;
+  return {feed,available,cats,hours,cat,grade,tone,stock,rows,top,ai,counts,links:news02Links(rows),
+    reports:rows.reduce((n,e)=>n+e.articles.length,0),read:opts.read || new Map()};
 }
 function news02Range(feed) {
-  const c = feed?.coverage;
-  if (!c) return '';
-  const failed = Array.isArray(c.failed) ? c.failed.filter(activityText) : [];
-  const labels = [c.startedAt ? '수집 시작 '+news02Stamp(c.startedAt,true) : '수집 시작 전',
-    c.partial && '7일 범위 부분 제공', c.limited && '분야별 선별',
-    failed.length && '공급 실패 · '+failed.join(', ')+' (저장 이력만 표시)', c.historyOk===false && '이력 저장·복원 오류'].filter(Boolean);
-  return '<p class="n02-range">'+labels.map(s=>'<span>'+esc(s)+'</span>').join('')+'</p>';
+  const c=feed?.coverage;
+  const failed=news02Texts(c?.failed);
+  const age=Date.now()-feed?.asofTs*1000;
+  const labels=[age>1500000 && '수집 지연 · 25분 초과',age<0 && '수집 시각이 현재보다 늦음',
+    c && (c.startedAt ? '수집 시작 '+news02Stamp(c.startedAt,true) : '수집 시작 전'),
+    c?.partial && '7일 범위 부분 제공', c?.limited && '분야별 선별',
+    failed.length && '공급 실패 · '+failed.join(', ')+' (저장 이력만 표시)',c?.historyOk===false && '이력 저장·복원 오류'].filter(Boolean);
+  return labels.length ? '<p class="n02-range">'+labels.map(s=>'<span>'+esc(s)+'</span>').join('')+'</p>' : '';
 }
-function news02Link(row,label,key) {
-  const url = activityUrl(row?.url);
-  return url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-n02-focus="${esc(key)}">${esc(label)} <span aria-hidden="true">↗</span><span class="nf-sr"> (새 창)</span></a>` :
+function news02Revision(e) {
+  return JSON.stringify([e.changedAt,e.revision??null,e.lead.ts,e.lead.title]);
+}
+function news02Read(e,read) {
+  const seen=read.get(e.id)===news02Revision(e);
+  return `<span class="n02-read" data-n02-read="${esc(e.id)}" data-seen="${seen}">${seen?'읽음':'안 읽음'}</span>`;
+}
+function news02Link(row,label,key,events) {
+  const url=news02Url(row);
+  return url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-n02-link="${esc(JSON.stringify(events.map(e=>e.id)))}" data-n02-focus="${esc(key)}">${esc(label)} <span aria-hidden="true">↗</span><span class="nf-sr"> (새 창)</span></a>` :
     esc(label)+' <span class="news-meta">링크 없음</span>';
 }
 function news02Stocks(e,name) {
-  const stock = e?.stocks?.[name];
-  return esc(activityText(stock?.impact) || '불명')+' · '+esc(activityText(stock?.reason) || '직접 근거 없음');
+  const stock=e.stocks?.[name], effect=activityText(e.impacts?.[name]);
+  return '<strong>'+esc(activityText(stock?.impact)||'불명')+'</strong> · '+esc(activityText(stock?.reason)||'직접 근거 없음')+
+    (effect ? '<br>가능한 영향 · '+esc(effect) : '');
 }
-function news02Event(e,i) {
-  const articles = e.articles;
-  const lead = [...articles].reverse().find(a=>a.change!=='반복') || articles[0];
-  const change = e.change==='반복' && lead.change!=='반복' ? lead.change+' · 이후 반복' : e.change;
-  const history = articles.map((a,j)=>`<li><span class="news-meta">${esc(a.change)} · ${news02Stamp(a.ts)} · ${esc(newsSource(a.src)||'출처 미상')}</span>
-    ${news02Link(a,a.title,e.id+'-source-'+j)}</li>`).join('');
-  const cues = Array.isArray(e.facts) ? e.facts.filter(s=>activityText(s) && !e.title.replace(/\s/g,'').includes(s.replace(/\s/g,''))) : [];
-  const tone = Object.hasOwn(newsTones,e.tone) ? newsTones[e.tone] : '미분류';
-  return `<li class="n02-event"><div class="n02-rank"><span class="nf-sr">사건 </span>${String(i+1).padStart(2,'0')}</div>
-    <div><div class="n02-meta"><b class="n02-grade" data-grade="${e.grade}">${e.grade} ${news02Grades[e.grade]}</b>
-      <span>${esc(change)}</span><span>${news02Stamp(e.changedAt)}</span><span>${esc(e.cats.filter(activityText).join(' · '))}</span></div>
-    <div class="n02-title">${news02Link(lead,e.title,e.id+'-lead')}</div>
-    ${cues.length>1 ? '<p class="n02-cues">함께 나온 내용 · '+esc(cues.join(' · '))+'</p>' : ''}
-    <div class="n02-why">${esc(e.reason)} <span>· ${esc(newsSource(lead.src)||'출처 미상')}</span></div>
-    <details data-n02-fold="${esc(e.id)}"><summary data-n02-focus="${esc(e.id)}-details">근거와 이력 · 기사 ${articles.length}건<span class="nf-sr"> · ${esc(e.title)}</span></summary>
-      <div class="n02-detail"><p>${esc(e.trust)} · 대표 기사 ${esc(tone)}</p>
-      <p>삼성전자　${news02Stocks(e,'삼성전자')}</p><p>SK하이닉스　${news02Stocks(e,'SK하이닉스')}</p>
-      <p class="news-meta">첫 보도 ${news02Stamp(e.firstAt)} · 최근 보도 ${news02Stamp(e.lastAt)}</p><ol>${history}</ol></div>
+function news02Event(e,i,read) {
+  const {articles,lead}=e;
+  const change=activityText(lead.change)||activityText(e.change)||'변화 미상';
+  const history=articles.map(a=>{
+    const key=JSON.stringify([e.id,a.ts,news02Url(a),a.title]);
+    return `<li data-n02-anchor="${esc(key)}"><span class="news-meta">${esc(a.change)} · ${news02Stamp(a.ts)} · ${esc(newsSource(a.src)||'출처 미상')}</span>
+      ${news02Link(a,a.title,key,[e])}</li>`;
+  }).join('');
+  const corrected=articles.some(a=>a.change==='정정');
+  const facts=news02Texts(e.facts), added=news02Texts(e.added);
+  const labels=[change,e.change==='반복' && change!=='반복' && '이후 반복',corrected && change!=='정정' && '정정 이력'].filter(Boolean);
+  return `<li class="n02-event" data-n02-anchor="event-${esc(e.id)}"><div class="n02-rank"><span class="nf-sr">사건 </span>${String(i+1).padStart(2,'0')}</div>
+    <div><div class="n02-meta"><b class="n02-grade" data-grade="${e.grade}">중요도 ${e.grade} ${news02Grades[e.grade]}</b>
+      <span>${esc(labels.join(' · '))}</span><span>${news02Stamp(e.changedAt)}</span><span>${esc(e.cats.join(' · '))}</span>
+      <span>${news02Tones[e.tone]}</span>${news02Read(e,read)}</div>
+    <div class="n02-title">${news02Link(lead,e.title,e.id+'-lead',[e])}</div>
+    ${added.length ? '<p class="n02-cues"><b>'+(change==='정정'?'정정':'새 사실')+'</b> '+esc(added.join(' · '))+'</p>' : ''}
+    <div class="n02-why">${esc(activityText(e.reason))} <span>· ${esc(newsSource(lead.src)||'출처 미상')}</span></div>
+    <div class="n02-trust">출처 신뢰도 · ${esc(activityText(e.trust)||'미확인')}${activityText(e.sourceNote)?' · '+esc(e.sourceNote.replace('단일 출처 · 원문 확인','단일 출처 · 원문 확인 필요')):''}</div>
+    <details data-n02-fold="${esc(e.id)}"><summary data-n02-focus="${esc(e.id)}-details">근거와 이력 · 보도 ${articles.length}건<span class="nf-sr"> · ${esc(e.title)}</span></summary>
+      <div class="n02-detail"><p>최초 보도 · ${news02Stamp(e.firstAt??articles[0].ts)} · ${esc(articles[0].title)}</p>
+      ${facts.length?'<p>관련 사실 · '+esc(facts.join(' · '))+'</p>':''}
+      <p>최근 보도 · ${news02Stamp(e.lastAt??articles.at(-1).ts)}</p>
+      ${news02Names.map(name=>`<p><b>${name}</b>　${news02Stocks(e,name)}</p>`).join('')}
+      <p class="n02-watch">확인할 점 · ${esc(activityText(e.watch)||'제공된 확인 항목 없음')}</p>
+      <ol>${history}</ol></div>
     </details></div></li>`;
 }
-function news02Summary(view) {
-  const {rows,top,cat} = view;
-  const stocks = ['삼성전자','SK하이닉스'].map(name=>{
-    const hit = top.find(e=>['긍정','부정'].includes(e.stocks?.[name]?.impact)) ||
-      top.find(e=>['관찰','주의'].includes(e.stocks?.[name]?.impact));
-    return `<div><h4>${name}${hit?' <small>사건 '+String(top.indexOf(hit)+1).padStart(2,'0')+'</small>':''}</h4>
-      <p>${hit ? news02Stocks(hit,name) : '주요 기사에서 직접 영향 미확인'}</p></div>`;
+function news02Summary(view,ordered) {
+  const stocks=news02Names.map(name=>{
+    const hit=ordered.find(e=>['긍정','부정'].includes(e.stocks?.[name]?.impact)) || ordered.find(e=>news02Related(e,name));
+    return `<div><h4>${name}${hit?' <small>사건 '+String(ordered.indexOf(hit)+1).padStart(2,'0')+'</small>':''}</h4>
+      <p>${hit ? news02Stocks(hit,name) : '선택한 사건에서 직접 영향 미확인'}</p>
+      ${activityText(hit?.watch)?'<p class="n02-watch">확인할 점 · '+esc(hit.watch)+'</p>':''}</div>`;
   }).join('');
-  // 여러 검색 분야에서 잡힌 같은 사건은 한 줄에만 쓴다.
-  const fields = new Map();
-  for (const field of cat ? [cat] : view.cats) {
-    const first = rows.find(e=>e.cats.includes(field));
+  const fields=new Map();
+  for (const field of view.cat ? [view.cat] : view.cats) {
+    const first=ordered.find(e=>e.cats.includes(field));
     if (first) fields.set(first,[...(fields.get(first)||[]),field]);
   }
-  const digest = [...fields].map(([e,names])=>{
-    const i = top.indexOf(e);
-    const related = rows.filter(row=>row.cats.some(field=>names.includes(field)));
-    const count = related.length>1 ? ' 외 '+(related.length-1)+'건' : '';
-    const text = i>=0 ? '사건 '+String(i+1).padStart(2,'0')+count+' · '+e.reason : e.title;
-    return '<li><b>'+esc(names.join(' · '))+'</b> '+esc(text)+'</li>';
-  }).join('');
+  const digest=[...fields].map(([e,names])=>'<li><b>'+esc(names.join(' · '))+'</b>'+esc(e.title)+'</li>').join('');
   return `<aside class="n02-side"><h3>종목별 영향</h3><div class="n02-pair">${stocks}</div>
-    <h3>분야별 요약</h3><ul>${digest}</ul></aside>`;
+    ${digest?'<h3>분야별 요약</h3><ul>'+digest+'</ul>':''}</aside>`;
 }
-function news02Extract(e) {
-  // 제목의 단서에 원래의 부인·전망 맥락을 남긴다. 기사 수로 방향을 추론하지 않는다.
-  const subject = e.title.match(/삼성전자|(?:SK)?하이닉스|엔비디아|폭스콘|화웨이|마이크론|TSMC|미국|코스피|코스닥|비트코인|금리/i)?.[0];
-  const added = Array.isArray(e.added) ? e.added.filter(activityText) : [];
-  const cues = added.length ? added : Array.isArray(e.facts) ? e.facts.filter(f=>activityText(f) && e.title.includes(f)) : [];
-  const label = activityText(e.trust).split(' · ').find(s=>/부인|전망|정정/.test(s));
-  const focus = [subject,label,added.length && !label && '추가 보도',...cues.slice(0,2),activityText(e.reason)].filter(Boolean);
-  return esc(focus.length ? focus.join(' · ') : e.title);
+function news02Scope(view) {
+  const {hours,grade,cat,tone,stock}=view;
+  return [hours===168?'7일':hours+'시간',grade && '중요도 '+grade,cat,news02Tones[tone],stock].filter(Boolean).join(' · ');
+}
+function news02Distribution(rows) {
+  const counts=Object.entries(news02Counts(rows));
+  const meter=counts.filter(([,n])=>n).map(([key,n])=>`<i class="news-${key}" style="flex:${n}"></i>`).join('');
+  const totals=counts.map(([key,n])=>`<span><i class="news-dot news-${key}"></i> ${news02Tones[key]} ${n}건</span>`).join('');
+  return `<div class="n02-distribution"><b>선택 사건</b><div class="news-meter" aria-hidden="true">${meter}</div>${totals}</div>`;
 }
 function news02Body(view) {
-  const {feed,rows,top,ai,hours} = view;
-  const articles = rows.reduce((n,e)=>n+e.articles.length,0);
-  const count = `${hours===168?'7일':hours+'시간'} · 사건 ${rows.length}건 · 관련 기사 ${articles}건`;
-  const changes = ['정정','추가','신규'].map(k=>{
-    const n = top.filter(e=>[...e.articles].reverse().find(a=>a.change!=='반복')?.change===k).length;
-    return n ? k+' '+n+'건' : '';
-  }).filter(Boolean).join(' · ');
-  const brief = ai ? `<b>AI 브리핑 · 생성 ${news02Stamp(dataTimestamp(ai.asof)/1000)}</b><p>${esc(ai.text.trim())}</p>` :
-    `<b>기사 제목에서 추출</b> ${top.length ? changes+'<p>'+news02Extract(top[0])+'</p>' : rows.length ? '시세·참고 기사만 있습니다.' : '조건에 맞는 사건이 없습니다.'}`;
-  const others = rows.filter(e=>!top.includes(e));
-  return `<div class="n02-intro"><div>${brief}</div><span role="status">${count}</span></div>
+  const {feed,rows,top,ai,links,read}=view;
+  const count=(view.hours===168?'7일':view.hours+'시간')+` · 사건 ${rows.length}건 · 보도 ${view.reports}건 · 원문 ${links.length}개`;
+  const ordered=[...top,...rows.filter(e=>!top.includes(e))], limit=top.length||5;
+  const brief=ai ? `<b>AI 브리핑 · 생성 ${news02Stamp(dataTimestamp(ai.asof)/1000)}</b><p>${esc(ai.text.trim())}</p>` :
+    '<b>기사 제목에서 추출</b>'+(ordered.length ? ordered.slice(0,3).map(e=>
+      '<p>'+esc(activityText(e.lead.change))+' · '+esc(e.title)+'</p>').join('') : '조건에 맞는 사건이 없습니다.');
+  const board=ordered.map((e,i)=>news02Event(e,i,read));
+  return `${news02Range(feed)}<div class="n02-intro"><div>${brief}</div><span role="status">${count}</span></div>
+    ${news02Distribution(rows)}
     ${rows.length ? `<div class="n02-grid"><div><h3>${top.length?'중요 사건판':'참고 기사'}</h3>
-      <ol class="n02-board">${(top.length ? top : others.slice(0,5)).map(news02Event).join('')}</ol>
-      ${others.length>(top.length?0:5) ? `<details class="n02-more" data-n02-fold="rest"><summary data-n02-focus="rest">다른 사건 ${others.length-(top.length?0:5)}건</summary>
-        <ol class="n02-board">${others.slice(top.length?0:5).map((e,i)=>news02Event(e,i+(top.length||5))).join('')}</ol></details>` : ''}</div>
-      ${news02Summary(view)}</div>` : ''}
-    <div class="n02-fine">${news02Range(feed)}
-      <p>최근 변화 기준 · 반복 보도는 시각 유지 · 기사 수는 이전 보도 포함, 열람 수와 무관</p>
-      <p>영향은 제목에 드러난 파급 범위입니다. 호재·악재는 대표 기사 분류입니다.</p>
-    </div>`;
+      <ol class="n02-board">${board.slice(0,limit).join('')}</ol>
+      ${board.length>limit ? `<details class="n02-more" data-n02-fold=":rest"><summary data-n02-focus="rest">다른 사건 ${board.length-limit}건</summary>
+        <ol class="n02-board">${board.slice(limit).join('')}</ol></details>` : ''}</div>
+      ${news02Summary(view,ordered)}</div>` : ''}
+    <div class="n02-fine"><p>최근 변화 기준 · 반복 보도는 시각 유지 · 이전 보도 포함 · 원문은 연결 가능한 URL별 한 번만 집계</p>
+      <p>호재·중립·악재는 대표 기사 제목의 자동 분류입니다. 중요도와 출처 신뢰도는 별개이며 종목별 영향은 가능성입니다.</p></div>`;
 }
-function news02State(host) {
-  const active = document.activeElement;
-  const value = key => host.querySelector('[data-n02-select="'+key+'"]')?.value;
-  return {
-    hours:Number(host.querySelector('[data-n02-hours][aria-pressed="true"]')?.dataset.n02Hours),
-    cat:value('cat'), grade:value('grade'), tone:value('tone'),
-    focus:host.contains(active) ? active?.dataset.n02Focus : null,
-    open:new Set([...host.querySelectorAll('[data-n02-fold][open]')].map(el=>el.dataset.n02Fold))
-  };
+function news02Articles(view) {
+  const list=view.links.map(({url,article:a,events})=>{
+    const meta=[...events].map(e=>`<span class="news-meta"><i class="news-dot news-${e.tone}" aria-hidden="true"></i>
+      ${news02Tones[e.tone]} · ${e.grade} ${news02Grades[e.grade]} · ${esc(e.cats.join(' · '))} ${news02Read(e,view.read)}</span>`).join('');
+    return `<li data-n02-anchor="url-${esc(url)}"><div class="news-row nf-row">
+      <span class="news-title">${news02Link(a,a.title,'url-'+url,[...events])}</span>
+      <span class="news-meta">${news02Stamp(a.ts)} · ${esc(newsSource(a.src)||'출처 미상')} · ${esc(a.change)}</span>${meta}</div></li>`;
+  }).join('');
+  return `<p class="news-feed-count" role="status">${esc(news02Scope(view))} · 사건 ${view.rows.length}건 · 원문 ${view.links.length}개 · 최신 보도순</p>
+    ${list?'<ul class="news-list nf-list">'+list+'</ul>':'<p class="news-empty">연결 가능한 원문이 없습니다.</p>'}`;
+}
+function news02Controls(view) {
+  const controls='aria-controls="news02Results newsResults"';
+  const times=news02Times.map(h=>`<button class="news-chip" type="button" data-n02-focus="h${h}" data-n02-hours="${h}"
+    aria-pressed="${view.hours===h}" ${controls}>${h===168?'7일':h+'시간'}</button>`).join('');
+  const select=(key,label,choices)=>`<label>${label}
+    <select data-n02-select="${key}" data-n02-focus="${key}" ${controls}>
+      ${[['','전체'],...choices].map(([v,t])=>`<option value="${esc(v)}"${view[key]===v?' selected':''}>${esc(t)} ${view.counts(key,v)}</option>`).join('')}
+    </select></label>`;
+  const stocks=['',...news02Names].map(name=>`<button type="button" class="news-chip" data-n02-stock="${name}" data-n02-focus="stock-${name}" aria-pressed="${view.stock===name}" ${controls}>${name||'종목 전체'} ${view.counts('stock',name)}</button>`).join('');
+  return `<div role="group" aria-label="최근 변화 기간" class="n02-times">${times}</div>
+    <div class="n02-selects">${select('cat','분야',view.cats.map(c=>[c,c]))}
+      ${select('grade','중요도',Object.entries(news02Grades).map(([v,t])=>[v,v+' '+t]))}
+      ${select('tone','기사 분류',Object.entries(news02Tones))}
+      <button class="news-chip" type="button" data-n02-reset data-n02-focus="reset" ${controls}>초기화</button>
+    </div><div role="group" aria-label="영향이 분류된 종목" class="n02-times">${stocks}</div>
+    <button type="button" class="news-chip" data-n02-jump data-n02-focus="jump" aria-controls="newsResults">사건 ${view.rows.length}건 · 원문 ${view.links.length}개 보기 ↓</button>`;
 }
 function news02Panel(view) {
-  const times = news02Times.map(h=>`<button class="news-chip" type="button" data-n02-focus="h${h}" data-n02-hours="${h}"
-    aria-pressed="${view.hours===h}" aria-controls="news02Results">${h===168?'7일':h+'시간'}</button>`).join('');
-  const select = (name,label,choices) => `<label>${label}
-    <select data-n02-select="${name}" data-n02-focus="${name}" aria-controls="news02Results">
-      <option value="">전체</option>${choices.map(([v,t])=>`<option value="${esc(v)}"${view[name]===v?' selected':''}>${esc(t)}</option>`).join('')}
-    </select></label>`;
   return `<section class="panel" id="news02" aria-labelledby="news02Title">
     <div class="panel-head"><div class="panel-name"><h2 id="news02Title">30초 브리핑</h2></div>
       <span class="news-meta">수집 ${news02Stamp(view.feed.asofTs)} KST</span></div>
-    <div class="n02-controls">
-      <div role="group" aria-label="최근 변화 기간" class="n02-times">${times}</div>
-      <div class="n02-selects">${select('cat','분야',view.cats.map(c=>[c,c]))}
-        ${select('grade','영향',Object.entries(news02Grades).map(([v,t])=>[v,v+' '+t]))}
-        ${select('tone','기사 분류',Object.entries(newsTones))}
-        <button class="news-chip" type="button" data-n02-reset data-n02-focus="reset" aria-controls="news02Results">초기화</button>
-      </div></div>
-    <div id="news02Results" aria-live="polite" aria-relevant="text">${news02Body(view)}</div></section>`;
+    <div class="n02-controls">${news02Controls(view)}</div>
+    <p class="n02-tip">선택지 숫자는 다른 조건을 유지할 때의 사건 수입니다. 종목은 영향이 분류된 사건만 선택합니다.</p>
+    <div id="news02Results">${news02Body(view)}</div></section>`;
 }
-function news02Bind(host,feed,kept) {
-  const panel = host.querySelector('#news02');
+
+// 현재 결과 노드 수명에만 연결한다. 잠금으로 뉴스 DOM이 비워지면 읽음 정보도 사라진다.
+const news02Sessions=new WeakMap();
+function news02Anchor(host) {
+  if (!host.getBoundingClientRect || host.closest('[hidden]')) return null;
+  const edge=document.getElementById('tabbar')?.getBoundingClientRect().bottom || 0;
+  let anchor=null;
+  for (const el of host.querySelectorAll('[data-n02-anchor]')) {
+    const {top,bottom}=el.getBoundingClientRect();
+    if (top>edge+12) break;
+    if (bottom>edge) anchor={key:el.dataset.n02Anchor,top};
+  }
+  return anchor;
+}
+function news02State(host) {
+  const active=document.activeElement, session=news02Sessions.get(host.querySelector('#newsResults'));
+  const folds=[...host.querySelectorAll('[data-n02-fold][open]')];
+  const hiddenInRest=new Set(folds.filter(el=>el.closest?.('.n02-more')?.open===false).map(el=>el.dataset.n02Fold));
+  const value=key=>host.querySelector('[data-n02-select="'+key+'"]')?.value;
+  return {
+    hours:Number(host.querySelector('[data-n02-hours][aria-pressed="true"]')?.dataset.n02Hours),
+    cat:value('cat'),grade:value('grade'),tone:value('tone'),
+    stock:host.querySelector('[data-n02-stock][aria-pressed="true"]')?.dataset.n02Stock,
+    period:Number(host.querySelector('[data-n02-period][aria-pressed="true"]')?.dataset.n02Period),
+    historyCat:host.querySelector('[data-n02-history]')?.value,
+    reactionStock:host.querySelector('[data-n02-reaction]')?.value,
+    read:session?.read || new Map(),
+    focus:host.contains(active) ? active?.dataset.n02Focus : null,
+    anchor:news02Anchor(host),
+    hiddenInRest,open:new Set(folds.map(el=>el.dataset.n02Fold))
+  };
+}
+function news02Restore(host,kept) {
+  for (const fold of host.querySelectorAll('[data-n02-fold]')) {
+    if (kept.open.has(fold.dataset.n02Fold)) {
+      fold.open=true;
+      const parent=fold.closest?.('.n02-more');
+      if (parent && !kept.hiddenInRest.has(fold.dataset.n02Fold)) parent.open=true;
+    }
+  }
+  if (kept.focus) {
+    const target=[...host.querySelectorAll('[data-n02-focus]')].find(el=>el.dataset.n02Focus===kept.focus);
+    const parent=target?.closest?.('.n02-more');
+    if (parent && kept.focus!=='rest') parent.open=true;
+    (target || host.querySelector('[data-n02-hours][aria-pressed="true"]'))?.focus({preventScroll:true});
+  }
+  if (kept.anchor) {
+    const anchor=[...host.querySelectorAll('[data-n02-anchor]')].find(el=>el.dataset.n02Anchor===kept.anchor.key);
+    if (anchor?.getClientRects().length) {
+      const shift=anchor.getBoundingClientRect().top-kept.anchor.top;
+      if (Math.abs(shift)>=1) window.scrollBy({top:shift,behavior:'instant'});
+    }
+  }
+}
+function news02Mark(host,view,link) {
+  const ids=new Set(JSON.parse(link.dataset.n02Link));
+  for (const e of view.rows) if (ids.has(e.id)) view.read.set(e.id,news02Revision(e));
+  for (const span of host.querySelectorAll('[data-n02-read]')) if (ids.has(span.dataset.n02Read)) {
+    span.dataset.seen='true';
+    span.textContent='읽음';
+  }
+}
+function news02Jump(host) {
+  const target=host.querySelector('#filtered-news');
+  target.focus({preventScroll:true});
+  window.scrollBy({top:target.getBoundingClientRect().top-document.getElementById('tabbar').offsetHeight-8,behavior:'instant'});
+}
+// 피드 갱신이 멈춘 경우에도 현재 탭의 표시 기한을 지킨다. 타이머는 자료를 참조하지 않는다.
+let news02Timer;
+function news02Expire() {
+  news02Sessions.get(document.getElementById('newsResults'))?.redraw({});
+}
+function news02Schedule(view) {
+  if (typeof setTimeout!=='function') return;
+  clearTimeout(news02Timer);
+  const now=Date.now(), feedLimit=view.feed.asofTs*1000+1500001;
+  const midnight=Date.parse(news02Day(now)+'T00:00:00+09:00')+86400000;
+  const limit=view.ai ? Math.min(feedLimit,midnight,dataTimestamp(view.ai.asof)+21600001) : feedLimit;
+  if (limit>now && limit-now<2147483647) news02Timer=setTimeout(news02Expire,limit-now);
+}
+function news02Bind(host,feed,kept,initial) {
+  const panel=host.querySelector('#news02'), results=host.querySelector('#newsResults');
   if (panel) {
-    const redraw = hours => {
-      const state = news02State(host);
-      const view = news02View(feed,{...state,hours:hours || state.hours});
+    let view=initial || news02View(feed,kept);
+    const redraw=patch=>{
+      const state=news02State(host);
+      view=news02View(feed,{...state,read:view.read,...patch});
+      const controls=host.querySelector('.n02-controls');
+      if (controls) controls.innerHTML=news02Controls(view);
       for (const b of panel.querySelectorAll('[data-n02-hours]')) {
         b.setAttribute('aria-pressed',String(Number(b.dataset.n02Hours)===view.hours));
       }
-      panel.querySelector('#news02Results').innerHTML = news02Body(view);
+      panel.querySelector('#news02Results').innerHTML=news02Body(view);
+      if (results) results.innerHTML=news02Articles(view);
+      news02Restore(host,state);
+      news02Schedule(view);
     };
+    if (results) news02Sessions.set(results,{redraw,read:view.read});
+    news02Schedule(view);
+    const read=event=>{
+      const link=event.target.closest('a[data-n02-link]');
+      if (link?.dataset?.n02Link && (event.type!=='auxclick'||event.button===1)) news02Mark(host,view,link);
+    };
+    results?.addEventListener('click',read);
+    results?.addEventListener('auxclick',read);
+    panel.addEventListener('auxclick',read);
     panel.addEventListener('click',event=>{
-      const button = event.target.closest('button');
-      if (button?.hasAttribute('data-n02-reset')) {
+      const button=event.target.closest('button');
+      if (!button) return read(event);
+      if (button.hasAttribute('data-n02-reset')) {
         for (const field of panel.querySelectorAll('select')) field.value='';
-        redraw(24);
-      } else if (button?.dataset.n02Hours) redraw(Number(button.dataset.n02Hours));
+        redraw({hours:24,stock:''});
+      } else if (button.dataset.n02Hours) redraw({hours:Number(button.dataset.n02Hours)});
+      else if (button.hasAttribute('data-n02-stock')) redraw({stock:button.dataset.n02Stock});
+      else if (button.hasAttribute('data-n02-jump')) return news02Jump(host);
+      if (typeof rememberNewsFilters==='function') rememberNewsFilters(view.cat,view.tone);
     });
     panel.addEventListener('change',event=>{
-      if (event.target.matches('[data-n02-select]')) redraw();
+      if (event.target.matches('[data-n02-select]')) {
+        redraw({});
+        if (typeof rememberNewsFilters==='function') rememberNewsFilters(view.cat,view.tone);
+      }
     });
   }
-  for (const fold of host.querySelectorAll('[data-n02-fold]')) {
-    if (kept.open.has(fold.dataset.n02Fold)) fold.open=true;
+  news02BindLab(host,feed);
+  news02Restore(host,kept);
+}
+
+// 누적 자료는 현재 사건판과 모집단이 다르다. 날짜별 전체 행을 분야의 합으로 대신하지 않는다.
+const news02Periods=[7,30,90];
+function news02Days(rows,asof,period,cat) {
+  const days=new Map();
+  for (const row of news02Array(rows)) {
+    if (row?.cat===cat && Object.keys(news02Tones).every(k=>Number.isSafeInteger(row[k]) && row[k]>=0)) days.set(row.day,row);
   }
-  if (kept.focus) {
-    const target = [...host.querySelectorAll('[data-n02-focus]')].find(el=>el.dataset.n02Focus===kept.focus);
-    (target || host.querySelector('[data-n02-hours][aria-pressed="true"]'))?.focus({preventScroll:true});
-  }
+  return Array.from({length:period},(_,i)=>{
+    const day=news02Day((asof-(period-1-i)*86400)*1000);
+    return days.get(day) || {day};
+  });
+}
+function news02Chart(feed,state) {
+  const rows=news02Array(feed?.lab?.days);
+  const cats=[...new Set(['전체',...rows.map(d=>activityText(d?.cat)).filter(Boolean)])];
+  const cat=cats.includes(state.historyCat) ? state.historyCat : '전체';
+  const period=news02Periods.includes(state.period)?state.period:7;
+  const asof=Number.isFinite(feed?.asofTs) && feed.asofTs>0 && feed.asofTs<=1e11 ? feed.asofTs : Date.now()/1000;
+  const days=news02Days(rows,asof,period,cat);
+  const tones=Object.entries(news02Tones), recorded=days.filter(d=>d.good!==undefined);
+  const total=d=>tones.reduce((n,[k])=>n+d[k],0);
+  const peak=Math.max(1,...recorded.map(total));
+  const label=d=>d.day+' · '+(d.good===undefined?'미수집':tones.map(([k,t])=>t+' '+d[k]).join(' · '));
+  const bars=days.map(d=>{
+    const values=d.good===undefined?'':tones.map(([k])=>`<i class="news-${k}" style="height:${100*d[k]/peak}%"></i>`).join('');
+    return `<span class="n02-bar" title="${label(d)}" data-day="${d.day}" data-state="${d.good===undefined?'missing':total(d)?'count':'zero'}">${values}</span>`;
+  }).join('');
+  const legend=tones.map(([k,t])=>`<span><i class="news-dot news-${k}"></i> ${t} ${recorded.length?recorded.reduce((n,d)=>n+d[k],0):'—'}</span>`).join('');
+  return `<div class="panel-head"><h2>뉴스 분위기 추이</h2><label>분야 <select data-n02-history data-n02-focus="historyCat">
+    ${cats.map(c=>`<option${c===cat?' selected':''}>${esc(c)}</option>`).join('')}</select></label></div>
+    <div class="n02-periods" role="group" aria-label="분위기 집계 기간">${news02Periods.map(n=>`<button type="button" class="news-chip" data-n02-focus="p${n}" data-n02-period="${n}" aria-pressed="${period===n}">${n}일</button>`).join('')}</div>
+    <p class="news-meta">최근 변화가 발생한 날의 고유 사건 수 · KST<br>별도 기간·분야 기준 · 수집 ${recorded.length}/${period}일</p>
+    <div class="n02-legend">${legend}</div>
+    <div class="n02-chart" aria-hidden="true">${bars}</div>
+    <div class="n02-axis"><span>${days[0].day.slice(5)}</span><span>빗금 미수집 · 밑줄 0건</span><span>${days.at(-1).day.slice(5)}</span></div>
+    <p class="news-meta">선별 자료를 누적 중입니다. 빠진 날은 0건으로 계산하지 않으며 오늘 수치는 달라질 수 있습니다.</p>
+    <details data-n02-fold=":days"><summary data-n02-focus="days">날짜별 건수 · ${esc(cat)}</summary>
+    <ul class="n02-day-list">${days.reverse().map(d=>`<li data-n02-anchor="day-${d.day}">${label(d)}</li>`).join('')}</ul></details>`;
+}
+const news02Horizons=[
+  ['30분',['30분','30m','30min','+30분','+30m']],['1시간',['1시간','1h','60분','60m','+1시간','+1h']],['종가',['종가','close','당일종가']],
+  ...[1,3,5].map(n=>['+'+n+'일',['+'+n,'+'+n+'일','+'+n+'d','d+'+n,'d+'+n+'일','+'+n+'거래일']])
+];
+function news02Pct(value) {
+  return Number.isFinite(value) ? `<span class="${value>0?'up':value<0?'down':''}">${value>0?'+':''}${value.toFixed(2)}%</span>` : '—';
+}
+function news02Reactions(feed,state) {
+  const rows=news02Array(feed?.lab?.reactions).filter(r=>activityText(r?.title) && activityText(r.name) &&
+    Number.isFinite(r.ts) && r.ts>0).sort((a,b)=>b.ts-a.ts);
+  const names=[...new Set(rows.map(r=>r.name))];
+  const stock=names.includes(state.reactionStock) ? state.reactionStock : '';
+  const visible=rows.filter(r=>!stock || r.name===stock);
+  const cards=visible.map(r=>{
+    const key=esc(JSON.stringify(['reaction',r.id,r.name,r.ts]));
+    const points=new Map(news02Array(r.points).map(p=>[activityText(p?.label).replace(/\s/g,'').replace(/후$/,'').toLowerCase(),p]));
+    const body=news02Horizons.map(([label,aliases])=>{
+      const point=points.get(aliases.find(k=>points.has(k)));
+      return `<tr><th scope="row">${label}</th><td>${esc(activityText(point?.at)||'—')}</td><td>${news02Pct(point?.pct)}</td><td>${news02Pct(point?.market)}</td></tr>`;
+    }).join('');
+    return `<article data-n02-anchor="${key}"><h3>${esc(r.name)} · ${esc(r.title)}</h3>
+      <p class="news-meta">최초 ${news02Stamp(r.ts,true)} · 기준 ${esc(activityText(r.baseAt)||'시각 미상')}</p>
+      <table><caption class="nf-sr">${esc(r.name)} 종목과 시장 등락률</caption><thead><tr><th>구간</th><th>관측 시각</th><th>종목</th><th>시장</th></tr></thead>
+      <tbody>${body}</tbody></table></article>`;
+  });
+  return `<div class="panel-head"><h2>사건 이후 주가 반응</h2><label>종목 <select data-n02-reaction data-n02-focus="reactionStock">
+    <option value="">전체</option>${names.map(name=>`<option${stock===name?' selected':''}>${esc(name)}</option>`).join('')}</select></label></div>
+    <p class="news-meta">최근 추적 기록 ${cards.length}건 · 최초 보도순 · KST · 위 사건 필터와 별도</p>
+    <p class="news-meta">첫 보도 직전 관측가 기준 · 장중 기록이 없으면 직전 종가로 근사합니다. 장 마감 후 보도는 다음 거래일이 첫 종가입니다. +1·3·5일은 첫 종가 이후 거래일, 시장은 같은 기준의 코스피입니다. 인과관계를 뜻하지 않습니다. — 는 관측값 없음</p>
+    ${cards[0]||'<p class="news-empty">추적 기록이 없습니다.</p>'}
+    ${cards.length>1?`<details data-n02-fold=":reactions"><summary data-n02-focus="reactions">이전 추적 기록 ${cards.length-1}건</summary>${cards.slice(1).join('')}</details>`:''}`;
+}
+function news02Lab(feed,state={}) {
+  const alerts=feed?.lab?.alerts;
+  const status=alerts?.active===true?'활성':alerts?.active===false?'꺼짐':'상태 미확인';
+  const since=Number.isFinite(alerts?.since) && alerts.since>0 ? ' · '+news02Stamp(alerts.since,true)+' KST부터' : '';
+  return `<section id="news02Lab" aria-label="뉴스 누적 기록과 알림">
+    <section class="panel" id="news02Alerts" data-n02-anchor="alerts"><h2>텔레그램 알림</h2>
+      <b>${status}${since}</b><span>주요 변화만 안내합니다. 매매 신호가 아닙니다.</span></section>
+    <section class="panel" id="news02Sentiment" data-n02-anchor="chart">${news02Chart(feed,state)}</section>
+    <section class="panel" id="news02Reactions" data-n02-anchor="reactions">${news02Reactions(feed,state)}</section>
+  </section>`;
+}
+function news02BindLab(host,feed) {
+  const lab=host.querySelector('#news02Lab');
+  if (!lab) return;
+  const update=(section,render,patch={})=>{
+    const state=news02State(host);
+    lab.querySelector(section).innerHTML=render(feed,{...state,...patch});
+    news02Restore(host,state);
+  };
+  lab.addEventListener('click',event=>{
+    const button=event.target.closest('[data-n02-period]');
+    if (button) update('#news02Sentiment',news02Chart,{period:Number(button.dataset.n02Period)});
+  });
+  lab.addEventListener('change',event=>{
+    if (event.target.matches('[data-n02-history]')) update('#news02Sentiment',news02Chart);
+    if (event.target.matches('[data-n02-reaction]')) update('#news02Reactions',news02Reactions);
+  });
 }
 
 const newsTabContext = new WeakMap();
@@ -3921,15 +4261,16 @@ function newsTabWhen(value,reference,year) {
     future:Number.isFinite(reference) && stamp > reference, unknown:false};
 }
 function newsTabRow(row,context) {
-  const tone = newsTone(row), url = activityUrl(row.url), category = newsTabCategory(row);
+  const tone = news02Tone(row), url = news02Url(row), category = newsTabCategory(row);
   const when = newsTabWhen(row.t,context.reference,context.year);
   const stamp = when.iso ? `<time class="news-stamp" datetime="${when.iso}">${esc(when.text)}</time>`
     : `<span class="news-stamp${when.unknown ? ' nf-unknown' : ''}">${esc(when.text)}</span>`;
-  const meta = [`<span class="news-tone"><i class="news-dot news-${tone}" aria-hidden="true"></i>${newsTones[tone]}</span>`,
+  const meta = [`<span class="news-tone"><i class="news-dot news-${tone}" aria-hidden="true"></i>${news02Tones[tone]}</span>`,
     category ? `<span class="nf-cat">${esc(category)}</span>` : '', esc(newsSource(row.src) || '출처 미상'),
     stamp + (when.future ? ' <span class="nf-flag">미래 시각</span>' : '')].filter(Boolean).join(' · ');
   const body = `<span class="nf-head"><span class="news-title">${esc(row.title)}</span>${url ? '<span class="nf-ext" aria-hidden="true">↗</span><span class="nf-sr"> (새 창)</span>' : ''}</span> <span class="news-meta nf-meta">${meta}</span>`;
-  return url ? `<li><a class="news-row nf-row" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${body}</a></li>` : `<li><div class="news-row nf-row">${body}</div></li>`;
+  const key = esc(JSON.stringify(['item',url,row.t,row.title]));
+  return url ? `<li data-n02-anchor="${key}"><a data-n02-focus="${key}" class="news-row nf-row" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${body}</a></li>` : `<li><div class="news-row nf-row">${body}</div></li>`;
 }
 // 다시 그리기 전: 뉴스 탭 안 초점·자료 정보 펼침·읽던 기사 위치(목록 윗부분이 화면 위로 지나간 경우만)를 기억한다.
 function newsTabSnapshot(host) {
@@ -3976,21 +4317,23 @@ function newsTabRestore(host,kept) {
 function setNewsFilters(category='',tone='',items=newsArticles(portfolio?.news),carry='') {
   const host = $('newsContent'), results = host.querySelector('#newsResults');
   if (!results) return;
+  const session = news02Sessions.get(results);
+  if (session) return session.redraw({cat:category,tone});
   const context = newsTabContext.get(results) || {collected:Array.isArray(portfolio?.news?.items), reference:Date.now(), year:newsTabYear(Date.now()), keys:[]};
   const known = value => [...host.querySelectorAll('.news-filters [data-news-cat]')].some(chip => chip.dataset.newsCat === value);
   let gone = '';
   if (typeof category !== 'string') category = '';
   if (category && !known(category)) { gone = category; category = ''; }
   else if (!category && carry && !known(carry)) gone = carry;
-  if (!Object.hasOwn(newsTones,tone)) tone = '';
+  if (!Object.hasOwn(news02Tones,tone)) tone = '';
   for (const chip of host.querySelectorAll('.news-filters .news-chip')) {
     chip.setAttribute('aria-pressed',String(chip.hasAttribute('data-news-cat') ? chip.dataset.newsCat === category : chip.dataset.newsTone === tone));
   }
-  const visible = items.filter(row => (!category || newsTabCategory(row) === category) && (!tone || newsTone(row) === tone));
+  const visible = items.filter(row => (!category || newsTabCategory(row) === category) && (!tone || news02Tone(row) === tone));
   const filtered = context.collected && Boolean(category || tone);
   const articleFold = results.closest('details');
   if (filtered && articleFold) articleFold.open = true;
-  const condition = [category,tone && newsTones[tone]].filter(Boolean).join(' · ');
+  const condition = [category,tone && news02Tones[tone]].filter(Boolean).join(' · ');
   host.querySelector('.news-feed-count').innerHTML = !context.collected ? '<strong class="nf-result">뉴스 미수집</strong>' :
     (filtered ? `<span class="nf-cond">${esc(condition)}</span> <strong class="nf-result">${visible.length}건</strong> / 전체 ${items.length}건` : `<strong class="nf-result">전체 ${items.length}건</strong>`) +
     (gone ? `<span class="nf-gone" data-gone="${esc(gone)}"> · ‘${esc(gone)}’ 분류 기사가 이번 자료에 없어 전체를 표시합니다</span>` : '');
@@ -4007,21 +4350,45 @@ function setNewsFilters(category='',tone='',items=newsArticles(portfolio?.news),
     : !visible.length ? '<p class="news-empty nf-empty">조건에 맞는 기사가 없습니다.</p>'
     : '<ul class="news-list nf-list">' + visible.map(row => newsTabRow(row,context)).join('') + '</ul>';
 }
-function renderNews(data,items=newsArticles(data?.news),counts=newsCounts(items)) {
+function renderNews(data,items=newsArticles(data?.news)) {
   const host = $('newsContent');
   const news = data?.news, collected = Array.isArray(news?.items);
   const cats = [...new Set([...(Array.isArray(news?.cats) ? news.cats : []), ...items.map(row => row.cat)].map(activityText).filter(Boolean))];
   const active = key => host.querySelector(`[data-news-${key}][aria-pressed="true"]`)?.getAttribute('data-news-' + key) || '';
   const category = active('cat'), tone = active('tone'), carry = host.querySelector('.nf-gone')?.dataset.gone || '';
   const expanded = new Set([...host.querySelectorAll('[data-dart][open]')].map(el => el.dataset.dart));
-  const kept = newsTabSnapshot(host);
-  const prior02 = news02State(host), view02 = news02View(news,prior02);
+  const prior02 = news02State(host);
+  const view02 = news02View(news,{...prior02,cat:prior02.cat??category,tone:prior02.tone??tone});
   const now = Date.now(), asof = newsTabWhen(news?.asof,now,newsTabYear(now)), asofStamp = dataTimestamp(news?.asof);
   const reference = Number.isFinite(asofStamp) ? asofStamp : now;
   const stamp = asof.text === '시각 미상' ? '수집 시각 미상' : '수집 ' + asof.text + (asof.future ? ' · 미래 시각' : '');
   const dartStamp = dayText(data?.t) || '시각 미상';
+  const disclosures = `<section class="panel news-disclosures">${panelHead('checklist','공시 (DART)','금융감독원 DART · 최근 14일 · 1시간마다 갱신',dartStamp)}${dartList(data?.dart,expanded)}</section>`;
+  const context = {collected,reference,year:newsTabYear(reference),keys:[]};
+  if (view02) {
+    const extra = news02Unlinked(view02,items);
+    const extraRows = extra.map(row=>newsTabRow(row,context)).join('');
+    host.innerHTML = `${news02Panel(view02)}${news02Lab(news,prior02)}
+      <section class="panel news-feed" id="filtered-news" tabindex="-1" data-n02-focus="articles" data-n02-anchor="articles">
+        <div class="panel-head"><h2>뉴스 목록 · 사건별 원문</h2><span class="news-meta">대표 기사 분류 · 중복 URL 제외 · KST</span></div>
+        <div id="newsResults">${news02Articles(view02)}</div>
+      </section>
+      <div class="news-layout n02-supplement">
+        <section class="panel news-mood" id="news02Legacy" data-n02-anchor="extra">
+          <div class="panel-head"><h2>36시간 대표 기사</h2><span class="news-meta">${esc(stamp)}</span></div>
+          <p class="news-meta">7일 사건 이력에 연결되지 않은 기사입니다. 위 필터와 집계에서 제외합니다.</p>
+          ${extra.length ? `<details class="n02-legacy" data-n02-fold=":legacy"><summary data-n02-focus="legacy">미연결 기사 ${extra.length}건 보기</summary>
+            <ul class="news-list">${extraRows}</ul></details>` : `<p class="news-empty">${collected?'미연결 기사 없음':'뉴스 미수집'}</p>`}
+        </section>${disclosures}
+      </div>`;
+    news02Bind(host,news,prior02,view02);
+    return;
+  }
+  // 사건 자료가 없으면 종전 36시간 피드의 항목·분류·시간 표시와 탐색을 유지한다.
+  const counts = news02Counts(items);
+  const kept = newsTabSnapshot(host);
   const meter = Object.keys(counts).filter(key => counts[key] > 0).map(key => `<i class="news-${key}" style="flex:${counts[key]}"></i>`).join('');
-  const legend = collected ? Object.entries(counts).map(([key,n]) => `<a href="#news" data-tab-link="news" data-section="filtered-news" data-tone="${key}" aria-label="${newsTones[key]} 기사 ${n}건 보기"><i class="news-dot news-${key}" aria-hidden="true"></i>${newsTones[key]} ${n}건</a>`).join('')
+  const legend = collected ? Object.entries(counts).map(([key,n]) => `<a href="#news" data-tab-link="news" data-section="filtered-news" data-tone="${key}" aria-label="${news02Tones[key]} 기사 ${n}건 보기"><i class="news-dot news-${key}" aria-hidden="true"></i>${news02Tones[key]} ${n}건</a>`).join('')
     : '<span class="nf-missing">뉴스 미수집</span>';
   const note = activityText(news?.note);
   const classification = !note ? '기사 제목으로 호재·중립·악재 자동 분류' : note.includes('제목') && note.includes('자동') ? note :
@@ -4031,21 +4398,20 @@ function renderNews(data,items=newsArticles(data?.news),counts=newsCounts(items)
   const wide = (label,n,dot) => [...label].reduce((em,ch) => em + (/[ㄱ-ㆎ가-힣一-鿿]/.test(ch) ? 1 : .6),String(n).length * .55 + (dot ? 1 : 0)) > 4.2;
   const chip = (key,value,label,n,dot='') => `<button type="button" class="news-chip nf-chip${collected && wide(label,n,dot) ? ' nf-wide' : ''}" data-news-${key}="${esc(value)}" aria-pressed="false" aria-controls="newsResults"${collected ? '' : ' disabled'}>${dot}<span class="nf-label">${esc(label)}</span>${collected ? ` <span class="nf-n">${n}<span class="nf-sr">건</span></span>` : ''}</button>`;
   const categories = ['',...cats].map(cat => chip('cat',cat,cat || '전체',cat ? items.filter(row => newsTabCategory(row) === cat).length : items.length)).join('');
-  const tones = chip('tone','','전체',items.length) + Object.keys(counts).map(key => chip('tone',key,newsTones[key],counts[key],`<i class="news-dot news-${key}" aria-hidden="true"></i>`)).join('');
-  const intro02 = view02 ? news02Panel(view02) : news02Range(news);
+  const tones = chip('tone','','전체',items.length) + Object.keys(counts).map(key => chip('tone',key,news02Tones[key],counts[key],`<i class="news-dot news-${key}" aria-hidden="true"></i>`)).join('');
+  const intro02 = news02Range(news);
   host.innerHTML = `${intro02}<div class="news-layout">
-    <section class="panel news-mood">${panelHead('activity',view02 ? '대표 기사 분류' : '오늘 뉴스 분위기','구글 뉴스 수집 기사',stamp)}
+    <section class="panel news-mood">${panelHead('activity','오늘 뉴스 분위기','구글 뉴스 수집 기사',stamp)}
       <div class="news-meter" aria-hidden="true">${meter}</div><div class="news-legend">${legend}</div>
       <div class="news-filters"><div class="nf-group"><div class="nf-group-head"><h3 id="newsCatLabel">분류</h3></div><div class="news-chips nf-chips" role="group" aria-labelledby="newsCatLabel">${categories}</div></div>
         <div class="nf-group"><div class="nf-group-head"><h3 id="newsToneLabel">호재·악재</h3><span class="nf-hint" id="newsToneHint">제목 기준 자동 분류 · 투자 판단 아님</span></div><div class="news-chips nf-chips" role="group" aria-labelledby="newsToneLabel" aria-describedby="newsToneHint">${tones}</div></div></div>
     </section>
-    <section class="panel news-feed" id="filtered-news">${panelHead('globe',view02 ? '대표 기사 목록' : '뉴스 목록','구글 뉴스',stamp)}
+    <section class="panel news-feed" id="filtered-news">${panelHead('globe','뉴스 목록 · 36시간 대표 기사','구글 뉴스',stamp)}
       <div class="nf-status"><p class="news-feed-count" role="status"></p><button type="button" class="nf-reset" data-news-reset aria-controls="newsResults" hidden>조건 초기화</button></div>
-      ${view02 ? '<details class="n02-legacy" data-n02-fold="legacy"><summary data-n02-focus="legacy">36시간 대표 기사와 원문</summary>' : ''}
-      <div id="newsResults"></div>${view02 ? '</details>' : ''}<p class="news-note">${esc(classification)}</p>${excluded > 0 ? `<p class="news-note nf-excluded">제목 없는 항목 ${excluded}건은 목록·건수에서 제외했습니다.</p>` : ''}</section>
-    <section class="panel news-disclosures">${panelHead('checklist','공시 (DART)','금융감독원 DART · 최근 14일 · 1시간마다 갱신',dartStamp)}${dartList(data?.dart,expanded)}</section>
-  </div>`;
-  newsTabContext.set(host.querySelector('#newsResults'),{collected, reference, year:newsTabYear(reference), keys:[]});
+      <div id="newsResults"></div><p class="news-note">${esc(classification)}</p>${excluded > 0 ? `<p class="news-note nf-excluded">제목 없는 항목 ${excluded}건은 목록·건수에서 제외했습니다.</p>` : ''}</section>
+    ${disclosures}
+  </div>${news?.lab ? news02Lab(news,prior02) : ''}`;
+  newsTabContext.set(host.querySelector('#newsResults'),context);
   host.querySelector('.news-filters').addEventListener('click',event => {
     const button = event.target.closest('.news-chip');
     if (!button || button.disabled) return;
@@ -4060,7 +4426,7 @@ function renderNews(data,items=newsArticles(data?.news),counts=newsCounts(items)
     rememberNewsFilters('','');
     host.querySelector('.news-filters [data-news-cat=""]').focus({preventScroll:true});
   });
-  setNewsFilters(category,tone,items,carry);
+  setNewsFilters(prior02.cat??category,prior02.tone??tone,items,carry);
   news02Bind(host,news,prior02);
   newsTabRestore(host,kept);
 }
