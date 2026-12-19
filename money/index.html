@@ -1053,7 +1053,10 @@ body.busy #refresh-button svg {animation:rotate 1.1s linear infinite}
 .estate-filter-field select {min-width:0;width:100%;min-height:40px;border-radius:7px;border:1px solid var(--line);padding:5px 8px;background:var(--surface);color:var(--text);font:inherit;font-weight:500}
 .estate-filter-field select:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
 .estate-filter-districts {grid-column:1/-1;min-width:0;border:0;margin:0;padding:0}
-.estate-filter-districts legend {font-size:13px;font-weight:600;padding:0;margin:0 0 5px}
+.gu-top{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:4px 0 14px}
+.gu-top button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid var(--line);padding:4px 0;min-height:42px;border-radius:9px;background:var(--panel);color:var(--text)}
+.gu-top button[aria-pressed=true]{background:var(--text);color:var(--panel);border-color:var(--text)}
+@media(max-width:800px){.gu-top{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .estate-filter-districts > div {display:flex;flex-wrap:wrap;gap:6px}
 .estate-filter-check {display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-size:13px;min-height:38px}
 .estate-filter-check input {width:16px;height:16px;flex:none;margin:0;accent-color:var(--accent)}
@@ -5493,10 +5496,31 @@ function presaleItem(item,openKeys) {
     (item.note ? '<p>'+esc(item.note)+'</p>' : '')+'<div class="presale-sources"><b>출처</b> '+
     (links || unknown)+'</div></details></article>';
 }
+const guOrder=['성동구','광진구','용산구','마포구','중구','종로구','송파구'];
+const guStore='estateRecoGu1'+(previewMode?'.preview':'');
+let recoGu=guOrder;
+try {const saved=JSON.parse(localStorage.getItem(guStore));if(Array.isArray(saved)&&saved.some(x=>guOrder.includes(x))) recoGu=guOrder.filter(x=>saved.includes(x));}catch{}
+function guTop(kind,selected){
+ const all=selected.length===guOrder.length;
+ return '<div class="gu-top" role="group" aria-label="'+(kind==='reco'?'추천':'관심')+' 단지 지역 복수 선택">'+['전체',...guOrder].map((g,i)=>`<button type="button" id="gu-${kind}-${i}" data-gu-place="${kind}" data-gu-index="${i}" aria-pressed="${i?!all&&selected.includes(g):all}">${g}</button>`).join('')+'</div>';
+}
+$('estateContent').addEventListener('click',event=>{
+ const btn=event.target.closest('[data-gu-place]');if(!btn||!portfolio)return;
+ const rec=btn.dataset.guPlace==='reco',prev=rec?recoGu:estateFilter.gus,g=guOrder[Number(btn.dataset.guIndex)-1];
+ let next=!g?guOrder:prev.length===guOrder.length?[g]:guOrder.filter(x=>x===g?!prev.includes(x):prev.includes(x));
+ if(!next.length)next=guOrder;
+ const top=btn.getBoundingClientRect().top;
+ if(rec){recoGu=next;try{localStorage.setItem(guStore,JSON.stringify(next))}catch{} $('estate-reco').outerHTML=estateReco(portfolio.estate.reco);}
+ else estateSaveFilter({gus:next},btn.id);
+ const current=$(btn.id);if(current){current.focus({preventScroll:true});window.scrollBy(0,current.getBoundingClientRect().top-top)}
+});
 function estateReco(section) {
   if (!section || !Array.isArray(section.items)) return '';
   const eok = v => num(v) === null ? '—' : (Math.round(num(v) / 1000) / 10).toLocaleString('ko-KR') + '억';
-  const zones = Object.entries(section.zones || {}).map(([z,n]) => esc(z)+' '+n).join(' · ');
+  const all=recoGu.length===guOrder.length,match=r=>all||recoGu.includes(r.gu);
+  const items=section.items.filter(match),overRows=(section.over||[]).filter(match);
+  const counts=new Map();for(const r of items)counts.set(r.zone,(counts.get(r.zone)||0)+1);
+  const zones=Array.from(counts,([z,n])=>esc(z)+' '+n).join(' · ');
   const row = (r,i) => {
     const area = r.price_kind === 'big' && num(r.base_ar) !== null ? ' <span class="estate-price-estimate">전용 '+esc(fmt(r.base_ar,0))+'㎡</span>' : '';
     const ask = num(r.ask_min) !== null ? '<span class="reco-nw">최저 호가 <b>'+eok(r.ask_min)+'</b></span> · ' : '';
@@ -5512,12 +5536,13 @@ function estateReco(section) {
         (r.sum_good ? '<p class="reco-good">✅ '+esc(r.sum_good)+'</p>' : '')+(r.sum_warn ? '<p class="reco-warn">⚠️ '+esc(r.sum_warn)+'</p>' : '')+'</div>' :
         '<p class="reco-why">'+(r.why || []).slice(1).filter(w => !/^고층 매물/.test(w)).map(esc).join(' · ')+'</p>')+'</li>';
   };
-  const rows = section.items.map(row).join('');
-  const over = Array.isArray(section.over) && section.over.length ? '<details class="reco-more reco-over"'+($('reco-over')?.open ? ' open' : '')+' id="reco-over"><summary>예산 초과 참고 '+esc(String(section.n_over ?? section.over.length))+'곳</summary>'+
-    '<p class="estate-market-note">'+esc(section.over_note || '')+'</p><ol class="reco-list">'+section.over.map(row).join('')+'</ol></details>' : '';
-  const body = '<p class="estate-market-note"><b>조건</b> '+esc(section.cond || '')+'</p>'+
-    (zones ? '<p class="estate-market-note">조건 맞는 단지 '+esc(String(section.n))+'곳 · '+zones+'</p>' : '')+
-    (rows ? '<ol class="reco-list">'+rows+'</ol>' : '<p class="estate-empty">조건에 맞는 단지 없음</p>')+ over +
+  const rows = items.slice(0,15).map(row).join('');
+  const more=items.length>15?'<details class="reco-more"><summary>추천 단지 더보기 '+(items.length-15)+'곳</summary><ol class="reco-list">'+items.slice(15).map((r,i)=>row(r,i+15)).join('')+'</ol></details>':'';
+  const over = overRows.length ? '<details class="reco-more reco-over"'+($('reco-over')?.open ? ' open' : '')+' id="reco-over"><summary>예산 초과 참고 '+overRows.length+'곳</summary>'+
+    '<p class="estate-market-note">'+esc(section.over_note || '')+'</p><ol class="reco-list">'+overRows.map(row).join('')+'</ol></details>' : '';
+  const body = guTop('reco',recoGu)+'<p class="estate-market-note"><b>조건</b> '+esc(section.cond || '')+'</p>'+
+    '<p class="estate-market-note">조건 맞는 단지 '+items.length+'곳'+(zones?' · '+zones:'')+'</p>'+
+    (rows ? '<ol class="reco-list">'+rows+'</ol>'+more : '<p class="estate-empty">선택한 지역에 조건을 충족하는 추천 단지가 없습니다.</p>')+ over +
     '<details class="reco-more"><summary>점수 기준·고층 기준·대출 규제</summary><p class="estate-market-note">'+esc(section.note || '')+'</p><p class="estate-market-note">'+esc(section.fl_note || '')+'</p><p class="estate-market-note">'+esc(section.loan || '')+'</p></details>';
   return estatePanel('reco','checklist','내 조건 추천 단지','','기준 '+(section.asof || '시각 미상'),body);
 }
@@ -5677,14 +5702,13 @@ function estateFilterPanel() {
     return '<label class="estate-filter-field estate-filter-'+key+'">'+label+
       '<select id="estate-filter-'+key+'" data-estate-field="'+key+'">'+options+'</select></label>';
   }
-  const districts = estateDistricts.map((gu,i) => '<label class="estate-filter-check"><input type="checkbox" id="estate-filter-gu-'+i+
-    '" data-estate-gu value="'+esc(gu)+'"'+(f.gus.includes(gu) ? ' checked' : '')+'>'+esc(gu)+'</label>').join('');
+
   return '<details class="estate-filter" id="estate-filter" aria-label="부동산 필터"'+($('estate-filter')?.open ? ' open' : '')+'>'+
     '<summary title="'+esc(lead+' · '+rest)+'">'+icon('range')+'<span class="estate-filter-summary"><span>'+esc(lead)+'</span><span> · </span><span>'+esc(rest)+'</span></span>'+
     '<span class="estate-filter-action estate-filter-open">바꾸기</span><span class="estate-filter-action estate-filter-close">접기</span></summary>'+
     '<div class="estate-filter-body"><div class="estate-filter-grid">'+
     field('min','최소 가격 (초과)')+field('max','최대 가격 (미만)')+field('hh','최소 세대수')+field('unknown','세대수 정보 없는 단지')+
-    '<fieldset class="estate-filter-districts"><legend>지역 선택</legend><div>'+districts+'</div></fieldset>'+
+
     field('age','준공연도')+field('area','최근 실거래 면적')+field('kind','단지 가격 기준')+
     '<label class="estate-filter-check"><input id="estate-filter-rdOnly" data-estate-field="rdOnly" type="checkbox"'+
     (f.rdOnly ? ' checked' : '')+'>정비사업 진행 단지만</label>'+
@@ -5703,10 +5727,7 @@ function estateSaveFilter(patch,focusId) {
 }
 $('estateContent').addEventListener('change',event => {
   const control = event.target, key = control.dataset.estateField;
-  if (control.hasAttribute('data-estate-gu')) {
-    const gus = [...$('estate-filter').querySelectorAll('[data-estate-gu]:checked')].map(input => input.value);
-    estateSaveFilter({gus},control.id);
-  } else if (key) {
+  if (key) {
     estateSaveFilter({[key]:control.type === 'checkbox' ? control.checked : control.value},control.id);
   }
 });
@@ -6346,7 +6367,7 @@ function estateComplexes(e,complexes) {
     ? '<p class="estate-empty">조건에 맞는 단지 없음 · <button type="button" class="news-chip" data-estate-edit>조건 바꾸기</button></p>'
     : estateEmpty(trades?.asof || e?.asof);
   const note = activityText(trades?.cx_note);
-  const body = tools + (sections.length ? sections.join('') : empty) + (note ? '<p class="estate-market-note">' + esc(note) + '</p>' : '');
+  const body = guTop('complexes',estateFilter.gus) + tools + (sections.length ? sections.join('') : empty) + (note ? '<p class="estate-market-note">' + esc(note) + '</p>' : '');
   return estatePanel('complexes','layers','관심 단지',meta,estateStamp(trades?.asof,'실거래 수집'),
     estateFailure(trades,'실거래') + estateFailure(e?.listings,'매물') + estateFailure(e?.hoga,'호가') + body);
 }
