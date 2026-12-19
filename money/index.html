@@ -2566,6 +2566,49 @@ html[data-private] :is(.estate-digest-high,.estate-shortcuts [data-section=estat
   #wb4-summary .wb4-memory {padding:8px}
   #memory-prices .memory-table td {white-space:normal;overflow-wrap:anywhere}
 }
+
+/* WB-48 · 코인 탭 */
+#wb5-signals {container-type:inline-size;margin-top:12px;font-size:13px;line-height:1.5}
+#wb5-signals .wb5-head {display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;margin-bottom:8px}
+#wb5-signals h2 {font-size:18px;letter-spacing:-.035em}
+#wb5-signals .wb5-head span,#wb5-signals h3,#wb5-signals small,#wb5-checks {font-size:12px;color:var(--muted)}
+#wb5-toggle {margin-left:auto;min-height:44px;border:1px solid var(--line);border-radius:4px;padding:6px 12px;color:var(--accent);font-weight:650}
+#wb5-toggle::after {content:"＋";margin-left:5px}
+#wb5-toggle[aria-expanded=true]::after {content:"−"}
+#wb5-toggle:is(:hover,[aria-expanded=true]) {border-color:var(--accent);background:var(--accent-soft)}
+#wb5-summary,#wb5-checks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px}
+#wb5-summary>div,#wb5-checks>div {min-width:0;border-top:1px solid var(--line);padding-top:8px}
+#wb5-summary>div {display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 10px}
+#wb5-summary h3 {width:100%;font-weight:550}
+#wb5-summary strong {font-size:clamp(16px,1.6vw,21px);letter-spacing:-.04em}
+#wb5-summary>div:first-child strong {color:var(--olive)}
+#wb5-checks {margin-top:10px}
+#wb5-checks b,.wb5-ledger b {color:var(--text)}
+#wb5-checks p,.wb5-ledger p {margin-top:3px}
+#page-coin .wb5-risk {color:var(--warn);font-weight:650}
+#coin-status.wb5-risk {padding:7px 10px;background:var(--warn-soft);border-inline-start:2px solid currentColor}
+#coinContent :is(.coin-quote,.coin-index-row,.coin-field,.coin-indicator,.coin-account-row) {min-width:0;white-space:normal;overflow-wrap:anywhere}
+#coinContent .coin-quote [data-price] {font-size:clamp(17px,4.2cqi,26px)}
+#coinContent :is(.wb5-saved,[data-coin-received]) {display:block;font-size:12px;color:var(--muted)}
+#coinContent [data-coin-return] {border-inline-start:2px solid var(--accent);padding-left:8px}
+#coinContent .coin-indicator .coin-caption {line-height:1.55}
+#coinContent .wb5-ledger {margin-top:7px;padding:8px 10px;background:var(--surface);font-size:12px;color:var(--muted)}
+#coinContent .wb5-change {font-size:12px;color:var(--accent)}
+#coinContent .e34-list :is(summary,[data-coin-event]) {cursor:pointer;max-width:100%;color:var(--accent);text-align:left;overflow-wrap:anywhere;font-size:12px;border:0;padding:5px 0;font-weight:600}
+#coinContent .e34-list details[open] {padding-left:9px;border-inline-start:2px solid var(--line)}
+#coinContent .e34-list :is(summary,[data-coin-event]):hover {text-decoration:underline}
+@container (max-width:610px) {
+  #wb5-summary {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+  #wb5-summary>div:first-child {grid-column:1/-1}
+  #wb5-checks {grid-template-columns:minmax(0,1fr)}
+  #wb5-signals .wb5-head {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 4px}
+  #wb5-signals .wb5-head span {grid-column:1}
+  #wb5-toggle {grid-column:2;grid-row:1/3;padding-inline:8px}
+}
+@media(max-width:767px) {
+  #coinContent {grid-template-columns:minmax(0,1fr)}
+  #coinContent .e34-list :is(summary,[data-coin-event]) {min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -2646,7 +2689,7 @@ html[data-private] :is(.estate-digest-high,.estate-shortcuts [data-section=estat
       <div class="tab-page" role="tabpanel" id="page-stocks" aria-labelledby="tab-stocks" tabindex="0" hidden>
 <header class="folio-heading"><p class="folio-no">No. 03 — Equities</p><h2>주식</h2></header><section class="panel" id="wb4-signals" aria-label="반도체 신호"></section><section class="panel sig134" id="market134"></section><div id="stocksContent"></div></div>
       <div class="tab-page" role="tabpanel" id="page-coin" aria-labelledby="tab-coin" tabindex="0" hidden>
-<header class="folio-heading"><p class="folio-no">No. 04 — Digital Assets</p><h2>코인</h2></header><div id="coinContent"></div></div>
+<header class="folio-heading"><p class="folio-no">No. 04 — Digital Assets</p><h2>코인</h2></header><section class="panel" id="wb5-signals" aria-label="코인 시장 국면과 위험"></section><div id="coinContent"></div></div>
       <div class="tab-page schedule-layout" role="tabpanel" id="page-schedule" aria-labelledby="tab-schedule" tabindex="0" hidden>
 <header class="folio-heading"><p class="folio-no">No. 05 — Agenda</p><h2>일정</h2></header>
         <section class="panel sig134" id="reports134"></section><section id="calendar" class="panel"></section>
@@ -5144,6 +5187,219 @@ document.addEventListener('click',event => {
 // ── 요소27 함수 끝 ──
 </script>
 <script>
+// 코인 탭의 시각은 한국시간으로 표시한다. 날짜나 시각 한쪽만으로 최신성을 판정하지 않는다.
+function coinTimed(raw) {
+  return deskSummary.snapshotDay(raw) && /[ T]([01]\d|2[0-3]):/.test(raw) ? dataTimestamp(raw) : NaN;
+}
+function coinClock(raw) {
+  return Number.isFinite(coinTimed(raw)) ? kstIso(raw).slice(5,19).replace('-','/').replace('T',' ') : '시각 미확인';
+}
+function coinDelay(raw) {
+  const elapsed=Date.now()-coinTimed(raw);
+  if (!Number.isFinite(elapsed)) return '시각 미확인';
+  if (elapsed<0) return '미래 시각';
+  return elapsed>300000 ? '5분 초과' : '';
+}
+
+// 기준 충족 여부만 표시한다. 저장 지표에 새로 받은 업비트 가격을 섞지 않는다.
+function coinGates(market) {
+  const times=[market.fx_asof,market.upbit_asof,market.binance_asof];
+  const fx='환율 '+coinClock(times[0]);
+  const exchange=activityText(market.funding_exchange), contract=activityText(market.funding_contract);
+  const hours=num(market.funding_interval_hours);
+  const terms=[exchange||'거래소 미확인',contract||'계약 미확인',hours>0?hours+'시간':'주기 미확인'].join(' · ');
+  const btc=Array.isArray(market.krw)?market.krw.find(q=>q?.m==='BTC'):null;
+  const blocked=deskSummary.failed(market)?'수집 실패·지연':'';
+  const premium=blocked || (num(market.kimchi)===null ? '값 미제공' :
+    times.some(t=>!Number.isFinite(coinTimed(t))) ? '시각 미확인' :
+    times.some(t=>coinTimed(t)!==coinTimed(times[0])) ? '시각 불일치' :
+    coinDelay(times[0]) || (!(num(market.usdkrw)>0 && num(market.btc_usdt)>0 && num(btc?.px)>0 && !deskSummary.failed(btc)) ? '가격 미확인' : ''));
+  const funding=blocked || (num(market.funding)===null ? '값 미제공' :
+    !exchange || !contract || !(hours>0) ? '기준 미확인' : coinDelay(market.funding_asof));
+  return {
+    premium:premium?'비교 보류 · '+premium:'시각 일치',
+    funding:funding?'해석 보류 · '+funding:'기준 확인',
+    fx,terms,
+    prices:'업비트 '+coinClock(times[1])+' · 바이낸스 '+coinClock(times[2]),
+    fundingTime:'펀딩 '+coinClock(market.funding_asof)
+  };
+}
+
+function renderCoinSignals(market,quotes,live,reason) {
+  const host=$('wb5-signals');
+  if (!host.querySelector('[data-wb5]')) {
+    host.innerHTML='<div class="wb5-head"><h2>시장 국면과 위험</h2><span>정보용 · 업비트 4종</span>'+
+      '<button type="button" id="wb5-toggle" data-wb5 aria-expanded="false" aria-controls="wb5-checks">판단 근거 보기</button></div>'+
+      '<div id="wb5-summary"></div><div id="wb5-checks" hidden></div>';
+    const btn=$('wb5-toggle'), checks=$('wb5-checks');
+    btn.onclick=()=>{
+      const open=btn.getAttribute('aria-expanded')!=='true';
+      btn.setAttribute('aria-expanded',String(open));
+      btn.textContent=open?'판단 근거 접기':'판단 근거 보기';
+      checks.hidden=!open;
+    };
+  }
+  const rows=Object.keys(coinNames).map(m=>{
+    const q=quotes.get(m);
+    return [m,num(q?.px)>0 && !deskSummary.failed(q) ? num(q.chg) : null];
+  });
+  const up=rows.filter(([,v])=>v>0).length, down=rows.filter(([,v])=>v<0).length;
+  const missing=rows.filter(([,v])=>v===null).map(([m])=>m);
+  const hold=!live && (deskSummary.failed(market)?'저장 수집 실패·지연':coinDelay(market.asof)) ||
+    (missing.length ? missing.join('·')+' 등락 미확인' : '');
+  const regime=hold?'국면 보류':up>down?'상승 우세':down>up?'하락 우세':up?'혼조':'보합';
+  const peak=rows.reduce((a,b)=>Math.abs(b[1])>Math.abs(a[1])?b:a);
+  const move=hold?'':' · 최대 변동 '+peak[0]+' '+stockPercent(peak[1]);
+  const basis=live?'공개 · 전일 종가 대비':'저장 · 24시간 등락';
+  const stamp=live?'수신 '+lastLiveQuote:'저장 '+coinClock(market.asof);
+  const g=coinGates(market), funding=num(market.funding);
+  for (const node of $('coinContent').querySelectorAll('[data-coin-gate]')) {
+    node.textContent=g[node.dataset.coinGate];
+  }
+  const cell=(label,value,detail,warn)=>`<div><h3>${label}</h3><strong>${esc(value)}</strong><small${warn?' class="wb5-risk"':''}>${esc(detail)}</small></div>`;
+  $('wb5-summary').innerHTML=cell(basis,regime,hold || `상승 ${up} · 보합 ${rows.length-up-down} · 하락 ${down}`+move,hold || reason)+
+    cell('김치프리미엄',stockPercent(market.kimchi),g.premium,g.premium.includes('보류'))+
+    cell('선물 펀딩비',funding===null?'—':stockSigned(funding,4)+'%',g.funding,g.funding.includes('보류'));
+  $('wb5-checks').innerHTML=`<div><b>${esc(stamp)} KST</b><p>${rows.map(([m,v])=>m+' '+stockPercent(v)).join(' · ')}</p>
+    <p>상승·하락 종목 수와 절댓값이 가장 큰 등락률을 표시합니다. 자료 누락 또는 저장 후 5분 초과 시 판단을 보류합니다.</p></div>
+    <div><b>프리미엄 비교 조건</b><p>${esc(g.fx)} · ${esc(g.prices)}</p><p>세 시각이 일치하고 5분 이내인 저장 가격만 대조합니다. 실제 환전 비용은 미확인입니다.</p></div>
+    <div><b>펀딩 기준</b><p>${esc(g.terms)} · ${esc(g.fundingTime)}</p><p>계약과 주기, 5분 이내 시각을 확인합니다. 기간 환산이나 방향 예측은 하지 않습니다.</p></div>`;
+}
+
+// #30 동일 응답에 있는 유효한 원화 시세만 한 묶음으로 쓴다.
+function coinBatch(tickers) {
+  const quotes=new Map(), seen=new Set();
+  if (!Array.isArray(tickers)) return {reason:'응답 형식 오류'};
+  for (const t of tickers) {
+    const market=activityText(t?.market), m=market.slice(4);
+    if (!market.startsWith('KRW-') || !Object.hasOwn(coinNames,m)) continue;
+    seen.add(m);
+    const px=num(t.trade_price), rate=num(t.signed_change_rate), volume=num(t.acc_trade_price_24h);
+    if (px>0 && rate!==null && Number.isFinite(rate*100) && volume!==null && volume>=0)
+      quotes.set(m,{px,chg:rate*100,vol:volume/1e8});
+  }
+  const names=Object.keys(coinNames), absent=names.filter(m=>!seen.has(m)), invalid=names.filter(m=>seen.has(m)&&!quotes.has(m));
+  return {quotes,reason:[absent.length && '누락 '+absent.join('·'),invalid.length && '값 오류 '+invalid.join('·')].filter(Boolean).join(' · ')};
+}
+
+// 수량 단위가 다른 포지션은 방향별 건수와 같은 통화의 손익만 비교한다.
+function coinPositionSummary(positions) {
+  if (!positions.length) return '';
+  if (!positions.every(p=>activityText(p?.sym) && num(p.amt)!==null)) {
+    return '<p class="coin-caption wb5-risk">포지션 자료 일부 누락 · 집계 보류</p>';
+  }
+  const long=positions.filter(p=>num(p.amt)>0).length, short=positions.filter(p=>num(p.amt)<0).length;
+  const pnl=positions.every(p=>num(p.upnl)!==null)?positions.reduce((s,p)=>s+num(p.upnl),0):null;
+  return `<p class="coin-caption">롱 ${long}건 · 숏 ${short}건 · 미실현 손익 합계 <b class="${stockSide(pnl)}">${Number.isFinite(pnl)?stockSigned(pnl,2)+' USDT':'미확인'}</b></p>`;
+}
+
+// #32 주기가 없으면 대시보드의 5분 지연 기준을 사용한다. 실제 보고 주기로 간주하지 않는다.
+function coinBotStatus(record) {
+  const {bot,state,failed,timeLabel,stamp}=record;
+  const confirmed=timeLabel==='확인', elapsed=Date.now()-coinTimed(bot.t);
+  const seconds=num(bot.report_interval_sec);
+  const limit=seconds>0 ? seconds : 300;
+  const rule=seconds>0?'보고 주기 '+coinAmount(seconds,'초'):'보고 주기 미제공 · 화면 기준 5분';
+  const flag=!confirmed?'':!Number.isFinite(elapsed)?'보고 시각 미확인':elapsed<0?'미래 시각':
+    stockDate(bot.t)!==e1425Today()?'오늘 자료 아님':bot.stale?'지연 표시':elapsed>limit*1000?'보고 지연':'';
+  const title=flag?'상태 확인 필요':state;
+  const when=confirmed?'마지막 보고 · '+state+' · '+coinClock(bot.t): (failed?'조회 실패 · ':'')+'마지막 성공 '+stamp;
+  return `<div class="coin-bot-top"><h3 class="coin-section-title">${record.name}</h3><span class="activity-badge${flag||failed?' wb5-risk':''}">${title}</span></div>
+    <p class="coin-caption">${esc(when)}</p><p class="${flag?'e32-flag':'coin-caption'}">${flag?flag+' · ':''}${rule}</p>`;
+}
+function refreshCoinBots(bots) {
+  const nodes=$('coinContent').querySelectorAll('[data-coin-report]');
+  if (!nodes.length) return;
+  const records=botRecords(bots);
+  for (const node of nodes) {
+    const record=records.find(r=>r.key===node.dataset.coinReport);
+    if (!record) continue;
+    const content=coinBotStatus(record);
+    if (node.innerHTML!==content) node.innerHTML=content;
+  }
+}
+
+// 보관된 원화 거래와 USDT 정산은 봇 보고와 별개의 모집단이다.
+function coinLedger(profit,key) {
+  const up=key==='upbit', field=up?'up':'bn';
+  const periods=['당일','최근 7일','해당 월','해당 연도','투자 시작 이후'];
+  const records=periods.flatMap((name,i)=>{
+    const z=profit?.periods?.[i], group=z?.[field];
+    if (!group) return [];
+    const start=deskSummary.date(z.start), end=deskSummary.date(z.end??profit.end);
+    const dated=start && end && end>=start && end<=e1425Today();
+    const range=dated?start+' ~ '+end:'기간 미확인';
+    const rows=group.rows;
+    const valid=dated && ![profit,z,group].some(deskSummary.failed) && Array.isArray(rows) && rows.length &&
+      rows.every(r=>Array.isArray(r) && activityText(r[0]) && Number.isFinite(r[1])) &&
+      new Set(rows.map(r=>activityText(r[0]))).size===rows.length;
+    const sum=valid?rows.reduce((s,r)=>s+r[1],0):null;
+    const amount=Number.isFinite(sum)?stockSigned(sum,up?0:4)+(up?'원':' USDT'):'자료 확인 · 집계 보류';
+    const excluded=up?news02Texts(group.excluded):[];
+    return [`<p>${name} · ${range} <b>${amount}</b>${excluded.length?' · 수량 불일치 제외 '+esc(excluded.join(', ')):''}</p>`];
+  });
+  const label=up?'원화 체결 · 수량 일치분만, KRW-USDT 제외':'USDT 정산 · 수수료·펀딩·청산 반영 범위 미확인';
+  return `<div class="wb5-ledger"><b>거래소 보관 기록</b> · ${label} · 기간별 기록 합계
+    ${records.length?records.join(''):'<p>거래·정산 내역 미제공</p>'}
+    <p>기록 누락 여부·봇 귀속 미확인 · 계좌 전체 실현손익 미확인</p></div>`;
+}
+function coinBots(bots,profit) {
+  return botRecords(bots).map(record=>{
+    const {key,note,bot,failed}=record;
+    const count=failed?null:num(bot.trades), rate=failed?null:num(bot.pnl_pct);
+    return `<section class="coin-bot" data-coin-bot="${key}"><div data-coin-report="${key}">${coinBotStatus(record)}</div>
+      ${note?'<p class="coin-caption e32-note">중지 메모 · '+esc(note)+'</p>':''}
+      <div class="coin-fields e32-stats"><span class="coin-field">누적 거래 <b>${Number.isSafeInteger(count)&&count>=0?coinAmount(count,'회'):'미확인'}</b></span>
+      <span class="coin-field">봇 보고 수익률 <strong class="${stockSide(rate)}">${rate===null?'미확인':stockPercent(rate)}</strong></span></div>
+      <p class="coin-caption">기간·실현/평가 구분·실거래 여부 미확인</p>${coinLedger(profit,key)}</section>`;
+  }).join('');
+}
+
+// #34 원문 URL이 같은 경우에만 묶는다. 사건 수는 사건판의 검증된 ID로 센다.
+function coinOpenEvent(id) {
+  navigateTab('news',true);
+  const session=news02Sessions.get($('newsResults'));
+  if (!session) return;
+  session.redraw({hours:168,cat:'',tone:'',grade:'',stock:''});
+  const fold=[...$('news02Results').querySelectorAll('.n02-event details[data-n02-fold]')].find(d=>d.dataset.n02Fold===id);
+  if (!fold) return;
+  const outer=fold.closest('.n02-more');
+  if (outer) outer.open=true;
+  fold.open=true;
+  const summary=fold.querySelector('summary');
+  summary.focus({preventScroll:true});
+  summary.scrollIntoView({block:'center',behavior:'instant'});
+}
+function coinNewsGroups(rows,feed) {
+  const view=news02View(feed,{hours:168}), byUrl=new Map(), byId=new Map();
+  for (const e of view?.available || []) {
+    byId.set(e.id,e);
+    for (const article of e.articles) {
+      const url=news02Url(article);
+      if (!url) continue;
+      if (!byUrl.has(url)) byUrl.set(url,new Set());
+      byUrl.get(url).add(e);
+    }
+  }
+  const groups=new Map(), ids=new Set();
+  for (const row of rows) {
+    const url=news02Url(row), key=url || Symbol();
+    if (!groups.has(key)) groups.set(key,{url,rows:[],events:new Set()});
+    const group=groups.get(key);
+    group.rows.push(row);
+    const linked=byId.get(activityText(row.event_id));
+    for (const e of linked?[linked]:byUrl.get(url)||[]) {
+      group.events.add(e);
+      ids.add(e.id);
+    }
+  }
+  return {groups:[...groups.values()],count:ids.size,available:!!view};
+}
+function coinNewsEventLink(e,key) {
+  const changes=[...new Set(e.articles.map(a=>activityText(a.change)).filter(label=>/정정|추가|후속/.test(label)))];
+  return `<button type="button" data-coin-event="${esc(e.id)}" data-e1425="${esc(JSON.stringify([key,e.id]))}">사건판 · ${esc(e.title)}${changes.length?' · '+esc(changes.join('·')):''} →</button>`;
+}
+
 const coinNames = {BTC:'비트코인', ETH:'이더리움', XRP:'리플', DOGE:'도지코인'};
 const coinMoodNames = new Map([['Extreme Fear','극단적 공포'],['Fear','공포'],['Neutral','중립'],['Greed','탐욕'],['Extreme Greed','극단적 탐욕']]);
 const coinPrecision = new Intl.NumberFormat('ko-KR',{maximumFractionDigits:8});
@@ -5178,7 +5434,7 @@ function coinStamp(stamp, fallback) {
   return dayText(stamp, fallback) || '시각 미상';
 }
 // ── 요소16·30·33 보조 함수 시작 ── #mini-coin·.coin-prices·.coin-indicators 전용. 공용 helper는 호출만, 시세 선택·계산·반올림·단위·공개 시세 경로·시각 값은 기준본 그대로.
-// 시각 판정은 ③ 기준(지금+5분 초과=미래, 한국 날짜 오늘 아님)만. 새 경계값·매매 판단·차익 계산 없음.
+// 저장 시세의 날짜 주의 문구는 기존 판정을 유지한다. 코인 탭의 지표별 시간 검사는 coin.js에서 처리한다.
 function e1633Age(raw) {
   const stamp = dataTimestamp(raw), day = stockDate(raw);
   if (!dayText(raw)) return '';
@@ -5214,17 +5470,22 @@ function e16After(root,folds,focus) {
   root?.querySelector(':scope > .data-info > details.source-info')?.insertAdjacentHTML('beforeend',e16Notes);
   e1425Return(root,folds,focus);
 }
-// 30: 상태줄 문구만(시각 값·live·실패 정책 그대로)
+// #30 전체 복귀 때 누락 종목과 등락 기준 전환을 함께 표시한다.
 const e30Notes = '<ul class="e30-notes"><li>저장 시세: 자료에 저장된 업비트 원화 시세, ‘저장’ 시각은 저장(수집) 시각이며 체결·거래 시각이 아닙니다.</li>' +
   '<li>업비트 공개 시세: 코인 탭을 보는 동안 5초마다 조회, ‘받은 시각’은 이 화면이 응답을 받은 시각(체결 시각 아님).</li>' +
   '<li>조회 실패(시간 초과·오류·종목 누락)나 탭 이동 때는 저장 시세로 돌아가 실패·마지막 성공을 적고, 지난 공개 시세를 새 값처럼 쓰지 않습니다.</li>' +
   '<li>등락: 저장 시세 ‘24시간 등락’, 공개 시세 업비트 ‘전일 종가 대비’. 거래대금(24h)은 억 원 단위 반올림.</li>' +
   '<li>값이 없으면 —(0원·0%로 채우지 않음), 저장 가격 0 이하는 ‘가격 확인 필요’.</li></ul>';
-function e30Status(live,failed) {
+function e30Status(live,reason) {
   if (live) return '업비트 공개 시세 · 받은 시각 ' + lastLiveQuote + ' · 5초마다 조회';
   const stamp = coinStamp(coinData.coin?.asof,coinData.t), age = e1633Age(coinData.coin?.asof);
-  return '저장 시세 · ' + (stamp === '시각 미상' ? '저장 시각 미상' : '저장 ' + stamp) + (age === 'future' ? ' · 지금보다 늦은 시각 · 자료 확인' : age === 'old' ? ' · 오늘 자료 아님' : '') +
-    (failed ? ' · 공개 시세 조회 실패 · ' + (lastLiveQuote ? '마지막 성공 ' + lastLiveQuote : '성공 기록 없음') : '');
+  const base='저장 시세 · ' + (stamp === '시각 미상' ? '저장 시각 미상' : '저장 ' + stamp) +
+    (age === 'future' ? ' · 지금보다 늦은 시각 · 자료 확인' : age === 'old' ? ' · 오늘 자료 아님' : '');
+  if (!reason) return base;
+  const why=reason==='저장 자료 갱신'?reason:'공개 시세 조회 실패 · '+reason;
+  return base+' · '+why+(lastLiveQuote
+    ? ' · 전체 저장 시세 복귀 · 등락 기준 변경 (전일 종가 대비 → 24시간 등락) · 마지막 성공 '+lastLiveQuote
+    : ' · 전체 저장 시세 사용 · 24시간 등락 (공개 시세는 전일 종가 대비) · 성공 기록 없음');
 }
 // 30·33 머리 '자료 정보' 접기 안, 원문 문장 뒤에 읽는 법(닫힘 기본)
 function e1633Head(head,notes) {
@@ -5237,13 +5498,13 @@ function e1633Keep() {
 function e1633Restore(kept) {
   for (const [s,folds,focus] of kept) e1425Return($('coinContent').querySelector(':scope > .coin-column > ' + s),folds,focus);
 }
-// 33: 지표별 값·단위·기준·시각·출처(없는 것은 미제공), 원문 설명 보존, 같은 순간 값으로 합치지 않음
+// 33: 지표 묶음의 저장 시각과 개별 관측 시각을 구분한다.
 function e33Notes(market) {
   const fear = market.fng || {}, raw = activityText(fear.label), funding = num(market.funding);
-  return '<ul class="e33-notes"><li>김치프리미엄 ' + esc(stockPercent(market.kimchi)) + ': 업비트 BTC와 바이낸스 BTC 원화 환산가 비교(기존 설명)의 저장된 계산값. 환율 시각·세 가격 시각·비교 기간은 미제공.</li>' +
-    '<li>바이낸스 BTC ' + esc(coinAmount(market.btc_usdt,' USDT')) + ' · 원·달러 환율 ' + esc(coinAmount(market.usdkrw,'원')) + ': USDT 가격·Yahoo Finance 환율, 각 시각·김치 계산 사용 여부는 자료에 없음.</li>' +
-    '<li>선물 펀딩비 ' + esc(funding === null ? '—' : stockSigned(funding,4) + '%') + ': 자료의 % 값 그대로(소수 넷째 자리), 기간 환산 없음. 대상 거래소·계약·정산 주기·다음 정산 시각은 자료에 없음. 원문: 양수는 롱 포지션이 숏에 비용을 지급하며, 과도하게 높으면 롱 과열 신호입니다.</li>' +
-    '<li>공포·탐욕 ' + esc(fmt(fear.v)) + (num(fear.v) === null ? '' : ' / 100') + (raw ? ' · 분류 원문 ‘' + esc(raw) + '’' : ' · 분류 자료 없음') + ': Alternative.me 값·분류 그대로, 새 경계값·매매 방향 없음. 기준일은 자료에 없음.</li>' +
+  return '<ul class="e33-notes"><li>김치프리미엄 ' + esc(stockPercent(market.kimchi)) + ': 업비트 BTC와 바이낸스 BTC 원화 환산가 비교(기존 설명)의 저장된 계산값. 각 가격과 환율의 기준 시각을 확인하세요. 비교 기간은 미확인입니다.</li>' +
+    '<li>바이낸스 BTC ' + esc(coinAmount(market.btc_usdt,' USDT')) + ' · 원·달러 환율 ' + esc(coinAmount(market.usdkrw,'원')) + ': USDT 가격·Yahoo Finance 환율, 김치프리미엄 계산에 쓰인 환율인지 미확인입니다.</li>' +
+    '<li>선물 펀딩비 ' + esc(funding === null ? '—' : stockSigned(funding,4) + '%') + ': 자료의 % 값 그대로(소수 넷째 자리), 기간 환산 없음. 대상 거래소·계약·정산 주기는 표시된 범위만 확인됩니다. 다음 정산 시각과 실제 지급액은 미확인입니다.</li>' +
+    '<li>공포·탐욕 ' + esc(fmt(fear.v)) + (num(fear.v) === null ? '' : ' / 100') + (raw ? ' · 분류 원문 ‘' + esc(raw) + '’' : ' · 분류 자료 없음') + ': Alternative.me 값·분류 그대로, 새 경계값·매매 방향 없음. 기준 시각은 지수 옆에 표시합니다.</li>' +
     '<li>‘수집’ 시각은 지표 묶음 저장 시각이며 각 지표의 발표·계산 시각이 아닙니다. 같은 순간 값으로 비교하지 마세요.</li></ul>';
 }
 function e33Top(market,check) {
@@ -5251,7 +5512,7 @@ function e33Top(market,check) {
 }
 function e33Source(fear) {
   const v = num(fear.v), flags = [v !== null && (v < 0 || v > 100) ? '범위(0~100) 밖 값 · 자료 확인' : '', v !== null && !coinFearLabel(fear.label) ? '분류 자료 없음' : ''].filter(Boolean);
-  return '<p class="e33-src">Alternative.me · 기준일 미제공' + flags.map(text => ' · <b>' + esc(text) + '</b>').join('') + '</p>';
+  return '<p class="e33-src">Alternative.me · 지수 ' + coinClock(fear.asof) + flags.map(text => ' · <b>' + esc(text) + '</b>').join('') + '</p>';
 }
 function e33HistoryLabel(history) {
   return '공포·탐욕 지수 최근 ' + history.length + '일(오래된 순, 0~100점): ' + history.map(v => v === null ? '자료 없음' : fmt(v) + (v < 0 || v > 100 ? '(범위 밖)' : '')).join(', ');
@@ -5264,9 +5525,11 @@ function coinIndicators(market) {
     const level = Math.min(100,Math.max(0,v ?? 0));
     return `<span style="--level:${level}%"><b>${fmt(v)}</b><i aria-hidden="true"></i></span>`;
   }).join('');
-  const premium = num(market.kimchi), funding = num(market.funding);
-  return `<div class="coin-indicator-grid"><div class="coin-indicator"><h3>김치프리미엄</h3><strong class="${stockSide(premium)}">${stockPercent(premium)}</strong><p class="coin-caption">업비트 BTC와 바이낸스 BTC 원화 환산가 비교<span class="e33-gap"> · 환율 시각·기간 미제공</span></p></div>
-    <div class="coin-indicator"><h3>선물 펀딩비</h3><strong class="${stockSide(funding)}">${funding === null ? '—' : stockSigned(funding,4) + '%'}</strong><p class="coin-caption">양수는 롱 포지션이 숏에 비용을 지급하며, 과도하게 높으면 롱 과열 신호입니다.</p></div></div>
+  const premium = num(market.kimchi), funding = num(market.funding), g=coinGates(market);
+  return `<div class="coin-indicator-grid"><div class="coin-indicator"><h3>김치프리미엄</h3><strong class="${stockSide(premium)}">${stockPercent(premium)}</strong>
+    <p class="coin-caption"><b data-coin-gate="premium">${esc(g.premium)}</b><br>${esc(g.fx)} · BTC 원화 환산 비교</p></div>
+    <div class="coin-indicator"><h3>선물 펀딩비</h3><strong class="${stockSide(funding)}">${funding === null ? '—' : stockSigned(funding,4) + '%'}</strong>
+    <p class="coin-caption"><b data-coin-gate="funding">${esc(g.funding)}</b><br>${esc(g.terms)} · ${esc(g.fundingTime)}</p></div></div>
     <div class="coin-index-row"><span class="coin-field">바이낸스 BTC</span><b>${coinAmount(market.btc_usdt,' USDT')}</b></div>
     <div class="coin-index-row"><span class="coin-field">원·달러 환율</span><b>${coinAmount(market.usdkrw,'원')}</b></div>
     <div class="coin-fear"><div class="coin-fear-top"><h3 class="coin-section-title">공포·탐욕 지수</h3><b>${fmt(fear.v)}${num(fear.v) === null ? '' : ' / 100'} ${esc(coinFearLabel(fear.label))}</b></div>${e33Source(fear)}
@@ -5277,12 +5540,21 @@ function coinAccounts(data) {
   const upbit = accounts?.upbit, binance = accounts?.binance;
   const holdings = Array.isArray(upbit?.coins) ? upbit.coins : [];
   const positions = Array.isArray(binance?.positions) ? binance.positions : [];
+  const saved = '<small class="wb5-saved">저장 ' + coinClock(data.t) + '</small>';
+  const spot = Array.isArray(upbit?.coins) && holdings.every(c=>activityText(c?.coin) && num(c.value)!==null && num(c.value)>=0)
+    ? holdings.reduce((sum,c)=>sum+num(c.value),0) : null;
+  const validSpot = Number.isFinite(spot) && new Set(holdings.map(c=>c.coin)).size===holdings.length && (num(upbit?.total)===null || num(upbit?.krw)===null || Math.abs(spot+num(upbit.krw)-num(upbit.total))<=1);
+  const returnField = c => {
+    if (!(num(c.avg)>0)) return '<span class="coin-field">수익률 보류 · 평균단가 미확인</span>';
+    if (!Object.hasOwn(coinNames,c.coin)) return '<span class="coin-field">공개 시세 조회 대상 외</span>';
+    return `<span class="coin-field" data-coin-return="${esc(c.coin)}" data-average="${num(c.avg)}" hidden>공개 시세 수익률 <strong></strong> <small data-coin-received></small></span>`;
+  };
   const fields = holdings.filter(c => c && activityText(c.coin)).map(c =>
-    `<div class="coin-account-row"><b>${esc(c.coin)}</b> <small>${coinAmount(c.qty,'개')}</small><div class="coin-fields"><span class="coin-field">평균단가 <b>${coinAmount(c.avg,'원')}</b></span><span class="coin-field">평가금액 <b>${stockWon(c.value)}</b></span>${num(c.avg) > 0 ? `<span class="coin-field" data-coin-return="${esc(c.coin)}" data-average="${num(c.avg)}" hidden>공개 시세 수익률 <strong></strong></span>` : ''}</div></div>`).join('');
+    `<div class="coin-account-row"><b>${esc(c.coin)}</b> <small>${coinAmount(c.qty,'개')}</small><div class="coin-fields"><span class="coin-field">평균단가 <b>${coinAmount(c.avg,'원')}</b></span><span class="coin-field">평가금액 <b>${stockWon(c.value)}</b> ${saved}</span>${returnField(c)}</div></div>`).join('');
   const openPositions = positions.filter(p => p && activityText(p.sym)).map(p => {
     const amount = num(p.amt), pnl = num(p.upnl);
     const side = amount > 0 ? '롱' : amount < 0 ? '숏' : '';
-    return `<div class="coin-account-row"><b>${esc(p.sym)} ${side}</b><div class="coin-fields"><span class="coin-field">수량 <b>${amount === null ? '—' : coinAmount(Math.abs(amount),'')}</b></span><span class="coin-field">진입가 <b>${coinAmount(p.entry,' USDT')}</b></span><span class="coin-field">미실현 손익 <strong class="${stockSide(pnl)}">${pnl === null ? '—' : stockSigned(pnl,2) + ' USDT'}</strong></span></div></div>`;
+    return `<div class="coin-account-row"><b>${esc(p.sym)} ${side}</b><div class="coin-fields"><span class="coin-field">수량 <b>${amount === null ? '—' : coinAmount(Math.abs(amount),'')}</b></span><span class="coin-field">진입가 <b>${coinAmount(p.entry,' USDT')}</b></span><span class="coin-field">미실현 손익 <strong class="${stockSide(pnl)}">${pnl === null ? '—' : stockSigned(pnl,2) + ' USDT'}</strong> ${saved}</span></div></div>`;
   }).join('');
   const usdt = num(binance?.usdt);
   const krw = num(binance?.krw);
@@ -5290,10 +5562,10 @@ function coinAccounts(data) {
   const binanceTop = binanceWarning => binanceWarning ? e31Total('원화 금액','—') : krw !== null ? e31Total('원화 금액',stockWon(krw)) : usdt !== null ? e31Total('USDT 잔고',coinAmount(usdt,' USDT')) : e31Total('원화 금액','—');
   const usdtField = krw !== null && usdt !== null ? `<div class="coin-fields e31-cash"><span class="coin-field">USDT 잔고 <b>${coinAmount(usdt,' USDT')}</b></span></div>` : '';
   const upWarning = accountWarnings(data,['upbit']), binanceWarning = accountWarnings(data,['binance']);
-  return e31Top(data) + `<section class="coin-account"><div class="coin-account-top"><h3 class="coin-section-title">업비트</h3>${e31Total('계좌 합계',upWarning ? '—' : stockWon(upbit?.total))}</div>
-    ${upWarning || (upbit ? `<div class="coin-fields e31-cash"><span class="coin-field">보유 원화 <b>${stockWon(upbit.krw)}</b></span></div>${fields || '<p class="coin-caption">보유 코인 자료 없음</p>'}` : e31Missing('업비트'))}
-    </section><section class="coin-account"><div class="coin-account-top"><h3 class="coin-section-title">바이낸스</h3>${binanceTop(binanceWarning)}</div>
-    ${binanceWarning || (binance ? usdtField + (openPositions || `<p class="coin-caption">${Array.isArray(binance.positions) ? '열린 포지션 없음' : '포지션 자료 없음'}</p>`) : e31Missing('바이낸스'))}</section>`;
+  return e31Top(data) + `<section class="coin-account"><div class="coin-account-top"><h3 class="coin-section-title">업비트 · 현물</h3>${e31Total('계좌 합계',upWarning ? '—' : stockWon(upbit?.total))}</div>
+    ${upWarning || (upbit ? `<div class="coin-fields e31-cash"><span class="coin-field">현물 평가 <b>${validSpot?stockWon(spot):'합계 미확인'}</b></span><span class="coin-field">보유 원화 <b>${stockWon(upbit.krw)}</b></span>${saved}</div>${fields || '<p class="coin-caption">보유 코인 자료 없음</p>'}` : e31Missing('업비트'))}
+    </section><section class="coin-account"><div class="coin-account-top"><h3 class="coin-section-title">바이낸스 · 파생</h3>${binanceTop(binanceWarning)}</div>
+    ${binanceWarning || (binance ? usdtField + coinPositionSummary(positions) + '<p class="coin-caption">잔고와 파생 노출은 별도 · 가용 현금·레버리지·청산가 미확인 · '+saved+'</p>' + (openPositions || `<p class="coin-caption">${Array.isArray(binance.positions) && !binance.positions.length ? '열린 포지션 없음' : '포지션 자료 없음'}</p>`) : e31Missing('바이낸스'))}</section>`;
 }
 function botRecords(bots) {
   return [['upbit','업비트'],['binance','바이낸스']].map(([key,name]) => {
@@ -5303,7 +5575,7 @@ function botRecords(bots) {
     const state = running === true ? '자동매매 가동' : running === false ? '자동매매 중지' : '상태 미확인';
     const note = running === false ? activityText(bot.stopped_note) : '';
     const confirmed = typeof running === 'boolean';
-    return {name,bot,state,note,failed:check.failed,timeLabel:confirmed ? '확인' : '마지막 성공',stamp:confirmed ? coinStamp(bot.t) : check.last};
+    return {key,name,bot,state,note,failed:check.failed,timeLabel:confirmed ? '확인' : '마지막 성공',stamp:confirmed ? coinStamp(bot.t) : check.last};
   });
 }
 function coinBotDigest(bots) {
@@ -5315,23 +5587,13 @@ function coinBotDigest(bots) {
     `<span${note ? ' title="' + esc(note) + '"' : ''}>${name} ${state} <small>· ${failed ? '조회 실패 · ' : ''}${timeLabel} ${esc(stamp)}</small></span>`
   ).join('') + '</p>';
 }
-function coinBots(bots) {
-  return botRecords(bots).map(({name,bot,state,note,failed,timeLabel,stamp}) => {
-    const confirmed = timeLabel === '확인';
-    return `<section class="coin-bot"><div class="coin-bot-top"><h3 class="coin-section-title">${name}</h3><span class="activity-badge">${state}</span></div>${note ? '<p class="coin-caption e32-note"><span class="e32-k e32-x">중지 메모</span> ' + esc(note) + '</p>' : ''}<div class="coin-fields e32-when">
-      <span class="coin-field">${failed ? '조회 실패 · ' : ''}${timeLabel}${timeLabel === '마지막 성공' && stamp === '시각 미상' ? '' : ' 시각'} <b>${esc(stamp)}</b></span> ${e32Basis(confirmed,stamp)}</div>${e32Flag(confirmed ? e1633Age(bot.t) : '')}<div class="coin-fields e32-stats"><span class="coin-field">누적 거래 <b>${coinAmount(bot.trades,'회')}</b></span> <span class="coin-field">수익률 <strong class="${stockSide(num(bot.pnl_pct))}">${stockPercent(bot.pnl_pct)}</strong></span> <small class="e32-q e32-x">기간·실현/평가 구분 미제공</small></div></section>`;
-  }).join('');
-}
-// ── 요소31·32·34 보조 함수 시작 ── .coin-accounts·.coin-bots·.coin-news 전용. 공용 helper는 호출만, 금액·수량·수익률 계산·반올림·단위·필드 선택·경고 판정·정렬·링크 정책·시각 값은 기준본 그대로.
-// 새 판정·경계값 없음: 시각 표식은 ③·④ 기존 판정(e1633Age: 지금+5분 초과=미래, 한국 날짜 오늘 아님), 34 기사 시각은 20/21 뉴스 탭 newsTabWhen·newsTabYear 호출만(상태·DOM·저장 키 공유 없음).
-// 새 글은 class e31-x·e32-x·e34-x(설명)로 표시한다. 새 저장 키·타이머·요청·리스너·버튼 없음.
-const e31Notes = '<ul class="e31-notes"><li>계좌 시각: 공급기가 계좌 자료를 집계·저장한 시각입니다. 거래소별 조회·성공 시각은 자료에 없어 미상이며, 25분 이상 지나면 옆에 ‘n분 전’이 붙습니다.</li>' +
+const e31Notes = '<ul class="e31-notes"><li>계좌 시각: 공급기가 계좌 자료를 집계·저장한 시각입니다. 거래소별 조회·성공 시각은 자료에 없어 미상이며, 5분을 넘기면 옆에 ‘n분 전’이 붙습니다.</li>' +
   '<li>업비트 계좌 합계·보유 원화·코인 수량·평균단가·평가금액, 바이낸스 원화 금액·USDT 잔고·포지션(수량·진입가·미실현 손익)은 모두 계좌 시각의 저장값이며 공개 시세로 다시 계산하지 않습니다.</li>' +
   '<li>공개 시세 수익률 = 업비트 공개 시세 ÷ 평균단가 − 1. 코인 탭을 보는 동안 5초마다 바뀌고(받은 시각은 ‘업비트 원화 시세’ 상태줄), 조회 전·실패·탭 이동 때는 숨깁니다. 계좌를 다시 조회했다는 뜻이 아닙니다.</li>' +
   '<li>바이낸스 원화 금액과 USDT 잔고는 자료의 두 값을 따로 적은 것입니다. 서로 환산한 값인지와 환율·시각이 자료에 없어 합치지 않습니다.</li>' +
   '<li>가용·주문 중 수량, 원금, 평가손익 금액은 자료에 없어 만들지 않습니다. 값이 없으면 —, 수집 실패면 금액 대신 실패와 마지막 성공 시각, 계좌 자체가 없으면 ‘계좌 자료 없음’입니다.</li></ul>';
 function e31Top(data) {
-  return '<p class="e31-basis e31-x">금액·수량은 ‘계좌’ 시각 저장값 · 공개 시세 수익률만 5초마다 바뀜</p>' +
+  return '<p class="e31-basis e31-x">금액·수량은 ‘계좌’ 시각 저장값 · 공개 시세 수익률만 5초마다 바뀜 · KST</p>' +
     (e1633Age(data.t) === 'future' ? '<p class="e31-flag e31-x">계좌 시각이 지금보다 늦음 · 자료 확인</p>' : '');
 }
 function e31Total(label,value) {
@@ -5340,34 +5602,39 @@ function e31Total(label,value) {
 function e31Missing(name) {
   return '<p class="coin-caption e31-missing e31-x">' + name + ' 계좌 자료 없음</p>';
 }
-const e32Notes = '<ul class="e32-notes"><li>상태 문구(자동매매 가동·중지·상태 미확인)는 자료의 running 값 그대로입니다. 이 화면은 봇 프로세스를 직접 확인하거나 제어하지 않습니다(시작·중지·주문 버튼 없음).</li>' +
-  '<li>‘확인’ 시각은 자료에 기록된 봇 상태 시각입니다. 마지막 체결·거래·신호 시각이나 자료 수집 시각과 같지 않고, 오래된 자료면 그 시점 보고값일 뿐 지금도 가동 중이라는 확인이 아닙니다.</li>' +
+const e32Notes = '<ul class="e32-notes"><li>가동·중지는 마지막 보고값입니다. 주기가 없으면 화면의 5분 지연 기준을 적용합니다. 이 화면은 봇 프로세스를 직접 확인하거나 제어하지 않습니다(시작·중지·주문 버튼 없음).</li>' +
+  '<li>‘마지막 보고’는 자료에 기록된 봇 상태 시각입니다. 마지막 체결·거래·신호 시각이나 자료 수집 시각과 같지 않고, 오래된 자료면 그 시점 보고값일 뿐 지금도 가동 중이라는 확인이 아닙니다.</li>' +
   '<li>조회 실패이거나 running 값이 없으면 ‘상태 미확인’과 마지막 성공 시각만 적고 가동·중지로 추정하지 않습니다. 중지 메모는 중지 상태일 때 자료의 메모 원문입니다.</li>' +
   '<li>누적 거래 횟수·수익률은 자료 값 그대로(수익률 소수 둘째 자리 %)입니다. 기간·통화·실현/평가 구분·실거래/모의 여부는 자료에 없어 적지 않으며, 수익 보장·매매 신호가 아닙니다.</li></ul>';
-function e32Basis(confirmed,stamp) {
-  return '<small class="e32-q e32-x">' + (!confirmed ? '가동·중지 추정 안 함' : stamp === '시각 미상' ? '지금 가동 확인 아님' : '그 시각 보고 상태') + '</small>';
-}
-function e32Flag(age) {
-  return age === 'future' ? '<p class="e32-flag e32-x">확인 시각이 지금보다 늦음 · 자료 확인</p>' : age === 'old' ? '<p class="e32-flag e32-x">오늘 자료 아님 · 지금 가동 여부는 알 수 없음</p>' : '';
-}
 const e34Notes = '<ul class="e34-notes"><li>‘수집’은 뉴스 묶음을 저장한 시각이며 기사 발표 시각이 아닙니다. 행의 시각은 자료의 기사 시각을 한국시간으로 적은 것입니다.</li>' +
   '<li>기사 시각이 HH:MM뿐이면 ‘날짜 미상’, 읽을 수 없으면 ‘시각 미상’, 다른 해면 연도를 붙이고 수집 시각보다 늦으면 ‘미래 시각’으로 적습니다. 오늘·올해로 채우지 않습니다.</li>' +
-  '<li>목록은 뉴스 자료 중 분류가 ‘코인’인 기사 전부이며 기존 순서(기사 시각 최근순, 시각 없는 기사는 뒤)·건수·중복을 그대로 둡니다. 출처가 없으면 ‘출처 미상’.</li>' +
+  '<li>코인 기사는 같은 원문 주소끼리 묶고 주소가 없으면 개별 표시합니다. 사건 수는 최근 7일 사건판에 연결된 고유 사건만 셉니다. 정정·추가는 제공된 분류를 따릅니다.</li>' +
   '<li>호재·중립·악재는 자료의 기존 분류이며 투자 판단이나 매매 신호가 아닙니다. 원문은 http(s) 주소만 새 창 링크(↗)로 열고 그 밖의 주소는 링크로 만들지 않습니다.</li>' +
   '<li>뉴스 목록 자체가 없으면 ‘미수집’, 목록은 있지만 코인 기사가 없으면 ‘0건’으로 구별합니다.</li></ul>';
-// 34 행: 제목 → 보조 줄(출처 · 기사 시각 · 분류 · 톤 · 원문 표식). 행 목록·순서·건수·중복·링크(activityUrl)·escape는 newsRows와 같다.
 function e34Rows(items,feed) {
   const rows = Array.isArray(items) ? items.filter(row => activityText(row?.title)) : [];
   if (!rows.length) return '<p class="news-empty e34-empty">' + (Array.isArray(feed?.items) ? '코인 분류 기사 0건' : '코인 뉴스 미수집 · 자료에 뉴스 목록 없음') + '</p>';
   const asof = dataTimestamp(feed?.asof), reference = Number.isFinite(asof) ? asof : Date.now(), year = newsTabYear(reference);
-  return '<p class="e34-count e34-x">코인 분류 ' + rows.length + '건 · 기사 시각 최근순</p><ul class="news-list e34-list">' + rows.map(row => {
-    const tone = newsTone(row), url = activityUrl(row.url), when = newsTabWhen(row.t,reference,year), cat = activityText(row.cat);
+  const {groups,count,available}=coinNewsGroups(rows,feed);
+  const originals=groups.filter(g=>g.url).length, unlinked=groups.filter(g=>!g.events.size).length;
+  const events=available?`연결 사건 ${count}건 · 미연결 ${unlinked}묶음`:'사건 미확인';
+  const counts=`기사 ${rows.length}건 · 원문 ${originals}개 · 동일 주소 중복 ${rows.length-groups.length}건 · ${events}`;
+  function report(row,url) {
+    const tone = news02Tone(row), when = newsTabWhen(row.t,reference,year), cat = activityText(row.cat);
     const stamp = when.iso ? `<time class="news-stamp" datetime="${when.iso}">${esc(when.text)}</time>` : `<span class="news-stamp">${esc(when.text)}</span>`;
     const meta = esc(newsSource(row.src) || '출처 미상') + ' · ' + stamp + (when.future ? ' <b class="e34-flag e34-x">미래 시각</b>' : '') + (cat ? ' · ' + esc(cat) : '') +
-      ` · <span class="news-tone"><i class="news-dot news-${tone}" aria-hidden="true"></i>${newsTones[tone]}</span> · ` +
-      (url ? '<span class="e34-ext e34-x">원문<span aria-hidden="true"> ↗</span><span class="e34-sr"> (새 창)</span></span>' : '<span class="e34-nolink e34-x">원문 링크 없음</span>');
-    const body = `<span class="news-title">${esc(row.title)}</span><span class="news-meta e34-meta">${meta}</span>`;
-    return `<li data-e1425="${esc(url + '\n' + row.title)}">` + (url ? `<a class="news-row" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${body}</a>` : `<div class="news-row">${body}</div>`) + '</li>';
+      ` · <span class="news-tone"><i class="news-dot news-${tone}" aria-hidden="true"></i>${news02Tones[tone]}</span> · ` +
+      (url===null ? '같은 원문' : url ? '<span class="e34-ext e34-x">원문<span aria-hidden="true"> ↗</span><span class="e34-sr"> (새 창)</span></span>' : '<span class="e34-nolink e34-x">원문 링크 없음</span>');
+    const change=activityText(row.change);
+    const body = `<span class="news-title">${change?'<b class="wb5-change">'+esc(change)+'</b> ':''}${esc(row.title)}</span><span class="news-meta e34-meta">${meta}</span>`;
+    return url ? `<a class="news-row" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${body}</a>` : `<div class="news-row">${body}</div>`;
+  }
+  return `<p class="e34-count e34-x">${counts}</p><ul class="news-list e34-list">` + groups.map(({url,rows,events})=>{
+    const [lead,...rest]=rows, key=url || lead.title;
+    const labels=[...new Set(rest.map(r=>activityText(r.change)).filter(Boolean))];
+    const history=rest.length ? `<details data-fold="coin-${esc(key)}"><summary>같은 원문 ${rest.length}건 더 보기 ${esc(labels.join(' · '))}</summary>
+      ${rest.map(row=>report(row,null)).join('')}</details>` : '';
+    return `<li data-e1425="${esc(key)}">${report(lead,url)}${history}${[...events].map(e=>coinNewsEventLink(e,key)).join('')}</li>`;
   }).join('') + '</ul>';
 }
 // 2분 갱신(renderCoin 재생성) 때 31·32·34 안 접기 열림·초점(접기 요약·기사 링크)만 되돌림(30·33은 e1633Keep 그대로)
@@ -5386,22 +5653,29 @@ function renderCoin(data) {
   const savedCheck = collectionCheck('저장 시세',market,market.asof,coinSnapshot.size > 0);
   const savedWarning = savedCheck.failed ? '<p class="collection-warning">저장 시세 수집 실패 · 마지막 성공 ' + esc(savedCheck.last) + '</p>' : '';
   const quotes = Object.entries(coinNames).map(([symbol,name]) => `<article class="coin-quote" data-coin-quote="${symbol}"><h3>${symbol}<small>${name}</small></h3><strong data-price></strong><small class="e30-flag" data-e30-flag hidden>가격 확인 필요</small><span class="coin-caption"><span data-change-label></span> <b data-change></b></span><p class="coin-caption">거래대금(24h) <b data-volume></b></p></article>`).join('');
-  const news = newsArticles(data.news).filter(row => row.cat === '코인');
+  const news = newsArticles(data.news).filter(row => newsTabCategory(row) === '코인');
   const e1633Kept = e1633Keep(), e3134Kept = e3134Keep();
+  const wasLive = $('coin-status')?.classList.contains?.('live');
   $('coinContent').innerHTML = `<div class="coin-column"><section class="panel coin-prices">${e1633Head(panelHead('activity','업비트 원화 시세','업비트 시세를 탭 열람 중 5초마다 조회합니다.','저장 '+stamp),e30Notes)}<p id="coin-status" class="coin-status"></p>${savedWarning}<div class="coin-quote-grid">${quotes}</div></section>
     <section class="panel coin-accounts">${panelHead('wallet','내 코인')}${e1633Head(accountInfo(data.t),e31Notes)}${coinAccounts(data)}</section>
-    <section class="panel coin-bots">${e1633Head(panelHead('clock','자동매매 봇','거래소별 봇의 상태 기록을 표시합니다.'),e32Notes)}${coinBots(data.bots)}</section></div>
+    <section class="panel coin-bots">${e1633Head(panelHead('clock','자동매매 봇','봇 보고와 거래소 보관 기록은 별도로 표시합니다.'),e32Notes)}${coinBots(data.bots,data.signals134?.profit)}</section></div>
     <div class="coin-column"><section class="panel coin-indicators">${e1633Head(panelHead('globe','코인 시장 지표','업비트·바이낸스, Yahoo Finance 환율, Alternative.me 공포·탐욕 지수 · 1분마다 수집','수집 ' + stamp),e33Notes(market))}${e33Top(market,savedCheck)}${coinIndicators(market)}</section>
     <section class="panel coin-news">${e1633Head(panelHead('bell','코인 뉴스','구글 뉴스 · 코인 분류 · 15분마다','수집 ' + coinStamp(data.news?.asof,data.t)),e34Notes)}${e34Rows(news,data.news)}</section></div>`;
+  for (const link of $('coinContent').querySelectorAll('[data-coin-event]')) {
+    link.onclick=()=>coinOpenEvent(link.dataset.coinEvent);
+  }
   e1633Restore(e1633Kept);
   e3134Restore(e3134Kept);
-  paintCoinQuotes(coinSnapshot,false);
+  paintCoinQuotes(coinSnapshot,false,wasLive?'저장 자료 갱신':'');
 }
-function paintCoinQuotes(quotes, live, failed=false) {
+function paintCoinQuotes(quotes, live, reason='') {
   const status = $('coin-status');
   if (!coinData || !status) return;
-  if (live) lastLiveQuote = dayText(new Date().toISOString());
-  status.textContent = e30Status(live,failed);
+  if (live) lastLiveQuote = coinClock(new Date(Date.now()).toISOString());
+  status.textContent = e30Status(live,reason);
+  status.classList.toggle('wb5-risk',!!reason);
+  renderCoinSignals(coinData.coin || {},quotes,live,reason);
+  refreshCoinBots(coinData.bots);
   status.classList.toggle('live',live);
   const container = $('coinContent');
   for (const card of container.querySelectorAll('[data-coin-quote]')) {
@@ -5429,28 +5703,32 @@ function paintCoinQuotes(quotes, live, failed=false) {
       const output = row.querySelector('strong');
       output.className = stockSide(pct);
       output.textContent = stockPercent(pct);
+      row.querySelector('[data-coin-received]').textContent = '수신 ' + lastLiveQuote;
     }
   }
 }
 async function refreshCoinQuotes() {
   if (!coinData || coinTimer === null || document.hidden || coinRequest) return;
+  refreshCoinBots(coinData.bots);
   const controller = new AbortController();
   coinRequest = controller;
   const deadline = setTimeout(() => controller.abort(),4800);
   try {
     const response = await fetch('https://api.upbit.com/v1/ticker?markets=KRW-BTC,KRW-ETH,KRW-XRP,KRW-DOGE',{signal:controller.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
-    if (!response.ok) throw new Error();
-    const tickers = await response.json();
-    const quotes = new Map();
-    for (const t of tickers) {
-      const symbol = activityText(t?.market).replace(/^KRW-/,'');
-      const px = num(t?.trade_price), rate = num(t?.signed_change_rate), volume = num(t?.acc_trade_price_24h);
-      if (Object.hasOwn(coinNames,symbol) && px > 0 && rate !== null && volume !== null && volume >= 0) quotes.set(symbol,{px,chg:rate*100,vol:volume/1e8});
+    if (coinRequest !== controller || document.hidden) return;
+    if (!response.ok) {
+      paintCoinQuotes(coinSnapshot,false,'HTTP '+response.status);
+      return;
     }
-    if (quotes.size !== Object.keys(coinNames).length) throw new Error();
-    if (coinRequest === controller && !document.hidden) paintCoinQuotes(quotes,true);
-  } catch {
-    if (coinRequest === controller && !document.hidden) paintCoinQuotes(coinSnapshot,false,true);
+    const {quotes,reason}=coinBatch(await response.json());
+    if (coinRequest === controller && !document.hidden) {
+      if (controller.signal.aborted) paintCoinQuotes(coinSnapshot,false,'시간 초과');
+      else if (reason) paintCoinQuotes(coinSnapshot,false,reason);
+      else paintCoinQuotes(quotes,true);
+    }
+  } catch (error) {
+    const reason=controller.signal.aborted?'시간 초과':error?.name==='SyntaxError'?'응답 형식 오류':'연결 오류';
+    if (coinRequest === controller && !document.hidden) paintCoinQuotes(coinSnapshot,false,reason);
   } finally {
     clearTimeout(deadline);
     if (coinRequest === controller) coinRequest = null;
@@ -5476,6 +5754,7 @@ function clearCoin() {
   coinSnapshot.clear();
   setCoinActive(false);
   $('coinContent').replaceChildren();
+  $('wb5-signals').replaceChildren();
 }
 
 const activityDayMs = 86400000;
