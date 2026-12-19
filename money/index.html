@@ -3033,6 +3033,73 @@ html[data-private] #hybrid-coin :is([data-section=coin-balance],[data-section=co
   #g2-chart path[stroke] {stroke:CanvasText}
   #g2-chart .g2-cursor::after {background:Highlight}
 }
+
+/* WB demo keeps all prices static, including the expert view. */
+#total-number [data-from], .coin-flash, .quote-flash, .alloc-intro button::before,
+body.busy #refresh-button svg, body.busy .total-refresh svg, .total-refresh.spinning svg,
+.total-asof-time.live::before, .loading-overview::before, .loading-card::before,
+#gate-form[aria-busy=true] .unlock::before {animation:none}
+#total-number [data-from]::before {content:none}
+:is(button,summary,.headline-chip):active {transform:none}
+#desk:not([data-motion]) :is(button,summary,.headline-chip,[data-asset]),
+#desk:not([data-motion]) .g2-switch::before {transition:none}
+#desk:not([data-motion]) details::details-content {transition:none}
+#desk:not([data-motion]) .jump-hit,
+#desk:not([data-motion]) ~ .jump-dialog[open],
+#desk:not([data-motion]) ~ .jump-dialog[open]::backdrop {animation:none}
+
+#wb-toggle {
+  display:inline-flex;align-items:center;gap:8px;margin:4px 10px;vertical-align:middle;
+  min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:22px;
+  background:var(--panel);color:var(--muted);font:inherit;font-weight:600
+}
+#wb-toggle:disabled {cursor:default}
+#wb-toggle:disabled::after {content:"· 동작 줄이기"}
+
+@media (prefers-reduced-motion:no-preference) {
+  #desk[data-motion] {--wb-ease:cubic-bezier(.2,.72,.22,1)}
+  #desk[data-motion] [data-wb=enter] {
+    animation:wb-rise 440ms var(--wb-ease) var(--wb-delay,0ms) backwards
+  }
+  #hybrid-focus {--wb-delay:54ms}
+  #hybrid-holdings {--wb-delay:100ms}
+  .hc-pins {--wb-delay:144ms}
+  .g2-assets {--wb-delay:180ms}
+  @media (max-width:780px) {
+    #hybrid-holdings {--wb-delay:54ms}
+    #hybrid-focus {--wb-delay:100ms}
+  }
+  @keyframes wb-rise {from {opacity:.38;transform:translateY(6px)}}
+  #desk[data-motion] .hc-hero[data-wb=enter]::after {
+    content:"";position:absolute;pointer-events:none;z-index:-1;inset:0 auto 0 0;width:52%;
+    background:linear-gradient(108deg,transparent 24%,#e6b9680a 41%,#ffdb9029 51%,#ffedbe12 55%,transparent 74%);
+    transform:translateX(205%);animation:wb-gold 1060ms 115ms ease-in-out backwards
+  }
+  @keyframes wb-gold {from {transform:translateX(-105%)}}
+  /* Only the plotted area is clipped. Cursor, axes and slider stay live. */
+  #desk[data-motion] #g2-chart svg[data-wb=draw] {animation:wb-trace 640ms var(--wb-ease)}
+  #desk[data-motion] #g2-chart svg[data-wb=redraw] {animation:wb-trace 420ms var(--wb-ease)}
+  @keyframes wb-trace {
+    from {clip-path:inset(-4px 100% -4px -4px)}
+    to {clip-path:inset(-4px)}
+  }
+  #desk[data-motion] .tab-page[data-wb=panel] {animation:wb-page 210ms var(--wb-ease)}
+  #desk[data-motion] .desk-tab[data-wb=tab][aria-selected=true] {animation:wb-select 230ms var(--wb-ease)}
+  @keyframes wb-page {from {opacity:.62}}
+  @keyframes wb-select {from {background-color:transparent;color:var(--muted)}}
+  #desk[data-motion] :is(button,summary,.headline-chip) {transition:transform 140ms var(--wb-ease)}
+  #desk[data-motion] :is(button:enabled,summary,.headline-chip):active {
+    transform:scale(.985);transition-duration:75ms
+  }
+  @media (hover:hover) and (pointer:fine) {
+    #desk[data-motion] #hybrid-summary :is(.hc-hero,#hybrid-focus,#hybrid-holdings,.hc-pins,.g2-assets) {
+      transition:box-shadow 220ms var(--wb-ease)
+    }
+    #desk[data-motion] #hybrid-summary :is(.hc-hero,#hybrid-focus,#hybrid-holdings,.hc-pins,.g2-assets):hover {
+      box-shadow:0 12px 32px #091d391a,0 3px 9px #0619320a,inset 0 0 0 1px #7cdaca24
+    }
+  }
+}
 </style>
 </head>
 <body>
@@ -3179,7 +3246,9 @@ html[data-private] #hybrid-coin :is([data-section=coin-balance],[data-section=co
       <div class="tab-page" role="tabpanel" id="page-ai" aria-labelledby="tab-ai" tabindex="0" hidden>
 <header class="folio-heading"><h2>AI 검토 우선순위</h2></header><div id="aiContent"></div></div>
     </div>
-    <footer class="footer" hidden>조회 전용 · 세부 조작은 텔레그램으로 워렌버핏에게</footer>
+    <footer class="footer" hidden>조회 전용 · 세부 조작은 텔레그램으로 워렌버핏에게
+      <button type="button" id="wb-toggle" aria-pressed="true"><span class="g2-switch" aria-hidden="true"></span>화면 효과</button>
+    </footer>
   </main>
 </div>
 <noscript>투자 현황을 보려면 브라우저의 자바스크립트를 켜 주세요.</noscript>
@@ -7066,7 +7135,6 @@ function renderOverview(data) {
   const day=deskSummary.snapshotDay(data.t), clock=overviewClock(data), total=num(data.total);
   const h=deskSummary.history(data,day,overviewRange), v=deskSummary.valuation(data), reasons=overviewChecks(data);
   const risk=deskSummary.risk(data), r=deskSummary.score(data,day,scoreRange);
-  const before=num($('total-number')?.dataset.shown);
   const inputs=Array.from(card.querySelectorAll('[data-shock]'),el=>el.value);
   const folds=new Map(Array.from(card.querySelectorAll('details'),el=>[el.id||el.className,el.open]));
   const focus=card.contains(active)?active:null;
@@ -7101,7 +7169,7 @@ function renderOverview(data) {
     fold('scorecard','ov-performance','투자 성적표','주식 · '+overviewPeriodsList[scoreRange]+' · '+compact,overviewScore(data,r,day))+
     fold('benchmark','ov-benchmark','시장 대비',r.common?'코스피 · 코스닥':'공통 종가 대조 보류',overviewMarket(r))+
     fold('stress','ov-risk','하락 시뮬레이션','독립 시나리오 4개',overviewRisk(risk,inputs,clock))+'</div>';
-  animateTotal(before,total);
+  animateTotal(total);
   for(const el of card.querySelectorAll('details:not([id])')) el.open=folds.get(el.className)??false;
   $('ov-check').onclick=()=>{const panel=$('trust123');panel.open=true;panel.querySelector('summary').focus()};
   const choose=(key,value)=>{
@@ -7262,8 +7330,11 @@ function g2BindMarket(root,chart,rows,range,selected) {
     const button=event.target.closest('[data-g2-range]');
     if (!button) return;
     const key=button.dataset.g2Range;
+    if (key===range) return;
+    range=key;
     root.innerHTML=g2Market(chart,rows,key);
     bind(key);
+    if (event.isTrusted) wbMotion.draw();
     root.querySelector('[data-g2-range][aria-pressed=true]').focus({preventScroll:true});
   });
 }
@@ -10563,6 +10634,65 @@ const ai07 = (() => {
 })();
 window.renderAI07 = ai07.render;
 
+// Mark only the current elements. A refresh replaces them without inheriting motion.
+const wbMotion = (() => {
+  const desk = $('desk'), dashboard = $('dashboard'), toggle = $('wb-toggle');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let enabled = true, presented = false;
+
+  const visible = () => !desk.hidden && !dashboard.hidden && !document.hidden &&
+    !document.documentElement.hasAttribute('data-private');
+  const allowed = () => enabled && !reduced.matches && visible();
+  const summary = () => !$('page-summary').hidden && desk.dataset.mode === 'simple';
+  function clear() {
+    for (const node of document.querySelectorAll('[data-wb]')) delete node.dataset.wb;
+  }
+  function mark(node, effect) {
+    if (node) node.dataset.wb = effect;
+  }
+  function draw(first = false) {
+    if (allowed() && summary()) mark(document.querySelector('#g2-chart svg'), first ? 'draw' : 'redraw');
+  }
+  function enter() {
+    if (presented || !visible() || !summary() || !document.querySelector('.hc-hero')) return false;
+    presented = true;
+    if (!allowed()) return false;
+    for (const selector of ['.hc-hero','#hybrid-focus','#hybrid-holdings','.hc-pins','.g2-assets']) {
+      mark(document.querySelector(selector), 'enter');
+    }
+    draw(true);
+    return true;
+  }
+  function visit(key) {
+    clear();
+    if (!enter() && allowed()) mark($('page-'+key), 'panel');
+    if (allowed()) mark($('tab-'+key), 'tab');
+  }
+  function sync() {
+    toggle.disabled = reduced.matches;
+    toggle.setAttribute('aria-pressed', String(enabled && !reduced.matches));
+    toggle.title = reduced.matches ? '기기의 동작 줄이기 설정이 켜져 있습니다' : '화면 효과 켜기 또는 끄기';
+    desk.toggleAttribute('data-motion', allowed());
+    if (!allowed() || !summary()) clear();
+    enter();
+  }
+  toggle.addEventListener('click', () => { enabled = !enabled; sync(); });
+  if (reduced.addEventListener) reduced.addEventListener('change', sync);
+  else reduced.addListener(sync);
+  desk.addEventListener('animationend', event => {
+    if (!event.animationName.startsWith('wb-')) return;
+    if (event.animationName === 'wb-rise' && event.target.matches('.hc-hero')) return;
+    delete event.target.dataset.wb;
+  });
+  document.addEventListener('visibilitychange', sync);
+  const observer = new MutationObserver(sync);
+  observer.observe(document.documentElement, {attributeFilter:['data-private']});
+  observer.observe(desk, {attributeFilter:['hidden','data-mode']});
+  observer.observe(dashboard, {attributeFilter:['hidden']});
+  sync();
+  return {visit, draw};
+})();
+
 const tabNames = ['summary','news','stocks','coin','schedule','estate','ai'];
 function selectedTab() {
   const key = location.hash.slice(1);
@@ -10594,6 +10724,7 @@ function rememberNewsFilters(category,tone) {
   }
 }
 function showVisit(state,focus=false,section='') {
+  const changingTab = $('page-'+state.tab).hidden;
   cancelAnimationFrame(pendingScroll);
   activeVisit = state.visit;
   closeLineTip();
@@ -10615,6 +10746,7 @@ function showVisit(state,focus=false,section='') {
   position();
   // The stock columns settle after ResizeObserver has measured the visible cards.
   if (destination) pendingScroll = requestAnimationFrame(()=>{pendingScroll=requestAnimationFrame(position)});
+  if (changingTab) wbMotion.visit(state.tab);
 }
 function navigateTab(key,focus=false,section='',tone='') {
   if (!tabNames.includes(key)) return;
@@ -10665,20 +10797,11 @@ window.addEventListener('scroll',()=>{
 },{passive:true});
 window.addEventListener('popstate',restoreVisit);
 window.addEventListener('hashchange',restoreVisit);
-function animateTotal(before,after) {
-  const el = $('total-number'), label = after === null ? '자료 없음' : fmt(after);
-  const old = before === null ? '' : fmt(before);
+function animateTotal(total) {
+  const el = $('total-number'), label = total === null ? '자료 없음' : fmt(total);
+  el.textContent = label;
   el.setAttribute('aria-label',label);
-  el.dataset.shown = after ?? '';
-  el.nextElementSibling.hidden = after === null;
-  el.classList.toggle('rolling-down',after < before);
-  if (after === null) { el.textContent = label; return; }
-  function update(character,index) {
-    const digit = /\d/.test(character), prior = old.at(index-label.length);
-    const roll = digit && prior !== character && old ? ' data-from="'+(/\d/.test(prior) ? prior : '')+'"' : '';
-    return '<span'+(digit ? ' class="digit"' : '')+' aria-hidden="true"><i'+roll+'>'+character+'</i></span>';
-  }
-  el.innerHTML = [...label].map(update).join('');
+  el.nextElementSibling.hidden = total === null;
 }
 function freshness() {
   if (!portfolio) return;
@@ -10821,13 +10944,7 @@ function render(data) {
   document.querySelector('.footer').hidden = false;
   displayTab();
 
-  if (first) {
-    restoreVisit();
-    const page = $('page-'+selectedTab());
-    page.querySelectorAll('.panel').forEach((panel,i)=>panel.style.setProperty('--order',String(i)));
-    page.classList.add('intro');
-    setTimeout(()=>page.classList.remove('intro'),850);
-  }
+  if (first) restoreVisit();
 }
 
 // 운영본의 키 도출 파라미터와 암호문 인코딩을 유지한다.
