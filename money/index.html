@@ -2106,96 +2106,89 @@ html {scroll-padding-top:64px}
 }
 
 /* FOLIO 07 · AI 탐색 */
+body:has(#tab-ai[aria-selected=true]) #headline {display:none!important}
+#page-ai .folio-heading,#aiContent {max-width:980px;margin-inline:auto}
 #aiContent {min-width:0;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
-#aiContent :is(button,input,.ai07-actions a) {min-height:40px;border:1px solid var(--line);border-radius:4px;padding:6px 12px;font-size:13px}
+#aiContent :is(button,input,select,.ai07-actions a) {min-height:44px;padding:7px 12px;border:1px solid var(--line);border-radius:5px;font-size:13px}
 #aiContent button {font-weight:600}
-#aiContent button[aria-pressed=true] {background:var(--text);border-color:var(--text);color:var(--panel)}
-#ai07-info,.ai07-overview,#ai07-feedback,.ai07-copy-status {color:var(--muted);font-size:13px}
-#ai07-info {padding:12px 0}
-.ai07-warnings {list-style:none;padding:8px 12px;margin:8px 0 0;border-left:2px solid var(--warn);background:var(--warn-soft);color:var(--warn)}
-.ai07-warnings li+li {margin-top:4px}
-.ai07-tools {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px}
-#aiContent #ai07-search {min-width:0;width:100%;background:var(--panel);border-bottom-color:var(--muted);font-size:16px}
-.ai07-days {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
-#aiContent .ai07-days button {padding-inline:14px}
-.ai07-categories {display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-#aiContent .ai07-categories button {border-radius:24px;min-height:36px}
-#aiContent .ai07-categories button[aria-pressed=true] {color:var(--panel);background:var(--accent);border-color:var(--accent)}
-#aiContent .ai07-categories button:last-child {margin-left:auto}
-.ai07-overview,#ai07-hidden>div {display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ai07-overview {min-height:46px}
-#aiContent #ai07-manage {color:var(--accent);border:0;padding-inline:0}
+#aiContent select {max-width:100%;background:var(--panel);color:var(--text);font-family:inherit;cursor:pointer}
+#aiContent select:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.ai07-lanes {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+#aiContent .ai07-lanes button {display:flex;justify-content:center;align-items:center;gap:10px;background:var(--panel);min-height:64px;font-weight:700;font-size:17px;letter-spacing:-.025em}
+.ai07-lanes svg {flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#aiContent .ai07-lanes [aria-pressed=true] {background:var(--text);border-color:var(--text);color:var(--panel)}
+.ai07-tools,.ai07-utilities,#ai07-hidden>div,.ai07-actions {display:flex;align-items:center;gap:10px}
+.ai07-tools {flex-wrap:wrap;gap:2px 12px;margin:10px 0;color:var(--muted);font-size:13px}
+.ai07-utilities {margin-left:auto;gap:4px;flex-wrap:wrap}
+#aiContent .ai07-utilities button {padding-inline:8px;border:0;color:inherit}
+#aiContent .ai07-utilities :is([aria-expanded=true],[aria-pressed=true]) {color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+#aiContent #ai07-search {display:block;width:100%;margin-bottom:12px;padding:10px 14px;background:var(--panel);border-color:var(--muted);font-size:16px}
 #ai07-hidden {margin-bottom:12px;padding:12px 16px;background:var(--panel);border:1px solid var(--line)}
-#ai07-hidden>div {border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
+#ai07-hidden>div {justify-content:space-between;border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
 #ai07-hidden button {flex:none}
-#ai07-feedback:not(:empty) {margin-bottom:10px;color:var(--olive)}
-#ai07-results {display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-.ai07-lead {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
-#dashboard #aiContent .panel {padding:0 clamp(15px,1.8vw,24px);border-top:2px solid var(--text)}
-#aiContent h2 {display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 0 12px;border-bottom:1px solid var(--text);font-size:clamp(17px,1.6vw,21px);letter-spacing:-.045em}
-#aiContent h2 small {font:italic 400 15px var(--fs),serif;color:var(--muted);letter-spacing:0}
-#dashboard #aiContent #ai07-picks {border-top-color:var(--olive)}
-#ai07-picks h2,#ai07-picks .ai07-rank {color:var(--olive)}
-.ai07-empty {padding:24px 0;color:var(--muted);grid-column:1/-1}
-.ai07-card {position:relative;min-width:0}
-.ai07-card+.ai07-card {border-top:1px solid var(--line)}
-.ai07-card summary {position:relative;display:flex;align-items:flex-start;gap:10px;list-style:none;cursor:pointer;min-height:82px;padding:14px 48px 14px 0}
-.ai07-card summary::-webkit-details-marker {display:none}
-.ai07-card summary::after {content:"";position:absolute;right:12px;bottom:17px;width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
-.ai07-card details[open] summary::after {transform:rotate(225deg)}
-.ai07-rank {flex:none;color:var(--accent);font:italic 400 21px/1.2 var(--fs),serif}
-.ai07-copy {display:grid;min-width:0;gap:4px}
-.ai07-copy strong {font-size:16px;line-height:1.45;letter-spacing:-.03em}
-.ai07-blurb {color:var(--muted)}
-.ai07-lead .ai07-blurb {font-size:13px}
-.ai07-lead details:not([open]) .ai07-blurb {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#ai07-picks .ai07-blurb {font-size:14px;color:var(--text)}
-#ai07-picks details:not([open]) .ai07-blurb {-webkit-line-clamp:4}
-#ai07-picks summary {padding-block:18px}
-.ai07-meta,.ai07-tags {display:block;font-size:12px;color:var(--muted)}
-.ai07-tags {font-weight:700;color:var(--accent)}
-.ai07-new {display:inline-block;vertical-align:2px;margin-right:6px;padding:1px 5px;font-size:12px;line-height:1.4;color:var(--panel);background:var(--olive);border-radius:2px}
-#aiContent .ai07-save {display:grid;position:absolute;top:6px;right:-7px;justify-items:center;align-content:center;gap:3px;width:46px;min-height:46px;line-height:1;padding:3px;border:none;color:var(--muted);background:none;font-size:11px}
+#ai07-feedback:not(:empty),.ai07-copy-status:not(:empty) {margin:8px 0;color:var(--olive);font-size:13px}
+#ai07-results {display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+#aiContent summary {display:flex;align-items:center;min-height:44px;gap:10px;cursor:pointer;list-style:none}
+#aiContent summary::-webkit-details-marker {display:none}
+#aiContent summary::after {content:"";flex:none;width:7px;height:7px;margin:-4px 5px 0 auto;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#aiContent details[open]>summary::after {transform:rotate(225deg);margin-top:4px}
+#ai07-brief,#ai07-read {border-top:1px solid var(--line)}
+#ai07-brief>summary,#ai07-read>summary {padding:0 16px;font-weight:650;color:var(--muted)}
+#ai07-brief ol {margin:0 16px 12px;padding:0;list-style:none}
+#ai07-brief li {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 0}
+#ai07-brief li::before {content:"·";margin-right:8px;color:var(--accent);font-weight:700}
+#ai07-read .ai07-card {background:transparent}
+#ai07-read .ai07-card+.ai07-card {margin-top:8px}
+.ai07-empty {padding:32px 12px;text-align:center;color:var(--muted);border-block:1px solid var(--line)}
+.ai07-card {position:relative;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+#aiContent .ai07-card summary {position:relative;align-items:flex-start;min-height:88px;padding:15px 56px 15px 20px;gap:16px}
+#aiContent .ai07-card summary::after {position:absolute;right:24px;bottom:20px;margin:0}
+.ai07-rank {flex:none;color:var(--accent);font:italic 400 22px/1.2 var(--fs),serif}
+.ai07-thumb {outline:1px solid #897a6433;outline-offset:-1px;width:clamp(110px,17%,148px);flex:none;align-self:center;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.ai07-copy {display:grid;gap:4px;min-width:0}
+.ai07-copy strong {font-size:clamp(17px,1.7vw,20px);letter-spacing:-.035em;line-height:1.4}
+.ai07-reason {font-size:15px;line-height:1.5;color:var(--text)}
+.ai07-card details:not([open]) :is(strong,.ai07-reason) {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ai07-meta,.ai07-tags,.ai07-original {color:var(--muted);font-size:13px}
+.ai07-meta {margin-top:2px;font-size:12px}
+.ai07-status {color:var(--olive);font-weight:650;margin-right:9px}
+#aiContent .ai07-save {position:absolute;top:4px;right:6px;width:44px;display:grid;place-items:center;color:var(--muted);border:0}
 .ai07-save svg {fill:none}
-body:has(#tab-ai[aria-selected=true]) #headline{display:none!important}
-#page-ai #aiContent .ai07-save{right:0;white-space:nowrap;padding:2px;width:44px;height:46px;min-height:44px}
-#aiContent .ai07-card summary{padding-right:52px;min-height:86px}
-#aiContent .ai07-card summary::after{inset:auto 18px 13px auto;margin:0}
-#aiContent .ai07-blurb{font-size:14px}
-@media(max-width:600px){#aiContent .ai07-categories{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%}#aiContent .ai07-categories button{flex:none}}
-
 #aiContent .ai07-save[aria-pressed=true] {color:var(--accent)}
 .ai07-save[aria-pressed=true] svg {fill:currentColor}
-.ai07-extra {border-left:2px solid var(--line);margin:0 0 16px;padding:2px 0 0 12px}
-.ai07-extra p {margin-bottom:7px;white-space:pre-line}
-.ai07-extra .ai07-meta {margin:4px 0 9px}
-.ai07-extra b {color:var(--olive)}
-.ai07-actions {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}
-#aiContent .ai07-actions a {display:inline-flex;align-items:center;background:var(--accent-soft);text-decoration:none;font-weight:700;border-color:transparent}
-.ai07-copy-status:not(:empty) {margin-top:8px;color:var(--olive)}
+.ai07-extra {margin:0 20px;padding:13px 0 16px;border-top:1px solid var(--line)}
+.ai07-extra p {margin-bottom:6px;white-space:pre-line}
+.ai07-extra b,.ai07-tags {color:var(--olive)}
+.ai07-actions {flex-wrap:wrap;gap:6px;margin-top:14px}
+#aiContent .ai07-actions a {display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
+#aiContent [data-action=read] {background:var(--surface);border-color:transparent}
 .ai07-copy-status textarea {display:block;width:100%;min-height:120px;background:var(--panel);color:var(--text);font:inherit}
+#aiContent #ai07-more {margin-top:4px;color:var(--muted)}
+#ai07-info {padding:14px 0;font-size:12px;color:var(--muted)}
 .ai07-caution {color:var(--warn)}
+.ai07-warnings {list-style:none;padding:8px 12px;margin:8px 0 0;border-left:2px solid var(--warn);background:var(--warn-soft);color:var(--warn)}
 @media (hover:hover) {
-  #aiContent button:hover,.ai07-actions a:hover {text-decoration:underline;text-underline-offset:3px}
-  .ai07-card summary:hover strong {color:var(--accent)}
-}
-@media (min-width:961px) {
-  #ai07-list .ai07-cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;align-items:start}
-  #ai07-list .ai07-card:nth-child(2) {border-top:0}
+  #aiContent .ai07-lanes button:hover,#aiContent .ai07-card:has(summary:hover) {border-color:var(--muted)}
+  #aiContent .ai07-utilities button:hover,.ai07-actions :is(button,a):hover,#ai07-more:hover {text-decoration:underline;text-underline-offset:4px}
+  #aiContent .ai07-save:hover,.ai07-card summary:hover strong {color:var(--accent)}
 }
 @media (max-width:767px) {
-  .ai07-lead {grid-template-columns:minmax(0,1fr)}
-  .ai07-tools {grid-template-columns:minmax(0,1fr) auto;gap:8px}
-  #ai07-search {grid-column:1/-1}
-  #aiContent :is(button,input,.ai07-actions a),#aiContent .ai07-categories button {min-height:44px;padding-inline:10px}
-  #aiContent .ai07-days button {padding-inline:3px}
-  .ai07-categories {gap:4px;margin-top:8px}
-  #aiContent .ai07-categories button {padding-inline:9px}
-  #aiContent .ai07-categories button:last-child {margin-left:0}
-  .ai07-card summary {gap:6px;padding-right:40px}
+  .ai07-lanes {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}
+  #aiContent .ai07-lanes button {gap:7px;padding-inline:4px;min-height:52px;font-size:16px}
+  .ai07-lanes svg {width:18px;height:18px}
+  .ai07-tools {margin:6px 0;column-gap:8px}
+  #aiContent select {padding-inline:6px;font-size:16px}
+  #aiContent .ai07-utilities button {padding-inline:5px}
+  #aiContent .ai07-card summary {padding:12px 44px 12px 12px;gap:9px}
+  #aiContent .ai07-card summary::after {right:19px;bottom:18px}
+  #aiContent .ai07-save {top:0;right:1px}
   .ai07-rank {font-size:18px}
-  .ai07-copy strong {font-size:15px}
-  .ai07-extra {padding-left:8px}
+  .ai07-thumb {width:26%;align-self:flex-start;margin-top:3px}
+  .ai07-card:has(.ai07-thumb) .ai07-rank {display:none}
+  .ai07-copy strong {font-size:16px}
+  .ai07-reason {font-size:14px}
+  .ai07-extra {margin-inline:12px}
+  #aiContent .ai07-actions :is(button,a) {padding-inline:9px}
 }
 @media (forced-colors:active) {
   #aiContent button[aria-pressed=true] {outline:2px solid Highlight;text-decoration:underline}
@@ -6754,7 +6747,18 @@ function renderEstate(e,today,filterChange=false) {
 
 // 07 · AI 탐색. 순위와 추천은 공개 피드가 제공한 ID 순서만 사용한다.
 const ai07 = (() => {
-  const categories = ['전체','AI뉴스','신규툴','GitHub','커뮤니티','에이전트','활용사례','모델비교','유튜브','무료혜택','저장함'];
+  const lanes = ['맞춤추천','최신기술','GitHub','유튜브'];
+  const topics = ['마케팅','데이터화','업무자동화','에이전트','조직관리','시스템','투자'];
+  const ghTags = ['오늘 인기','주간 급상승','신규 발견','주요 업데이트'];
+  const regions = ['국내','해외'];
+  const videoTags = ['업무활용','신기술','자동화'];
+  const filters = {
+    맞춤추천:['업무 전체',...topics],
+    최신기술:[],
+    GitHub:['저장소 전체',...ghTags],
+    유튜브:['영상 전체',...regions,...videoTags]
+  };
+  const pageSize = 10;
   const day = 86400000;
   const el = id => document.getElementById(id);
   const text = value => typeof value === 'string' ? value.trim() : '';
@@ -6789,41 +6793,74 @@ const ai07 = (() => {
     } catch { return ''; }
   }
 
+  function thumbnail(value) {
+    const prefix = 'data:image/jpeg;base64,';
+    if (typeof value !== 'string' || !value.startsWith(prefix + '/9j/')) return '';
+    const data = value.slice(prefix.length);
+    if (data.length % 4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(data)) return '';
+    // Check JPEG end bytes without decoding the entire thumbnail.
+    return atob(data.slice(-8)).endsWith('\xff\xd9') ? value : '';
+  }
+
   function normalize(feed) {
-    const items = [], seen = new Set(), available = Array.isArray(feed?.items);
+    const items = [], byId = new Map(), available = Array.isArray(feed?.items);
     const issues = strings(feed?.issues);
     if (available) for (const raw of feed.items) {
       const id = text(raw?.id), title = text(raw?.title), time = stamp(raw?.time);
-      if (!id || !title || !Number.isFinite(time) || seen.has(id)) continue;
-      seen.add(id);
-      const row = {id, title, time, index:items.length, ko:text(raw.ko), source:text(raw.source),
-        url:safeLink(raw.url), tags:strings(raw.tags), reason:text(raw.reason), detail:text(raw.detail),
-        grade:/^[SABCD]$/.test(text(raw.grade)) ? raw.grade.trim() : '', metric:text(raw.metric)};
-      row.search = [title,row.ko,row.source,...row.tags,row.reason,row.detail,row.metric].join(' ').toLowerCase();
+      if (!id || !title || !Number.isFinite(time) || byId.has(id)) continue;
+      const tags = strings(raw.tags);
+      const lane = lanes.includes(raw.lane) && raw.lane !== '맞춤추천' ? raw.lane :
+        tags.includes('유튜브') ? '유튜브' : tags.includes('GitHub') ? 'GitHub' : '최신기술';
+      const row = {id, title, time, lane, tags, index:items.length, ko:text(raw.ko), source:text(raw.source),
+        url:safeLink(raw.url), reason:text(raw.reason), detail:text(raw.detail), metric:text(raw.metric),
+        grade:/^[SABCD]$/.test(text(raw.grade)) ? raw.grade.trim() : '',
+        work:strings(raw.work).filter(t=>topics.includes(t)), owner:text(raw.owner), rev:text(raw.rev)};
+      if (lane === '유튜브') {
+        row.thumb = thumbnail(raw.thumb);
+        row.duration = text(raw.duration);
+        row.views = text(raw.views);
+        row.transcript = raw.transcript === true;
+        row.region = regions.includes(raw.region) ? raw.region : '';
+        row.subtags = strings(raw.videoTags).filter(t=>videoTags.includes(t));
+      } else if (lane === 'GitHub') {
+        row.subtags = strings(raw.ghTags).filter(t=>ghTags.includes(t));
+      }
+      row.search = [title,row.ko,row.source,lane,...tags,row.reason,row.detail,row.metric,
+        ...row.work,row.owner,row.region,...(row.subtags || [])].join(' ').toLowerCase();
       items.push(row);
+      byId.set(id,row);
     }
-    if (available && items.length < feed.items.length) issues.push('중복 또는 제목·발행 시각 등 필수 정보가 누락된 항목은 제외했습니다.');
-    return {available, asof:stamp(feed?.asof), items, issues, brief:strings(feed?.brief), picks:strings(feed?.picks)};
+    if (available && items.length < feed.items.length) issues.push('중복되거나 제목·발행 시각 등이 누락된 항목은 제외했습니다.');
+    const ranked = ids => [...new Set(strings(ids))].map(id=>byId.get(id)).filter(Boolean);
+    return {available, asof:stamp(feed?.asof), issues, items,
+      latest:items.slice().sort((a,b)=>b.time-a.time), picks:ranked(feed?.picks), brief:ranked(feed?.brief)};
   }
 
   function controls() {
-    const choice = (action,value,label) => `<button type="button" data-action="${action}" data-value="${value}" aria-pressed="false">${label}</button>`;
-    return `<div id="ai07-info"></div>
+    const icons = [
+      'M10 3Q10 13 2 13Q10 13 10 22Q10 13 19 13Q10 13 10 3ZM19 2v6M16 5h6',
+      'm2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+      'm7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',
+      'M6 3h12q4 0 4 4v10q0 4-4 4H6q-4 0-4-4V7q0-4 4-4ZM10 8l6 4-6 4z'
+    ];
+    return `<div class="ai07-lanes" role="group" aria-label="AI 탐색">
+        ${lanes.map((lane,i)=>`<button type="button" id="ai07-lane-${i}" data-action="lane" data-lane="${lane}" aria-pressed="${i===0}">
+          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[i]}"/></svg>${lane}</button>`).join('')}
+      </div>
       <div class="ai07-tools">
-        <input id="ai07-search" type="search" placeholder="제목, 요약, 출처 검색" aria-label="AI 소식 검색" autocomplete="off">
-        <div class="ai07-days" role="group" aria-label="발행일 기준">
-          ${choice('days',1,'24시간')}${choice('days',7,'7일')}${choice('days',30,'30일')}
-        </div>
-        <button type="button" data-action="reset">초기화</button>
-      </div>
-      <div class="ai07-categories" role="group" aria-label="AI 분야">${categories.map(c=>choice('category',c,c)).join('')}</div>
-      <div class="ai07-overview">
+        <select id="ai07-filter"></select>
         <span id="ai07-count" role="status"></span>
-        <button type="button" id="ai07-manage" data-action="manage" aria-expanded="false" aria-controls="ai07-hidden">숨김 관리</button>
+        <div class="ai07-utilities">
+          <button type="button" id="ai07-find" data-action="search" aria-controls="ai07-search" aria-expanded="false">전체 검색</button>
+          <button type="button" id="ai07-saved" data-action="saved" aria-pressed="false">저장함</button>
+          <button type="button" id="ai07-manage" data-action="manage" aria-expanded="false" aria-controls="ai07-hidden" hidden>숨김 관리</button>
+        </div>
       </div>
+      <input id="ai07-search" type="search" placeholder="전체 기간 · 제목, 요약, 출처, 업무 검색" aria-label="AI 전체 검색" autocomplete="off" hidden>
       <div id="ai07-hidden" hidden></div>
       <p id="ai07-feedback" role="status"></p>
-      <div id="ai07-results"></div>`;
+      <div id="ai07-results"></div>
+      <div id="ai07-info"></div>`;
   }
 
   function info(feed, now) {
@@ -6832,89 +6869,117 @@ const ai07 = (() => {
     if (!feed.available) issues.unshift('AI 탐색 자료가 없습니다.');
     else if (!dated || feed.asof > now) issues.unshift('수집 시각을 확인할 수 없습니다.');
     else if (now - feed.asof >= day) issues.unshift('수집 후 24시간이 지난 오래된 자료입니다.');
-    return `<span>${dated ? '수집 ' + kst(feed.asof) + ' KST' : '수집 시각 미상'} · 발행일 기준 (인기·요금은 확인일)</span>` +
+    return `<span>${dated ? '수집 ' + kst(feed.asof) + ' KST' : '수집 시각 미상'} · 발행일 기준</span>` +
       (issues.length ? `<ul class="ai07-warnings">${issues.map(note=>`<li>${esc(note)}</li>`).join('')}</ul>` : '');
   }
-  const isNew = row => state.since > 0 && row.time > state.since;
 
-  function card(row, group, rank, opened) {
-    const key = group + '/' + row.id;
-    const compact = group !== 'list', pick = group === 'picks';
+  // An absent revision supplies no evidence of a change.
+  function readStatus(row) {
+    const previous = state.read.get(row.id);
+    if (previous === undefined) return '안 읽음';
+    return previous && row.rev && previous !== row.rev ? '업데이트' : '읽음';
+  }
+
+  function card(row, rank, opened, status) {
     const saved = state.saved.has(row.id);
-    const blurb = pick && row.reason ? row.reason : (row.ko ? row.title : row.source);
+    const video = row.lane === '유튜브';
     const link = row.url ? `<a href="${esc(row.url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">원문 보기 ↗</a>`
       : '<span class="ai07-caution">원문 링크 없음</span>';
-    const meta = `<span class="ai07-meta">${row.source ? esc(row.source) : '<span class="ai07-caution">출처 미상</span>'}
-        · ${kst(row.time).slice(5)}${row.metric ? ' · ' + esc(row.metric) : ''}</span>`;
-    const tags = row.tags.length ? `<span class="ai07-tags">${row.tags.map(esc).join(' · ')}</span>` : '';
-    return `<article class="ai07-card" data-ai-key="${esc(key)}">
-      <details${opened.has(key) ? ' open' : ''}>
+    const tags = [...new Set([...row.work,...row.tags,...(row.subtags || [])])];
+    const views = row.views && !row.views.includes('조회') ? '조회수 ' + row.views : row.views;
+    const meta = [row.source || '출처 미상',kst(row.time),row.region,row.duration,views,
+      video && !row.transcript ? '영상 설명 기반' : '',row.metric].filter(Boolean);
+    const label = saved ? '저장 해제' : '저장';
+    return `<article class="ai07-card" data-ai-key="${esc(row.id)}">
+      <details${opened.has(row.id) ? ' open' : ''}>
         <summary>
-          ${compact ? `<span class="ai07-rank">0${rank+1}</span>` : ''}
+          ${rank ? `<span class="ai07-rank">0${rank}</span>` : ''}
+          ${row.thumb ? `<img class="ai07-thumb" loading="lazy" decoding="async" alt="" src="${esc(row.thumb)}">` : ''}
           <span class="ai07-copy">
-            ${compact ? '' : tags}
-            <strong>${isNew(row) ? '<span class="ai07-new">새 글</span>' : ''}${esc(row.ko || row.title)}</strong>
-            ${blurb ? `<span class="ai07-blurb">${esc(blurb)}</span>` : ''}
-            ${compact ? '' : meta}
+            <strong>${esc(row.ko || row.title)}</strong>
+            ${row.reason ? `<span class="ai07-reason">${esc(row.reason)}</span>` : ''}
+            <span class="ai07-meta"><span class="ai07-status">${status}</span>${(rank && row.work.length ? row.work : meta).map(esc).join(' · ')}</span>
           </span>
         </summary>
         <div class="ai07-extra">
-          ${compact ? tags + meta : ''}
-          ${pick && row.reason && row.ko ? `<p>${esc(row.title)}</p>` : ''}
-          ${!pick && row.reason ? `<p><b>활용</b> ${esc(row.reason)}</p>` : ''}
+          ${row.ko && row.ko !== row.title ? `<p class="ai07-original">${esc(row.title)}</p>` : ''}
+          ${rank && row.work.length ? `<p>${meta.map(esc).join(' · ')}</p>` : ''}
+          ${tags.length ? `<p class="ai07-tags">${tags.map(esc).join(' · ')}</p>` : ''}
+          <p><b>담당 제안</b> ${esc(row.owner || '미지정')}</p>
           ${row.detail ? `<p>${esc(row.detail)}</p>` : ''}
-          ${row.grade ? `<p>검토 우선순위 <b>${esc(row.grade)}</b> · A 추천 / B 관심 / C 참고 · 설치 전</p>` : ''}
-          <div class="ai07-actions">${link}
+          ${row.grade ? `<p>검토 우선순위 <b>${row.grade}</b></p>` : ''}
+          <div class="ai07-actions">
+            <button type="button" data-action="read" data-value="${row.index}">${status==='읽음' ? '안 읽음으로 표시' : '읽음 표시'}</button>
+            ${link}
             <button type="button" data-action="copy" data-value="${row.index}">검토 프롬프트 복사</button>
             <button type="button" data-action="hide" data-value="${row.index}">숨기기</button>
           </div>
           <div class="ai07-copy-status" role="status"></div>
         </div>
       </details>
-      <button class="ai07-save" type="button" data-action="save" data-value="${row.index}" aria-pressed="${saved}" title="${saved ? '저장 해제' : '저장함에 추가'}">
+      <button class="ai07-save" type="button" data-action="save" data-value="${row.index}" aria-pressed="${saved}" aria-label="${label} · ${esc(row.ko || row.title)}" title="${label}">
         <svg width="16" height="19" viewBox="0 0 16 19" aria-hidden="true"><path d="M2 2h12v15l-6-4-6 4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-        <span>${saved ? '저장됨' : '저장'}</span>
       </button>
     </article>`;
   }
 
-  function results(rows, expanded) {
-    const {feed,category,query} = state;
-    function section(group,title,items,empty) {
-      return `<section class="panel" id="ai07-${group}">
-        <h2>${title}<small>${items.length}건</small></h2>
-        <div class="ai07-cards">${items.length ? items.map((row,i)=>card(row,group,i,expanded)).join('')
-          : `<p class="ai07-empty">${empty}</p>`}</div>
-      </section>`;
+  function results(now, expanded) {
+    const {feed,lane,filter,mode,query,hidden,saved,limit} = state;
+    const picks = !mode && lane === '맞춤추천';
+    const visible = row => row.time <= now && !hidden.has(row.id);
+    const work = row => visible(row) && (!filter || row.work.includes(filter));
+    const rows = picks ? feed.picks.filter(work).slice(0,5) : feed.latest.filter(row=>{
+      if (!visible(row)) return false;
+      if (mode === 'search') return query && row.search.includes(query);
+      if (mode === 'saved') return saved.has(row.id);
+      return row.lane === lane && (!filter || row.region === filter || row.subtags?.includes(filter));
+    });
+    const count = mode === 'search' && !query ? '' : `${rows.length}건`;
+    el('ai07-count').textContent = !picks && count ? `최신순 · ${count}` : count;
+    let html = '';
+    if (picks) {
+      const brief = feed.brief.filter(work).slice(0,3);
+      if (brief.length) html = `<details id="ai07-brief"${el('ai07-brief')?.open ? ' open' : ''}>
+        <summary>30초 요약</summary><ol>${brief.map(row=>`<li>${esc(row.ko || row.title)}</li>`).join('')}</ol></details>`;
     }
-    let lead = '';
-    if (category === '전체' && !query && rows.length) {
-      const visible = new Map(rows.map(row=>[row.id,row]));
-      const ranked = (ids,n) => [...new Set(ids)].map(id=>visible.get(id)).filter(Boolean).slice(0,n);
-      lead = `<div class="ai07-lead">
-        ${section('brief','1분 브리핑',ranked(feed.brief,5),'이 기간의 브리핑이 없습니다.')}
-        ${section('picks','맞춤 추천',ranked(feed.picks,3),'이 기간의 추천이 없습니다.')}
-      </div>`;
+    if (!rows.length) {
+      const empty = !feed.available ? '자료가 수집되면 이곳에 표시됩니다.'
+        : mode === 'search' ? (query ? '검색 결과가 없습니다.' : '검색어를 입력하세요.')
+        : mode === 'saved' ? '저장한 글이 없습니다.'
+        : picks ? '이 업무에 맞는 추천이 없습니다.' : '이 조건에 맞는 글이 없습니다.';
+      return html + `<p class="ai07-empty">${empty}</p>`;
     }
-    const empty = !feed.available ? '자료가 수집되면 이곳에 표시됩니다.'
-      : query ? '검색 결과가 없습니다. 검색어나 기간을 바꿔 보세요.'
-      : category === '저장함' ? '선택한 기간에 발행된 저장 글이 없습니다. 글 옆의 저장 버튼을 눌러 보세요.'
-      : '이 조건에 맞는 글이 없습니다. 기간이나 분야를 바꿔 보세요.';
-    return lead + section('list',category === '전체' ? '최신 소식' : category,rows,empty);
+    const unread = [], read = [];
+    rows.slice(0,limit).forEach((row,i)=>{
+      const status = readStatus(row);
+      const group = status === '읽음' ? read : unread;
+      group.push(card(row,picks ? i+1 : 0,expanded,status));
+    });
+    html += unread.join('');
+    if (read.length) html += `<details id="ai07-read"${el('ai07-read')?.open ? ' open' : ''}>
+      <summary>읽은 글 ${read.length}건</summary>${read.join('')}</details>`;
+    if (rows.length > limit) html += `<button type="button" id="ai07-more" data-action="more">더보기 · ${rows.length-limit}건 남음</button>`;
+    return html;
   }
 
   function draw() {
-    const {feed,category,days,query,hidden,saved,managing} = state;
+    const {feed,lane,filter,mode,hidden,managing} = state;
     const now = Date.now();
-    const rows = feed.items.filter(row => row.time <= now && now - row.time <= days * day &&
-      !hidden.has(row.id) && (category === '전체' || (category === '저장함' ? saved.has(row.id) : row.tags.includes(category))) &&
-      row.search.includes(query)).sort((a,b)=>b.time-a.time);
-    const fresh = rows.filter(isNew).length;
-    el('ai07-info').innerHTML = info(feed,now);
-    el('ai07-count').textContent = `${rows.length}건 · 최신순` + (fresh ? ` · 지난 방문 이후 새 글 ${fresh}건` : '');
-    for (const button of el('aiContent').querySelectorAll('.ai07-tools [data-value], .ai07-categories button')) {
-      button.setAttribute('aria-pressed',String(button.dataset.value === String(state[button.dataset.action])));
+    const search = mode === 'search';
+    lanes.forEach((name,i)=>el('ai07-lane-'+i).setAttribute('aria-pressed',String(!mode && lane===name)));
+    const select = el('ai07-filter');
+    if (select.dataset.forLane !== lane) {
+      select.dataset.forLane = lane;
+      select.setAttribute('aria-label',lane==='맞춤추천' ? '업무 선택' : lane+' 필터');
+      select.innerHTML = filters[lane].map((label,i)=>`<option value="${i ? label : ''}">${label}</option>`).join('');
     }
+    select.value = filter;
+    select.hidden = !!mode || !filters[lane].length;
+    el('ai07-search').hidden = !search;
+    el('ai07-find').setAttribute('aria-expanded',String(search));
+    el('ai07-find').textContent = search ? '검색 닫기' : '전체 검색';
+    el('ai07-saved').setAttribute('aria-pressed',String(mode==='saved'));
+    el('ai07-info').innerHTML = info(feed,now);
     const manage = el('ai07-manage'), box = el('ai07-hidden');
     manage.hidden = !hidden.size;
     manage.textContent = managing ? '숨김 관리 닫기' : `숨김 관리 ${hidden.size}`;
@@ -6922,20 +6987,22 @@ const ai07 = (() => {
     box.hidden = !managing;
     box.innerHTML = managing ? '<button type="button" data-action="restoreAll">모두 복원</button>' +
       feed.items.filter(row=>hidden.has(row.id)).map(row=>
-        `<div><span>${esc(row.title)}</span><button type="button" data-action="restore" data-value="${row.index}">복원</button></div>`).join('') : '';
+        `<div><span>${esc(row.ko || row.title)}</span><button type="button" data-action="restore" data-value="${row.index}">복원</button></div>`).join('') : '';
 
-    // Keep the search input mounted, and match open cards by stable ID even if their order changes.
+    // Keep the search field mounted and match expanded cards by ID across feed reorders.
     const list = el('ai07-results'), expanded = new Set();
     const focused = document.activeElement;
     const key = list.contains(focused) && focused.closest('[data-ai-key]')?.dataset.aiKey;
-    for (const card of list.querySelectorAll('[data-ai-key]')) {
-      if (card.querySelector('details[open]')) expanded.add(card.dataset.aiKey);
+    for (const node of list.querySelectorAll('[data-ai-key]')) {
+      if (node.querySelector('details[open]')) expanded.add(node.dataset.aiKey);
     }
-    list.innerHTML = results(rows,expanded);
+    list.innerHTML = results(now,expanded);
     if (key) {
-      const card = Array.from(list.querySelectorAll('[data-ai-key]')).find(node=>node.dataset.aiKey === key);
+      const node = Array.from(list.querySelectorAll('[data-ai-key]')).find(n=>n.dataset.aiKey === key);
       const selector = focused.dataset.action ? '[data-action="' + focused.dataset.action + '"]' : focused.localName;
-      (card?.querySelector(selector) || (!manage.hidden ? manage : el('ai07-search'))).focus({preventScroll:true});
+      const fold = node?.closest('#ai07-read:not([open])');
+      const fallback = !manage.hidden ? manage : search ? el('ai07-search') : el('ai07-saved');
+      (fold?.querySelector('summary') || node?.querySelector(selector) || fallback).focus({preventScroll:true});
     }
   }
 
@@ -6963,23 +7030,47 @@ const ai07 = (() => {
     }
   }
 
+  function switchView(lane,mode='') {
+    if (!lanes.includes(lane)) return;
+    if (state.lane !== lane) state.filter = '';
+    state.lane = lane;
+    state.mode = mode;
+    state.limit = pageSize;
+    state.query = el('ai07-search').value = '';
+    state.managing = false;
+    el('ai07-feedback').textContent = '';
+    draw();
+    if (mode === 'search') el('ai07-search').focus();
+  }
+
   function click(event) {
     const button = event.target.closest('button[data-action]');
     if (!button || !state) return;
-    const {action,value} = button.dataset;
-    const {saved,hidden} = state;
+    const {action,value,lane} = button.dataset;
+    const {saved,hidden,read} = state;
     const row = state.feed.items[value];
     const feedback = el('ai07-feedback');
     feedback.textContent = '';
     switch (action) {
-      case 'days': state.days = Number(value); break;
-      case 'category': state.category = value; break;
-      case 'reset':
-        state.category = '전체';
-        state.days = 7;
-        state.query = el('ai07-search').value = '';
-        break;
+      case 'lane': return switchView(lane);
+      case 'search':
+      case 'saved': return switchView(state.lane,state.mode===action ? '' : action);
+      case 'more': {
+        const list = el('ai07-results');
+        const selector = ':scope > .ai07-card > details > summary';
+        const from = list.querySelectorAll(selector).length;
+        state.limit += pageSize;
+        draw();
+        const next = list.querySelectorAll(selector)[from] || list.querySelector('#ai07-read > summary');
+        next?.focus();
+        return;
+      }
       case 'manage': state.managing = !state.managing; break;
+      case 'read':
+        if (readStatus(row)==='읽음') read.delete(row.id);
+        else read.set(row.id,row.rev);
+        write('read',[...read]);
+        break;
       case 'save':
         if (saved.has(row.id)) saved.delete(row.id);
         else saved.add(row.id);
@@ -7000,55 +7091,70 @@ const ai07 = (() => {
       default: return;
     }
     draw();
-    if (action.startsWith('restore')) (hidden.size ? el('ai07-manage') : el('ai07-search')).focus({preventScroll:true});
+    if (action.startsWith('restore')) (hidden.size ? el('ai07-manage') : el('ai07-saved')).focus({preventScroll:true});
   }
+
   function input(event) {
-    if (event.target.id !== 'ai07-search' || !state) return;
+    if (event.target.id !== 'ai07-search' || state.mode !== 'search') return;
     state.query = event.target.value.trim().toLowerCase();
+    state.limit = pageSize;
     el('ai07-feedback').textContent = '';
     draw();
   }
 
-  // Background dashboard refreshes must not count as a visit.
-  function markVisit() {
-    if (!active || !state?.feed.available || state.visited) return;
-    state.visited = true;
-    write('lastVisit',Date.now());
+  function change(event) {
+    if (event.target.id !== 'ai07-filter') return;
+    state.filter = event.target.value;
+    state.limit = pageSize;
+    el('ai07-feedback').textContent = '';
+    draw();
   }
-  function previousVisit() {
-    const value = read('lastVisit');
-    return Number.isFinite(value) && value <= Date.now() ? value : 0;
-  }
-  function setActive(visible) {
-    if (visible === active) return;
-    active = visible;
-    if (!state) return;
-    state.visited = false;
-    if (active) {
-      state.since = previousVisit();
-      markVisit();
-      draw();
+
+  function keydown(event) {
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'Escape' && state.mode) {
+      event.preventDefault();
+      const button = el(state.mode==='search' ? 'ai07-find' : 'ai07-saved');
+      switchView(state.lane);
+      button.focus();
+      return;
     }
+    const i = lanes.indexOf(event.target.dataset.lane);
+    if (i < 0) return;
+    const n = lanes.length;
+    const keys = {ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1};
+    if (!Object.hasOwn(keys,event.key)) return;
+    event.preventDefault();
+    const index = keys[event.key];
+    switchView(lanes[index]);
+    el('ai07-lane-'+index).focus();
   }
+
+  function setActive(visible) {
+    if (active === visible) return;
+    active = visible;
+    if (active && state) draw();
+  }
+  const handlers = {click,input,change,keydown};
   function render(feed) {
     if (!state) {
       const root = el('aiContent');
-      state = {days:7,category:'전체',query:'',managing:false,since:previousVisit(),
-        saved:new Set(strings(read('saved'))),hidden:new Set(strings(read('hidden')))};
+      const entries = read('read');
+      const revisions = Array.isArray(entries) ? entries.filter(pair=>Array.isArray(pair) && pair.length===2 &&
+        typeof pair[0]==='string' && typeof pair[1]==='string') : [];
+      state = {lane:lanes[0],mode:'',filter:'',query:'',limit:pageSize,managing:false,
+        saved:new Set(strings(read('saved'))),hidden:new Set(strings(read('hidden'))),read:new Map(revisions)};
       root.innerHTML = controls();
-      root.addEventListener('click',click);
-      root.addEventListener('input',input);
+      for (const [name,handler] of Object.entries(handlers)) root.addEventListener(name,handler);
     }
     state.feed = normalize(feed);
-    markVisit();
     draw();
   }
   function clear() {
     active = false;
     state = null;
     const root = el('aiContent');
-    root.removeEventListener('click',click);
-    root.removeEventListener('input',input);
+    for (const [name,handler] of Object.entries(handlers)) root.removeEventListener(name,handler);
     root.replaceChildren();
   }
   return {render,clear,setActive};
