@@ -2609,6 +2609,50 @@ html[data-private] :is(.estate-digest-high,.estate-shortcuts [data-section=estat
   #coinContent {grid-template-columns:minmax(0,1fr)}
   #coinContent .e34-list :is(summary,[data-coin-event]) {min-height:44px}
 }
+
+/* WB-48 · 일정과 기기 캘린더 */
+#wb6-agenda {grid-column:1/-1;min-width:0;container-type:inline-size;font-size:13px;line-height:1.55}
+#wb6-agenda :is(.wb6-head,.wb6-file,.wb6-when),#page-schedule .wb6-actions {display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px}
+#wb6-agenda .wb6-head {justify-content:space-between}
+#wb6-agenda h2 {font-size:18px;letter-spacing:-.035em}
+#wb6-agenda :is(small,.wb6-counts,.wb6-when,.wb6-file p),#wb6-results h3 span {color:var(--muted);font-size:12px;font-weight:400}
+#wb6-agenda h2 small {margin-left:4px;letter-spacing:.04em}
+#wb6-agenda :is(.wb6-counts,small) {margin-block:5px}
+#wb6-results {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;margin-block:6px 10px}
+#wb6-results section,#alerts .wb6-state {border-top:1px solid var(--line);padding-top:8px;min-width:0}
+#wb6-results h3,#alerts .wb6-state,#wb6-ongoing h3 {font-size:14px;margin-bottom:4px}
+#wb6-results h3 span {margin-left:4px}
+#wb6-results .wb6-when {align-items:baseline;row-gap:1px}
+#wb6-results .wb6-when b,#wb6-results summary,#wb6-feedback {color:var(--accent)}
+#wb6-results strong {display:block;font-size:16px;line-height:1.4;margin-block:3px}
+#wb6-results p {color:var(--muted);margin-bottom:2px}
+#wb6-results a {display:inline-block;font-size:12px;padding:6px 0;margin-right:10px}
+#wb6-results summary {cursor:pointer;font-weight:600;padding-block:9px}
+#wb6-results details article {border-top:1px dotted var(--line);padding:9px 0}
+#wb6-agenda .wb6-file {border-block:1px solid var(--line);padding-block:8px}
+#wb6-agenda .wb6-file p {flex:1 1 270px}
+#page-schedule .wb6-actions {gap:5px}
+#wb6-agenda button,#alerts button[data-wb6-alert] {min-height:38px;max-width:100%;padding:6px 11px;border:1px solid var(--line);border-radius:4px;color:var(--accent);font-size:13px;font-weight:600;background:var(--panel)}
+#wb6-agenda button:is([aria-pressed=true],:hover:not(:disabled)),#alerts button[data-wb6-alert]:hover {border-color:var(--accent);background:var(--accent-soft)}
+#wb6-agenda button[aria-pressed=true]::before {content:"✓ ";content:"✓ "/" "}
+#wb6-agenda button:disabled {cursor:default;opacity:1;color:var(--muted);background:var(--surface)}
+#alerts .wb6-state {margin-top:12px}
+#alerts .wb6-actions {margin-top:6px}
+#alerts .activity-alerts {flex:initial}
+#wb6-ongoing {border-bottom:1px solid var(--line);margin-bottom:6px}
+#calendar .activity-when {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+#calendar .activity-day {margin-left:auto;white-space:normal}
+@container (max-width:660px) {
+  #wb6-results {grid-template-columns:minmax(0,1fr)}
+  #wb6-agenda .wb6-head {align-items:flex-start;flex-direction:column}
+  #wb6-agenda button {min-height:44px;padding-inline:9px}
+  #wb6-agenda .wb6-file p {flex-basis:100%}
+}
+@media(max-width:520px) {
+  #calendar .e35-nav {flex-wrap:wrap}
+  #calendar .e35-move {padding-inline:6px}
+  #alerts button[data-wb6-alert] {min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -2692,6 +2736,7 @@ html[data-private] :is(.estate-digest-high,.estate-shortcuts [data-section=estat
 <header class="folio-heading"><p class="folio-no">No. 04 — Digital Assets</p><h2>코인</h2></header><section class="panel" id="wb5-signals" aria-label="코인 시장 국면과 위험"></section><div id="coinContent"></div></div>
       <div class="tab-page schedule-layout" role="tabpanel" id="page-schedule" aria-labelledby="tab-schedule" tabindex="0" hidden>
 <header class="folio-heading"><p class="folio-no">No. 05 — Agenda</p><h2>일정</h2></header>
+        <section class="panel" id="wb6-agenda" aria-label="주요 일정과 영향"></section>
         <section class="panel sig134" id="reports134"></section><section id="calendar" class="panel"></section>
         <section id="alerts" class="panel"></section>
       </div>
@@ -5757,6 +5802,181 @@ function clearCoin() {
   $('wb5-signals').replaceChildren();
 }
 
+// WB-48 #35 · 날짜는 KST 달력의 자정 값, 시각 비교와 ICS는 UTC 밀리초.
+const wb6View = {upcoming:true,important:false};
+function clearWb6() {
+  wb6View.upcoming = true;
+  wb6View.important = false;
+  e35Month = e35Pick = e35Focus = '';
+  calendarCategory = '전체';
+  e36Local.clear();
+  for (const id of ['wb6-agenda','calendar','alerts']) $(id).onclick = null;
+  $('calendar').onkeydown = null;
+}
+function wb6Start(c) {
+  if (activityDate(c.date) === null || c.until || !scheduleClock(c).known) return null;
+  return Date.parse(activityText(c.date)+'T'+activityText(c.time)+':00+09:00');
+}
+function wb6Past({c,end},today,now=Date.now()) {
+  if (end === null) return false;
+  const instant = wb6Start(c);
+  return end < today || (end === today && instant !== null && instant < now);
+}
+function wb6Verified(c) {
+  return c.confirmed === true && !c.repeat &&
+    [c.time_verified,c.time_confirmed,c.verified].every(value=>value===undefined || value===true) &&
+    !c.estimated && !c.tentative && wb6Start(c) !== null;
+}
+function wb6Eligible({c},now) {
+  return wb6Verified(c) && wb6Start(c) - 3600000 > now;
+}
+function wb6Important(c) {
+  if (typeof c.important === 'boolean') return c.important;
+  return c.cat === '실적' || /금리|금통위|금융정책|FOMC|고용|물가|CPI|PCE|GDP|수출입|실적|earnings/i.test(c.event);
+}
+function wb6Company(c) {
+  return ['실적','배당','기업'].includes(c.cat) || /배당|실적|기업|주총|주주총회|earnings/i.test(c.event);
+}
+
+// 실적 상황판의 next는 초 단위다. 집계 시각만으로 회사가 확정한 것으로 보지 않는다.
+function wb6Reports(reports,rows) {
+  const extra = [];
+  const names = {MU:'마이크론',NVDA:'엔비디아',AVGO:'브로드컴',TSM:'TSMC'};
+  for (const [code,name] of Object.entries(names)) {
+    const report = reports?.[code], next = report?.next;
+    if (!Number.isSafeInteger(next) || next < 1000000000 || next > 9999999999) continue;
+    const local = new Date(next*1000+32400000).toISOString();
+    const date = local.slice(0,10), time = local.slice(11,16), start = activityDate(date);
+    if (rows.some(({c})=>c.cat==='실적' && c.event.includes(name) && wb6Start(c)===next*1000 &&
+        (wb6Verified(c) || report.next_confirmed!==true))) continue;
+    const c = {date,time,event:name+' 실적 발표',cat:'실적',report:true,
+      confirmed:report.next_confirmed===true && next%60===0,src:report.next_src,
+      why:'예상 대비 매출과 주당순이익, 다음 분기 회사 전망을 확인합니다.'};
+    extra.push({c,date:start,start,end:start});
+  }
+  return extra;
+}
+
+// RFC 5545 TEXT와 줄 접기. 이어지는 줄의 공백도 75바이트에 포함한다.
+function wb6Text(value) {
+  return activityText(value).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g,'')
+    .replace(/[\\;,]/g,'\\$&').replace(/\r\n?|\n/g,'\\n');
+}
+function wb6Fold(line) {
+  let folded = '', bytes = 0;
+  for (const char of line) {
+    const n = char.codePointAt(0);
+    const size = n < 128 ? 1 : n < 2048 ? 2 : n < 65536 ? 3 : 4;
+    if (bytes + size > 75) { folded += '\r\n '; bytes = 1; }
+    folded += char;
+    bytes += size;
+  }
+  return folded;
+}
+function wb6Ics(rows,now=Date.now()) {
+  const utc = ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Investment Desk//Schedule//KO','CALSCALE:GREGORIAN'];
+  const seen = new Set();
+  for (const row of rows) {
+    if (!wb6Eligible(row,now)) continue;
+    const {c} = row, stamp = utc(wb6Start(c)), title = wb6Text(c.event);
+    const uid = stamp+'-'+e1718Seal(title)+'@schedule.local';
+    if (!title || seen.has(uid)) continue;
+    seen.add(uid);
+    lines.push('BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+utc(now),'DTSTART:'+stamp,'SUMMARY:'+title);
+    const why = wb6Text(c.why);
+    if (why) lines.push('DESCRIPTION:'+why);
+    lines.push('BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:1시간 후 · '+title,'END:VALARM','END:VEVENT');
+  }
+  return seen.size ? lines.concat('END:VCALENDAR').map(wb6Fold).join('\r\n')+'\r\n' : '';
+}
+function wb6Download(rows) {
+  const content = wb6Ics(rows);
+  if (!content) return '알림 시각이 지났거나 확정된 시각이 없습니다.';
+  let url;
+  const link = document.createElement('a');
+  try {
+    url = URL.createObjectURL(new Blob([content],{type:'text/calendar;charset=utf-8'}));
+    link.href = url;
+    link.download = 'schedule-kst.ics';
+    document.body.appendChild(link);
+    link.click();
+    return 'ICS 다운로드를 요청했습니다. 캘린더 앱에서 열어 알림을 확인하세요.';
+  } catch {
+    return '캘린더 파일을 만들 수 없습니다. 이 기기의 다운로드 지원 여부를 확인하세요.';
+  } finally {
+    link.remove();
+    if (url) setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+}
+
+function wb6Item(row,index,today,now) {
+  const {c,start,end} = row, url = activityUrl(c.src);
+  const past = wb6Past(row,today,now), range = end > start;
+  const date = start===null ? '날짜 미정' : e35Iso(start)+(range?' ~ '+e35Iso(end):'');
+  const time = !c.until && scheduleClock(c).known ? activityText(c.time)+' KST' : '시각 미상';
+  const status = past ? '지난 일정' : range && start<=today ? '진행 중' : '';
+  const certainty = start===null ? '' : c.confirmed===false ? '예상' : c.confirmed!==true ? '확정 여부 미상' :
+    wb6Verified(c) ? '확정' : c.until ? '기간 일정' : '날짜 확정';
+  const late = !past && wb6Verified(c) && !wb6Eligible(row,now);
+  const tags = [status,certainty,wb6Important(c)?'중요':'',c.report?'실적 상황판':'',late?'알림 시각 지남':''].filter(Boolean);
+  const impact = activityText(c.why) || activityText(c.impact) || activityText(c.feedNote) || '영향 설명 미제공';
+  return `<article><div class="wb6-when"><b>${date} · ${time}</b><span>${tags.join(' · ')}</span></div>`+
+    `<strong>${esc(c.event)}</strong><p>${esc(impact)}</p>`+
+    (url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(c.event)} 출처 새 창">출처 ↗</a>` : '')+
+    (wb6Eligible(row,now) ? `<button type="button" data-wb6-ics="${index}" aria-label="${esc(c.event)} 1시간 전 알림 ICS 다운로드">1시간 전 알림 ↓ ICS</button>` : '')+
+    '</article>';
+}
+
+function renderWb6(rows,reports,today) {
+  const root = $('wb6-agenda'), now = Date.now(), masked = privateView;
+  const all = rows.concat(wb6Reports(reports,rows)).sort((a,b)=>
+    (a.date??Infinity)-(b.date??Infinity) || (wb6Start(a.c)??Infinity)-(wb6Start(b.c)??Infinity));
+  const eligible = all.filter(row=>wb6Eligible(row,now));
+  const groups = {macro:[],company:[],unknown:[],past:[]};
+  all.forEach((row,index)=>{
+    if (wb6View.important && !wb6Important(row.c)) return;
+    const group = row.start===null ? 'unknown' : wb6Past(row,today,now) ? 'past' : wb6Company(row.c) ? 'company' : 'macro';
+    groups[group].push(index);
+  });
+  groups.past.reverse();
+  const {macro,company,past,unknown} = groups;
+  const section = (key,label)=>{
+    const ids = groups[key], item = i=>wb6Item(all[i],i,today,now);
+    return `<section><h3>${label} <span>${ids.length}건</span></h3>` +
+      (ids.length ? item(ids[0]) : '<p>해당 일정 없음</p>')+
+      (ids.length>1 ? `<details class="wb6-${key}"><summary>${label} ${ids.length-1}건 더 보기</summary>${ids.slice(1).map(item).join('')}</details>` : '')+'</section>';
+  };
+  const button = (key,label)=>`<button type="button" data-wb6="${key}" aria-pressed="${wb6View[key]}" aria-controls="wb6-results">${label}</button>`;
+  const count = macro.length+company.length;
+  const heading = `<div class="wb6-head"><h2>주요 일정과 영향 <small>KST</small></h2>`+
+    `<div class="wb6-actions">${button('important','중요 일정만')}${button('upcoming','다가오는 일정만')}</div></div>`;
+  const status = `<p class="wb6-counts" role="status">예정·진행 중 ${count}건 · 지난 일정 ${past.length}건 · 날짜 미정 ${unknown.length}건`+
+    (wb6View.upcoming ? ' · 지난 일정과 날짜 미정은 필터 해제 시 표시' : '')+'</p>';
+  const results = '<div id="wb6-results">'+section('macro','거시·시장')+section('company','기업')+
+    (!wb6View.upcoming ? section('past','지난 일정')+section('unknown','날짜 미정') : '')+'</div>';
+  const file = `<div class="wb6-file"><button type="button" data-wb6-ics="all"${eligible.length?'':' disabled'}>알림 가능 전체 ${eligible.length}건 ↓ ICS</button>`+
+    '<p>필터와 관계없이 시작까지 1시간 넘게 남은 시각 확정 일정만 포함합니다. 기기 캘린더로 가져온 뒤 1시간 전 알림을 확인하세요. 서버 알림은 없습니다.</p></div>'+
+    '<p id="wb6-feedback" role="status"></p>';
+  e1718Paint(root,heading+status+results+file+
+    '<small>중요 기준은 원자료 표시를 우선하며, 표시가 없으면 통화정책·고용·물가·GDP·수출입·실적을 포함합니다. 공개 일정 확인 2026.12.02</small>');
+  root.onclick = event=>{
+    if (!portfolio || masked!==privateView) return;
+    const toggle = event.target.closest('[data-wb6]'), filter = toggle?.dataset.wb6;
+    const id = event.target.closest('[data-wb6-ics]')?.dataset.wb6Ics;
+    if (Object.hasOwn(wb6View,filter)) {
+      wb6View[filter] = !wb6View[filter];
+      toggle.setAttribute?.('aria-pressed',String(wb6View[filter]));
+      renderWb6(rows,reports,today);
+      root.querySelector(`[data-wb6="${filter}"]`)?.focus({preventScroll:true});
+    } else if (id==='all' || (id && all[id])) {
+      const message = wb6Download(id==='all' ? all : [all[id]]);
+      renderWb6(rows,reports,today);
+      $('wb6-feedback').textContent = message;
+    }
+  };
+}
+
 const activityDayMs = 86400000;
 
 function activityText(value) {
@@ -5836,15 +6056,19 @@ function scheduleRows(catalysts,today=todayInKorea()) {
   for (const row of Array.isArray(catalysts) ? catalysts : []) {
     if (!activityText(row?.event)) continue;
     const key = calendarTitle(row);
-    const found = combined.find(c => calendarTitle(c) === key && (
+    const found = combined.find(c => calendarTitle(c) === key &&
+      !(wb6Verified(c) && wb6Verified(row) && wb6Start(c) !== wb6Start(row)) && (
       c.date === row.date || (c.until && c.date <= row.date && row.date <= c.until) ||
       (key === '마이크론 FY2027 1분기 실적 발표' && row.date === '2026-12-17') ||
-      (c.confirmed === false && row.confirmed === true && c.date?.slice(0,7) === row.date?.slice(0,7))
+      (c.confirmed === false && row.confirmed === true && activityText(c.date).slice(0,7) === activityText(row.date).slice(0,7))
     ));
     if (!found) { combined.push({...row}); continue; }
     if (row.confirmed === true && activityUrl(row.src)) {
-      Object.assign(found,row);
-      delete found.until;
+      // 날짜만 확정된 자료가 앞서 받은 예상 시각까지 확정하지 않도록 분리한다.
+      const keepTime = found.date === row.date && wb6Verified(found) && !activityText(row.time) && !row.until;
+      const time = keepTime ? found.time : row.time;
+      Object.assign(found,row,{time});
+      if (!row.until) delete found.until;
     } else if (activityText(row.why) && found.why !== row.why && !row.why.includes('확인 필요')) {
       found.feedNote = row.why;
     }
@@ -5860,7 +6084,7 @@ function scheduleRows(catalysts,today=todayInKorea()) {
       start += Math.min(cycles,lastCycle)*week;
       c.date = new Date(start).toISOString().slice(0,10);
     }
-    const end = activityDate(c.until) ?? start;
+    const end = start === null ? null : Math.max(start,activityDate(c.until) ?? start);
     // 예상 기간이 진행 중일 때는 종료할 때까지 다가오는 일정에 남긴다.
     const date = start === null ? null : Math.min(end,Math.max(start,today));
     return {c,start,date,end};
@@ -5870,20 +6094,36 @@ function sortedAlerts(alerts) {
   return (Array.isArray(alerts) ? alerts : []).filter(a => activityText(a?.text))
     .sort((a,b) => dataTimestamp(b.t) - dataTimestamp(a.t));
 }
+// #36 원자료의 해결 표시는 우선한다. 로컬 표시는 같은 알림에만 적용한다.
+const e36Local = new Map();
+const e36Key = a => JSON.stringify([a.id,a.t,a.lvl,a.src,a.text,a.url]);
+function e36Source(a) {
+  const state = String(a.status || a.state || '').trim().toLowerCase();
+  if (a.resolved === true || (a.resolved_at && Number.isFinite(dataTimestamp(a.resolved_at))) || ['resolved','closed','해결됨','해결'].includes(state)) return 'resolved';
+  if (a.acknowledged === true || (a.acknowledged_at && Number.isFinite(dataTimestamp(a.acknowledged_at))) || a.ack === true || a.checked === true ||
+      ['ack','acknowledged','checked','read','확인됨'].includes(state)) return 'ack';
+  return 'new';
+}
+function e36State(a) {
+  const source = e36Source(a);
+  return source === 'resolved' ? source : e36Local.get(e36Key(a)) || source;
+}
 function scheduleCounts(rows,alerts,today,now=Date.now()) {
   const remaining=deskStage.remaining(rows,today,now);
   const near=remaining.length;
-  const warnings = alerts.filter(a => a.lvl === 'warn');
+  const warnings = alerts.filter(a => a.lvl === 'warn' && e36State(a) !== 'resolved');
   return {near,warnings,remaining};
 }
 // 일정의 time(HH:MM, 한국시간)이 있을 때만 시각을 표시한다. 없으면 '시간 미상'이며 추정하지 않는다.
 function scheduleClock(c) {
   const time = activityText(c.time);
-  const known = /^([01]\d|2[0-3]):[0-5]\d$/.test(time);
+  const zone = c.timezone ?? c.tz;
+  const known = (zone == null || ['KST','Asia/Seoul','+09:00','+0900'].includes(zone)) &&
+    /^([01]\d|2[0-3]):[0-5]\d$/.test(time);
   const passed = known && time < new Date(Date.now() + 9 * 3600000).toISOString().slice(11,16);
   return {known,passed,label:known ? time + (passed ? ' · 지남' : '') : '시간 미상'};
 }
-function calendarList(rows,today,clock=false) {
+function calendarList(rows,today,clock=false,full=false) {
   if (!rows.length) return '<p class="activity-sub">예정된 일정 없음</p>';
   const daysUntilSunday = (7 - new Date(today).getUTCDay()) % 7;
   const list = rows.map(({c, date, start, end}) => {
@@ -5893,10 +6133,15 @@ function calendarList(rows,today,clock=false) {
       n < 0 ? 'D+' + Math.abs(n) : (soon ? '이번 주 · ' : '') + 'D-' + n;
     if (c.until && date !== null) {
       when = today < start ? 'D-' + (start-today)/activityDayMs + '부터' :
-        today <= end ? '예상 기간 중' : '종료 D+' + (today-end)/activityDayMs;
+        today <= end ? (c.confirmed===false?'예상 기간 중':'진행 중') : '종료 D+' + (today-end)/activityDayMs;
     }
     const time = clock ? scheduleClock(c) : null;
     if (time) when = time.label;
+    const elapsed = full && wb6Past({c,end},today);
+    if (full && !c.until) {
+      const label = scheduleClock(c).known ? activityText(c.time)+' KST' : '시각 미상';
+      when = elapsed && n===0 ? label+' · 지남' : when+' · '+label;
+    }
     const weekday = c.until ? '~ ' + dayText(c.until) : date === null ? '' : '일월화수목금토'[new Date(date).getUTCDay()] + '요일';
     const stamp = date === null ? '<span class="activity-sub">날짜 미정</span>' :
       `<time class="activity-date" datetime="${esc(c.date)}">${dayText(c.date)}<small>${weekday}</small></time>`;
@@ -5912,7 +6157,7 @@ function calendarList(rows,today,clock=false) {
       e1718Unsure(c) ? '<span class="activity-badge e1718-x">확정 여부 미상</span>' : '', src ? '<a target="_blank" rel="noopener noreferrer" href="'+esc(src)+'" aria-label="'+esc(event)+' 공식 출처">공식 출처 ↗</a>' : ''].filter(Boolean).join('');
     const result = activityText(c.result);
 
-    const state = time ? (time.passed ? 'past' : 'soon') : soon ? 'soon' : n !== null && n < 0 ? 'past' : '';
+    const state = elapsed ? 'past' : time ? (time.passed ? 'past' : 'soon') : soon ? 'soon' : n !== null && n < 0 ? 'past' : '';
     return `<li class="${state}">${stamp}<div><div class="activity-when"><strong>${esc(title || event)}</strong>${when ? `<span class="activity-day">${when}</span>` : ''}</div>${subtitle ? `<span class="activity-sub activity-copy">${esc(subtitle)}</span>` : ''}${result ? `<span class="activity-sub calendar-result">결과 · ${esc(result)}</span>` : ''}${meta ? `<div class="calendar-row-meta">${meta}</div>` : ''}</div></li>`;
   }).join('');
   return `<ol class="activity-timeline${clock ? ' schedule-today' : ''}">${list}</ol>`;
@@ -5931,7 +6176,10 @@ function activityAlerts(rows,feed) {
   if (!rows.length) return header + '<p class="activity-sub e36-empty">' + (feed === undefined || feed === null ? '알림 미수집 · 자료에 알림 목록 없음' :
     !Array.isArray(feed) ? '알림 자료 형식 확인 필요 · 목록이 아님' : dropped ? '표시할 알림 없음 · 문구 없는 항목 ' + dropped + '건 제외' : '제공된 알림 없음 (0건)') + '</p>';
   const now = Date.now();
-  const list = rows.map(a => {
+  const labels = {new:'확인 전',ack:'확인됨',resolved:'해결됨'};
+  const groups = {new:[],ack:[],resolved:[]};
+  rows.forEach((a,index) => {
+    const state = e36State(a), original = e36Source(a);
     const source = activityText(a.src) || '출처 미상';
     const url = activityUrl(a.url);
     const text = esc(a.text);
@@ -5943,11 +6191,20 @@ function activityAlerts(rows,feed) {
       stamp = `<time datetime="${iso}" title="한국시간">${pre}${dayText(a.t)}</time>`;
     }
     if (when.future) stamp += '<b class="e36-flag e36-x">미래 시각</b>';
-    const warn = a.lvl === 'warn', lvl = activityText(a.lvl);
-    const level = warn ? '<span class="activity-badge warning">주의</span>' : lvl ? '<span class="activity-badge e36-lvl e36-x">단계 ' + esc(lvl) + '</span>' : '';
-    return `<li${warn ? ' class="e36-warn"' : ''}><div class="activity-alert-meta">${level}<span class="activity-badge${source === '버크셔' ? ' accent' : ''}">${esc(source)}</span>${stamp}</div>${url ? `<a class="activity-copy" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text}<span class="external" aria-label="새 창에서 열기">↗</span></a>` : `<p class="activity-copy">${text}</p>`}</li>`;
-  }).join('');
-  return header + `<ul class="activity-alerts">${list}</ul>` + (dropped > 0 ? '<p class="activity-sub e36-dropped e36-x">문구 없는 항목 ' + dropped + '건은 목록·건수에서 제외</p>' : '');
+    const warn = a.lvl === 'warn' && state !== 'resolved', lvl = activityText(a.lvl);
+    const level = warn ? '<span class="activity-badge warning">주의</span>' : lvl === 'warn' ? '<span class="activity-badge">주의 기록</span>' : lvl ? '<span class="activity-badge e36-lvl e36-x">단계 ' + esc(lvl) + '</span>' : '';
+    const control = (action,label) => `<button type="button" data-wb6-alert="${action}:${index}" aria-label="${label} · ${text}">${label}</button>`;
+    const controls = (state === 'new' ? control('ack','확인') : '') +
+      (state !== 'resolved' ? control('resolve','해결 처리') : '') +
+      (state !== original ? control('reset','표시 되돌리기') : '');
+    groups[state].push(`<li${warn ? ' class="e36-warn"' : ''}><div class="activity-alert-meta">${level}<span class="activity-badge${source === '버크셔' ? ' accent' : ''}">${esc(source)}</span>${stamp}</div>${url ? `<a class="activity-copy" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text}<span class="external" aria-label="새 창에서 열기">↗</span></a>` : `<p class="activity-copy">${text}</p>`}${controls ? '<div class="wb6-actions">'+controls+'</div>' : ''}</li>`);
+  });
+  const count = rows.filter(a=>a.lvl==='warn' && e36State(a)!=='resolved').length;
+  const guide = `<p class="activity-sub" role="status">주의 ${count}건 · 확인 전과 확인됨 중 주의 단계만 집계합니다. 해결된 알림은 제외합니다. 직접 바꾼 표시는 이 화면에서만 유지됩니다.</p>`;
+  const list = Object.entries(groups).map(([state,items]) =>
+    `<h3 class="wb6-state" data-wb6-state="${state}">${labels[state]} ${items.length}건</h3>`+
+    (items.length ? '<ul class="activity-alerts">'+items.join('')+'</ul>' : '')).join('');
+  return header + guide + list + (dropped > 0 ? '<p class="activity-sub e36-dropped e36-x">문구 없는 항목 ' + dropped + '건은 목록·건수에서 제외</p>' : '');
 }
 
 // ── 요소28 '투자근거 점검'(#thesis) 시작 ──
@@ -6645,17 +6902,20 @@ function e17After(root,news,feed,folds,focus) {
 }
 // 18: 오늘/이후/주의 줄·건수·정렬 그대로 + 경계 상태(계정 일정 미수집·날짜 미정·확정 여부 미상·알림 미수집·시각 표식)만.
 const e18Notes = '<ul class="e18-notes"><li>오늘 = 한국시간 날짜, 이후 = 일정 탭과 같은 날짜순(시장 영향 순위 아님). 시각이 없으면 ‘시간 미상’이며 만들지 않습니다.</li>' +
-  '<li>확정 거짓 = ‘예상 · 확정 아님’, 참·거짓 밖 값 = ‘확정 여부 미상’. ‘주의’는 알림의 주의 단계 수이며 알림 자료가 없으면 ‘미수집’입니다.</li></ul>';
-// 35: 월·고른 날·키보드 위치는 메모리에만(잠금 뒤 첫 렌더에서 처음 상태). 칸 건수 = 고른 분류의 그날 시작 일정 수.
+  '<li>확정 거짓 = ‘예상 · 확정 아님’, 참·거짓 밖 값 = ‘확정 여부 미상’. ‘주의’는 해결되지 않은 주의 단계 수이며 알림 자료가 없으면 ‘미수집’입니다.</li></ul>';
+// 35: 월·고른 날·키보드 위치는 메모리에만(잠금 뒤 첫 렌더에서 처음 상태). 날짜별 건수는 기간의 양 끝을 포함하고 월 합계는 일정별로 센다.
 let e35Month = '', e35Pick = '', e35Focus = '';
-const e35Notes = '<ul class="e35-notes"><li>달력은 저장하지 않는 보기 상태입니다. 날짜를 고르면 그날 시작하는 일정만(분류 적용) 보이고, 날짜 미정은 전체 목록 끝에 있습니다.</li>' +
-  '<li>칸의 N건 = 그날 일정 수, ‘오늘’ = 한국시간 오늘, 굵은 테두리 = 고른 날. 화살표·Home/End·PageUp/Down으로 옮기고 Enter로 고릅니다.</li></ul>';
+const e35Notes = '<ul class="e35-notes"><li>달력은 저장하지 않는 보기 상태입니다. 날짜를 고르면 그날 진행되는 일정이 보이고, 날짜 미정은 전체 목록 끝에 있습니다.</li>' +
+  '<li>기간 일정은 종료일까지 표시하고 월 합계에 한 번만 셉니다. 일정 탭 배지는 오늘부터 3일 후까지 남은 단일 날짜 일정 수입니다. 시각 미상은 포함하고 기간 일정은 제외합니다. ‘오늘’ = 한국시간 오늘, 굵은 테두리 = 고른 날. 화살표·Home/End·PageUp/Down으로 옮기고 Enter로 고릅니다.</li></ul>';
 const e35Iso = ms => new Date(ms).toISOString().slice(0,10);
 function e35Md(iso) {
   return dayText(iso) + ' (' + '일월화수목금토'[new Date(activityDate(iso)).getUTCDay()] + ')';
 }
+function e35Overlaps({start,end},first,last=first) {
+  return start !== null && start <= last && end >= first;
+}
 function e35Range(rows,today) {
-  const now = e35Iso(today).slice(0,7), months = rows.filter(({start}) => start !== null).map(({start}) => e35Iso(start).slice(0,7));
+  const now = e35Iso(today).slice(0,7), months = rows.filter(({start}) => start !== null).flatMap(({start,end}) => [e35Iso(start).slice(0,7),e35Iso(end).slice(0,7)]);
   return [months.reduce((a,b) => b < a ? b : a,now), months.reduce((a,b) => b > a ? b : a,now)];
 }
 function e35View(rows,today) {
@@ -6669,7 +6929,14 @@ function e35Shift(ym,n) {
 function e35Grid(rows,filtered,today,open) {
   const view = e35View(rows,today), [lo,hi] = e35Range(rows,today), [y,m] = view.split('-').map(Number);
   const first = Date.UTC(y,m - 1,1), size = new Date(Date.UTC(y,m,0)).getUTCDate(), lead = new Date(first).getUTCDay(), now = e35Iso(today), counts = new Map();
-  for (const {start} of filtered) if (start !== null) counts.set(e35Iso(start),(counts.get(e35Iso(start)) || 0) + 1);
+  const last = first + (size-1)*activityDayMs;
+  const month = filtered.filter(row=>e35Overlaps(row,first,last));
+  for (const {start,end} of month) {
+    for (let at=Math.max(first,start); at<=Math.min(last,end); at+=activityDayMs) {
+      const iso=e35Iso(at);
+      counts.set(iso,(counts.get(iso)||0)+1);
+    }
+  }
   const days = Array.from({length:size},(_,i) => e35Iso(first + i * activityDayMs));
   const stop = [e35Focus,e35Pick,now].find(d => days.includes(d)) || days[0], label = y + '년 ' + m + '월';
   const cells = days.map((iso,i) => {
@@ -6679,7 +6946,7 @@ function e35Grid(rows,filtered,today,open) {
       `<span class="e35-n">${i + 1}</span>${iso === now ? '<span class="e35-t">오늘</span>' : ''}${n ? '<span class="e35-c">' + n + '건</span>' : ''}</button>`;
   }).join('');
   const move = (step,text,off) => `<button type="button" class="e35-move" data-e35-move="${step}"${off ? ' aria-disabled="true"' : ''}>${text}</button>`;
-  const total = days.reduce((n,iso) => n + (counts.get(iso) || 0),0);
+  const total = month.length;
   return `<details class="e35-month e35-x"${open ? ' open' : ''}><summary>${label} 달력 · 일정 ${total}건${e35Pick ? ' · ' + e35Md(e35Pick) + ' 선택' : ''}</summary>` +
     `<div class="e35-nav">${move(-1,'‹ 이전 달',view <= lo)}<strong class="e35-title">${label}</strong>${move(1,'다음 달 ›',view >= hi)}${move(0,'오늘',false)}</div>` +
     `<div class="e35-grid" role="group" aria-label="${label} · 날짜를 고르면 아래 목록이 그날 일정으로 바뀝니다">` +
@@ -6687,11 +6954,11 @@ function e35Grid(rows,filtered,today,open) {
 }
 // 고른 날 목록: calendarList 계약 그대로, 분류와 교차. 빈 선택 문구는 '예정된 일정 없음'과 다르게.
 function e35Picked(filtered,today) {
-  const rows = filtered.filter(({start}) => start !== null && e35Iso(start) === e35Pick), now = e35Iso(today);
+  const picked = activityDate(e35Pick), rows = filtered.filter(row=>e35Overlaps(row,picked)), now = e35Iso(today);
   const cat = calendarCategory === '전체' ? '' : ' · ' + esc(calendarCategory);
   return `<p class="e35-sel e35-x" role="status"><b>${e35Md(e35Pick)}</b>${e35Pick === now ? ' · 오늘' : e35Pick < now ? ' · 지난 날' : ''} 선택${cat} · 일정 ${rows.length}건 ` +
     '<button type="button" class="e35-clear" data-e35-clear>전체 일정 보기</button></p>' +
-    (rows.length ? calendarList(rows,today) : `<p class="activity-sub e35-none e35-x">이 날 ${calendarCategory === '전체' ? '' : '‘' + esc(calendarCategory) + '’ 분류 '}일정 없음</p>`);
+    (rows.length ? calendarList(rows,today,false,true) : `<p class="activity-sub e35-none e35-x">이 날 ${calendarCategory === '전체' ? '' : '‘' + esc(calendarCategory) + '’ 분류 '}일정 없음</p>`);
 }
 // 격자 안에서만 화살표·Home/End·PageUp/Down(다른 키·조합키는 그대로).
 function e35Key(event,rows,today) {
@@ -6728,7 +6995,7 @@ function e35Scroll(calendar,anchor) {
   if (Math.abs(shift) >= 1) window.scrollBy({top:shift,behavior:'instant'});
 }
 // 36: 단계 → 출처 → 시각 → 원문. 'warn'만 '주의'(기존 판정), 그 밖 단계는 글자만. 미수집·형식·0건·문구 없음 구분.
-const e36Notes = '<ul class="e36-notes"><li>‘주의’(warn)만 강조하고 그 밖 단계 표기는 글자 그대로(새 단계·위험도 없음). 시각은 최근순, HH:MM뿐이면 ‘날짜 미상’.</li>' +
+const e36Notes = '<ul class="e36-notes"><li>‘주의’(warn)만 강조하고 그 밖 단계 표기는 글자 그대로(새 단계·위험도 없음). 상태별 최근순입니다. 직접 바꾼 표시는 잠금·개인정보 숨김·페이지 재시작 시 초기화됩니다. HH:MM뿐이면 ‘날짜 미상’.</li>' +
   '<li>알림이 없다는 표시는 시장 안전·봇 정상·매수 가능 판단이 아닙니다. 목록 자료가 없으면 ‘미수집’, 비었으면 ‘제공된 알림 없음’.</li></ul>';
 // ── 요소17·18·35·36 보조 함수 끝 ──
 function renderDigest(data,upcoming,today,news=newsArticles(data.news)) {
@@ -6761,6 +7028,7 @@ function updateSignals(data=portfolio,due,today=todayInKorea()) {
   if (data && !due) {
     const agenda=privateView?{...data,alerts:[],catalysts:[]}:data;
     due=scheduleRows(agenda.catalysts,today);
+    renderSchedule(agenda,due,today);
     renderScheduleDigest(agenda,due.filter(row=>row.date!==null && row.date>=today),today,now);
   }
   const signals=data && deskStage.signals({
@@ -6831,15 +7099,21 @@ function renderCalendar(rows,today,byUser=false) {
   if (portfolio === null) e35Month = e35Pick = e35Focus = '';
   const expanded = calendar.querySelector('.calendar-history')?.open;
   const filtered = rows.filter(({c})=>calendarCategory === '전체' || c.cat === calendarCategory);
-  const upcoming = filtered.filter(({date})=>date === null || date >= today);
-  const past = filtered.filter(({date})=>date !== null && date < today).reverse();
+  const ongoing = [], upcoming = [], past = [], now = Date.now();
+  for (const row of filtered) {
+    if (row.end > row.start && e35Overlaps(row,today)) ongoing.push(row);
+    else if (wb6Past(row,today,now)) past.push(row);
+    else upcoming.push(row);
+  }
+  past.reverse();
+  const active = ongoing.length ? `<section id="wb6-ongoing"><h3>진행 중 ${ongoing.length}건</h3>${calendarList(ongoing,today,false,true)}</section>` : '';
   const chips = calendarCategories.map(cat=>`<button type="button" class="news-chip" data-calendar-cat="${cat}" aria-pressed="${cat===calendarCategory}" aria-controls="calendar-results">${cat}</button>`).join('');
   const anchor = byUser ? null : e35Anchor(calendar);
   const painted = e1718Paint(calendar,e1633Head(panelHead('calendar','투자 일정 ' + filtered.length + '건',
     '한국시간 기준 · 각 행의 공식 발표기관과 기업 IR 자료 · 공지 변경에 따라 수동 갱신','공개 일정 확인 2026.12.02 KST'),e35Notes) +
     `<div class="news-chips calendar-filters" role="group" aria-label="일정 분류">${chips}</div>` + e35Grid(rows,filtered,today,calendar.querySelector('.e35-month')?.open) +
-    `<div id="calendar-results">` + (e35Pick ? e35Picked(filtered,today) : calendarList(upcoming,today) +
-    (past.length ? `<details class="calendar-history"${expanded ? ' open' : ''}><summary>지난 일정 ${past.length}건 보기</summary>${calendarList(past,today)}</details>` : '')) + '</div>');
+    `<div id="calendar-results">` + (e35Pick ? e35Picked(filtered,today) : active + (upcoming.length || !active ? calendarList(upcoming,today,false,true) : '') +
+    (past.length ? `<details class="calendar-history"${expanded ? ' open' : ''}><summary>지난 일정 ${past.length}건 보기</summary>${calendarList(past,today,false,true)}</details>` : '')) + '</div>');
   if (painted) e35Scroll(calendar,anchor);
   calendar.onclick = event => {
     const day = event.target.closest('[data-e35-day]'), move = event.target.closest('[data-e35-move]'), clear = event.target.closest('[data-e35-clear]');
@@ -6862,11 +7136,28 @@ function renderCalendar(rows,today,byUser=false) {
   calendar.onkeydown = event => e35Key(event,rows,today);
 }
 function renderSchedule(data,rows,today) {
+  if (privateView) {
+    data = {alerts:[],catalysts:[],signals134:data.signals134};
+    rows = scheduleRows([],today);
+    e36Local.clear();
+  }
   const alerts = sortedAlerts(data.alerts);
+  renderWb6(rows,data.signals134?.market?.reports,today);
   renderCalendar(rows,today);
   e1718Paint($('alerts'),activityAlerts(alerts,data.alerts));
   $('calendar').toggleAttribute('data-empty',!rows.length);
   $('alerts').toggleAttribute('data-empty',!alerts.length);
+  $('alerts').onclick = privateView ? null : event=>{
+    const target=event.target.closest('[data-wb6-alert]');
+    if (!target || !portfolio || privateView) return;
+    const [action,index]=target.dataset.wb6Alert.split(':'), a=alerts[index];
+    if (!a || !['reset','ack','resolve'].includes(action) || e36Source(a)==='resolved') return;
+    if (action==='reset') e36Local.delete(e36Key(a));
+    else e36Local.set(e36Key(a),action==='resolve'?'resolved':'ack');
+    renderSchedule(data,rows,today);
+    renderScheduleDigest(data,rows.filter(row=>row.date!==null && row.date>=today),today);
+    $('alerts').querySelector(`[data-wb6-alert$=":${index}"]`)?.focus({preventScroll:true});
+  };
 
 }
 // 청약홈 공고일에 적용되는 주택공급규칙(2026-11-24 시행). 법제처 원문은 카드와 research/subs_rules.md에 연결한다.
@@ -9540,6 +9831,7 @@ function clearDashboard() {
   clearInterval(refreshTimer);
   clearCoin();
   ai07.clear();
+  clearWb6();
   guObserver?.disconnect();
   estateAllGroupOpen.clear();
   resetLinePlots();
@@ -9744,6 +10036,7 @@ const privacyControl=deskStage.privacy(()=>localStorage,hidden=>{
   button.innerHTML=icon(hidden?'eyeOff':'eye',19);
   if (!changed || !portfolio) return;
   if (hidden) {
+    e35Month = e35Pick = e35Focus = '';
     overviewTouch=null;
     closeLineTip();
     highlightAsset(null);
