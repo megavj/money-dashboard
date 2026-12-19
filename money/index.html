@@ -2518,6 +2518,54 @@ html[data-private] :is(.estate-digest-high,.estate-shortcuts [data-section=estat
   #news02Lab [aria-pressed=true] {outline:2px solid Highlight}
   #news02Sentiment .n02-chart {display:none}
 }
+
+/* WB-48 · 주식 탭 */
+#wb4-signals {margin-top:12px;container-type:inline-size;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+#wb4-signals .wb4-head,#wb4-summary article>div {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 10px}
+#wb4-signals .wb4-head {align-items:center;margin-bottom:8px}
+#wb4-signals h2 {font-size:18px;letter-spacing:-.035em}
+#wb4-signals h3,#wb4-audit h3 {font-size:15px;color:var(--text);line-height:1.45}
+#wb4-toggle {min-height:44px;padding:6px 12px;border-radius:4px;border:1px solid var(--line);font-size:13px;font-weight:650;color:var(--accent)}
+#wb4-toggle::after {content:"＋";margin-left:6px}
+#wb4-toggle[aria-expanded=true]::after {content:"−"}
+#wb4-toggle:is(:hover,[aria-expanded=true]) {background:var(--accent-soft);border-color:var(--accent)}
+#wb4-summary,#wb4-checks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px}
+#wb4-summary article,#wb4-checks section {display:grid;min-width:0;align-content:start;gap:4px;border-top:1px solid var(--line);padding-top:9px}
+#wb4-summary article>div:first-child {font-size:15px;font-weight:650}
+#wb4-summary .wb4-memory {background:var(--surface);padding:9px 12px;gap:8px}
+#wb4-summary .wb4-memory>div {font-size:13px;font-weight:400}
+#wb4-summary small,#wb4-checks,#wb4-audit small,#thesis .wb4-evidence {font-size:12px;color:var(--muted)}
+#wb4-checks {margin-top:10px}
+#wb4-checks b {color:var(--text)}
+#wb4-reports>div+div {border-top:1px dotted var(--line);padding-top:6px}
+#wb4-audit,#plan .wb4-plan,#prediction .wb4-actual {background:var(--surface);padding:10px 12px;border-inline-start:2px solid var(--line);font-size:13px}
+#wb4-audit {display:grid;gap:6px;margin-top:14px;border-color:var(--accent);overflow-wrap:anywhere}
+#wb4-audit>p {color:var(--muted)}
+#wb4-audit>div {padding-top:6px;border-top:1px solid var(--line)}
+#prediction .wb4-actual {gap:0}
+#prediction .mkt-pred-num,#intra .data-asof {white-space:normal;overflow-wrap:anywhere}
+#prediction .mkt-pred-facts dd {min-width:0;overflow-wrap:anywhere}
+#memory-prices .wb4-period {display:block;font-size:12px;color:var(--muted);font-weight:500}
+#memory-prices .memory-mobile-label:empty {display:none}
+#market .mkt-fut.is-old :is(strong,small,.mkt-fut-name) {color:var(--muted);font-weight:500}
+#market .mkt-fut-time {flex:0 1 auto;min-width:0}
+#market .mkt-sec-val {border-top:2px solid var(--hero-line);background:var(--surface);padding:12px}
+#market .mkt-sec-fut {border-top-color:var(--accent)}
+#indices .wb4-index {margin-top:7px;color:var(--text);font-size:13px}
+#indices .mkt-index-foot {flex-wrap:wrap;gap:2px 8px}
+#plan .wb4-plan {margin-block:8px}
+@container (max-width:840px) {
+  #wb4-summary,#wb4-checks {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #wb4-summary .wb4-memory,#wb4-reports {grid-column:1/-1}
+  #wb4-summary .wb4-memory {grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 20px}
+  #wb4-summary .wb4-memory small {grid-column:1/-1}
+}
+@container (max-width:560px) {
+  #wb4-summary,#wb4-checks,#wb4-summary .wb4-memory {grid-template-columns:minmax(0,1fr)}
+  #wb4-summary article {gap:2px}
+  #wb4-summary .wb4-memory {padding:8px}
+  #memory-prices .memory-table td {white-space:normal;overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
@@ -2596,7 +2644,7 @@ html[data-private] :is(.estate-digest-high,.estate-shortcuts [data-section=estat
       <div class="tab-page" role="tabpanel" id="page-news" aria-labelledby="tab-news" tabindex="0" hidden>
 <header class="folio-heading"><p class="folio-no">No. 02 — News</p><h2>뉴스</h2></header><div id="newsContent"></div></div>
       <div class="tab-page" role="tabpanel" id="page-stocks" aria-labelledby="tab-stocks" tabindex="0" hidden>
-<header class="folio-heading"><p class="folio-no">No. 03 — Equities</p><h2>주식</h2></header><section class="panel sig134" id="market134"></section><div id="stocksContent"></div></div>
+<header class="folio-heading"><p class="folio-no">No. 03 — Equities</p><h2>주식</h2></header><section class="panel" id="wb4-signals" aria-label="반도체 신호"></section><section class="panel sig134" id="market134"></section><div id="stocksContent"></div></div>
       <div class="tab-page" role="tabpanel" id="page-coin" aria-labelledby="tab-coin" tabindex="0" hidden>
 <header class="folio-heading"><p class="folio-no">No. 04 — Digital Assets</p><h2>코인</h2></header><div id="coinContent"></div></div>
       <div class="tab-page schedule-layout" role="tabpanel" id="page-schedule" aria-labelledby="tab-schedule" tabindex="0" hidden>
@@ -3317,13 +3365,15 @@ function stockComparison(timestamp,c){
 }
 function stockChart(h,c,selected){
   const values=Array.isArray(c.c)?c.c:[],dates=Array.isArray(c.d)?c.d:[];
-  const asof=dayText(c.asof)||dayText(dates[dates.length-1]);
+  const asof=dayText(c.asof)||dayText(deskSummary.snapshotDay(dates.at(-1)));
   const dateLabel=asof?asof+' 기준':'';
-  const ma=[{window:20,color:'var(--warn)'},{window:60,color:'var(--down)'}].map(s=>({...s,visible:selected?.has(String(s.window)),values:stockMovingAverage(values,s.window)})).filter(s=>s.values.some(v=>v!==null));
+  const days=values.map((_,i)=>deskSummary.snapshotDay(dates[i]));
+  const ordered=dates.length===values.length && days.every((day,i)=>day && (!i || day>days[i-1]));
+  const ma=!ordered ? [] : [{window:20,color:'var(--warn)'},{window:60,color:'var(--down)'}].map(s=>({...s,visible:selected?.has(String(s.window)),values:stockMovingAverage(values,s.window)})).filter(s=>s.values.some(v=>v!==null));
   const avg=lpPlain(h.avg);
   const choices=ma.map(s=>'<button class="stock-ma" type="button" aria-pressed="'+(s.visible?'true':'false')+'" data-window="'+s.window+'" style="--ma-color:'+s.color+'">'+s.window+'일선</button>').join('');
-  const chart=linePlot({dates,values,label:(h.name||h.code||'종목')+' 종가',height:150,color:'var(--accent)',axis:true,axisFormat:v=>fmt(v/10000,1),format:stockWon,ref:avg,overlays:ma});
-  return '<div class="stock-chart-box"><div class="stock-detail-head"><h3>종가 추이</h3><small>'+esc(dateLabel)+'</small></div>'+e25Period(values,dates)+'<div class="stock-corner-head">'+(avg===null?'':'<span class="stock-legend">평균 매입가 '+stockWon(avg)+'</span>')+'<div class="stock-switches">'+choices+'</div></div>'+chart+'<div class="stock-dates"><span>'+esc(dayText(dates[0]))+'</span><span>'+esc(dayText(dates[dates.length-1]))+'</span></div></div>';
+  const chart=linePlot({dates:days,values,label:(h.name||h.code||'종목')+' 종가',height:150,color:'var(--accent)',axis:true,axisFormat:v=>fmt(v/10000,1),format:stockWon,ref:avg,overlays:ma});
+  return '<div class="stock-chart-box"><div class="stock-detail-head"><h3>종가 추이</h3><small>'+esc(dateLabel)+'</small></div>'+e25Period(values,days,ordered)+'<div class="stock-corner-head">'+(avg===null?'':'<span class="stock-legend">평균 매입가 '+stockWon(avg)+'</span>')+'<div class="stock-switches">'+choices+'</div></div>'+chart+'<div class="stock-dates"><span>'+esc(dayText(days[0]))+'</span><span>'+esc(dayText(days.at(-1)))+'</span></div></div>';
 }
 function stockStats(c,flow){
   const returns=[['w1','1주'],['m1','1개월'],['m3','3개월'],['m6','6개월'],['ytd','올해']].filter(([k])=>lpPlain(c.r?.[k])!==null);
@@ -3454,13 +3504,13 @@ function e14Days(usItems) {
 }
 // 22 읽는 법(새 판정·매매 의견 없음, 단위·기준·막대 뜻만)
 const e22More = '<details class="e22-more" data-fold="more"><summary>읽는 법</summary><ul>' +
-  '<li>‘장중 시세’·‘전일 대비’는 한국투자증권 시세 자료값입니다. 장 상태(장 시작 전·장중·장 마감 후·휴장일)는 자료 시각으로만 나누며, 지금 이 순간의 시세라는 뜻은 아닙니다.</li>' +
+  '<li>시세와 전일 대비는 한국투자증권 자료입니다. 시간대 구분은 자료 시각 기준이며 실제 개장 여부는 확인되지 않습니다.</li>' +
   '<li>‘계좌 평가가’·‘매입 원금 대비 수익률’은 계좌 집계 값이라 시세와 시각·값이 다를 수 있고, 화면에서 맞추지 않습니다. 전일 대비 등락률과 기준이 다릅니다.</li>' +
   '<li>순매수 금액은 자료의 원 단위를 억 원으로 바꿔 보여 주고, 외국인 수량은 주 단위입니다. 막대 길이는 이 화면 종목들의 순매수 금액 중 가장 큰 값 기준이며 매매 판단이 아닙니다.</li>' +
   '<li>값이 없으면 —(자료 없음, 0과 다름)으로 둡니다.</li></ul></details>';
 // 25 차트 기간 안내: 값과 날짜가 함께 있는 점의 처음~끝 날짜·관측 수만 센다. 날짜 없는 점은 달력 날짜로 바꾸지 않고 개수만,
-// 정렬·보간·빈 값·이동평균은 기존(linePlot·stockMovingAverage) 그대로이며 다시 계산하지 않는다.
-function e25Period(values,dates) {
+// 일봉은 자료 순서대로 두되 날짜가 빠지거나 오름차순이 아니면 이동평균을 계산하지 않는다.
+function e25Period(values,dates,ordered) {
   const valid = values.flatMap((v,i) => lpPlain(v) === null ? [] : [i]);
   if (!valid.length) return '<p class="e25-period">종가 자료 없음</p>';
   const dated = valid.filter(i => stockDate(dates[i])), days = dated.map(i => stockDate(dates[i]));
@@ -3470,6 +3520,7 @@ function e25Period(values,dates) {
     valid.length > dated.length ? '날짜 없는 관측 ' + (valid.length - dated.length) + '개' : '', valid.length === 1 ? '선을 그릴 관측값 부족' : '',
     values.length > valid.length ? '빈 값 ' + (values.length - valid.length) + '개는 선을 끊어 표시' : '', low ? '0 이하 종가 ' + low + '개 · 자료 확인' : '',
     days.some((d,k) => k && d < days[k-1]) ? '날짜 순서가 오름차순이 아님 · 자료 확인' : '', days.some(d => d > e1425Today()) ? '오늘보다 늦은 날짜 포함 · 자료 확인' : '',
+    ordered===false ? '날짜 누락·역순·중복 확인 필요 · 이동평균선 계산 보류' : '',
     '가격 원, 세로축 만원'].filter(Boolean);
   return '<p class="e25-period">' + esc(parts.join(' · ')) + '</p>';
 }
@@ -3496,6 +3547,12 @@ function stockIntraMini(data) {
 }
 function stockIntraday(data) {
   const items = stockIntraItems(data);
+  const rawStamp = data.intra?.asof;
+  const stamp = /^\d{4}[-./]?\d{2}[-./]?\d{2}/.test(String(rawStamp)) && !deskSummary.snapshotDay(rawStamp) ? '' : rawStamp;
+  const clock = quoteClock(stamp);
+  const period = clock !== '시각 미상' && stockDate(stamp) ? marketPhase(stamp) : '';
+  const phase = period==='휴장일' ? '' : period;
+  const asof = [dayText(stamp),clock==='시각 미상' ? '거래 시각 미상' : '',phase ? '시각상 ' + phase : '', '휴장 여부 미확인'].filter(Boolean).join(' · ');
   const holdings = Array.isArray(data.holdings) ? data.holdings : [];
   const account = accountCheck(data,'kis');
   const accountStamp = account.failed ? account.last : data.t;
@@ -3523,7 +3580,7 @@ function stockIntraday(data) {
     return '<article class="intra-card e22-card" id="e22-card-' + i + '" tabindex="-1" data-e1425="' + i + '"><div class="intra-name"><h3>' + esc(item.name || item.code || '종목') + '</h3>' +
       (item.code && item.name ? '<small>' + esc(item.code) + '</small>' : '') + '</div><div class="e22-groups">' +
       '<section class="e22-group e22-quote" aria-label="시세"><h4 class="e22-gh">시세</h4><dl>' +
-      row(((marketPhase(data.intra?.asof) || '장중') === '장중' ? '장중 시세' : marketPhase(data.intra?.asof) + ' 시세') + ' <span class="asof-clock">' + quoteClock(data.intra?.asof) + '</span>',
+      row((phase ? phase + ' 시세' : '시세') + ' <span class="asof-clock">' + clock + '</span>',
         stockWon(price), ' class="quote-primary"' + quoteWatch(item,'px'), ' e22-key') +
       row('전일 대비', stockPercent(item.chg), ' class="' + stockSide(item.chg) + '"' + quoteWatch(item,'chg')) + '</dl>' +
       (price !== null && price <= 0 ? '<p class="e22-flag">가격 확인 필요</p>' : '') + '</section>' +
@@ -3536,8 +3593,8 @@ function stockIntraday(data) {
       stat('외국인 지분율',unit(item.frgn_own,'%',2)) + stat('52주 고점 대비',stockPercent(drawdown),stockSide(drawdown)) +
       stat('PER',unit(item.per,'배',2)) + stat('PBR',unit(item.pbr,'배',2)) + '</dl></article>';
   });
-  return panelHead('activity','종목 시세·수급',stockIntraSchedule(data),(marketPhase(data.intra?.asof) || '시각') + ' ' + (dayText(data.intra?.asof) || '시각 미상')) + accountWarnings(data,['kis']) + e1425Time(data,'e22-time') + (cards.length
-    ? '<div class="intra-cards">' + cards.join('') + '</div>' + e22More : '<p class="panel-meta">장중 자료 없음</p>');
+  return panelHead('activity','종목 시세·수급',stockIntraSchedule({intra:{asof:stamp}}),asof) + accountWarnings(data,['kis']) + (stamp ? e1425Time(data,'e22-time') : '') + (cards.length
+    ? '<div class="intra-cards">' + cards.join('') + '</div>' + e22More : '<p class="panel-meta">시세 자료 없음</p>');
 }
 // ── 요소24 '반도체 업황 · 메모리 가격'(#memory-prices) 시작 ──
 // 자료: dram{src, upd, asof, note, items[{name, grp, avg, chg, w1, m1, spark}]}. 요약 memoryDigest와 공용 memoryItems·memoryPrice·memoryStamp·
@@ -3557,7 +3614,7 @@ function renderMemoryPrices(dram) {
   const focusKey = !active || active === panel || !panel.contains(active) ? '' : active.matches('.lp-track') ? 'plot:' + rowsBefore.indexOf(active.closest('tr')) :
     active.matches('summary') ? (active.closest('.e24-more') ? 'more' : 'head') : active.matches('.e24-basis a') ? 'src' : '';
   const wasOpen = {head: Boolean(panel.querySelector('.panel-head details.source-info')?.open), more: Boolean(panel.querySelector('details.e24-more')?.open)};
-  const changes = items.filter(item => item.grp === 'D램 현물').map(item => num(item.chg)).filter(v => v !== null);
+  const changes = items.filter(item => item.grp === 'D램 현물' && stockMemoryKind(item)!=='HBM').map(item => num(item.chg)).filter(v => v !== null);
   const mean = changes.length ? changes.reduce((sum,v) => sum + v,0) / changes.length : null;
   const direction = mean === null || Math.abs(mean) <= .1 + Number.EPSILON ? '' : stockSide(mean);
   const summary = mean === null ? 'D램 현물가 변동 자료 없음' : 'D램 현물가 ' +
@@ -3566,8 +3623,8 @@ function renderMemoryPrices(dram) {
   const hidden = text => '<span class="e24-sr">' + text + '</span>';
   // 보통 길이 값은 기준본처럼 한 줄(nowrap), 아주 긴 값(13자 이상)만 칸 안에서 줄바꿈해 카드 밖으로 넘치지 않게 한다.
   const wrap = text => text.length > 12 ? ' e24-wrap' : '';
-  const changeCell = (label,value) => '<td class="' + stockSide(value) + wrap(stockPercent(value)) + '"><small class="memory-mobile-label">' +
-    label + '</small>' + stockPercent(value) + (lpPlain(value) === null ? hidden(' 자료 없음') : '') + '</td>';
+  const changeCell = (label,value,basis='') => '<td class="' + stockSide(value) + wrap(stockPercent(value)) + '"><small class="memory-mobile-label">' +
+    label + '</small>' + (basis ? '<small class="wb4-period">' + basis + '</small>' : '') + stockPercent(value) + (lpPlain(value) === null ? hidden(' 자료 없음') : '') + '</td>';
   const priceCell = value => {
     const price = num(value);
     if (price === null) return '<td><strong>—</strong>' + hidden(' 자료 없음') + '</td>';
@@ -3593,7 +3650,7 @@ function renderMemoryPrices(dram) {
     }
     return '<tr><th scope="row"><span class="memory-product"><span class="e24-name">' + esc(name) + '</span>' +
       (group ? '<small class="memory-group">' + esc(group) + '</small>' : '<small class="memory-group">분류 미상</small>') + '</span></th>' +
-      priceCell(item.avg) + changeCell('직전',item.chg) + changeCell('7일',item.w1) +
+      priceCell(item.avg) + changeCell('',item.chg,stockMemoryBasis(group)) + changeCell('7일',item.w1) +
       changeCell('30일',item.m1) + '<td class="memory-chart">' + chart + '</td></tr>';
   }).join('');
   const skipped = Array.isArray(dram.items) ? dram.items.length - items.length : 0;
@@ -3623,7 +3680,204 @@ function renderMemoryPrices(dram) {
   again?.focus({preventScroll:true});
 }
 // ── 요소24 끝 ──
+// #54 기존 실적 화면과 동일한 보정값만 대조한다. 발표일은 수동 확인일이 아니다.
+const stockReportRefs={'NVDA2026-11-17':[1158.44,1300,'https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/'],'AVGO2026-12-09':[354,387,'https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026']};
+function stockReportChecks(reports) {
+  const figure = v => Number.isFinite(v) ? fmt(v,2) : '미제공';
+  const rows = [];
+  for (const k of ['MU','NVDA','AVGO']) {
+    const events = reports?.[k]?.events;
+    if (!Array.isArray(events)) continue;
+    events.forEach((event,i) => {
+      if (!event || typeof event !== 'object') return;
+      const day = deskSummary.date(event.date);
+      const ref = i === 0 && day ? stockReportRefs[k + event.date] : null;
+      const checked = deskSummary.date(event.manual_checked_at);
+      const correction = (label,raw,value) => '<p>' + label + ' 원자료 ' + figure(raw) + ' → ' + figure(value) +
+        ' · 차이 ' + (Number.isFinite(raw) ? stockSigned(value-raw,2) : '미상') + '</p>';
+      const reaction = (label,date,rate) => label + ' ' + (deskSummary.date(date) || '기준일 미상') + ' ' + stockPercent(rate);
+      const krDay = j => Array.isArray(event.kr_date) ? event.kr_date[j] : event.kr_date;
+      rows.push('<div><b>' + k + ' · 미국 발표일 ' + (day || '미상') + '</b>' +
+        (ref ? '<p>수동 보정 · <a href="' + esc(ref[2]) + '" target="_blank" rel="noopener noreferrer">회사 발표문 ↗</a> · 억 달러 · 확인일 ' + (checked || '미상') + '</p>' +
+          correction('매출',event.rev,ref[0]) + correction('전망',event.guide,ref[1]) : '') +
+        '<p>발표 후 반응 · ' + [reaction('미국',event.us_date,event.us),reaction('국내 삼성전자',krDay(0),event.kr?.[0]),
+          reaction('SK하이닉스',krDay(1),event.kr?.[1])].join(' · ') + '</p></div>');
+    });
+  }
+  return rows.length ? rows.join('') : '<p>실적 원자료 미제공</p>';
+}
+
+function stockMemoryBasis(group) {
+  const g = activityText(group);
+  if (g === 'D램 현물') return '직전 거래';
+  return /^(?:D램 )?(?:모듈|낸드|그래픽)(?: 현물)?$/.test(g) ? '직전 주' : '기준 미상';
+}
+function stockMemoryKind(item) {
+  const label = activityText(item.grp) + ' ' + activityText(item.name);
+  if (/\bHBM\d*[a-z]*\b|고대역폭\s*메모리/i.test(label)) return 'HBM';
+  return /D램|\bDRAM\b|\b(?:LP)?DDR\d/i.test(label) ? 'D램' : '';
+}
+
+// 주식 탭 상단은 고정된 두 종목의 공개 시세와 수급만 사용한다.
+function renderStockSignals(data) {
+  const host = $('wb4-signals');
+  if (!host.querySelector('[data-wb4]')) {
+    host.innerHTML = '<div class="wb4-head"><h2>반도체 신호</h2>' +
+      '<button type="button" id="wb4-toggle" data-wb4 aria-controls="wb4-checks" aria-expanded="false">자료 검증 보기</button></div>' +
+      '<div id="wb4-summary"></div><div id="wb4-checks" hidden></div>';
+    const button = $('wb4-toggle'), checks = $('wb4-checks');
+    button.onclick = () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded',String(open));
+      button.textContent = open ? '자료 검증 접기' : '자료 검증 보기';
+      checks.hidden = !open;
+    };
+  }
+  const items = stockIntraItems(data), memory = memoryItems(data.dram);
+  const formatFlow = value => {
+    const v = num(value);
+    if (v===null) return '미제공';
+    if (v!==0 && Math.abs(v)<.01) return deskSummary.flow(v*1e8);
+    return '<b class="' + stockSide(v) + '">' + stockSigned(v,Number.isInteger(v)?0:2) + '억 원</b>';
+  };
+  const quoteStamp = deskSummary.snapshotDay(data.intra?.asof) ? dayText(data.intra.asof) : '시각 미상';
+  const companies = [['005930','삼성전자'],['000660','SK하이닉스']];
+  const quotes = companies.map(([code,name]) => {
+    const q = items.find(x => String(x.code) === code) || {};
+    const flow = data.flows?.[code] || {}, date = deskSummary.date(flow.date);
+    return '<article data-wb4-code="' + code + '"><div><h3>' + name + '</h3><span>' +
+      (num(q.px)>0 ? stockWon(q.px) : '시세 미제공') + ' <b class="' + stockSide(q.chg) + '">' + stockPercent(q.chg) + '</b></span></div>' +
+      '<small>5거래일 순매수 · ' + (date ? date + ' 기준' : '기준일 미상') + '</small>' +
+      '<div><span>외국인 ' + formatFlow(flow.f5) + '</span><span>기관 ' + formatFlow(flow.i5) + '</span></div>' +
+      '<small>시세 기준 외국인 ' + (num(q.frgn_krw) === null ? '미제공' : deskSummary.flow(q.frgn_krw)) + ' · ' + esc(quoteStamp) + '</small></article>';
+  });
+  const valid = x => num(x.avg)>0 && num(x.avg)<1e15;
+  const product = x => esc(activityText(x.name) || activityText(x.grp) || '품목명 미상');
+  const groups = ['D램','HBM'].map(kind => {
+    const rows = memory.filter(x => stockMemoryKind(x)===kind), first = rows.find(valid);
+    return '<div data-wb4-memory="' + kind + '"><h3>' + kind + '</h3>' +
+      (first ? '<span>' + product(first) + ' <b>' + memoryPrice(first.avg) + '</b></span>' :
+        '<span>' + (rows.length ? '가격 확인 필요' : '가격 미제공') + '</span>') + '</div>';
+  });
+  $('wb4-summary').innerHTML = quotes.join('') + '<article class="wb4-memory">' + groups.join('') +
+    '<small>품목별 평균가 · USD · ' + esc(dayText(data.dram?.asof) || '수집 시각 미상') + '</small></article>';
+  const details = memory.filter(stockMemoryKind).map(x =>
+    '<p>' + product(x) + ' · ' + (valid(x) ? memoryPrice(x.avg) : '가격 미확인') +
+    ' · ' + stockMemoryBasis(x.grp) + ' ' + stockPercent(x.chg) + '</p>').join('');
+  $('wb4-checks').innerHTML =
+    '<section><h3>수급 기준</h3><p>5거래일은 종목별 기준일의 순매수 합계입니다. 한국투자증권 시세의 외국인 순매수와 기간이 다릅니다. 기관 자료가 없을 때 프로그램 매매로 대체하지 않습니다.</p>' +
+    companies.map(([code,name]) => {
+      const flow = data.flows?.[code], day = deskSummary.date(flow?.date);
+      const quoteDay = deskSummary.snapshotDay(data.intra?.asof);
+      const timing = !quoteDay || !day ? '기준일 대조 불가' : day===quoteDay ? '시세와 수급 기준일 일치' : '시세와 수급 기준일 다름';
+      const missing = [num(flow?.f5)===null ? '외국인' : '',num(flow?.i5)===null ? '기관' : ''].filter(Boolean);
+      return '<p><b>' + name + '</b> · ' + timing + (missing.length ? ' · ' + missing.join('·') + ' 미제공' : '') + '</p>';
+    }).join('') + '</section>' +
+    '<section><h3>메모리 가격 근거</h3><p>출처 ' + esc(activityText(data.dram?.src) || '미상') +
+    ' · 갱신 ' + esc(activityText(data.dram?.upd) || '미상') + '</p>' +
+    (details || '<p>D램·HBM 가격 자료 없음</p>') +
+    '<p>요약에는 각 분류에서 가격이 있는 첫 품목을 표시합니다. HBM은 명시된 품목만 표시하며 외부 대조 여부는 미확인입니다.</p></section>' +
+    '<section id="wb4-reports"><h3>실적 보정과 반응 기준일</h3>' + stockReportChecks(data.signals134?.market?.reports) + '</section>';
+}
+
+// audit만 완료된 다음 종가의 표본 외 집계로 취급한다. 현재 범위, 일봉, 실제 비교가로 재구성하지 않는다.
+function stockPredictionAudit(audit) {
+  const today = e1425Today();
+  const row = item => {
+    const {name,code,n,hits,mae,start,end} = item || {};
+    const label = [activityText(name),activityText(code)].filter(Boolean).join(' · ');
+    const from = deskSummary.date(start), to = deskSummary.date(end);
+    const reason = !label ? '종목 미확인' :
+      !from || !to || from>to || to>today ? '검증 기간 확인 필요' :
+      !Number.isSafeInteger(n) || n<=0 || !Number.isSafeInteger(hits) || hits<0 || hits>n ? '표본 수·적중 수 확인 필요' :
+      !Number.isFinite(mae) || mae<0 ? '평균 절대 오차 확인 필요' : '';
+    const title = '<b>' + esc(label || '종목 미상') + '</b> ';
+    if (reason) return '<p>' + title + '검증 보류 · ' + reason + '</p>';
+    return '<div>' + title + '<small>' + from + ' ~ ' + to + '</small><p>방향 적중 ' + hits + '/' + n +
+      '건 <strong>' + fmt(hits/n*100,2) + '%</strong> · 평균 절대 오차(MAE) <strong>' + fmt(mae,2) + '%p</strong></p></div>';
+  };
+  return '<section id="wb4-audit"><h3>과거 표본 외 예측 성과</h3>' +
+    (!Array.isArray(audit) || !audit.length ? '<p>검증 보류 · ' + (audit==null ? '다음 종가 대조 이력 미제공' :
+      Array.isArray(audit) ? '완료된 다음 종가 표본 없음' : '검증 자료 형식 오류') + '</p>' :
+      '<p>다음 종가 대조가 끝난 과거 표본만 집계합니다. 현재 예측은 제외합니다.</p>' + audit.map(row).join('')) + '</section>';
+}
+
+// 원문만 있는 근거에는 주제를 배정하지 않는다. 펼침 키도 배열 위치 대신 같은 근거를 따라간다.
+function stockEvidence(basis,expanded) {
+  const keys = basis.map(item => JSON.stringify(item));
+  const sorted = keys.slice().sort();
+  const used = new Set();
+  return basis.map((item,i) => {
+    const entry = item && typeof item === 'object' && !Array.isArray(item) ? item : {};
+    const text = entry.text ?? entry.evidence ?? item;
+    const title = activityText(entry.name) || activityText(entry.title) || activityText(entry.id);
+    const prefix = activityText(text);
+    const label = title || (prefix ? prefix.slice(0,36) + (prefix.length>36 ? '…' : '') : '이름 미제공');
+    let id = sorted.indexOf(keys[i]);
+    while (used.has(id)) id++;
+    used.add(id);
+    const key = 'b'+id;
+    const source = activityText(entry.source) || activityText(entry.src);
+    const date = deskSummary.snapshotDay(entry.checked_at ?? entry.checkedAt ?? entry.verified_at ?? entry.checked);
+    const counter = entry.counter ?? entry.counterevidence ?? entry.counterEvidence ?? entry.warn;
+    return '<li><strong>' + esc(label) + '</strong>' + (prefix && prefix===label ? '' : e28Text(text,key,expanded)) +
+      '<p class="wb4-evidence">출처 ' + esc(source || '미제공') + ' · 최종 확인일 ' + (date || '미상') + '</p>' +
+      '<p class="wb4-evidence">반대 증거' + (counter == null ? ' 미제공' : '') + '</p>' +
+      (counter == null ? '' : e28Text(counter,key+'c',expanded)) + '</li>';
+  }).join('');
+}
+
+// 총액(원)은 기존 계약이다. 개별 회차에는 금액과 단위가 모두 필요하다.
+function stockPlanCheck(rounds,total) {
+  if (!rounds.length) return '';
+  let sum=0, count=0, unitMissing=0, amountMissing=0;
+  for (const round of rounds) {
+    const values = [round?.amt,round?.amount].filter(x=>x!=null);
+    const units = [round?.unit,round?.cur,round?.currency].filter(x=>x!=null);
+    if (values.length!==1) { amountMissing++; continue; }
+    const literal = typeof values[0]==='string' && /^(?:\d+|\d{1,3}(?:,\d{3})+)\s*원$/.test(values[0].trim());
+    if (literal) units.push('원');
+    const value = literal ? Number(values[0].replace(/[,원\s]/g,'')) : num(values[0]);
+    if (!Number.isSafeInteger(value) || value<0 || !Number.isSafeInteger(sum+value)) { amountMissing++; continue; }
+    if (!units.length || !units.every(u=>/^(원|KRW|₩)$/i.test(activityText(u)))) { unitMissing++; continue; }
+    count++;
+    sum+=value;
+  }
+  const issues = [unitMissing ? '단위 미확인·비원화 ' + unitMissing + '회' : '',
+    amountMissing ? '금액 미확인 ' + amountMissing + '회' : '',
+    !Number.isSafeInteger(total) || total<0 ? '총액 미확인' : ''].filter(Boolean);
+  const verdict = issues.length ? issues.join(' · ') + ' · 대조 보류' :
+    total===sum ? '총액 일치' : '총액 불일치 · 합계 − 총액 ' + stockSigned(sum-total) + '원';
+  return '<p class="wb4-plan">원화 확인 ' + count + '/' + rounds.length + '회 · ' +
+    (count ? '합계 ' + fmt(sum) + '원' : '합계 산출 보류') + ' · ' + verdict + '</p>';
+}
+
+// 시간외 후속 체결의 거래일은 뉴욕 날짜로 대조한다. 시각이 없는 거래일은 달력 날짜 그대로 사용한다.
+function stockExtendedTrade(x,market) {
+  const zone = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
+  const timed = raw => activityText(raw).includes(':') && deskSummary.date(String(raw).slice(0,10)) ? dataTimestamp(raw) : -Infinity;
+  const reg = timed(x.at), ext = timed(x.when);
+  const day = Number.isFinite(reg) ? zone.format(reg) : deskSummary.date(x.at);
+  const after = Number.isFinite(ext) ? zone.format(ext) : '';
+  const tag = activityText(x.tag).toLowerCase();
+  const post = ['post','postmarket','after','afterhours'].includes(tag);
+  const label = post ? '애프터마켓' : ['pre','premarket'].includes(tag) ? '프리마켓' : '시간외';
+  const dates = '미국 거래일 · 정규장 ' + (day || '미상') + ' / 시간외 ' + (after || '미상');
+  const collected = Number.isFinite(market?.epoch) ? market.epoch*1000 : timed(market?.asof);
+  const now = Date.now();
+  let reason = '';
+  if (!post || !day || day!==after || ext<=reg) reason='정규장 연결 미확인';
+  else if (ext>now || collected>now || ext>collected || !Number.isFinite(collected)) reason='체결·수집 시각 확인 필요';
+  else if (x.stale || now-ext>900000 || now-collected>900000) reason='지난 체결 또는 수집 지연';
+  else if (!(Number.isFinite(x.price) && x.price>0 && Number.isFinite(x.ext) && x.ext>0 &&
+             Number.isFinite(x.reg) && Number.isFinite(x.move))) reason='가격·등락률 미확인';
+  const badge = reason ? '' : x.cross===true && Number.isFinite(x.net) && x.reg*x.net<0 ? '누적 등락 역전' :
+    x.flip===true && x.reg*x.move<0 ? '방향 반전' : '';
+  return {label,badge,note:dates + (reason ? ' · ' + reason + ' · 표시 보류' : '')};
+}
+
 function renderStocks(data) {
+  renderStockSignals(data);
   const root = $('stocksContent');
   if (!root.querySelector('#intra')) {
     root.innerHTML = '<div class="stocks-pair stocks-session"><section class="panel" id="intra"></section>' +
@@ -4541,19 +4795,18 @@ function renderMarkets(data) {
   // 선물: 가격 없는 참고 방향. 시각은 항목별 source_time만 믿는다(시각 포함일 때만 경과 시간 계산).
   // 30분(수집 주기 10분의 3배)이 지나면 '지난 값', 오늘 이전 날짜면 '오늘 자료 아님'. HH:MM만 있으면 날짜를 붙이지 않는다.
   function mktFuture(item) {
-    const clock = mktClock(item.source_time), hm = mktLabel(item.t);
-    let when = '시각 미상', old = false;
+    const clock = deskSummary.snapshotDay(item.source_time) && mktClock(item.source_time), hm = mktLabel(item.t);
+    let when = '시각 미상', old = true;
     if (clock?.timed) {
       const minutes = Math.max(0, Math.floor((Date.now() - clock.stamp) / 60000));
       const age = minutes < 60 ? minutes + '분 전' : Math.floor(minutes / 60) + '시간' + (minutes % 60 ? ' ' + minutes % 60 + '분' : '') + ' 전';
-      old = clock.future || minutes > 30;
-      when = clock.text + ' · ' + (clock.future ? '지금보다 늦은 시각' : minutes <= 30 ? age : clock.day < mktToday ? '오늘 자료 아님' : '지난 값 · ' + age);
+      old = clock.future || Date.now()-clock.stamp > 1800000 || item.stale === true;
+      when = clock.text + ' · ' + (clock.future ? '지금보다 늦은 시각' : Date.now()-clock.stamp <= 1800000 ? age : clock.day < mktToday ? '오늘 자료 아님' : '지난 값 · ' + age);
     } else if (clock) {
-      old = clock.future;
       when = clock.text + ' · 시각 미상' + (clock.future ? ' · 지금보다 늦은 날짜' : '');
     } else if (/^([01]\d|2[0-3]):[0-5]\d$/.test(hm)) when = hm + ' · 날짜 미상';
-    return '<li class="mkt-fut"><span class="mkt-fut-name">' + esc(mktLabel(item.k) || '선물') + '</span> ' + mktChange(item.chg) +
-      ' <small class="mkt-fut-time' + (old ? ' is-old' : '') + '">' + esc(when) + '</small></li>';
+    return '<li class="mkt-fut' + (old ? ' is-old' : '') + '"><span class="mkt-fut-name">' + esc(mktLabel(item.k) || '선물') + '</span> ' + mktChange(item.chg) +
+      ' <small class="mkt-fut-time' + (old ? ' is-old' : '') + '">' + esc(when) + (item.stale === true ? ' · 지연' : '') + '</small></li>';
   }
   // 버핏지표: 장기 비교 지표. 200%는 참고선, 색은 상태를 뜻하지 않으며 값은 범례 글로 읽는다. 0 이하·비유한 값은 그리지 않는다.
   function mktValuation(item) {
@@ -4576,7 +4829,7 @@ function renderMarkets(data) {
       if (ref !== null && ref > top) flags.push('2000년 닷컴 참고값이 그림 축(0~' + top + '%) 밖이라 오른쪽 끝에 표시했습니다.');
     }
     if (given(item.y2000) && ref === null) flags.push('2000년 참고값이 올바르지 않아 표시하지 않습니다.');
-    return '<div class="mkt-sec mkt-sec-val"><div class="mkt-sec-head"><h3>버핏지표</h3><span class="mkt-sec-sub">장기 비교 지표 · 단기 매수·매도 신호 아님</span></div>' +
+    return '<div class="mkt-sec mkt-sec-val"><div class="mkt-sec-head"><h3>장기 지표 · 버핏지표</h3><span class="mkt-sec-sub">장기 비교용</span></div>' +
       '<div class="mkt-val-main">' + (ok ? '<b class="mkt-val-num">' + fmt(value,1) + '%</b>' : '<b class="mkt-val-num is-missing">' + (given(item.pct) ? '값 확인 필요</b>' +
         '<small class="mkt-raw">' + (value === null ? '숫자가 아닌 값' : '자료값 ' + esc(fmt(value,1)) + '%') + '</small>' : '값 자료 없음</b>')) +
       '<div class="mkt-val-meta"><span>' + (day ? '기준일 ' + day.replace(/-/g,'.') : '기준일 미상') + ' · 세인트루이스 연은 FRED</span>' +
@@ -4595,7 +4848,7 @@ function renderMarkets(data) {
     (tradeDays.length > 1 ? '<p class="mkt-warn">종목별 거래일이 다릅니다(' + tradeDays.map(day => dayText(day)).join(', ') + '). 같은 날 값으로 비교하지 마세요.</p>' : '') +
     (items.length ? (lead ? marketHero(lead) : '') + (other.length ? '<div class="mkt-grid">' + other.map(marketCell).join('') + '</div>' : '') :
       '<p class="mkt-empty">주식·지수 가격 자료 없음</p>') + '</div>';
-  const mktFutures = futures.length ? '<div class="mkt-sec mkt-sec-fut"><div class="mkt-sec-head"><h3>선물</h3><span class="mkt-sec-sub">참고 방향 · 정규장 가격과 다른 시각</span></div>' +
+  const mktFutures = futures.length ? '<div class="mkt-sec mkt-sec-fut"><div class="mkt-sec-head"><h3>단기 선물</h3><span class="mkt-sec-sub">참고 방향 · 정규장 가격과 다른 시각</span></div>' +
     '<ul class="mkt-fut-list">' + futures.map(mktFuture).join('') + '</ul><p class="mkt-sec-note">선물 가격은 자료에 없어 등락률만 표시합니다.</p></div>' : '';
   const mktLimits = [
     market?.trading_hours?.label ? '나스닥 23/5 안내는 나스닥 거래 상태를 알려 줄 뿐입니다. 다른 시장·지수나 아래 가격이 23시간 실시간이라는 뜻은 아닙니다.' : '',
@@ -4618,15 +4871,16 @@ function renderMarkets(data) {
   }
   // ── 요소26 끝 ──
 
-  // ── 요소23 '오늘 내 종목 예상'(#prediction) 시작 ──
+  // ── 요소23 '종목 예상 범위'(#prediction) 시작 ──
   // 자료: pred.{made 산출 시각, base 기준가 종류, basis, note, items[{name, code, lo, hi, band[2], base, actual}]},
   //       charts[code].{d, asof} = 실제 비교가(그 일봉의 마지막 가격)의 자료 날짜. 날짜만 있으면 시각 미상.
-  // 예측 대상 거래일·미국 지표 기준일 필드는 자료에 없다 → '미상'으로 알리고 실제 비교가로 범위 안·밖을 판정하지 않는다.
+  // 대상 거래일은 명시된 날짜만 쓰고 비교가를 완료 종가로 간주하지 않는다.
   // 날짜는 자료 날짜를 한국 달력의 오늘과 비교만 한다(화면 시계로 거래일·휴장·지연을 추정하지 않는다).
   const pred = data.pred || {}, predictions = records(pred.items);
   const predHost = document.getElementById('prediction');
   const predFocus = predHost ? [...predHost.querySelectorAll('summary')].indexOf(document.activeElement) : -1;
   const predOpen = Boolean(predHost?.querySelector('details.mkt-pred-more')?.open);
+  const predSourceOpen = Boolean(predHost?.querySelector('details.source-info')?.open);
   const predToday = new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10);
   const predDrawn = new Set();
   const predPrice = value => {
@@ -4647,15 +4901,15 @@ function renderMarkets(data) {
     return range.state === 'partial' ? '하단 ' + predWon(range.low) + ' · 상단 ' + predWon(range.high) : '';
   }
   function predDay(value) {
-    const date = stockDate(value), text = dayText(value);
+    const date = deskSummary.snapshotDay(value), text = dayText(value);
     if (!date || !text) return {state:'missing', text:'', timed:false};
     const state = date > predToday || dataTimestamp(value) > Date.now() + 300000 ? 'future' : date === predToday ? 'today' : 'past';
     return {state, text, timed:quoteClock(value) !== '시각 미상'};
   }
   const made = predDay(pred.made);
-  const madeText = made.state === 'missing' ? '시각 미상' : made.text + (made.timed ? '' : ' · 시각 미상');
-  const madeAlert = made.state === 'missing' ? '산출 시각이 자료에 없어 오늘 예측인지 확인할 수 없습니다.' :
-    made.state === 'past' ? '산출일(' + made.text.slice(0,5) + ')이 오늘(' + dayText(predToday) + ')과 다릅니다. 오늘 예측인지 확인할 수 없습니다.' :
+  const madeText = made.state === 'missing' ? '시각 미상' : deskSummary.snapshotDay(pred.made) + (made.timed ? ' ' + quoteClock(pred.made) : ' · 시각 미상');
+  const madeAlert = made.state === 'missing' ? '산출 시각 미상 · 대상 거래일은 종목별로 표시합니다.' :
+    made.state === 'past' ? '이전 산출분입니다. 종목별 대상 거래일을 확인하세요.' :
     made.state === 'future' ? '산출 시각(' + made.text + ')이 현재 시각보다 늦습니다. 자료 시각을 확인하세요.' : '';
   const predPct = change => '<b class="' + tone(change) + '">' + signed(change) + '</b>';
   const predChange = (value,base) => Math.round((value / base - 1) * 10000) / 100;
@@ -4668,9 +4922,13 @@ function renderMarkets(data) {
     const base = predPrice(item.base), actual = predPrice(item.actual);
     const code = predLabel(item.code), name = predLabel(item.name) || code || '종목명 없음';
     const chart = code ? data.charts?.[code] : null;
-    const day = predDay((Array.isArray(chart?.d) ? chart.d[chart.d.length-1] : '') || chart?.asof);
-    const flag = main.state === 'inverted' ? '범위 오류' : actual !== null && main.drawn ? '비교 기준 불명' : '';
-    const values = [...(band.drawn ? [band.low,band.high] : []),...(main.drawn ? [main.low,main.high] : []),base,actual].filter(v => v !== null);
+    const target = deskSummary.date(item.target_date ?? item.targetDate ?? item.target ?? pred.target_date ?? pred.targetDate ?? pred.target);
+    const observed = item.actual_date ?? item.actualDate ?? (Array.isArray(chart?.d) && chart.d.length ? chart.d.at(-1) : chart?.asof);
+    const day = predDay(observed);
+    const comparisonDay = deskSummary.snapshotDay(observed);
+    const targetText = target || '미상';
+    const flag = main.state === 'inverted' ? '범위 오류' : !target ? '대상일 미확인' : '';
+    const values = [...(band.drawn ? [band.low,band.high] : []),...(main.drawn ? [main.low,main.high] : []),base].filter(v => v !== null);
     let visual = '';
     if (values.length) {
       // 범위 밖 값까지 모두 넣고 양쪽 10% 여백을 둔 축: 가장 바깥 표식도 사라지거나 잘리지 않는다.
@@ -4689,17 +4947,16 @@ function renderMarkets(data) {
         return '<i class="' + css + '" style="left:' + at(value) + '"></i>';
       };
       visual = '<div class="mkt-pred-viz" aria-hidden="true"><i class="mkt-pred-axis"></i>' + bar(band,'mkt-pred-band','band') +
-        bar(main,'mkt-pred-main','main') + mark(base,'mkt-pred-base','base') + mark(actual,'mkt-pred-actual','actual') + '</div>';
+        bar(main,'mkt-pred-main','main') + mark(base,'mkt-pred-base','base') + '</div>';
     }
     const big = main.drawn ? '<span class="mkt-pred-num">' + fmt(main.low) +
       (main.state === 'flat' ? '' : '</span> ~ <span class="mkt-pred-num">' + fmt(main.high)) + '원</span>' :
       main.state === 'inverted' ? '범위 오류' : main.state === 'partial' ? '범위 일부 없음' : '자료 없음';
     const pct = main.drawn && base !== null ? '<span class="mkt-pred-pct">기준가 대비 ' + predPct(predChange(main.low,base)) +
       (main.state === 'flat' ? '' : ' ~ ' + predPct(predChange(main.high,base))) + '</span>' : '';
-    const actualNote = actual === null ? '' : ['당일 일봉 마지막 가격',
-      day.state === 'missing' ? '자료 날짜 미상' : day.text + (day.state === 'today' ? '(오늘)' : ''),
-      day.state !== 'missing' && !day.timed ? '시각 미상' : '',
-      day.state === 'past' ? '오늘(' + dayText(predToday) + ') 자료 아님' : day.state === 'future' ? '오늘보다 늦은 날짜' : ''].filter(Boolean).join(' · ');
+    const actualNote = actual === null ? '' : [item.actual_date || item.actualDate ? '비교가 기준일' : '일봉 자료일',
+      comparisonDay || '미상',day.timed ? quoteClock(observed) : '시각 미상',
+      day.state === 'future' ? '미래 자료 확인 필요' : target && comparisonDay && target !== comparisonDay ? '대상일과 다름' : ''].filter(Boolean).join(' · ');
     const bandValue = band.drawn ? fmt(band.low) + (band.state === 'flat' ? '' : ' ~ ' + fmt(band.high)) + '원' :
       band.state === 'inverted' ? '범위 오류' : band.state === 'partial' ? '일부 없음' : '자료 없음';
     const bandNote = band.drawn && main.drawn && band.low === main.low && band.high === main.high ? '예상 범위와 같음' : predRangeNote(band);
@@ -4707,33 +4964,36 @@ function renderMarkets(data) {
     return '<article class="mkt-pred-item"><div class="mkt-pred-h"><div class="mkt-pred-name"><h3>' + esc(name) + '</h3>' +
       (code && code !== name ? '<small class="mkt-pred-code">' + esc(code) + '</small>' : '') + '</div>' +
       (flag ? '<span class="mkt-pred-flag' + (main.state === 'inverted' ? ' is-error' : '') + '">' + flag + '</span>' : '') + '</div>' +
-      '<div class="mkt-pred-range"><span class="mkt-pred-label">예상 범위</span><strong class="mkt-pred-big' + (main.drawn ? '' : ' is-missing') + '">' +
+      '<div class="mkt-pred-range"><span class="mkt-pred-label">예상 범위 · 대상 거래일 ' + targetText + '</span><strong class="mkt-pred-big' + (main.drawn ? '' : ' is-missing') + '">' +
       big + '</strong>' + (rangeNote ? '<span class="mkt-pred-rangenote">' + esc(rangeNote) + '</span>' : '') + pct + '</div>' + visual +
-      '<dl class="mkt-pred-facts">' + predFact('예측 기준가',predWon(base),pred.base || '일봉 종가') + predFact('실제 비교가',predWon(actual),actualNote) +
-      (hasBand ? predFact('넓은 참고 범위',bandValue,bandNote) : '') + '</dl></article>';
+      '<dl class="mkt-pred-facts">' + predFact('예측 기준가',predWon(base),pred.base || '종류 미상') +
+      (hasBand ? predFact('넓은 참고 범위',bandValue,bandNote) : '') + '</dl>' +
+      '<dl class="mkt-pred-facts wb4-actual">' + predFact('실제 비교가',predWon(actual),actualNote) + '</dl></article>';
   }
   const predItems = predictions.map(prediction).join('');
-  const predKeys = [['main','mkt-key-main','예상 범위'],['band','mkt-key-band','넓은 참고 범위'],['base','mkt-key-base','기준가'],['actual','mkt-key-actual','실제 비교가']];
+  const predKeys = [['main','mkt-key-main','예상 범위'],['band','mkt-key-band','넓은 참고 범위'],['base','mkt-key-base','기준가']];
   const predBasis = (Array.isArray(pred.basis) ? pred.basis : [pred.basis]).map(predLabel).filter(Boolean);
-  const predLimits = ['산출 시각은 예측을 계산한 시각입니다. 예측 대상 거래일과 미국 지표 기준일은 자료에 없습니다.',
+  const predLimits = ['산출 시각은 예측을 계산한 시각입니다. 대상 거래일은 자료가 명시한 경우에만 표시합니다.',
     '기준가는 종류(예: 일봉 종가)만 자료에 있고, 어느 날의 가격인지 알려 주는 날짜 필드는 없습니다.',
     '갱신 주기(미국장 지표 10분, 일봉 1시간)는 자료 정보 기준이며 산출 시각과 다를 수 있습니다.',
     '실제 비교가는 일봉 자료의 마지막 가격이라 장중 시세와 다를 수 있습니다.',
     '넓은 참고 범위는 참고용으로만 표시합니다. 산출 방식 정보는 자료에 없습니다.',
     '하단이 상단보다 큰 범위는 뒤바꾸지 않고 범위 오류로 표시합니다.'];
-  put('prediction',panelHead('range','오늘 내 종목 예상','Yahoo Finance 미국장 지표와 국내 종목 일봉으로 계산 · 미국장 지표 10분, 일봉 1시간마다 갱신','산출 ' + madeText),predictions.length ?
+  put('prediction',panelHead('range','종목 예상 범위','Yahoo Finance 미국장 지표와 국내 종목 일봉으로 계산 · 미국장 지표 10분, 일봉 1시간마다 갱신','산출 ' + madeText),(predictions.length ?
     (madeAlert ? '<p class="mkt-pred-alert">' + esc(madeAlert) + '</p>' : '') +
     '<div class="mkt-predictions' + (made.state === 'today' ? '' : ' is-unconfirmed') + '">' + predItems + '</div>' +
     (predDrawn.size ? '<div class="mkt-range-key" aria-hidden="true">' + predKeys.filter(([key]) => predDrawn.has(key))
       .map(([,css,label]) => '<span><i class="' + css + '"></i>' + label + '</span>').join('') + '</div>' : '') +
-    '<p class="mkt-pred-dates"><span>산출 <b>' + esc(madeText) + '</b></span><span>예측 대상 거래일 <b>미상</b></span><span>미국 지표 기준일 <b>미상</b></span></p>' +
-    '<p class="mkt-pred-disclaimer">대상 거래일을 확인할 수 없어 실제 비교가로 범위 안·밖을 판정하지 않습니다. 회귀·과거 변동 기반 참고 추정이며 확정 목표가·매수 신호·보장 확률이 아닙니다.</p>' +
+    '<p class="mkt-pred-dates"><span>산출 <b>' + esc(madeText) + '</b></span><span>미국 지표 기준일 <b>미상</b></span></p>' +
+    '<p class="mkt-pred-disclaimer">범위 판정 보류 · 실제 비교가가 대상 거래일의 확정 종가인지 확인되지 않았습니다. 현재 전망은 검증 성과에 포함하지 않습니다.</p>' +
     '<details class="mkt-pred-more"' + (predOpen ? ' open' : '') + '><summary>근거와 한계</summary><div class="mkt-pred-more-body">' +
     (predBasis.length ? '<h4>근거</h4>' + (predBasis.length === 1 ? '<p class="mkt-pred-basis">' + esc(predBasis[0]) + '</p>' :
       '<ul class="mkt-pred-basis">' + predBasis.map(text => '<li>' + esc(text) + '</li>').join('') + '</ul>') : '') +
     '<h4>한계</h4><ul class="mkt-pred-limits">' + predLimits.map(text => '<li>' + text + '</li>').join('') + '</ul>' +
-    (pred.note ? '<p class="mkt-pred-note">' + esc(pred.note) + '</p>' : '') + '</div></details>' : '');
+    (pred.note ? '<p class="mkt-pred-note">' + esc(pred.note) + '</p>' : '') + '</div></details>' : '<p class="muted">현재 예측 미제공</p>') +
+    stockPredictionAudit(pred.audit));
   // 2분 자동 갱신으로 다시 그려도 키보드 초점은 같은 접기 제목에 남긴다(열림 상태는 위 predOpen).
+  if (predSourceOpen) predHost.querySelector('details.source-info')?.setAttribute('open','');
   if (predFocus >= 0) predHost.querySelectorAll('summary')[predFocus]?.focus({preventScroll:true});
   // ── 요소23 끝 ──
 
@@ -4764,7 +5024,7 @@ function e27Series(i, range) {
     if (n === null || n <= 0 || n >= 1e15) { bad++; return null; }
     return n;
   });
-  const days = raw.map((_,k) => stockDate(given[k]));
+  const days = raw.map((_,k) => deskSummary.snapshotDay(given[k]));
   const undated = days.filter(day => !day).length, dated = raw.length > 0 && !undated;
   for (let k = 1; k < days.length; k++) if (days[k] && days[k-1]) { if (days[k] < days[k-1]) reversed = true; else if (days[k] === days[k-1]) dup++; }
   const ranged = dated && !reversed;
@@ -4808,13 +5068,17 @@ function e27Content(data, range) {
       s.empty || s.bad ? [s.empty ? '빈 값 ' + s.empty + '개' : '', s.bad ? '비정상 값 ' + s.bad + '개(0 이하·숫자 아님·지나치게 큼)' : ''].filter(Boolean).join(' · ') + ' · 0으로 채우지 않고 비움' : '',
       range === '1m' && Array.isArray(i.c) && i.c.length && !s.ranged ? '기간 선택 미적용(날짜 순서·누락)' : '',
       s.fellBack ? '최근 1개월 값이 없어 전체 관측값 표시' : ''].filter(Boolean);
+    const first = s.values[0], last = s.values.at(-1);
+    const change = s.ranged && !s.dup && !s.fellBack && s.count>1 && first>0 && last>0 ? (last/first-1)*100 : null;
+    const selected = '<p class="wb4-index">선택 구간 변동 ' + (Number.isFinite(change) ?
+      '<b class="' + tone(change) + '">' + signed(change) + '</b>' : '계산 보류') + '</p>';
     const day = stockDate(i.asof);
     const stamp = day ? dayText(i.asof) + ' 기준' + (day > today ? ' · 오늘보다 늦은 기준일' : '') : i.asof ? '기준일 확인 필요' : '기준일 미상';
     return '<article class="mkt-index" data-e27-key="' + key + '"><div class="mkt-index-h"><h3>' + esc(name) + '</h3><small>' + esc(key) + ' · ' + e27Kinds[key] +
       '</small></div><div class="mkt-index-price"><b>' + (num(i.last) !== null ? format(i.last) : '—') +
       '</b>' + (num(i.chg) !== null ? '<span class="' + tone(i.chg) + '"><span class="e27-sr">등락률 </span>' + signed(i.chg) + '</span>' : '') + '</div>' +
-      chart + axis + notes.map(text => '<p class="e27-note">' + esc(text) + '</p>').join('') +
-      '<div class="mkt-index-foot"><span>' + (num(i.r3m) !== null ? '3개월 <b class="' + tone(i.r3m) + '">' + signed(i.r3m) + '</b>' : '') +
+      chart + axis + selected + notes.map(text => '<p class="e27-note">' + esc(text) + '</p>').join('') +
+      '<div class="mkt-index-foot"><span>' + (num(i.r3m) !== null ? '3개월 고정 <b class="' + tone(i.r3m) + '">' + signed(i.r3m) + '</b>' : '') +
       '</span><span>' + esc(stamp) + '</span></div></article>';
   }
   const macro = records(data.macro2).filter(i => i.v != null && i.v !== '' && !/10년|원\s*\/?\s*달러/.test(i.k));
@@ -4839,7 +5103,7 @@ function e27Content(data, range) {
     '<li>등락률과 3개월 수익률은 자료가 준 값입니다. 비교 기준(전일 종가 등)은 자료에 없어 미상이며, 화면에서 다시 계산하지 않습니다.</li>' +
     '<li>‘기준’ 날짜는 지수마다 다른 자료 기준일입니다. 한국·미국 시장은 거래 시각과 휴장일이 달라 같은 날짜라도 같은 시점이 아니며, 실시간 시세가 아닙니다.</li>' +
     '<li>차트는 저장된 일봉 종가입니다. 차트 아래 날짜는 표시 구간의 첫·마지막 관측 날짜이고, ‘관측 N개’는 거래일 수가 아니라 자료 개수입니다.</li>' +
-    '<li>‘최근 1개월’은 마지막 관측 날짜의 한 달 전 같은 날부터 그립니다. 등락률·3개월 수익률 숫자는 바뀌지 않으며 계좌 기간·수익률과 관계없습니다.</li>' +
+    '<li>‘최근 1개월’은 마지막 관측 날짜의 한 달 전 같은 날부터 그립니다. 선택 구간 변동은 첫 종가 대비 마지막 종가의 변화율입니다. 날짜 순서·중복·누락 또는 양 끝값에 문제가 있으면 보류합니다. 3개월 수익률은 고정입니다.</li>' +
     '<li>날짜가 오름차순이 아니거나 중복이면 다시 정렬하지 않고 자료 순서대로 그립니다. 빈 값·0 이하·숫자 아님·지나치게 큰 값은 0으로 채우지 않고 비웁니다.</li>' +
     '</ul></details>' : '';
   const head = panelHead('globe','지수·거시 지표',cadence('저장된 지수·환율 일봉, Yahoo Finance 반도체지수 · 1시간마다 / FRED·한국은행 거시 지표 · 6시간마다',latestIndex),
@@ -5409,7 +5673,7 @@ function activityAlerts(rows,feed) {
 
 // ── 요소28 '투자근거 점검'(#thesis) 시작 ──
 // 자료: thesis{date, basis[], warn, line}. 근거·주의(경고 신호)·메모 원문을 자르거나 바꾸지 않고 모두 보여 준다(긴 글은 접되 DOM에 전체 원문, 펼치면 전부 보임).
-// 근거 이름표 순서 규칙은 기준본 그대로. 날짜는 thesis.date가 있을 때만(계좌 시각으로 대신하지 않음). 출처·확인 완료 상태 필드는 자료에 없어 만들지 않는다.
+// 개별 근거는 자체 이름·출처·확인일·반대 증거만 표시한다. 전체 날짜나 경고를 근거별로 배정하지 않는다.
 // 공란('')·미수집(null)·미제공(키 없음)·형식 오류를 구분해 표시. 확인 버튼·저장·새 시장 판단·위험 등급·매매 권고를 만들지 않는다. 버튼은 긴 글 펼치기뿐.
 // 2분 갱신 때 펼침·초점은 renderStocks가 innerHTML을 넣은 뒤(마이크로태스크) 되돌린다 — renderStocks와 asof 인자는 고치지 않는다(asof는 쓰지 않음).
 function e28Text(value, key, expanded) {
@@ -5435,18 +5699,17 @@ function activityThesis(thesis, open, asof) {
   const date = shaped ? dayText(thesis.date) : '';
   const summary = counts => `<summary><div class="activity-summary-head">${panelHead('checklist','투자근거 점검','',date || '날짜 미상')}<span class="e28-counts">${counts}</span><span class="activity-chevron" aria-hidden="true"></span></div></summary>`;
   const card = (counts, body) => `<details class="activity-details"${open ? ' open' : ''}>${summary(counts)}<div class="activity-thesis-body e28-body">${body}` +
-    '<p class="e28-foot">자료 원문을 그대로 보여 줍니다. 출처·확인 완료 여부는 자료에 없어 표시하지 않으며, 새 시장 판단·위험 등급·매매 권고를 만들지 않습니다.</p></div></details>';
+    '<p class="e28-foot">자료 원문을 그대로 보여 줍니다. 항목별 출처와 확인일은 자료에 있는 경우만 표시합니다. 공통 경고는 별도로 표시합니다.</p></div></details>';
   if (!shaped) return card('형식 확인 필요', '<p class="e28-empty">투자근거 자료 형식을 확인할 수 없습니다.</p>');
-  const labels = ['AI 투자와 HBM 수요','메모리 가격','이익 성장','주가순자산비율(PBR)','주주환원'];
   const basis = Array.isArray(thesis.basis) ? thesis.basis : [];
   const filled = value => typeof value === 'string' && Boolean(value.trim());
   const present = value => value !== null && value !== undefined && (typeof value !== 'string' || Boolean(value.trim()));
-  const basisCount = basis.filter(filled).length, warnCount = filled(thesis.warn) ? 1 : 0;
+  const basisCount = basis.filter(item=>filled(item?.text ?? item?.evidence ?? item)).length, warnCount = filled(thesis.warn) ? 1 : 0;
   if (!basis.some(present) && !(has('basis') && !Array.isArray(thesis.basis) && present(thesis.basis)) && !present(thesis.warn) && !present(thesis.line))
     return card('자료 비어 있음', '<p class="e28-empty">투자근거 자료가 비어 있습니다.</p>');
   const basisBody = !has('basis') ? '<p class="e28-empty">근거 미제공</p>' : thesis.basis === null ? '<p class="e28-empty">근거 미수집</p>' :
     !Array.isArray(thesis.basis) ? '<p class="e28-empty">근거 형식 확인 필요</p>' : !basis.length ? '<p class="e28-empty">근거 없음(빈 목록)</p>' :
-    '<ul class="activity-basis">' + basis.map((item,i) => `<li><strong>${esc(labels[i] || ('근거 ' + (i+1)))}</strong>${e28Text(item,'b' + i,expanded)}</li>`).join('') + '</ul>';
+    '<ul class="activity-basis">' + stockEvidence(basis,expanded) + '</ul>';
   const warnBody = !has('warn') ? '<p class="e28-empty">주의 항목 미제공</p>' : thesis.warn === null ? '<p class="e28-empty">주의 항목 미수집</p>' :
     typeof thesis.warn !== 'string' ? e28Text(thesis.warn,'w',expanded) : !thesis.warn.trim() ? '<p class="e28-empty">주의 항목 공란</p>' :
     '<div class="activity-warning e28-warning"><b>경고 신호</b>' + e28Text(thesis.warn,'w',expanded) + '</div>';
@@ -5520,7 +5783,7 @@ function activityPlan(plan, asof) {
         e29Value(r[key],'r' + i + '-' + j,expanded) + '</span>').join('')) + '</li>').join('') + '</ol>';
   return head + (facts.length ? '<dl class="e29-facts">' + facts.map(([label,value]) => '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>').join('') + '</dl>' : '') +
     (note ? '<p class="e29-note">' + e29Long(note,'note',expanded) + '</p>' : status === '미확정' ? '<p class="e29-note">매수 일정과 금액은 아직 정해지지 않았습니다.</p>' : '') +
-    list + notice;
+    (status==='미확정' ? '' : stockPlanCheck(rounds,total)) + list + notice;
 }
 document.addEventListener('click',event => {
   const button = event.target instanceof Element ? event.target.closest('#plan [data-e29-toggle]') : null;
@@ -8765,30 +9028,34 @@ function draw134(data){
  const ok=Number.isFinite,n=(x,d=2)=>ok(x)?x.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—',sign=(x,d=2)=>ok(x)?(x>0?'+':'')+n(x,d):'—';
  const pct=x=>ok(x)?`<b class="${x>0?'rise134':x<0?'fall134':''}">${sign(x)}%</b>`:'—';
  const row=(l,r)=>`<div class="pair134"><span>${l}</span><span>${r}</span></div>`,note=x=>`<div class="info134">${x}</div>`;
- const names={MU:'마이크론',NVDA:'엔비디아',AVGO:'브로드컴',TSM:'TSMC'},kr=(data.intra?.items||[]).filter(i=>['005930','000660'].includes(i.code)),future=data.us?.fut?.find(i=>i.k?.includes('나스닥'));
+ const names={MU:'마이크론',NVDA:'엔비디아',AVGO:'브로드컴',TSM:'TSMC'},kr=stockIntraItems(data).filter(i=>['005930','000660'].includes(i.code));
+ const future=Array.isArray(data.us?.fut) ? data.us.fut.find(i=>activityText(i?.k).includes('나스닥')) : null;
+ const futureSource=activityText(future?.source_time),futureAge=Date.now()-dataTimestamp(futureSource);
+ const recent=deskSummary.snapshotDay(futureSource) && futureSource.includes(':') && !future?.stale && futureAge>=0 && futureAge<=1800000;
  const local=kr.map(i=>row(esc(i.name),pct(i.chg))).join('')||'국내 시세 대기';
  const market=$('market134'),report=$('reports134'),con=$('contrib134');
  const card=(name,x)=>{if(!x)return note(name+' · 자료 대기');
- const tag=x.tag==='pre'?'프리마켓':'애프터마켓';
- return `<article><strong>${name}</strong> ${x.cross?'<mark>누적 등락 역전</mark>':x.flip?'<mark>방향 반전</mark>':''}`+
- row('정규장 · '+esc(x.at?.slice(5)),`$${n(x.price)}　${pct(x.reg)}`)+
- (x.tag?row(tag+' · '+esc(x.when?.slice(5)),`$${n(x.ext)}　${pct(x.move)}`)+row('표시 정규장 직전 종가 대비',pct(x.net)):note('시간외 후속 체결 미확인'))+'</article>'};
- market.innerHTML='<h3>미국 시간외 · 방향 전환</h3>'+note(`Yahoo Finance · KST ${esc(m?.asof||'수집 대기')} ${m&&Date.now()/1000-m.epoch>900?'· 갱신 지연':''}`)+row('나스닥 선물 '+esc(future?.source_time?.slice(5,16).replace('T',' ')||future?.t||'시각 미확인'),pct(future?.chg))+
+ const trade=stockExtendedTrade(x,m);
+ return `<article><strong>${name}</strong> ${trade.badge?'<mark>'+trade.badge+'</mark>':''}`+
+ row('정규장 · '+esc(activityText(x.at).slice(5)||'시각 미상'),`$${n(x.price)}　${pct(x.reg)}`)+
+ (x.tag?row(trade.label+' · '+esc(activityText(x.when).slice(5)||'시각 미상'),`$${n(x.ext)}　${pct(x.move)}`)+
+ row('표시 정규장 직전 종가 대비',pct(x.net))+note(trade.note):note('시간외 후속 체결 미확인'))+'</article>'};
+ market.innerHTML='<h3>미국 시간외 · 방향 전환</h3>'+note(`Yahoo Finance · KST ${esc(m?.asof||'수집 대기')} ${m&&Date.now()/1000-m.epoch>900?'· 갱신 지연':''}`)+row('나스닥 선물 '+esc(dayText(futureSource)||future?.t||'시각 미확인')+(recent?'':' · 최신성 미확인'),recent?pct(future?.chg):'<span class="muted">'+stockPercent(future?.chg)+'</span>')+
  `<div class="tiles134">${Object.entries(names).map(([k,v])=>card(v,q[k])).join('')}</div>`+
- note('정규장 등락은 직전 종가 대비, 시간외는 표시된 정규장 가격 대비입니다. 두 구간의 방향이 달라도 누적 손익은 반대가 아닐 수 있습니다.')+
+ note('정규장 등락은 직전 종가 대비, 시간외는 표시된 정규장 가격 대비입니다. 반전 표시는 미국 거래일이 연결되고 체결·수집 후 15분 이내인 자료에 한합니다. 방향 반전과 누적 등락 역전은 다릅니다.')+
  note(`국내 반도체 · ${esc(data.intra?.asof)}　${local}`)+'<button type="button">실적과 발표 후 흐름 보기 →</button>';
  market.querySelector('button').onclick=()=>navigateTab('schedule',true,'reports134');
  function earnings(k){const a=reports[k],raw=a?.events?.[0];if(!raw)return note(names[k]+' · 실적 수집 대기');
- const verified={'NVDA2026-11-17':[1158.44,1300,'https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/'],'AVGO2026-12-09':[354,387,'https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026']};
- const ref=verified[k+raw.date],e=ref?{...raw,rev:ref[0],guide:ref[1]}:raw;
+
+ const ref=stockReportRefs[k+raw.date],e=ref?{...raw,rev:ref[0],guide:ref[1]}:raw;
  const f=a.forecast||{},mismatch=ok(a.trend?.[2])&&ok(f.eps)&&Math.abs(a.trend[2]-f.eps)>.01,diff=(x,y)=>ok(x)&&ok(y)?' ('+sign(x-y)+')':'';
  return `<article><strong>${names[k]} · ${esc(e.date)}</strong>`+note('미국 발표일 · 예상 → 발표 (차이)')+
  row('조정 EPS $',n(e.est)+' → '+n(e.eps)+diff(e.eps,e.est))+row('매출 억 달러',n(e.revEst,1)+' → '+n(e.rev,1)+diff(e.rev,e.revEst))+
  (ok(e.guide)?note(`회사 전망 중심값 · 매출 ${n(e.guide,0)}억 달러${ok(e.gEps)?' / EPS $'+n(e.gEps):''} · <a href="${ref?.[2]||'https://investingnews.com/micron-technology-inc-reports-record-results-for-the-first-quarter-of-fiscal-2027/'}" target="_blank" rel="noopener noreferrer">발표문</a>`):note('회사 전망 미확인'))+
- (q[k]?.tag?row('최근 시간외 '+esc(q[k].when.slice(5)),pct(q[k].move)):'')+
+ (q[k]?.tag?row('최근 시간외 '+esc(activityText(q[k].when).slice(5)||'시각 미상'),pct(q[k].move)):'')+
  note('다음 발표 예정 · '+(a.next?`<time data-next134="${Number(a.next)}"></time>`:esc(a.days?.join(' ~ ')||'일정 미확정')))+
- row('다음 분기 예상 · EPS / 매출',mismatch?'집계 불일치 · 확인 중':`$${n(f.eps)} / ${n(f.rev,1)}억 달러`)+note('집계 EPS 추이 · 30일 전 → 7일 전 → 최근<br>'+a.trend.map(v=>n(v)).join(' → '))+
- '<details><summary>발표 후 미국·국내 반응</summary>'+note('발표 후 첫 거래일 등락률(장중 잠정) · 미국 종목 / 삼성전자 / SK하이닉스')+a.events.map(x=>row(esc(x.date),[x.us,...x.kr].map(pct).join(' / '))).join('')+'</details>'+note('자료 기준 '+esc(a.updated)+' KST'+(Date.now()/1000-a.epoch>7200?' · 갱신 지연':''))+'</article>'}
+ row('다음 분기 예상 · EPS / 매출',mismatch?'집계 불일치 · 확인 중':`$${n(f.eps)} / ${n(f.rev,1)}억 달러`)+note('집계 EPS 추이 · 30일 전 → 7일 전 → 최근<br>'+(Array.isArray(a.trend)?a.trend:[]).map(v=>n(v)).join(' → '))+
+ '<details><summary>발표 후 미국·국내 반응</summary>'+note('발표 후 첫 거래일 등락률(장중 잠정) · 미국 종목 / 삼성전자 / SK하이닉스')+a.events.map(x=>row(esc(x.date),[x.us,x.kr?.[0],x.kr?.[1]].map(pct).join(' / '))).join('')+'</details>'+note('자료 기준 '+esc(a.updated)+' KST'+(Date.now()/1000-a.epoch>7200?' · 갱신 지연':''))+'</article>'}
  const rumors=(data.news?.items||[]).filter(i=>/마이크론|엔비디아|브로드컴/.test(i.title)&&/루머|소문|설이 |미확인|찌라시/.test(i.title)).slice(0,3);
  report.innerHTML='<h3>반도체 실적 상황판</h3>'+note('회사 발표·Yahoo Finance 집계 / 일정은 변경 가능 · — 는 미확인')+'<div class="tiles134">'+['MU','NVDA','AVGO'].map(earnings).join('')+'</div>'+note('미확인 보도 · 실적 수치에서 제외')+(rumors.length?rumors.map(i=>note(esc(i.title)+' · '+esc(i.src))).join(''):note('현재 뉴스에서 소문·루머로 명시된 기사 없음'));
  clock134();
