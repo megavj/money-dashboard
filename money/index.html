@@ -2717,6 +2717,278 @@ html[data-private] :is(.estate-digest-high,.estate-shortcuts [data-section=estat
   #estateContent :is(.estate-trade-values,.estate-weekly,#estate-long table) :is(td,th) {overflow-wrap:anywhere;white-space:normal}
 }
 #estateContent .lp-isolated {position:absolute;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:currentColor;pointer-events:none}
+
+/* 자산 수첩 · 원화 장부와 시장 브리핑 */
+:root {
+  color-scheme:light;--bg:#f8f5ed;--panel:#fffdf8;--surface:#f1ebdf;--text:#211e1c;--muted:#645c53;
+  --accent:#711e31;--accent-soft:#f5e8e6;--line:#dcd3c4;--copper:#97562e;--up:#ae2630;--down:#205687;
+  --warn:#814312;--warn-soft:#fbefdc;--olive:#2f5b50;--hero-a:var(--panel);--hero-b:var(--panel);
+  --hero-line:var(--line);--hero-chart:var(--accent);--serif:"Nanum Myeongjo","KoPub Batang","Noto Serif KR","AppleMyungjo","Batang","바탕",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:var(--sans)
+}
+#desk {min-height:100vh;border-top:4px solid var(--accent);font-variant-numeric:lining-nums tabular-nums}
+#desk .shell:not(.tab-list),#desk .tab-row {width:min(100%,1376px);padding-inline:clamp(16px,4.3vw,62px)}
+#desk .mast-inner {display:flex;gap:20px;padding-block:17px}
+#desk .identity {position:static;display:flex;flex-flow:row nowrap;align-items:center;flex:none;gap:10px}
+#desk .identity h1 {position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:flex;align-items:center;gap:9px;
+  white-space:nowrap;color:var(--accent);font:800 27px/1.2 var(--serif);letter-spacing:-.075em}
+#desk .identity h1 svg {width:32px;height:32px}
+#desk .header-tools {min-width:0;gap:16px}
+#desk .view-tools {display:flex;border:0;padding:0}
+#desk .asof {justify-content:flex-end;gap:6px;font-size:12px}
+#desk .header-actions {align-items:center;gap:3px}
+#desk .header-actions .tool-btn {border-radius:3px;min-height:42px;background:transparent;border:1px solid transparent}
+#desk .header-actions .tool-btn:is(:hover,[aria-pressed=true]) {background:var(--surface);color:var(--accent)}
+#desk #lock-button {border-color:var(--line)}
+#hybrid-mode {display:inline-flex;align-items:center;padding:3px;min-height:42px;gap:1px;background:var(--surface);border:1px solid var(--line);border-radius:5px;
+  font-size:13px;white-space:nowrap;color:var(--muted);font-weight:650;margin-right:8px}
+#hybrid-mode span {padding:7px 13px;border-radius:3px}
+#hybrid-mode[aria-pressed=false] span:first-child,#hybrid-mode[aria-pressed=true] span:last-child {background:var(--accent);color:#fffcf5;box-shadow:0 1px 3px #300a1226}
+#desk[data-mode=simple] #headline,#desk[data-mode=simple] #page-summary>.folio-heading,
+#desk[data-mode=expert] .hybrid-simple,#desk[data-mode=expert] .hybrid-more>summary {display:none}
+#desk #tabbar {background:var(--bg);backdrop-filter:none}
+#desk .tab-row {display:block}
+#desk .tab-list {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;border-block:1px solid var(--text);padding:0}
+#tabbar .desk-tab {gap:6px;padding:0;min-height:49px;font-size:15px;line-height:1.35;border:0;letter-spacing:-.03em}
+#tabbar .desk-tab::before {display:none}
+#tabbar .desk-tab svg {display:none}
+#tabbar .desk-tab[aria-selected=true] {background:transparent;color:var(--accent);font-weight:800;box-shadow:inset 0 -3px var(--accent)}
+#tabbar .tab-badge {font-size:11px;line-height:17px;border-radius:10px;background:var(--accent);color:#fff}
+#desk .folio-heading,#desk #page-summary>.folio-heading {align-items:center;padding:26px 0 8px;border:0}
+#desk .folio-heading h2,#desk #page-summary .folio-heading h2 {
+  font:800 clamp(30px,3.15vw,46px)/1.24 var(--serif);letter-spacing:-.075em}
+#desk .panel,#desk .ai07-card {box-shadow:none;border-radius:3px;border-color:var(--line)}
+#desk .panel-icon {background:none;width:22px;height:24px;color:var(--copper)}
+#desk .panel :is(.panel-head,.panel-name) h2 {font-family:var(--serif);letter-spacing:-.045em}
+#desk #page-summary {padding-top:22px;gap:18px;grid-template-columns:minmax(0,1fr)}
+#desk #page-summary>.folio-heading {padding:0}
+#desk .intro .panel {animation:none}
+#desk .hybrid-more {min-width:0;grid-column:1/-1}
+.hybrid-more>summary {cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;
+  color:var(--accent);font-weight:650;font-size:15px;border-block:1px solid var(--line);list-style:none}
+.hybrid-more>summary::-webkit-details-marker {display:none}
+.hybrid-more>summary::after {content:"＋";font-size:20px}
+.hybrid-more[open]>summary::after {content:"−"}
+.hybrid-more>*+* {margin-block-start:16px}
+#desk[data-mode=expert] .hybrid-more>summary+* {margin-top:0}
+#desk #overview .total {font-family:var(--sans)}
+#desk .ov-base input[type=date] {color-scheme:light}
+#desk .hybrid-simple {border:0;background:transparent;padding:0;min-width:0;grid-column:1/-1}
+.hybrid-simple a {text-decoration:none}
+.hybrid-simple :is(a,summary):hover {text-decoration:underline;text-underline-offset:4px}
+.hybrid-simple :is(h2,h3) {font:800 clamp(21px,2vw,27px)/1.35 var(--serif);letter-spacing:-.06em}
+.hybrid-simple small,.hybrid-simple .hc-empty {color:var(--muted);font:400 12px/1.5 var(--sans)}
+#hybrid-summary {display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:26px 24px;grid-template-areas:"hero focus" "stocks pins"}
+#hybrid-summary>* {min-width:0}
+.hc-hero,#hybrid-focus {border-radius:4px;padding:clamp(21px,2.4vw,36px);box-shadow:0 6px 20px #55311208}
+.hc-hero {grid-area:hero;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);container-type:inline-size}
+.hc-portrait {display:flex;align-items:center;gap:5%}
+.hc-balance {min-width:0;flex:1;container-type:inline-size}
+.hc-caption {display:flex;gap:4px 12px;flex-wrap:wrap;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700}
+.hc-balance .hc-caption {justify-content:flex-start}
+.hc-balance h2 {color:var(--accent)}
+#hybrid-total {display:block;font:650 min(68px,calc(98cqi / (var(--digits) * .55 + .55)))/1.25 var(--sans);letter-spacing:-.055em;margin-top:6px;white-space:nowrap}
+#hybrid-total small {margin-left:.24em;font-size:.39em;color:var(--text);font-weight:500}
+.hybrid-chart {display:block;width:29%;min-width:0;text-align:right}
+.hybrid-chart svg {display:block;width:100%;height:68px;fill:var(--accent)}
+.hybrid-chart small {font-size:11px}
+.hc-metrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-block:20px;gap:10px;padding-block:17px;border-block:1px solid var(--line)}
+.hc-metrics>div {display:grid;gap:2px;align-content:start;min-width:0;font-size:14px;font-weight:600}
+.hc-metrics>div+div {border-left:1px solid var(--line);padding-left:clamp(12px,2vw,30px)}
+.hc-metrics b {font-size:clamp(17px,3.8cqi,29px);letter-spacing:-.045em}
+.hybrid-allocation {display:block;color:var(--text)}
+.hc-rail {display:flex;height:14px;margin:9px 0 10px;background:var(--surface)}
+.hc-rail i {box-shadow:inset -1px 0 var(--panel)}
+.hc-legend {display:flex;flex-wrap:wrap;gap:5px 18px;font-size:13px}
+.hc-legend span::before {content:"";display:inline-block;width:8px;height:8px;margin-right:6px;background:var(--swatch)}
+.hc-legend b {margin-left:3px}
+.hybrid-caution {display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 12px;font-size:13px;margin-top:18px;
+  background:var(--warn-soft);color:var(--warn);border-left:2px solid var(--copper)}
+.hybrid-caution b {flex:none}
+#hybrid-focus {grid-area:focus;background:linear-gradient(122deg,#46131f,#6a1d2d);color:#fffaf1;display:flex;flex-direction:column}
+#hybrid-focus :is(.hc-caption,small) {color:#efd2af;font-size:13px;font-weight:500}
+#hybrid-focus h2 {font-size:clamp(28px,2.6vw,39px);margin:8px 0 16px}
+#hybrid-focus ol {display:grid;grid-template-rows:repeat(3,1fr);flex:1;list-style:none;margin:0;padding:0}
+#hybrid-focus li {display:flex;min-width:0;border-top:1px solid #f8ddba57}
+#hybrid-focus a {display:flex;align-items:center;gap:16px;padding:12px 0;width:100%;min-width:0;color:inherit;outline-color:#ffe3b8}
+#hybrid-focus a::after {content:"↗";color:#f7d2ad;font-size:19px;margin-left:auto}
+#hybrid-focus i {flex:none;white-space:nowrap;font:italic 26px Georgia,serif;color:#efbc87}
+#hybrid-focus strong {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font-size:clamp(16px,1.35vw,21px);line-height:1.45;letter-spacing:-.04em}
+#hybrid-holdings,.hc-pins {padding-top:16px;border-top:2px solid var(--text)}
+#hybrid-holdings {grid-area:stocks}
+#hybrid-holdings .hc-caption {margin-bottom:10px}
+#hybrid-holdings .hc-caption a {font-size:13px}
+.hc-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,.75fr);gap:6px;align-items:center;text-align:right;
+  border-bottom:1px solid var(--line);min-height:50px;color:var(--text);font-size:16px}
+.hc-row span:first-child {text-align:left;font-weight:650}
+div.hc-row {min-height:33px;font-size:12px;color:var(--muted)}
+.hc-pins {grid-area:pins;position:relative}
+#hybrid-edit {float:right;font-size:13px;color:var(--accent)}
+#hybrid-edit summary {cursor:pointer;min-height:40px;padding:6px}
+#hybrid-edit[open] {float:none;margin-bottom:12px}
+#hybrid-edit>div,#hybrid-favorites {clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#hybrid-edit label {display:flex;align-items:center;min-height:40px;gap:6px}
+#hybrid-edit input {accent-color:var(--accent);width:17px;height:17px}
+#hybrid-edit small {grid-column:1/-1}
+#hybrid-favorites a {display:flex;align-items:center;justify-content:center;text-align:center;background:var(--panel);min-height:52px;
+  padding:6px;border:1px solid var(--line);font-size:14px;font-weight:650}
+#hybrid-favorites a:hover {border-color:currentColor}
+html[data-private] #hybrid-summary {grid-template-areas:"focus pins"}
+html[data-private] :is(.hc-hero,#hybrid-holdings) {display:none!important}
+
+/* 첫 화면은 각 탭의 자료 순서와 근거를 유지한다. */
+#desk #hybrid-news {padding-block:16px;margin-bottom:12px}
+#hybrid-news .n02-range {display:flex;gap:3px 10px;flex-wrap:wrap;color:var(--warn);font-size:13px}
+#hybrid-news ul {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 28px;list-style:none;padding:0;margin:12px 0}
+#hybrid-news li {border-top:1px solid var(--line);min-width:0}
+#hybrid-news .news-row {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;padding-block:16px}
+#hybrid-news :is(.news-title,.nf-head) {display:inline;overflow:visible;white-space:normal;color:var(--text);font:700 18px/1.45 var(--serif);letter-spacing:-.04em}
+#hybrid-news li:first-child {grid-row:span 3;background:var(--panel);border-top:3px solid var(--accent);padding:12px 24px}
+#hybrid-news li:first-child :is(.news-title,.nf-head) {font-size:clamp(23px,2.3vw,34px)}
+#desk :is(#wb4-signals,#wb5-signals,#wb6-agenda) {border:1px solid var(--line);border-top:3px solid var(--accent);padding:clamp(15px,2vw,28px);margin-bottom:18px}
+#desk #wb4-summary {gap:12px 24px}
+#desk :is(.wb4-head,.wb5-head,.wb6-head) {margin-bottom:14px}
+#desk #wb4-summary article[data-wb4-code] {gap:10px;align-content:stretch;grid-template-rows:auto auto 1fr auto}
+#wb4-summary [data-wb4-code]>div:first-child {display:grid;gap:4px}
+#wb4-summary [data-wb4-code] h3 {font:800 clamp(18px,2vw,28px)/1.4 var(--serif);letter-spacing:-.055em}
+#wb4-summary [data-wb4-code]>div:first-child span {font-size:clamp(18px,1.8vw,27px);letter-spacing:-.045em}
+#wb4-summary [data-wb4-code]>div:first-child b {font-size:15px}
+#wb4-summary [data-wb4-code]>div:nth-child(3) {align-content:start}
+#desk #wb5-summary strong {font-size:clamp(21px,2.15vw,34px)}
+#desk #wb5-summary>div {padding:15px;display:grid;align-content:start;gap:5px;background:var(--surface);border:0}
+#desk #wb5-summary>div:first-child {background:#501726;color:#fff}
+#desk #wb5-summary>div:first-child :is(small,h3,strong) {color:#fff1d9}
+#desk #coinContent {padding-top:0}
+#desk #hybrid-upcoming {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#desk #hybrid-upcoming:empty {display:none}
+#hybrid-upcoming article {padding:15px;border-top:1px solid var(--copper);background:var(--surface)}
+#hybrid-upcoming small {font-weight:650;color:var(--copper)}
+#hybrid-upcoming strong {display:block;font:700 19px/1.4 var(--serif);margin-block:5px}
+#hybrid-upcoming span {font-size:12px;color:var(--muted)}
+#desk[data-mode=simple] #estate-reco:has(>.reco-list>.reco-item) {order:-1;border-top:3px solid var(--accent)}
+#desk .reco-item {border-radius:2px;background:var(--panel);padding:15px}
+#desk .reco-name {font:700 19px/1.4 var(--serif)}
+#desk .reco-rank {background:var(--accent);color:var(--panel)}
+#desk #page-ai .folio-heading,#desk #aiContent {max-width:none}
+#desk #aiContent .ai07-lanes button {min-height:48px;border-radius:3px}
+#desk #aiContent .ai07-lanes [aria-pressed=true] {background:var(--accent);color:var(--panel)}
+#desk .ai07-priority {color:var(--accent);font-weight:750}
+#desk .ai07-copy strong {font-family:var(--serif)}
+#desk #ai07-queue {color:var(--accent);background:var(--accent-soft);font-weight:750}
+@media(min-width:960px){
+  #desk .reco-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  #desk #ai07-results {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  #ai07-results>:not(article),#ai07-results>article:has(details[open]) {grid-column:1/-1}
+}
+@media(min-width:1200px){
+  #desk .reco-list {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+#desk .mast .identity:has(#sample-label[hidden]) {position:static}
+#desk[data-mode=expert] #dashboard .hybrid-simple {display:none}
+@media(max-width:959px) {
+  #desk .shell:not(.tab-list),#desk .tab-row {padding-inline:20px}
+  #desk .mast-inner {gap:12px}
+  #desk .identity h1 {font-size:23px}
+  #desk .header-tools {gap:6px}
+  #desk .asof :is(.auto-label,#clock-icon) {display:none}
+  #tabbar :is(.tab-stock-prefix,.tab-schedule-suffix) {display:none}
+  #hybrid-summary {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px 14px}
+  .hc-portrait {display:block;position:relative}
+  .hc-balance .hc-caption {justify-content:flex-start}
+  #hybrid-total {font-size:min(49px,calc(98cqi / (var(--digits) * .56 + .55)))}
+  .hybrid-chart {width:100%;display:flex;gap:10px;align-items:center;margin-top:4px}
+  .hybrid-chart svg {height:38px;width:60%;flex:1;min-width:0}
+  .hybrid-chart small {max-width:35%;font-size:11px}
+  #hybrid-focus a {gap:10px}
+  #hybrid-focus i {font-size:21px}
+  .hc-legend {gap:3px 10px;font-size:12px}
+  .hc-row {font-size:14px}
+}
+@media(max-width:767px) {
+  html {scroll-padding:8px 0 calc(78px + env(safe-area-inset-bottom))}
+  #desk {padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  #desk .shell:not(.tab-list) {padding-inline:clamp(12px,3.5vw,21px)}
+  #desk .mast-inner {display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;padding-block:10px 6px;border-bottom:1px solid var(--line)}
+  #desk .identity {grid-area:1/1;gap:5px}
+  #desk .identity h1 {font-size:21px;gap:5px}
+  #desk .identity h1 svg {width:23px;height:23px}
+  #desk .header-tools {display:contents}
+  #desk .asof {grid-area:1/2;justify-content:flex-end;text-align:right}
+  #desk .header-actions {grid-area:2/1/3/-1;justify-content:space-between;gap:0;min-width:0}
+  #desk .header-actions .tool-btn {width:44px;min-height:44px;padding:0}
+  #hybrid-mode {margin:0 auto 0 0;font-size:13px;min-height:44px}
+  #hybrid-mode span {padding:7px 11px}
+  #desk #tabbar {position:fixed;inset:auto 0 0;z-index:65;background:var(--panel);border-top:1px solid #c8bba7;
+    box-shadow:0 -4px 14px #331c1309;padding-bottom:env(safe-area-inset-bottom)}
+  #desk #tabbar .tab-row,#desk #tabbar .tab-list {padding:0;margin:0;border:0;gap:0;width:100%}
+  #tabbar .desk-tab {display:flex;flex-direction:column;gap:4px;min-width:0;min-height:63px;font-size:12px;white-space:nowrap;line-height:1.3}
+  #tabbar .desk-tab svg {display:block;order:-1}
+  #tabbar .desk-tab[aria-selected=true] {box-shadow:inset 0 3px var(--accent);background:var(--accent-soft)}
+  #tabbar .tab-badge {position:absolute;top:2px;right:1px;min-width:14px;padding:1px 3px;font-size:10px;line-height:13px}
+  #desk .estate-fold[data-gu-sticky]>.gu-top {top:0}
+  #desk .folio-heading,#desk #page-summary>.folio-heading {padding:14px 0 4px}
+  #desk .folio-heading h2 {font-size:28px}
+  #desk #page-summary {padding-top:12px;gap:12px}
+  #desk #hybrid-summary {grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "focus" "pins" "stocks";gap:14px}
+  html[data-private] #desk #hybrid-summary {grid-template-areas:"focus" "pins"}
+  .hc-hero,#hybrid-focus {padding:16px}
+  .hc-balance h2 {font-size:19px}
+  #hybrid-total {font-size:min(45px,calc(97cqi / (var(--digits) * .56 + .55)));margin-top:2px}
+  .hc-metrics {margin:11px 0;padding-block:10px}
+  .hc-metrics>div {font-size:13px}
+  .hc-metrics b {font-size:clamp(16px,5.35cqi,23px)}
+  .hc-metrics small {font-size:11px}
+  .hc-rail {height:10px;margin:6px 0}
+  .hc-legend {gap:3px 12px}
+  .hybrid-caution {margin-top:10px;padding:7px 8px;font-size:12px}
+  #hybrid-focus h2 {margin:3px 0 8px;font-size:25px}
+  #hybrid-focus :is(.hc-caption,small) {font-size:12px}
+  #hybrid-focus a {padding:7px 0;gap:10px}
+  #hybrid-focus ol {grid-template-rows:auto auto auto}
+  #hybrid-focus a span {min-width:0}
+  #hybrid-focus a span strong {-webkit-line-clamp:1}
+  #hybrid-focus {padding-block:12px}
+  #hybrid-focus strong {font-size:16px;line-height:1.4;margin-top:0}
+  #hybrid-focus li {line-height:1.3}
+  .hc-pins,#hybrid-holdings {padding-top:10px}
+  #hybrid-favorites a {min-height:44px;font-size:13px}
+  .hc-row {font-size:13px;min-height:45px}
+  #hybrid-news ul {grid-template-columns:minmax(0,1fr);margin-block:8px}
+  #hybrid-news li:first-child {padding:4px 14px;grid-row:auto}
+  #hybrid-news .news-row {padding-block:12px}
+  #desk #wb4-summary {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+  #desk #wb4-summary article[data-wb4-code] {gap:6px}
+  #wb4-summary [data-wb4-code]>div:first-child b {display:block}
+  #wb4-summary [data-wb4-code]>div:nth-child(3) {display:grid;gap:8px}
+  #wb4-summary [data-wb4-code]>div:nth-child(3) b {display:block;font-size:15px}
+  #desk #wb4-summary .wb4-memory {grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #desk #wb5-summary>div {padding:10px}
+  #desk #wb5-summary strong {font-size:18px}
+  #desk #wb5-summary>div:first-child strong {font-size:25px}
+  #desk #hybrid-upcoming {grid-template-columns:minmax(0,1fr);gap:2px}
+  #hybrid-upcoming article {display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:6px;padding:10px 8px}
+  #hybrid-upcoming strong {font-size:16px;margin:0}
+  #desk #aiContent .ai07-lanes button {gap:3px;font-size:13px;padding:4px}
+  #desk #aiContent .ai07-lanes {gap:4px}
+  #desk .hybrid-more>summary {font-size:14px}
+}
+#hybrid-news .nf-sr {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#hybrid-news .news-meta {color:var(--muted);line-height:1.6}
+#desk #hybrid-coin {display:flex;flex-wrap:wrap;margin-bottom:16px;background:var(--surface)}
+#hybrid-coin a {display:flex;justify-content:center;align-items:center;min-width:0;flex:1;min-height:48px;font-size:14px;font-weight:650;text-align:center}
+html[data-private] #hybrid-coin :is([data-section=coin-balance],[data-section=coin-automation]) {display:none}
+#desk #aiContent #hybrid-ai {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:12px 24px;width:100%;margin-top:14px;padding:20px 24px;background:#501726;color:#ffeedc;text-align:left;border:none}
+#hybrid-ai span {font-size:13px;color:#f4d2af}
+#hybrid-ai strong {font:700 23px/1.45 var(--serif);letter-spacing:-.045em}
+#desk[data-mode=expert] #dashboard :is(#hybrid-ai,#hybrid-coin) {display:none}
+@media(max-width:767px) {
+  #desk #aiContent #hybrid-ai {grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:16px}
+  #hybrid-ai strong {grid-row:2;grid-column:1/-1;font-size:19px}
+  #hybrid-coin a {padding:4px;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -2739,16 +3011,19 @@ html[data-private] :is(.estate-digest-high,.estate-shortcuts [data-section=estat
     <a class="preview-link" href="preview.html">가상 계좌·공개 부동산 자료로 미리보기</a>
   </form>
 </div>
-<div id="desk" hidden>
+<div id="desk" data-mode="simple" hidden>
   <header class="mast">
     <div class="mast-inner shell">
       <div class="identity">
-        <h1 aria-label="투자 대시보드"><span class="title-scene"><span class="title-charts" aria-hidden="true"><span>📈</span><span>📉</span></span></span></h1>
+        <h1><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 29 18 3l15 26H3Zm6-1 9-15 9 15M3 21h30M18 13v19"/></svg>자산 수첩</h1>
         <span id="sample-label" class="meta-tag" hidden>미리보기</span>
       </div>
       <div class="header-tools">
         <div class="asof"><span id="clock-icon" aria-hidden="true"></span><span class="auto-label">2분 간격</span><span id="refresh-state" class="rf-state" data-state="idle"><span class="rf-dot" aria-hidden="true">·</span><span class="rf-stack"><span id="refresh-text" class="rf-text"></span></span></span><span id="refresh-help" hidden>게시된 최신 자료를 다시 받습니다. 시세 기준 시각은 카드마다 다릅니다.</span><span id="refresh-live" class="e-sr" role="status"></span></div>
-        <div class="header-actions"><button id="privacy-toggle" class="tool-btn icon-only" type="button" aria-label="개인정보 숨기기" aria-pressed="true"></button><button id="refresh-button" class="tool-btn icon-only" type="button" title="새로고침 · 최신 게시 자료 다시 받기" aria-label="새로고침" aria-describedby="refresh-text refresh-help"></button><button id="lock-button" class="tool-btn" type="button" title="잠그기" aria-label="잠그기">잠그기</button></div>
+        <div class="header-actions"><button type="button" id="hybrid-mode" aria-pressed="false" aria-label="전문가 모드" aria-controls="dashboard"><span>간편</span><span>전문가</span></button><div class="view-tools" id="view-tools" role="group" aria-label="보기 도구">
+      <button type="button" id="jump-open" aria-label="카드 찾기" class="tool-btn view-tool" aria-haspopup="dialog" aria-controls="jump-dialog" aria-keyshortcuts="/ Control+K Meta+K" title="단축키 / 또는 Ctrl+K (⌘K)"><span class="view-tool-label">카드 찾기</span><kbd aria-hidden="true">/</kbd></button>
+    </div>
+        <button id="privacy-toggle" class="tool-btn icon-only" type="button" aria-label="개인정보 숨기기" aria-pressed="true"></button><button id="refresh-button" class="tool-btn icon-only" type="button" title="새로고침 · 최신 게시 자료 다시 받기" aria-label="새로고침" aria-describedby="refresh-text refresh-help"></button><button id="lock-button" class="tool-btn" type="button" title="잠그기" aria-label="잠그기">잠그기</button></div>
       </div>
     </div>
   </header>
@@ -2762,8 +3037,6 @@ html[data-private] :is(.estate-digest-high,.estate-shortcuts [data-section=estat
       <button type="button" role="tab" class="desk-tab" id="tab-schedule" aria-controls="page-schedule" aria-selected="false" tabindex="-1"><span>일정<span class="tab-schedule-suffix">·알림</span></span><span class="tab-badge" role="img" id="due-count" hidden></span></button>
       <button type="button" role="tab" class="desk-tab" id="tab-estate" aria-controls="page-estate" aria-selected="false" tabindex="-1">부동산<span class="tab-badge" role="img" id="estate-count" hidden></span></button>
       <button type="button" role="tab" class="desk-tab" id="tab-ai" aria-controls="page-ai" aria-selected="false" tabindex="-1">AI<span class="tab-badge" role="img" id="ai-count" hidden></span></button>
-    </div><div class="view-tools" id="view-tools" role="group" aria-label="보기 도구">
-      <button type="button" id="jump-open" class="tool-btn view-tool" aria-haspopup="dialog" aria-controls="jump-dialog" aria-keyshortcuts="/ Control+K Meta+K" title="단축키 / 또는 Ctrl+K (⌘K)"><span class="view-tool-label">카드 찾기</span><kbd aria-hidden="true">/</kbd></button>
     </div></div>
   </nav>
   <main class="shell">
@@ -2776,8 +3049,9 @@ html[data-private] :is(.estate-digest-high,.estate-shortcuts [data-section=estat
     <div id="dashboard" hidden>
       <p id="privacy-note">개인정보 숨김 · 공개 시세와 시장 정보만 표시합니다.</p>
       <div class="tab-page dashboard" role="tabpanel" id="page-summary" aria-labelledby="tab-summary" tabindex="0">
-<header class="folio-heading"><p class="folio-no">No. 01 — Overview</p><h2>자산의 흐름</h2></header>
-        <section id="overview" class="panel" aria-label="자산 요약"></section>
+<header class="folio-heading"><h2>자산의 흐름</h2></header>
+        <section id="hybrid-summary" class="panel hybrid-simple" aria-label="자산과 주요 일정"></section>
+        <details class="hybrid-more"><summary>계좌 점검 · 수익률 · 시장 상세</summary><section id="overview" class="panel" aria-label="자산 요약"></section>
         <details id="trust123" class="panel"></details>
         <section class="panel sig134" id="contrib134"></section><div class="summary-digest">
           <div class="digest-stack digest-markets">
@@ -2790,24 +3064,31 @@ html[data-private] :is(.estate-digest-high,.estate-shortcuts [data-section=estat
             <section id="mini-calendar" class="panel digest-card"></section>
           </div>
           <section id="mini-estate" class="panel digest-card"></section>
-        </div>
+        </div></details>
       </div>
       <div class="tab-page" role="tabpanel" id="page-news" aria-labelledby="tab-news" tabindex="0" hidden>
-<header class="folio-heading"><p class="folio-no">No. 02 — News</p><h2>뉴스</h2></header><div id="newsContent"></div></div>
+<header class="folio-heading"><h2>주요 보도와 쟁점</h2></header><section id="hybrid-news" class="panel hybrid-simple" aria-label="주요 기사"></section><details class="hybrid-more"><summary>전체 보도 · 분류 필터 · 공시</summary><div id="newsContent"></div></details></div>
       <div class="tab-page" role="tabpanel" id="page-stocks" aria-labelledby="tab-stocks" tabindex="0" hidden>
-<header class="folio-heading"><p class="folio-no">No. 03 — Equities</p><h2>주식</h2></header><section class="panel" id="wb4-signals" aria-label="반도체 신호"></section><section class="panel sig134" id="market134"></section><div id="stocksContent"></div></div>
+<header class="folio-heading"><h2>반도체 두 종목 비교</h2></header><section class="panel" id="wb4-signals" aria-label="반도체 신호"></section><details class="hybrid-more"><summary>보유 종목 · 시장 지표 · 비교 분석</summary><section class="panel sig134" id="market134"></section><div id="stocksContent"></div></details></div>
       <div class="tab-page" role="tabpanel" id="page-coin" aria-labelledby="tab-coin" tabindex="0" hidden>
-<header class="folio-heading"><p class="folio-no">No. 04 — Digital Assets</p><h2>코인</h2></header><section class="panel" id="wb5-signals" aria-label="코인 시장 국면과 위험"></section><div id="coinContent"></div></div>
+<header class="folio-heading"><h2>가격과 선물 위험</h2></header><section class="panel" id="wb5-signals" aria-label="코인 시장 국면과 위험"></section><div id="hybrid-coin" class="hybrid-simple">
+  <a href="#coin" data-tab-link="coin" data-section="coin-quotes">원화 시세</a>
+  <a href="#coin" data-tab-link="coin" data-section="coin-risk">위험 지표</a>
+  <a href="#coin" data-tab-link="coin" data-section="coin-balance">거래소 잔고</a>
+  <a href="#coin" data-tab-link="coin" data-section="coin-automation">봇 상태</a>
+  <a href="#coin" data-tab-link="coin" data-section="coin-articles">관련 기사</a>
+</div><div id="coinContent"></div></div>
       <div class="tab-page schedule-layout" role="tabpanel" id="page-schedule" aria-labelledby="tab-schedule" tabindex="0" hidden>
-<header class="folio-heading"><p class="folio-no">No. 05 — Agenda</p><h2>일정</h2></header>
+<header class="folio-heading"><h2>다가오는 발표</h2></header>
+        <section class="panel hybrid-simple" id="hybrid-upcoming" aria-label="시간순 일정"></section>
         <section class="panel" id="wb6-agenda" aria-label="주요 일정과 영향"></section>
-        <section class="panel sig134" id="reports134"></section><section id="calendar" class="panel"></section>
-        <section id="alerts" class="panel"></section>
+        <details class="hybrid-more"><summary>월별 달력 · 실적 · 알림</summary><section class="panel sig134" id="reports134"></section><div class="schedule-layout"><section id="calendar" class="panel"></section>
+        <section id="alerts" class="panel"></section></div></details>
       </div>
       <div class="tab-page" role="tabpanel" id="page-estate" aria-labelledby="tab-estate" tabindex="0" hidden>
-<header class="folio-heading"><p class="folio-no">No. 06 — Property</p><h2>부동산</h2></header><div id="estateContent"></div></div>
+<header class="folio-heading"><h2>주거 후보와 시세</h2></header><div id="estateContent"></div></div>
       <div class="tab-page" role="tabpanel" id="page-ai" aria-labelledby="tab-ai" tabindex="0" hidden>
-<header class="folio-heading"><p class="folio-no">No. 07 — AI Discovery</p><h2>AI 탐색</h2><p class="folio-heading-note">새 도구와 활용 사례를 한곳에서</p></header><div id="aiContent"></div></div>
+<header class="folio-heading"><h2>AI 검토 우선순위</h2></header><div id="aiContent"></div></div>
     </div>
     <footer class="footer" hidden>조회 전용 · 세부 조작은 텔레그램으로 워렌버핏에게</footer>
   </main>
@@ -3275,6 +3556,87 @@ function verifiedReturn(h,f){
   const rate=(nav-1)*100;
   return Number.isFinite(rate)?{rate,marks}:unavailable('금액 범위 확인 필요');
 }
+
+// 간편 화면의 표시 순서만 결정한다. 계좌·피드 원본은 그대로 둔다.
+const hybridDesk=(()=>{
+  const rows=items=>Array.isArray(items)?items.filter(x=>x && typeof x==='object'):[];
+  function mode(root,button,sections,expert) {
+    root.dataset.mode=expert?'expert':'simple';
+    button.setAttribute('aria-pressed',String(expert));
+    for (const section of sections) section.open=expert;
+  }
+  function allocation(data) {
+    const names={long:'주식',stock:'주식',stocks:'주식',cash:'현금',deposit:'예금',deposits:'예금',
+      crypto:'코인',coin:'코인',coins:'코인',upbit:'업비트',binance:'바이낸스',short:'단기',cash_other:'현금·기타',bond:'채권',other:'기타'};
+    const items=[];
+    const add=(label,raw)=>{
+      const value=num(raw);
+      if (value>0) items.push({label,value});
+    };
+    const buckets=data.buckets||{}, accounts=data.accounts||{};
+    for (const [key,row] of Object.entries(buckets)) {
+      if (['total','cost','pnl'].includes(key)) continue;
+      add(row?.label||row?.name||names[key]||key,row?.value??row?.krw??row?.total??row);
+    }
+    // 기존 형식은 long 이외의 자산을 거래소와 증권 계좌에만 보낸다.
+    if (Object.keys(buckets).every(k=>k==='long')) {
+      add('증권 예수금',accounts.kis?.cash);
+      add('업비트',accounts.upbit?.total);
+      add('바이낸스',accounts.binance?.krw);
+    }
+    const sum=items.reduce((s,x)=>s+x.value,0);
+    for(const item of items) item.share=item.value/sum*100;
+    return {items,sum,complete:sum>0 && Math.round(sum)===num(data.total)};
+  }
+  function focus(now) {
+    const date=new Date(now+32400000), hour=date.getUTCHours(), weekend=[0,6].includes(date.getUTCDay());
+    const [label,section]=weekend?['주말 결산','trend']:hour<6?['밤사이 해외 시장','market']:
+      hour<9?['장 전 준비','wb6-agenda']:hour<16?['낮의 시세와 수급','intra']:hour<21?['마감 후 점검','holdings']:['미국 시장 살피기','market'];
+    const iso=date.toISOString();
+    return {label,section,clock:iso.slice(11,16),day:iso.slice(0,10),weekday:'일월화수목금토'[date.getUTCDay()]};
+  }
+  function holdings(data) {
+    return rows(data.holdings).map((h,i)=>({h,i,value:num(h.value)}))
+      .sort((a,b)=>(b.value??-Infinity)-(a.value??-Infinity));
+  }
+  function priorities(data,due,articles,now,hidden) {
+    const options=[], f=focus(now);
+    const add=(weight,tab,section,title,note)=>options.push({weight,tab,section,title,note});
+    const next=!hidden && deskStage.remaining(due,Date.parse(f.day),now)[0];
+    if(next) add(next.date===Date.parse(f.day)?100:62,'schedule','wb6-agenda',next.c.event,
+      new Date(next.date).toISOString().slice(5,10).replace('-','/')+' '+(next.c.time||'시각 미정')+(next.c.confirmed===true?'':' · 잠정'));
+    const age=now-dataTimestamp(data.intra?.asof);
+    if (!deskSummary.failed(data.intra) && age>=0 && age<86400000) {
+      const leader=rows(data.intra?.items).map((q,i)=>({q,i,n:num(q.chg)}))
+        .filter(x=>x.n!==null && (x.q.name||x.q.code) && !deskSummary.failed(x.q))
+        .sort((a,b)=>Math.abs(b.n)-Math.abs(a.n))[0];
+      if (leader) {
+        const {q,i,n}=leader;
+        add(Math.abs(n)>=3?91:f.section==='intra'?75:52,'stocks','e22-card-'+i,
+          (q.name||q.code)+' '+(n>0?'+':'')+fmt(n,2)+'%','전일 대비 · 수급 확인');
+      }
+    }
+    const article=articles[0];
+    if(article) add(article.tone==='bad'?82:66,'news',article.articles?'news02':'filtered-news',article.title,'주요 보도 · 원문 확인');
+    if (!hidden) {
+      const top=holdings(data)[0];
+      if(top?.value>0) add(f.section==='holdings'?78:58,'stocks','stock-detail-'+top.i,
+        (top.h.name||top.h.code||'최대 보유 종목')+' 평가 내역','보유 주식 평가액 1위');
+      const apt=rows(data.estate?.reco?.items)[0];
+      if(apt?.apt) add(f.weekday==='토'||f.weekday==='일'?76:45,'estate','estate-reco',apt.apt,'추천 단지 · 실거래와 호가');
+      if(f.section==='trend' && data.base_hist?.d?.length) add(74,'summary','trend','일별 자산 흐름 살피기','일별 잔고 · 입출금 포함');
+    }
+    if(f.section==='market') add(70,'stocks','market','미국 지수와 반도체 비교','거래일과 종가 확인');
+    add(12,'coin','wb5-signals','코인 변동과 선물 위험','프리미엄 · 펀딩비 확인');
+    add(10,'stocks','wb4-signals','두 반도체 기업의 수급 비교','외국인 · 기관 순매수');
+    add(9,'schedule','wb6-agenda','다가오는 발표 일정','거시 지표와 기업 실적');
+    add(8,'news','filtered-news','기사와 출처 확인','원문 목록');
+    const seen=new Set();
+    return options.sort((a,b)=>b.weight-a.weight)
+      .filter(x=>!seen.has(x.tab) && seen.add(x.tab)).slice(0,3);
+  }
+  return {mode,allocation,focus,holdings,priorities};
+})();
 
 const glyphs = {
   activity:'<path d="M2.5 12h4l3-7 4.5 14 3.5-9 2 2h2"/>',
@@ -4423,9 +4785,14 @@ function news02Panel(view) {
 
 // 현재 결과 노드 수명에만 연결한다. 잠금으로 뉴스 DOM이 비워지면 읽음 정보도 사라진다.
 const news02Sessions=new WeakMap();
+function deskTopInset(anchor=false) {
+  const bar=document.getElementById('tabbar');
+  if (!bar || globalThis.window?.getComputedStyle?.(bar).position==='fixed') return 0;
+  return anchor ? bar.getBoundingClientRect().bottom : bar.offsetHeight;
+}
 function news02Anchor(host) {
   if (!host.getBoundingClientRect || host.closest('[hidden]')) return null;
-  const edge=document.getElementById('tabbar')?.getBoundingClientRect().bottom || 0;
+  const edge=deskTopInset(true);
   let anchor=null;
   for (const el of host.querySelectorAll('[data-n02-anchor]')) {
     const {top,bottom}=el.getBoundingClientRect();
@@ -4485,7 +4852,7 @@ function news02Mark(host,view,link) {
 function news02Jump(host) {
   const target=host.querySelector('#filtered-news');
   target.focus({preventScroll:true});
-  window.scrollBy({top:target.getBoundingClientRect().top-document.getElementById('tabbar').offsetHeight-8,behavior:'instant'});
+  window.scrollBy({top:target.getBoundingClientRect().top-deskTopInset()-8,behavior:'instant'});
 }
 // 피드 갱신이 멈춘 경우에도 현재 탭의 표시 기한을 지킨다. 타이머는 자료를 참조하지 않는다.
 let news02Timer;
@@ -4696,7 +5063,7 @@ function newsTabSnapshot(host) {
   else if (focused?.matches('.panel-head .source-info > summary') && focused.closest('.news-mood, #filtered-news')) kept.focus = {info:focused.closest('#filtered-news') ? 'feed' : 'mood'};
   else if (focused?.closest('#newsResults li')) kept.focus = {row:key(focused.closest('#newsResults li'))};
   if (results && !$('page-news').hidden && rows.length) {
-    const top = $('tabbar').getBoundingClientRect().bottom;
+    const top = deskTopInset(true);
     const near = results.getBoundingClientRect().top < top ? rows.find(li => li.getBoundingClientRect().bottom > top) : null;
     if (near) kept.anchor = {key:key(near), top:near.getBoundingClientRect().top};
   }
@@ -5768,13 +6135,16 @@ function renderCoin(data) {
   const news = newsArticles(data.news).filter(row => newsTabCategory(row) === '코인');
   const e1633Kept = e1633Keep(), e3134Kept = e3134Keep();
   const wasLive = $('coin-status')?.classList.contains?.('live');
-  $('coinContent').innerHTML = `<div class="coin-column"><section class="panel coin-prices">${e1633Head(panelHead('activity','업비트 원화 시세','업비트 시세를 탭 열람 중 5초마다 조회합니다.','저장 '+stamp),e30Notes)}<p id="coin-status" class="coin-status"></p>${savedWarning}<div class="coin-quote-grid">${quotes}</div></section>
-    <section class="panel coin-accounts">${panelHead('wallet','내 코인')}${e1633Head(accountInfo(data.t),e31Notes)}${coinAccounts(data)}</section>
-    <section class="panel coin-bots">${e1633Head(panelHead('clock','자동매매 봇','봇 보고와 거래소 보관 기록은 별도로 표시합니다.'),e32Notes)}${coinBots(data.bots,data.signals134?.profit)}</section></div>
-    <div class="coin-column"><section class="panel coin-indicators">${e1633Head(panelHead('globe','코인 시장 지표','업비트·바이낸스, Yahoo Finance 환율, Alternative.me 공포·탐욕 지수 · 1분마다 수집','수집 ' + stamp),e33Notes(market))}${e33Top(market,savedCheck)}${coinIndicators(market)}</section>
-    <section class="panel coin-news">${e1633Head(panelHead('bell','코인 뉴스','구글 뉴스 · 코인 분류 · 15분마다','수집 ' + coinStamp(data.news?.asof,data.t)),e34Notes)}${e34Rows(news,data.news)}</section></div>`;
+  $('coinContent').innerHTML = `<div class="coin-column"><section class="panel coin-prices" id="coin-quotes">${e1633Head(panelHead('activity','업비트 원화 시세','업비트 시세를 탭 열람 중 5초마다 조회합니다.','저장 '+stamp),e30Notes)}<p id="coin-status" class="coin-status"></p>${savedWarning}<div class="coin-quote-grid">${quotes}</div></section>
+    <section class="panel coin-accounts" id="coin-balance">${panelHead('wallet','내 코인')}${e1633Head(accountInfo(data.t),e31Notes)}${coinAccounts(data)}</section>
+    <section class="panel coin-bots" id="coin-automation">${e1633Head(panelHead('clock','자동매매 봇','봇 보고와 거래소 보관 기록은 별도로 표시합니다.'),e32Notes)}${coinBots(data.bots,data.signals134?.profit)}</section></div>
+    <div class="coin-column"><section class="panel coin-indicators" id="coin-risk">${e1633Head(panelHead('globe','코인 시장 지표','업비트·바이낸스, Yahoo Finance 환율, Alternative.me 공포·탐욕 지수 · 1분마다 수집','수집 ' + stamp),e33Notes(market))}${e33Top(market,savedCheck)}${coinIndicators(market)}</section>
+    <section class="panel coin-news" id="coin-articles">${e1633Head(panelHead('bell','코인 뉴스','구글 뉴스 · 코인 분류 · 15분마다','수집 ' + coinStamp(data.news?.asof,data.t)),e34Notes)}${e34Rows(news,data.news)}</section></div>`;
   for (const link of $('coinContent').querySelectorAll('[data-coin-event]')) {
-    link.onclick=()=>coinOpenEvent(link.dataset.coinEvent);
+    link.onclick=()=>{
+      $('newsContent').closest('.hybrid-more').open=true;
+      coinOpenEvent(link.dataset.coinEvent);
+    };
   }
   e1633Restore(e1633Kept);
   e3134Restore(e3134Kept);
@@ -6676,6 +7046,109 @@ function renderOverview(data) {
   }
 }
 
+function hybridLink(tab,section,body,cls='') {
+  return '<a class="'+cls+'" href="#'+tab+'" data-tab-link="'+tab+'" data-section="'+esc(section)+'">'+body+'</a>';
+}
+
+// 달력상의 실제 간격을 유지하고 누락일은 잇지 않는다.
+function hybridPlot(h) {
+  const rows=h.rows, first=rows[0], last=rows.at(-1);
+  if (rows.length<2) return '';
+  const start=Date.parse(first.day), span=Date.parse(last.day)-start;
+  const lo=Math.min(...rows.map(r=>r.value)), hi=h.peak;
+  let path='', marks='', previous;
+  for (const row of rows) {
+    const day=Date.parse(row.day), x=4+232*(day-start)/span;
+    const y=hi===lo?36:64-56*(row.value-lo)/(hi-lo);
+    path+=(day-previous===86400000?'L':'M')+x+','+y;
+    marks+='<path d="M'+x+' '+y+'V72" stroke="#b98053" opacity=".36"/><circle cx="'+x+'" cy="'+y+'" r="'+(row===last?3:1.25)+'"/>';
+    previous=day;
+  }
+  const label='일별 잔고 '+first.day+' ~ '+last.day+' · 최저 '+stockWon(lo)+' · 최고 '+stockWon(hi)+' · 입출금 포함';
+  return hybridLink('summary','trend','<svg viewBox="0 0 240 76" role="img" aria-label="'+esc(label)+'" preserveAspectRatio="none">'+
+    '<path d="M0 8H240M0 36H240M0 64H240" stroke="currentColor" opacity=".16" stroke-dasharray="2 4"/>'+marks+
+    '<path d="'+path+'" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" fill="none"/></svg>'+
+    '<small>'+dayText(first.day)+' – '+dayText(last.day)+' 잔고 ↗</small>','hybrid-chart');
+}
+function hybridAllocation(data) {
+  const a=hybridDesk.allocation(data);
+  if(!a.items.length) return '<p class="hc-empty">배분을 계산할 평가액이 없습니다.</p>';
+  const colors=['#761f35','#b26639','#264c4b','#cd9f60','#56536a','#778473'];
+  let bars='',legend='';
+  for (const [i,item] of a.items.entries()) {
+    const key=colors[i%colors.length], pct=fmt(item.share,1)+'%';
+    bars+='<i style="flex:'+item.share+';background:'+key+'"></i>';
+    legend+='<span style="--swatch:'+key+'" title="'+esc(stockWon(item.value))+'">'+esc(item.label)+' <b>'+pct+'</b></span>';
+  }
+  return hybridLink('summary','allocation','<div class="hc-caption">자산 배분 <small>'+
+    (a.complete?'금액 보기 ↗':'확인된 양수 금액 기준 · 총액과 차이')+'</small></div>'+
+    '<div class="hc-rail" aria-hidden="true">'+bars+'</div><div class="hc-legend">'+legend+'</div>','hybrid-allocation');
+}
+function hybridHero(data) {
+  const day=deskSummary.snapshotDay(data.t), h=deskSummary.history(data,day,'month');
+  const clock=overviewClock(data), v=deskSummary.valuation(data), total=fmt(data.total);
+  const warning=clock.label||v.reason||overviewChecks(data)[0];
+  const metric=(title,n,note)=>'<div><span>'+title+'</span><b class="'+stockSide(n)+'">'+ovMoney(n)+'</b><small>'+esc(note)+'</small></div>';
+  return '<section class="hc-hero"><div class="hc-portrait"><div class="hc-balance"><div class="hc-caption"><h2>총자산</h2><small>'+esc(accountClock(data.t))+' 기준</small></div>'+
+    '<strong id="hybrid-total" style="--digits:'+Math.max(total.length,8)+'">'+total+(num(data.total)===null?'':'<small>원</small>')+'</strong></div>'+hybridPlot(h)+'</div>'+
+    '<div class="hc-metrics">'+metric('잔고 증감',h.delta,(h.prior?dayText(h.prior.day)+' 대비':'이전 기록 없음')+' · 입출금 포함')+
+    metric('주식 평가손익',v.profit,v.reason?'계좌 표기 · 검산 보류':'매입 원금 대비'+(clock.pause||v.rate===null?'':' '+stockPercent(v.rate)))+'</div>'+
+    hybridAllocation(data)+(warning?hybridLink('summary','trust123','<span>'+esc(warning)+'</span><b>점검 내역 ↗</b>','hybrid-caution'):'')+'</section>';
+}
+const hybridShortcuts=[
+  ['stocks','intra','시세와 수급'],['stocks','market','미국 시장'],['schedule','calendar','월별 달력'],
+  ['estate','estate-complexes','관심 단지'],['news','filtered-news','뉴스 원문'],['coin','wb5-signals','코인 위험'],
+  ['ai','ai07-queue','AI 검토'],['estate','estate-mortgage','주택담보대출']
+];
+// 탭·카드 번호만 이번 화면에서 유지한다.
+const hybridPins=new Set([0,1,2,3]);
+function hybridFavorites() {
+  const shortcuts=hybridShortcuts.map(([tab,id,title],i)=>({tab,id,title,i}));
+  return '<section class="hc-pins"><details id="hybrid-edit"><summary>편집</summary><div>'+
+    shortcuts.map(({title,i})=>'<label><input type="checkbox" data-hybrid-pin="'+i+'" '+(hybridPins.has(i)?'checked':'')+'>'+title+'</label>').join('')+
+    '<small>이 화면을 새로 열면 기본 목록으로 돌아갑니다.</small></div></details><h3>즐겨찾기</h3><div id="hybrid-favorites">'+
+    (shortcuts.filter(x=>hybridPins.has(x.i)).map(x=>hybridLink(x.tab,x.id,x.title+' ↗')).join('')||'<small>편집에서 항목을 선택하세요.</small>')+'</div></section>';
+}
+function hybridSummary(data,due,articles,now,hidden) {
+  const f=hybridDesk.focus(now), links=hybridDesk.priorities(data,due,articles,now,hidden);
+  const names={summary:'자산',stocks:'주식',schedule:'일정',coin:'코인',news:'뉴스',estate:'부동산'};
+  const focus='<aside id="hybrid-focus"><div class="hc-caption"><span>'+dayText(f.day)+' '+f.weekday+'요일</span><time>한국 '+f.clock+'</time></div>'+
+    '<h2>'+f.label+'</h2><ol id="hybrid-priorities">'+links.map(({tab,section,title,note},i)=>
+      '<li>'+hybridLink(tab,section,'<i>0'+(i+1)+'</i><span><small>'+names[tab]+' · '+esc(note)+'</small><strong>'+esc(title)+'</strong></span>')+'</li>').join('')+'</ol></aside>';
+  if(hidden) return focus+hybridFavorites();
+  const list=hybridDesk.holdings(data);
+  const holdings='<section id="hybrid-holdings"><div class="hc-caption"><h3>보유 주식</h3>'+hybridLink('stocks','holdings','전체 '+list.length+'종목 ↗')+'</div>'+
+    (list.length?'<div class="hc-row"><span>종목</span><span>평가금액</span><span>원금 대비</span></div>'+list.slice(0,5).map(({h,i,value})=>{
+      const ret=holdingReturn(h);
+      return hybridLink('stocks','stock-detail-'+i,'<span>'+esc(h.name||h.code||'종목명 미상')+'</span><b>'+stockWon(value)+'</b><b class="'+stockSide(ret)+'">'+stockPercent(ret)+'</b>','hc-row');
+    }).join(''):'<p class="hc-empty">보유 종목 자료 없음</p>')+'</section>';
+  return hybridHero(data)+focus+hybridFavorites()+holdings;
+}
+function renderHybrid(data,due,now,hidden) {
+  const view=news02View(data.news), articles=view?.rows.length?(view.top.length?view.top:view.rows):newsArticles(data.news);
+  const summary=$('hybrid-summary'), news=$('hybrid-news'), upcoming=$('hybrid-upcoming');
+  function paint(root,markup) {
+    const controls='a,summary,input', active=document.activeElement;
+    const index=root.contains(active)?[...root.querySelectorAll(controls)].indexOf(active):-1;
+    const editing=root.querySelector('#hybrid-edit')?.open;
+    root.innerHTML=markup;
+    if(editing) $('hybrid-edit').open=true;
+    if(index>=0) root.querySelectorAll(controls)[index]?.focus({preventScroll:true});
+  }
+  paint(summary,hybridSummary(data,due,articles,now,hidden));
+  const time=dataTimestamp(data.news?.asof), reference=Number.isFinite(time)?time:now;
+  const context={year:newsTabYear(reference),reference};
+  const newsTime=dayText(data.news?.asof)||(view?news02Stamp(view.feed.asofTs):'시각 미상');
+  paint(news,'<div class="hc-caption">'+(view?.rows.length?'주요 사건':'최근 기사')+'<small>수집 '+esc(newsTime)+'</small></div>'+
+    news02Range(data.news)+(articles.length?'<ul>'+articles.slice(0,4).map(item=>newsTabRow(item.lead?{...item.lead,t:item.lead.t||(Number.isFinite(item.lead.ts)?news02Stamp(item.lead.ts):''),title:item.title,tone:item.tone}:item,context)).join('')+
+      '</ul><small>기사 제목 기준 자동 분류</small>':'<p class="hc-empty">표시할 기사 없음</p>'));
+  const today=Date.parse(hybridDesk.focus(now).day);
+  const next=due.filter(row=>row.start!==null && !wb6Past(row,today,now)).sort((a,b)=>a.date-b.date||
+    (wb6Start(a.c)??Infinity)-(wb6Start(b.c)??Infinity)).slice(0,3);
+  paint(upcoming,next.map(({c,start,end})=>'<article><small>'+esc(dayText(c.date))+(end>start?' – '+esc(dayText(c.until)):scheduleClock(c).known?' · '+esc(c.time):' · 시각 미정')+
+    '</small><strong>'+esc(c.event)+'</strong><span>'+ (wb6Verified(c)?'확정':c.confirmed===true?'날짜 확정':'잠정')+'</span></article>').join(''));
+}
+
 function maturityChip(maturity) {
   const due = activityDate(maturity?.date);
   if (due === null) return '';
@@ -7051,7 +7524,7 @@ function e35Key(event,rows,today) {
 const e35RowKey = li => (li.querySelector('time.activity-date')?.getAttribute('datetime') || '-') + '|' + (li.querySelector('.activity-when strong')?.textContent || '');
 function e35Anchor(calendar) {
   if ($('page-schedule').hidden) return null;
-  const top = $('tabbar').getBoundingClientRect().bottom;
+  const top = deskTopInset(true);
   if (calendar.getBoundingClientRect().top >= top) return null;
   const li = [...calendar.querySelectorAll('#calendar-results li')].find(el => el.getBoundingClientRect().bottom > top);
   return li ? {key:e35RowKey(li), top:li.getBoundingClientRect().top} : null;
@@ -7098,6 +7571,7 @@ function updateSignals(data=portfolio,due,today=todayInKorea()) {
     renderSchedule(agenda,due,today);
     renderScheduleDigest(agenda,due.filter(row=>row.date!==null && row.date>=today),today,now);
   }
+  if (data) renderHybrid(data,due,now,privateView);
   const signals=data && deskStage.signals({
     events:news02View(data.news)?.rows,intra:data.intra,bots:data.bots,
     due:due || scheduleRows(privateView?[]:data.catalysts,today),today,
@@ -7812,7 +8286,7 @@ $('estateContent').addEventListener('click',event => {
     const panel = $('estate-filter');
     panel.open = true;
     $('estate-filter-min').focus({preventScroll:true});
-    window.scrollTo({top:scrollY + panel.getBoundingClientRect().top - $('tabbar').offsetHeight - 8});
+    window.scrollTo({top:scrollY + panel.getBoundingClientRect().top - deskTopInset() - 8});
   }
 });
 function estateEmpty(stamp) {
@@ -9416,7 +9890,7 @@ const ai07 = (() => {
       'm7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',
       'M6 3h12q4 0 4 4v10q0 4-4 4H6q-4 0-4-4V7q0-4 4-4ZM10 8l6 4-6 4z'
     ];
-    return `<div class="ai07-lanes" role="group" aria-label="AI 탐색">
+    return `<button type="button" class="hybrid-simple" id="hybrid-ai" data-action="queue" hidden></button><div class="ai07-lanes" role="group" aria-label="AI 탐색">
         ${lanes.map((lane,i)=>`<button type="button" id="ai07-lane-${i}" data-action="lane" data-lane="${lane}" aria-pressed="${i===0}">
           <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[i]}"/></svg>${lane}</button>`).join('')}
       </div>
@@ -9624,6 +10098,11 @@ const ai07 = (() => {
     el('ai07-queue-status').value = state.queueStatus;
     el('ai07-evidence').value = state.evidence;
     el('ai07-info').innerHTML = info(feed,now);
+    const priority=el('hybrid-ai');
+    const first=feed.queue.find(row=>row.time<=now && !hidden.has(row.id) && !complete(row));
+    priority.hidden=!!mode || !!filter || lane!==lanes[0] || !first;
+    priority.innerHTML=first ? '<span>검토 대기 · '+esc(first.grade || '등급 미지정')+'</span><strong>'+
+      esc(first.ko || first.title)+'</strong><span>검토 목록 열기 ↗</span>' : '';
     const manage = el('ai07-manage'), box = el('ai07-hidden');
     manage.hidden = !hidden.size;
     manage.textContent = managing ? '숨김 관리 닫기' : `숨김 관리 ${hidden.size}`;
@@ -9703,7 +10182,11 @@ const ai07 = (() => {
     feedback.textContent = '';
     switch (action) {
       case 'lane': return switchView(lane);
-      case 'queue':
+      case 'queue': {
+        switchView(state.lane,state.mode==='queue'?'':'queue');
+        if (button.id==='hybrid-ai') el('ai07-queue-status').focus();
+        return;
+      }
       case 'search':
       case 'saved': return switchView(state.lane,state.mode===action ? '' : action);
       case 'more': {
@@ -9882,7 +10365,7 @@ function showVisit(state,focus=false,section='') {
     target.focus({preventScroll:true});
   }
   const position = () => window.scrollTo({top:destination && destination.getClientRects().length
-    ? scrollY + destination.getBoundingClientRect().top - $('tabbar').offsetHeight - 8 : y,behavior:'instant'});
+    ? scrollY + destination.getBoundingClientRect().top - deskTopInset() - 8 : y,behavior:'instant'});
   position();
   // The stock columns settle after ResizeObserver has measured the visible cards.
   if (destination) pendingScroll = requestAnimationFrame(()=>{pendingScroll=requestAnimationFrame(position)});
@@ -10282,19 +10765,23 @@ $('gate-form').addEventListener('submit',event=>{
   start(true);
 });
 $('clock-icon').innerHTML = icon('clock',14);
-/* TITLE-BRANDING:E01 JS BEGIN — 제목 반짝임: 진입 1회 + 탭/클릭 재생(장식 전용, 포커스·탭순서·버튼 무관, reduced-motion이면 CSS가 정지) */
-{
-  const heading = document.querySelector('.identity h1');
-  const still = matchMedia('(prefers-reduced-motion:reduce)');
-  heading.classList.add('tb-pop');
-  heading.addEventListener('animationend',event => { if (event.animationName === 'tb-glint') heading.classList.remove('tb-pop'); });
-  heading.addEventListener('click',() => {
-    if (still.matches) return;
-    if (heading.classList.contains('tb-pop')) { heading.classList.remove('tb-pop'); void heading.offsetWidth; }
-    heading.classList.add('tb-pop');
-  });
+$('hybrid-summary').addEventListener('change',event=>{
+  const key=event.target.dataset.hybridPin;
+  if (key===undefined || !portfolio) return;
+  if(event.target.checked) hybridPins.add(Number(key));
+  else hybridPins.delete(Number(key));
+  const box=document.createElement('div');
+  box.innerHTML=hybridFavorites();
+  $('hybrid-favorites').replaceChildren(...box.querySelector('#hybrid-favorites').childNodes);
+});
+$('hybrid-mode').addEventListener('click',()=>{
+  const button=$('hybrid-mode');
+  hybridDesk.mode($('desk'),button,document.querySelectorAll('.hybrid-more'),button.getAttribute('aria-pressed')!=='true');
+  window.scrollTo({top:0,behavior:'instant'});
+});
+for (const [i,key] of tabNames.entries()) {
+  $('tab-'+key).insertAdjacentHTML('beforeend',icon(['layers','checklist','activity','globe','calendar','range','briefcase'][i],19));
 }
-/* TITLE-BRANDING:E01 JS END */
 $('refresh-button').innerHTML = icon('refresh',16);
 $('lock-button').insertAdjacentHTML('afterbegin',icon('lock',15));
 $('lock-button').addEventListener('click',lock);
