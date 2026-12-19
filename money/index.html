@@ -1995,6 +1995,38 @@ html {scroll-padding-top:64px}
 /* 134 */
 #dashboard .sig134{grid-column:1/-1;display:block;min-width:0;max-width:100%;margin:14px 0;padding:16px;border-block:1px solid #98826766;text-align:left;line-height:1.55;font-size:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .sig134 h3,.sig134 summary{font-size:17px;letter-spacing:-.03em;font-weight:720;margin:0;cursor:pointer}.sig134 summary{padding:11px 0}.sig134 article{padding:14px 0;border-top:1px solid #98826755;min-width:0}.sig134 article summary{font-size:14px}.sig134 .info134{font-size:13px;opacity:.84;margin:7px 0}.sig134 .pair134,.sig134 .pick134{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;padding:5px 0}.sig134 .pair134>span:last-child{margin-left:auto;font-weight:650}.sig134 .pick134{justify-content:flex-start}.sig134 button{color:inherit;background:transparent;border:1px solid #98826788;padding:8px 13px;min-height:44px;border-radius:9px;font:inherit;cursor:pointer}.sig134 button[aria-pressed=true]{background:#4c5641;color:white}.sig134 .tiles134{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 24px}.sig134 meter{display:block;width:100%;height:10px;margin-bottom:8px}.sig134 mark{padding:3px 7px;font-size:12px;background:#ffe5ba;color:#743c08;border-radius:5px}.sig134 .rise134{color:#b33129}.sig134 .fall134{color:#205da9}.sig134 a{color:inherit;text-decoration:underline}@media(prefers-color-scheme:dark){.sig134 .rise134{color:#ff998d}.sig134 .fall134{color:#89bfff}}@media(max-width:520px){#dashboard .sig134{font-size:13px;padding:10px}.sig134 .pick134{gap:6px}.sig134 button{padding-inline:10px}}
+
+/* 요약의 자료·계좌 점검 */
+#dashboard #trust123 {grid-column:1/-1;padding:0;min-width:0;font-size:13px;line-height:1.5;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#trust123>summary {display:flex;align-items:center;gap:6px 14px;padding:12px 16px;min-height:48px;list-style:none;cursor:pointer}
+#trust123>summary::-webkit-details-marker {display:none}
+#trust123>summary strong {font-size:16px;letter-spacing:-.03em}
+#trust123>summary span {margin-left:auto;text-align:right;font-weight:600}
+#trust123>summary::after {content:"";width:7px;height:7px;flex:none;border:solid var(--accent);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+#trust123[open]>summary::after {transform:translateY(2px) rotate(225deg)}
+#trust123>summary:focus-visible {outline:2px solid var(--accent);outline-offset:-3px}
+#trust123 .trust-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px;padding:0 16px 16px}
+#trust123 h3 {color:var(--accent);font-size:14px;margin:0 0 6px}
+#trust123 .trust-row+h3 {margin-top:14px}
+#trust123 .trust-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 6px;align-items:baseline;border-top:1px solid var(--line);padding-block:6px}
+#trust123 .trust-row span:last-of-type {text-align:right;max-width:14ch}
+#trust123 small,#trust123 p {grid-column:1/-1;color:var(--muted);font-size:12px;margin:0}
+#trust123 p {margin-block:8px}
+#trust123 p.trust-asof {border-block:1px solid var(--line);padding-block:8px;margin:0}
+#trust123 .trust-alert {color:var(--up)}
+#trust123 .trust-late {color:var(--warn)}
+@media(max-width:959px) {
+  #trust123 .trust-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #trust123 .trust-grid section:last-child {grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+  #trust123 h3 {grid-column:1/-1}
+}
+@media(max-width:659px) {
+  #trust123>summary {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px;padding:10px 12px}
+  #trust123>summary span {grid-column:1;margin:0;text-align:left}
+  #trust123>summary::after {grid-column:2;grid-row:1/3;margin-right:3px}
+  #trust123 .trust-grid,#trust123 .trust-grid section:last-child {grid-template-columns:minmax(0,1fr)}
+  #trust123 .trust-grid {padding:0 12px 12px}
+}
 </style>
 </head>
 <body>
@@ -2047,6 +2079,7 @@ html {scroll-padding-top:64px}
       <div class="tab-page dashboard" role="tabpanel" id="page-summary" aria-labelledby="tab-summary" tabindex="0">
 <header class="folio-heading"><p class="folio-no">No. 01 — Overview</p><h2>자산의 흐름</h2></header>
         <section id="overview" class="panel" aria-label="자산 요약"></section>
+        <details id="trust123" class="panel"></details>
         <section class="panel sig134" id="contrib134"></section><div class="summary-digest">
           <div class="digest-stack digest-markets">
             <section id="mini-us" class="panel digest-card"></section>
@@ -4252,7 +4285,7 @@ function overviewBase(data) {
   const tone = profit > 0 ? 'up' : profit < 0 ? 'down' : '';
   const md = x => x.slice(5).replace('-','/');
   const used = k >= 0 && days[k] !== date ? ' '+md(days[k])+' 종가(직전 거래일)' : ' '+md(date)+' 종가';
-  const tip = '기준일'+used+' 대비 순수 투자손익. 주식 평가액 변화 − 순매수(매수−매도+수수료+세금) + 코인 매매손익. 입출금·예수금 제외. 수익률 = 손익 ÷ 투자금(기준일 평가액 + 이후 순매수, 기간 가중).';
+  const tip = '기준일'+used+' 대비 주식 평가액 변화 − 순매수(매수−매도+수수료+세금) + 업비트 보관 체결 순현금흐름. 입출금·예수금·KRW-USDT·코인 평가액·바이낸스 제외. 수익률 = 손익 ÷ 투자금(기준일 평가액 + 이후 순매수, 기간 가중).';
   const valid = x => /^\d{4}-\d{2}-\d{2}$/.test(x) && !Number.isNaN(Date.parse(x));
   const compare = k < 0 ? '비교 거래일 없음(기록 전 · 0 기준)' : !valid(days[k]) ? '비교 날짜 미상' : md(days[k])+' 종가'+(days[k] !== date ? '(직전 거래일)' : '')+' 비교';
   const state = saved && date === saved ? '고정됨' : denied ? '저장 불가 → 기본값' : saved ? '저장값 범위 밖 → 기본값' : '기본값';
@@ -4265,7 +4298,7 @@ function overviewBase(data) {
     '<span class="e11-pnl"><span class="e11-k">순수익</span> <span class="base-amt '+tone+'">'+(profit>0?'+':'')+fmt(profit)+'원</span> '+
     (rate===null?'<span class="base-rate">수익률 —</span>':'<span class="base-rate '+tone+'">'+(rate>0?'▲ ':rate<0?'▼ ':'')+fmt(Math.abs(rate),2)+'% 누적</span>')+'</span>'+
     warns.map(w => '<span class="e11-warn">'+w+'</span>').join('')+
-    '<details class="e11-how"'+open+'><summary class="base-note">입출금·예수금 제외 주식·코인 순수익(총자산 차이 아님) · 수익률은 '+basis+'</summary>'+
+    '<details class="e11-how"'+open+'><summary class="base-note">입출금·예수금 제외 · 코인은 업비트 보관 거래만 반영(미평가) · 수익률은 '+basis+'</summary>'+
     '<p>'+esc(k < 0 || valid(days[k]) ? tip : tip.replace(used,' (날짜 미상)'))+'</p><p>기간가중 투자금은 위 ‘주식 평가손익’의 원금과 다른 기준이라 값이 다를 수 있습니다.</p></details></div>';
 }
 // ── 요소11 끝 ──
@@ -4446,6 +4479,83 @@ function renderOverview(data) {
   };
   if (sourceOpen) card.querySelector('.source-info').open = true;
   if (focus) (card.querySelector(focus) || $('total-refresh')).focus({preventScroll:true});
+}
+function renderTrust123(input) {
+  const panel = $('trust123');
+  // 새로 고칠 때 summary 자체를 유지해 키보드 포커스와 열림 상태를 보존한다.
+  if (!panel.firstElementChild) panel.innerHTML = '<summary><strong>자료·계좌 점검</strong><span></span></summary><div class="trust-grid"></div>';
+  const headline = panel.firstElementChild.lastElementChild, body = panel.lastElementChild;
+  if (!input || typeof input!=='object' || !(input.accounts || input.feeds || input.pnl)) {
+    headline.textContent = '점검 자료 미확인';
+    headline.className = 'trust-late';
+    body.innerHTML = '<p>이 스냅샷에는 손익 검산, 계좌 대조, 자료별 시각을 확인할 점검 기록이 없습니다.</p>';
+    return;
+  }
+  const t = input, p = t.pnl || {}, s = p.stock || {}, c = p.coin || {};
+  const labels = {recent:'시간 범위 내', recorded:'시각 확인', delayed:'지연', failed:'실패',
+    match:'일치', mismatch:'불일치', jump:'급변', within:'10% 미만', running:'가동',
+    gap:'감시 공백', intentional:'의도적 중지', stopped:'중지 · 사유 미확인'};
+  const alerts = [], delayed = [], pending = [];
+  const stamp = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(v) ? v : '미확인';
+  const date = v => typeof v === 'string' && /^\d{8}$/.test(v) ? v.slice(0,4)+'.'+v.slice(4,6)+'.'+v.slice(6) : '';
+  const count = v => Number.isSafeInteger(v) && v >= 0 ? fmt(v)+'건' : '미확인';
+  const money = v => Number.isFinite(v) ? fmt(v)+'원' : '미확인';
+  function badge(label, code) {
+    const word = typeof code === 'string' && Object.hasOwn(labels,code) ? labels[code] : '미확인';
+    const urgent = ['failed','mismatch','gap','jump'].includes(code);
+    if (urgent) alerts.push(label+' '+word);
+    else if (['delayed','stopped'].includes(code)) delayed.push(label+' '+word);
+    else if (word === '미확인') pending.push(label+' '+word);
+    return '<b class="'+(urgent ? 'trust-alert' : code==='delayed' ? 'trust-late' : '')+'">'+word+'</b>';
+  }
+  const row = (name, value, note='') => '<div class="trust-row"><span>'+name+'</span><span>'+value+'</span>'+
+    (note ? '<small>'+note+'</small>' : '')+'</div>';
+  const group = (name, html) => '<section><h3>'+name+'</h3>'+html+'</section>';
+  const range = r => date(r.first) && date(r.last) ? date(r.first)+' – '+date(r.last)+' · '+count(r.rows) : '범위 미확인';
+  const venues = {kis:'한국투자',upbit:'업비트',binance:'바이낸스'};
+  const accounts = Object.entries(venues).map(([key,name]) => {
+    const n = t.orders?.[key];
+    if (Number.isSafeInteger(n) && n>0) alerts.push(name+' 미체결 '+count(n));
+    else if (count(n)==='미확인') pending.push(name+' 미체결 미확인');
+    return row(name,badge(name,t.accounts?.[key]),'미체결 '+count(n)+
+      (key==='kis' ? '' : ' · 봇 '+badge(name+' 봇',t.bots?.[key])));
+  }).join('');
+  const checks = Object.entries({holdings:'잔고 수량·평가액',ledger:'원장 순매수 수량',cash:'예수금 ↔ D+2',
+    total:'평가액 + D+2 ↔ 계좌 합계',assets:'전일 대비 총자산'}).map(([k,name])=>row(name,badge(name,t.checks?.[k]))).join('');
+  const accountCard = group('계좌 · '+stamp(t.account_at),accounts+checks+row('거래 감시',badge('거래',t.watch))+
+    '<p>한국투자 원본과 대조합니다. 원장 수량은 기초 보유분을 제외한 순매수입니다. 자산 변동은 입출금을 포함하며 10% 이상이면 급변으로 표시합니다.</p>');
+  const coverage = date(p.start) && date(p.end) ? date(p.start)+' – '+date(p.end) : '기간 미확인';
+  const exclusions = [['deferred','종가 이후 보류'],['invalid','이상 제외'],['duplicate','중복 제외'],['unidentified','식별자 없음']]
+    .filter(([k])=>Number.isSafeInteger(c[k]) && c[k]>0).map(([k,name])=>name+' '+count(c[k]));
+  if (exclusions.length || !date(c.last) || !date(s.last) || (Number.isSafeInteger(p.carried) && p.carried>0)) pending.push('거래 범위 확인 필요');
+  const profitCard = group('손익 검산',row('손익 자료',badge('손익 자료',p.state),stamp(p.at))+
+    row('일별·누적 산식',badge('누적 검산',p.series),coverage+'<br>순매수 합 '+money(p.sum_nb)+' · 누적 기록 '+money(p.cum_end))+
+    row('현재값 ↔ 잔고 평가액 − 누적 순매수',badge('현재 손익',p.current))+
+    row('주식 거래비용',money(s.cost),range(s))+
+    row('업비트 순현금흐름',money(c.net),range(c)+' · 수수료 '+money(c.fees))+
+    (exclusions.length ? '<p class="trust-late">'+exclusions.join(' · ')+'</p>' : '')+
+    (Number.isSafeInteger(p.carried) && p.carried>0 ? '<p class="trust-late">직전 종가 사용 '+count(p.carried)+'</p>' : '')+
+    '<p>거래 범위는 반영한 첫 거래부터 마지막 거래까지입니다. 보관 기록의 누락 여부는 확인이 필요합니다. 휴일 거래는 다음 주식 거래일에 반영합니다.</p>'+
+    '<p>업비트 원화 체결만 반영하며 KRW-USDT, 코인 평가액, 바이낸스 펀딩·정산은 제외합니다.</p>'+
+    row('한국투자 평가손익',money(p.valuation))+
+    '<p>실현손익은 미확인입니다. 계좌 평가손익은 별도 참고값이며 이미 반영한 비용과 함께 다시 합산하지 않습니다.</p>');
+  const feeds = {intra:'국내 시세',us:'미국 시세',coin:'코인 시세',news:'뉴스',dram:'D램',
+    trades:'실거래',listings:'매물',hoga:'호가',subs:'청약',presale:'분양 예정',weekly:'주간 시세',
+    mortgage:'주담대 금리',long:'장기 거래',reco:'추천 단지',estate_news:'부동산 뉴스'};
+  const feedCard = group('자료 시각 · KST',Object.entries(feeds).map(([k,name])=>{
+    const f = t.feeds?.[k] || {}, quote = ['intra','us','coin'].includes(k);
+    const clock = (quote && f.collected!==true ? '기준 ' : '수집 ')+stamp(f.at);
+    const day = date(f.trade_date);
+    const trade = quote ? '<br>'+(day ? '거래일 '+day+' · ' : '')+'최근 거래 출처 '+stamp(f.trade_at)+' · '+badge(name+' 거래',f.trade_state) : '';
+    return (k==='trades' ? '<h3>부동산</h3>' : '')+row(name,badge(name,f.state),clock+trade);
+  }).join(''));
+  const lead = alerts[0] || delayed[0] || pending[0] || '점검 내역';
+  const other = alerts.length + delayed.length - 1;
+  headline.textContent = [lead,other>0 ? '외 주의 '+other+'항목' : '',
+    pending.length && (alerts.length || delayed.length) ? '추가 확인 '+pending.length+'항목' : ''].filter(Boolean).join(' · ');
+  headline.className = alerts.length ? 'trust-alert' : 'trust-late';
+  body.innerHTML = '<p class="trust-asof">판정 기준 '+stamp(t.asof)+' KST · 저장 자료 기준 · 시간 범위는 수집 성공이나 거래 완전성을 보장하지 않습니다.</p>'+
+    accountCard+profitCard+feedCard;
 }
 function digestCard(id,title,target,meta,body,asOf='',linkLabel='더보기',section='') {
   const label = linkLabel === '더보기' ? title + ' 더보기' : linkLabel;
@@ -6478,7 +6588,7 @@ function draw134(data){
  function paint(open){const z=p?.periods?.[span134];con.innerHTML='<details '+(open?'open':'')+'><summary>기간별 수익 기여도</summary><div class="pick134">'+['오늘','최근 7일','이번 달','올해','투자 시작 이후'].map((v,i)=>`<button type="button" data-span134="${i}" aria-pressed="${i===span134}">${v}</button>`).join('')+'</div>'+
  (z?note(esc(z.start)+'부터 · 체결 장부 '+esc(p.book)+' KST'+(span134===4?' · 수집 시작 전 제외':''))+
  (ok(z.total)?row('국내주식 순기여',sign(z.total,0)+'원')+rank(z.rows,'원',0)+note(`거래비용 ${n(z.cost,0)}원 차감 완료 · 평가액 변화에서 순매수를 뺀 금액입니다. 입출금·배당 제외. 막대는 절댓값입니다.`):note('종가 또는 거래 장부 대조 필요'))+
- '<article><strong>코인 · 별도 보관 기록</strong>'+note('2026.11.27 저장분까지 · 이후 미집계 · 주식과 합산하지 않음')+note('업비트 · 원화마켓 수량 일치 거래 (USDT 매매 제외)')+rank(z.up?.rows,'원',0)+(z.up?.excluded?.length?note('수량 불일치 제외: '+esc(z.up.excluded.join(', '))):'')+note('바이낸스 · 실현손익과 수수료·펀딩·청산 정산')+rank(z.bn?.rows,'USDT',4)+'</article>':note('거래 장부 갱신 또는 수량 대조 중 · 기여도 계산 보류'))+'</details>';
+ '<article><strong>코인 · 별도 보관 기록</strong>'+note('보관 기간·누락 여부 확인 필요 · 주식과 합산하지 않음')+note('업비트 · 보관 기록 내 순수량이 맞는 원화 거래 (KRW-USDT 제외)')+rank(z.up?.rows,'원',0)+(z.up?.excluded?.length?note('수량 불일치 제외: '+esc(z.up.excluded.join(', '))):'')+note('바이낸스 · 보관된 USDT 정산만 표시 · 실현손익·수수료·펀딩·청산 내역별 수집 여부 확인 필요')+rank(z.bn?.rows,'USDT',4)+'</article>':note('거래 장부 갱신 또는 수량 대조 중 · 기여도 계산 보류'))+'</details>';
  con.querySelectorAll('[data-span134]').forEach(btn=>btn.onclick=()=>{span134=Number(btn.dataset.span134);paint(true);con.querySelector('[aria-pressed=true]').focus({preventScroll:true})})}
  paint(opened);
 }
@@ -6494,6 +6604,7 @@ function render(data) {
   const upcoming = rows.filter(row => row.date !== null && row.date >= today);
   const changedQuotes = quoteChanges(data);
   renderOverview(data);
+  renderTrust123(data.trust123);
   try{draw134(data)}catch{for(const id of ["market134","reports134","contrib134"])$(id).textContent="추가 자료 확인 필요";}
   renderDigest(data,upcoming,today,articles);
   renderNews(data,articles,counts);
@@ -6643,6 +6754,7 @@ function clearDashboard() {
   resetLinePlots();
   resetQuoteMemory();
   portfolio = null;
+  $('trust123').open = false;
   for (const panel of $('dashboard').querySelectorAll('.panel')) panel.replaceChildren();
   for (const id of ['newsContent','stocksContent','estateContent','headline-text','headline-when','bad-count','due-count']) $(id).replaceChildren();
   $('bad-count').removeAttribute('title');
