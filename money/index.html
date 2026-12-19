@@ -2347,6 +2347,92 @@ html[data-private] #stocksContent .stocks-session :is(#intra,#memory-prices) {gr
     --warn:#f7c47f;--warn-soft:#403123;--hero-a:var(--panel);--hero-b:var(--panel);--hero-line:var(--line)}
   .ov-base input[type=date] {color-scheme:dark}
 }
+
+/* 요약 · 현재 계좌와 기간별 기록 */
+#page-summary>.folio-heading {padding:6px 0;border:0;align-items:center;gap:12px}
+#page-summary .folio-no {flex-basis:auto}
+#page-summary .folio-heading h2 {font-size:16px;font-weight:600}
+#dashboard #overview {container-type:inline-size;gap:14px 24px;padding:clamp(14px,2vw,26px);border-color:var(--line);border-top:2px solid var(--text);line-height:1.5;overflow-wrap:anywhere}
+#overview .total[style] {margin:6px 0;font-size:min(clamp(37px,5.7vw,76px),calc(100cqi / (max(6,var(--e08-len)) * .61 + .6)));font-weight:600;letter-spacing:-.04em}
+#overview .overview-main {min-width:0}
+#overview .overview-side {padding-top:0;gap:0}
+#overview #ov-check {display:block;border:0;background:none;text-align:left;min-height:34px;font-size:13px;font-weight:600;color:var(--accent);margin-bottom:6px;padding:3px 0}
+#overview #ov-check:not([data-clock=recent]) {color:var(--warn)}
+#overview .readouts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-block:12px;gap:12px}
+#overview .readouts>div,#overview .readouts>div+div {display:block;padding:0;border:0}
+#overview .readouts>div>.metric-name:first-child {margin:0;font-size:13px;font-weight:600;color:var(--text)}
+#overview .readouts>div .metric-amount {font-size:clamp(17px,1.75vw,25px);font-weight:700;white-space:normal;line-height:1.4}
+#overview .readouts small {display:block;color:var(--muted);font-size:12px}
+#overview .ov-base {border:0;margin:0;padding:14px 0 0;background:transparent;gap:6px 12px}
+#overview .ov-base>strong {color:var(--text);font-size:14px}
+#overview .ov-base .base-amt {font-size:18px}
+#overview .ov-base small,#overview .ov-base summary {font-size:12px}
+#overview .ov-base summary {cursor:pointer}
+#overview .ov-buttons {flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px;margin:3px 0}
+#overview .ov-buttons button {flex:1 0 auto;min-height:36px;padding:4px 8px;border:1px solid var(--line);font-size:13px;color:var(--muted);border-radius:5px;background:transparent}
+#overview .ov-buttons button[aria-pressed=true] {background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+#overview .overview-side .ov-fold {margin:0;padding:0;min-width:0;border:0;border-bottom:1px solid var(--line)}
+#overview .ov-fold>.asset-disclosure {min-height:58px;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;list-style:none;padding:10px 0;font-size:16px}
+#overview .asset-disclosure::-webkit-details-marker {display:none}
+#overview .ov-fold>.asset-disclosure::after {content:'';width:7px;height:7px;border:solid var(--accent);border-width:0 1.5px 1.5px 0;transform:translate(-3px,-2px) rotate(45deg)}
+#overview .ov-fold[open]>.asset-disclosure::after {transform:translate(-3px,2px) rotate(225deg)}
+#overview .asset-disclosure small {flex:1 1 90px;text-align:right;font-size:12px;font-weight:500;color:var(--muted)}
+#overview .ov-fold[open]>summary strong,#overview .ov-detail h4 {color:var(--accent)}
+#overview .ov-detail {padding:0 0 12px;font-size:13px}
+#overview .ov-note {font-size:12px;color:var(--muted);margin:6px 0;line-height:1.6}
+#overview .ov-base .ov-note {margin:0;flex-basis:100%}
+#overview .ov-note.ov-caution {color:var(--warn);border-left:2px solid var(--warn);padding-left:8px}
+#overview .ov-detail h4 {margin:16px 0 4px;font-size:14px}
+#overview .ov-line {display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;padding-block:6px;border-bottom:1px dotted var(--line)}
+#overview .ov-line b {margin-left:auto;font-weight:650;text-align:right}
+#overview .ov-detail .allocation {padding:0;margin:0;border:0}
+#overview .allocation header {flex-wrap:wrap}
+#overview .allocation-rail button {min-width:0}
+#overview .trend-selection {min-height:22px}
+#overview .trend-selection:not(:empty) {white-space:normal}
+#overview .ov-shock {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:5px;border-top:1px solid var(--line);padding:10px 0}
+#overview .ov-shock input {width:66px;min-height:38px;padding:6px;font-size:16px;text-align:center;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--text)}
+#overview .ov-shock small {display:block;color:var(--muted);font-size:12px}
+#overview .ov-shock output {text-align:right;font-weight:650;color:var(--down)}
+#overview :is(button,summary,input):focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+#dashboard #contrib134 {margin:0;padding:0 16px;border-color:var(--line)}
+#contrib134 details>summary {font-size:16px;min-height:48px}
+#trust123 .trust-actions {grid-column:1/-1;padding-top:8px}
+#trust123 .trust-actions ol {columns:3;column-gap:28px;margin:8px 0;padding-left:22px;color:var(--warn);font-size:12px}
+#trust123 .trust-actions li {break-inside:avoid}
+.summary-digest .digest-scope,#mini-calendar .digest-next,#mini-estate .estate-digest-high {margin:10px 0 4px;font-size:13px;font-weight:600}
+#mini-estate .estate-digest-high {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;padding-top:10px;border-top:1px solid var(--line)}
+#mini-estate .estate-digest-high dd {margin:0;font-size:16px}
+#mini-us [data-session=other] {padding-block:6px;border-top:1px dashed var(--line)}
+#mini-us [data-session=other] dd {font-size:16px}
+#mini-intra .e15-flow b,#mini-coin .e16-note {white-space:normal;overflow-wrap:anywhere}
+#mini-news .e17-event {display:block;font-size:12px;color:var(--accent);font-weight:600;margin-bottom:3px}
+#mini-calendar .digest-next {padding:10px;background:var(--accent-soft);border-radius:5px}
+#mini-calendar .digest-next strong {color:var(--accent)}
+#mini-calendar .schedule-counts a {white-space:normal}
+html[data-private] :is(.estate-digest-high,.estate-shortcuts [data-section=estate-recent]) {display:none!important}
+@media(min-width:961px) {
+  #dashboard #overview {grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+  #overview .total[style] {font-size:min(6.3cqi,calc((50cqi - 10px) / (max(6,var(--e08-len)) * .61 + .6)))}
+  #overview .overview-side {padding-left:24px}
+}
+@media(max-width:767px) {
+  #dashboard #overview {padding:14px;gap:12px}
+  #overview .total[style] {font-size:min(14cqi,calc(100cqi / (max(6,var(--e08-len)) * .61 + .6)))}
+  #overview .ov-fold>.asset-disclosure {min-height:48px;font-size:15px}
+  #overview .ov-base input[type=date] {font-size:16px}
+  #overview .ov-buttons button {padding-inline:6px}
+  #overview .readouts>div .metric-amount {font-size:clamp(15px,4.6cqi,20px)}
+  #trust123 .trust-actions ol {columns:1}
+}
+@container (max-width:355px) {
+  #overview .ov-shock {grid-template-columns:1fr auto}
+  #overview .ov-shock output {grid-column:1/-1}
+  #overview .readouts {grid-template-columns:1fr}
+  #overview .readouts>div,#overview .readouts>div+div {display:flex;align-items:baseline;column-gap:8px;flex-wrap:wrap}
+  #overview .readouts>div>.metric-name:first-child {flex-basis:auto}
+  #overview .readouts small {flex-basis:100%}
+}
 </style>
 </head>
 <body>
@@ -2511,10 +2597,17 @@ const deskStage = (() => {
     return {text:'비교할 시장 등락률 없음',time:null,tab:'stocks',section:'market',check:'체크 · 시세 수집 상태'};
   }
 
+  function remaining(due,today,now=Date.now()) {
+    const clock=new Date(now+32400000).toISOString().slice(11,16);
+    const time=c=>/^([01]\d|2[0-3]):[0-5]\d$/.test(String(c?.time).trim())?c.time.trim():'99:99';
+    return rows(due).filter(({date,c})=>c && Number.isFinite(date) && date>=today &&
+      date<=today+3*day && !c.until && (date!==today || time(c)>=clock))
+      .sort((a,b)=>a.date-b.date || time(a.c).localeCompare(time(b.c)));
+  }
   function signals(input,hidden,now) {
     const {events,intra,bots,due,today,weekly,picks} = input;
     const recent = (t,span=day) => Number.isFinite(t) && now>=t && now-t<span;
-    const clock = new Date(now+32400000).toISOString().slice(11,16);
+
     const badge = (count,reason) => ({count,reason});
     const alerts = !failed(intra) && !intra?.stale && recent(dataTimestamp(intra?.asof))
       ? rows(intra.items).filter(q=>Math.abs(num(q.chg))>=3).length : 0;
@@ -2524,8 +2617,7 @@ const deskStage = (() => {
       news:badge(rows(events).filter(e=>recent(e.firstAt*1000)).length,'24시간 내 첫 보도 사건'),
       stocks:badge(alerts,'24시간 내 시세 · 전일 대비 ±3% 이상'),
       coin:badge(hidden?0:['upbit','binance'].filter(k=>failed(bots?.[k]) || bots?.[k]?.running===false).length,'봇 중지 또는 조회 실패'),
-      schedule:badge(rows(due).filter(({date,c})=>Number.isFinite(date) && date>=today && date<=today+3*day &&
-        !c.until && (date!==today || !/^([01]\d|2[0-3]):[0-5]\d$/.test(c.time) || c.time>=clock)).length,'오늘부터 3일 후까지 남은 일정'),
+      schedule:badge(remaining(due,today,now).length,'오늘부터 3일 후까지 남은 일정'),
       estate:badge(changed,'최근 주간 매매가 변동 지역'),
       ai:badge(rows(picks).filter(p=>recent(p.time)).length,'24시간 내 발행된 미열람 추천')
     };
@@ -2533,6 +2625,8 @@ const deskStage = (() => {
 
   function destinations(data) {
     const cards = [
+      ...[['trend','자산 추이'],['insights','잔고 변동 상세'],['allocation','자산 구성'],['scorecard','투자 성적표'],
+        ['benchmark','시장 대비'],['stress','하락 시뮬레이션']].map(([id,title])=>({tab:'summary',id,title,alias:''})),
       {tab:'estate',id:'estate-mortgage',title:'주택담보대출 금리',alias:'주담대'},
       {tab:'schedule',id:'reports134',title:'반도체 실적 상황판',alias:'실적 발표'},
       {tab:'ai',id:'aiContent',title:'AI 탐색',alias:'인공지능 맞춤추천'}
@@ -2597,8 +2691,305 @@ const deskStage = (() => {
       }
     };
   }
-  return {refresh,brief,signals,destinations,estateMatches,visits,expired,privacy};
+  return {refresh,brief,remaining,signals,destinations,estateMatches,visits,expired,privacy};
 })();
+
+// 요약 탭의 계산은 일자와 원화 금액으로만 수행한다. 화면 반올림은 마지막 단계에 한다.
+const deskSummary=(()=>{
+  const DAY=86400000, iso=ms=>new Date(ms).toISOString().slice(0,10);
+  const finite=Number.isFinite, rows=x=>Array.isArray(x)?x:[];
+  const failed=x=>!!(x?.stale || x?.error || x?.err || x?.ok===false);
+  function date(raw) {
+    if (typeof raw!=='string' && !Number.isSafeInteger(raw)) return '';
+    const d=String(raw).replace(/^(\d{4})(\d\d)(\d\d)$/,'$1-$2-$3');
+    return /^\d{4}-\d\d-\d\d$/.test(d) && finite(Date.parse(d)) && iso(Date.parse(d))===d ? d : '';
+  }
+  function snapshotDay(t) {
+    const raw=/^(\d{4})[-./]?(\d\d)[-./]?(\d\d)(?:[ T]|$)/.exec(String(t??'').trim());
+    return raw && date(raw.slice(1).join(''))?stockDate(t):'';
+  }
+  function ordered(source,today) {
+    const days=Array.from(rows(source?.d),date);
+    return days.length && days.every((d,i)=>d && d<=today && (!i || d>days[i-1])) ? days : null;
+  }
+  function anchor(key,day) {
+    if (!date(day)) return '';
+    const [y,m,d]=day.split('-').map(Number);
+    if (key==='all') return '';
+    if (key==='ytd') return (y-1)+'-12-31';
+    if (key==='today'||key==='week') return iso(Date.parse(day)-(key==='today'?1:7)*DAY);
+    const month=m-1-({'3m':3,'6m':6}[key]||1);
+    const last=new Date(Date.UTC(y,month+1,0)).getUTCDate();
+    return iso(Date.UTC(y,month,Math.min(last,d)));
+  }
+  function history(data,day,key) {
+    const h=data.base_hist, map=new Map(), duplicate=new Set();
+    let rejected=0;
+    rows(h?.d).forEach((raw,i)=>{
+      const d=date(raw), value=num(rows(h.v)[i]);
+      if (!d || d>day || value===null) { rejected++; return; }
+      if (map.has(d)) duplicate.add(d);
+      map.set(d,value);
+    });
+    // 같은 날짜에 서로 다른 잔고가 있으면 어느 쪽도 기준값으로 고르지 않는다.
+    for(const d of duplicate) map.delete(d);
+    const all=[...map].sort(([a],[b])=>a.localeCompare(b)).map(([day,value])=>({day,value}));
+    const prior=all.findLast(x=>x.day<day), total=num(data.total), end=all.at(-1);
+    const target=anchor(key,day);
+    const visible=all.filter(x=>x.day>=target), start=visible[0];
+    const peak=visible.reduce((v,x)=>Math.max(v,x.value),-Infinity);
+    return {prior,delta:prior && total!==null?total-prior.value:null,rows:visible,target,
+      partial:!!target && (start?.day!==target || end?.day!==day),rejected:rejected+duplicate.size,
+      peak:finite(peak)?peak:null,peakDay:visible.find(x=>x.value===peak)?.day,
+      drawdown:peak>0?(end.value/peak-1)*100:null,
+      rate:visible.length>1 && start.value>0?(end.value/start.value-1)*100:null,
+      gaps:start?(Date.parse(end.day)-Date.parse(start.day))/DAY+1-visible.length:0};
+  }
+  function mixed(p,requested,today) {
+    const none=reason=>({profit:null,rate:null,reason});
+    const days=ordered(p,today);
+    if (!days || !date(requested) || requested>today) return none('기준일 또는 기록 날짜·순서 확인 필요');
+    const k=days.findLastIndex(d=>d<=requested);
+    if (k<0) return none('기준일 이전 종가 기록 없음');
+    if (failed(p) || !finite(p.now)) return none('현재 손익 누락 또는 지연');
+    for (const [key,name] of [['p','손익'],['mv','평가액'],['nb','순매수']]) {
+      const values=rows(p[key]);
+      if (values.length!==days.length || days.some((d,i)=>i>=k && !finite(values[i])))
+        return none(name+' 기록 누락 · 계산 보류');
+    }
+    const start=days[k], span=Date.parse(today)-Date.parse(start);
+    let capital=p.mv[k];
+    for (let i=k+1;i<days.length;i++) capital+=p.nb[i]*(Date.parse(today)-Date.parse(days[i]))/span;
+    const profit=p.now-p.p[k], rate=capital>0?profit/capital*100:null;
+    if (!finite(profit) || !finite(capital) || p.mv[k]<0) return none('금액 범위 확인 필요');
+    return {start,profit,capital,rate:capital>0 && finite(rate)?rate:null};
+  }
+
+  // 순매수는 장 종료 시점에 반영한 것으로 본다. 비용은 이미 stock_nb에 포함되어 있다.
+  function stockDays(p,today) {
+    const days=ordered(p,today);
+    if (!days) return {reason:'주식 일자 누락·중복·순서 확인 필요'};
+    if (failed(p) || failed(p.check)) return {reason:'주식 자료 지연 또는 수집 실패'};
+    if (p.check?.carried!==0) return {reason:'직전 종가 이월 또는 이월 여부 미확인'};
+    if (!['mv','stock_nb'].every(k=>rows(p[k]).length===days.length))
+      return {reason:'일별 주식 평가액·주식 전용 순매수 기록 부족'};
+    return {days};
+  }
+  function indexMap(index,today) {
+    const days=ordered(index,today);
+    if (!days || failed(index) || rows(index.c).length!==days.length) return null;
+    const map=new Map();
+    days.forEach((d,i)=>{
+      if (d<today && finite(index.c[i]) && index.c[i]>0) map.set(d,index.c[i]);
+    });
+    return map;
+  }
+  const linked=links=>(links.reduce((x,r)=>x*r.factor,1)-1)*100;
+  function performance(links) {
+    let value=1, high=1, mdd=0, peak=links[0].from, from=peak, trough='', recovered='';
+    const months=new Map();
+    for (const link of links) {
+      const key=link.to.slice(0,7);
+      if (!months.has(key)) months.set(key,[]);
+      months.get(key).push(link);
+      value*=link.factor;
+      if (!finite(value) || value<=0) return null;
+      if (value>=high*(1-1e-12)) {
+        high=Math.max(high,value); peak=link.to;
+        if (trough && !recovered) recovered=link.to;
+      } else if (value/high-1<mdd) {
+        mdd=value/high-1; from=peak; trough=link.to; recovered='';
+      }
+    }
+    return {rate:linked(links),start:links[0].from,end:links.at(-1).to,days:links.length,
+      wins:links.filter(r=>r.factor>1).length,mdd:mdd*100,from,trough,recovered,
+      currentDD:(value/high-1)*100,needed:(high/value-1)*100,
+      months:[...months].map(([month,list])=>({month,start:list[0].from,end:list.at(-1).to,rate:linked(list)}))};
+  }
+  function score(data,today,key) {
+    const p=data.pure, {days,reason}=stockDays(p,today);
+    if (reason) return {reason};
+    const indexes=['KS11','KQ11'].map(k=>indexMap(data.idx?.[k],today));
+    const traded=new Set(indexes.flatMap(m=>m?[...m.keys()]:[]));
+    const target=anchor(key,today);
+    const calendar=[...traded].sort();
+    let cursor=0;
+    // 거래일 누락·0원 분모를 뛰어넘어 수익률을 잇지 않는다. 가장 최근의 연속 유효 구간만 사용.
+    let links=[], broken=false, previous=[];
+    for(let i=1;i<days.length && days[i]<today;i++){
+      const from=days[i-1], to=days[i];
+      if (target && to<=target) continue;
+      const base=p.mv[i-1], end=p.mv[i], buy=p.stock_nb[i];
+      while (cursor<calendar.length && calendar[cursor]<=from) cursor++;
+      const gap=cursor<calendar.length && calendar[cursor]<to;
+      const factor=[base,end,buy].every(finite) && base>0 && end>=0?(end-buy)/base:null;
+      if (!finite(factor) || factor<=0 || gap) {
+        if (links.length) previous=links;
+        links=[]; broken=true; continue;
+      }
+      links.push({from,to,factor});
+    }
+    if (!links.length) links=previous;
+    const result=links.length && performance(links);
+    if (!result || !finite(result.rate)) return {reason:'완료된 연속 종가 부족 · 평가액 0원, 거래일 누락 또는 순매수 확인'};
+    const late=Date.parse(today)-Date.parse(result.end)>4*DAY || [...traded].some(d=>d>result.end);
+    const partial=broken || late || !!target && result.start>target;
+    const out={...result,partial,broken,late,bench:[]};
+    if (indexes.some(m=>!m)) return {...out,warning:'지수 기록 누락·지연 또는 일자 오류'};
+    const common=[result.start,...links.map(x=>x.to)].filter(d=>indexes.every(m=>m.has(d)));
+    if (common.length<2) return {...out,warning:'완료된 공통 종가가 두 날짜 미만'};
+    const start=common[0], end=common.at(-1);
+    const rate=linked(links.filter(x=>x.from>=start && x.to<=end));
+    const bench=indexes.map((m,i)=>{
+      const change=(m.get(end)/m.get(start)-1)*100;
+      return {name:['코스피','코스닥'][i],rate:change,excess:rate-change};
+    });
+    if (bench.some(b=>!finite(b.excess))) return {...out,warning:'지수 값 범위 확인 필요'};
+    return {...out,bench,common:{start,end,rate,partial:partial || start!==result.start || end!==result.end}};
+  }
+  function holdings(data) {
+    const items=rows(data.holdings);
+    const values=Array.from(items,h=>num(h?.value));
+    const sum=Array.isArray(data.holdings) && values.every(v=>v!==null && v>=0)
+      ? values.reduce((a,b)=>a+b,0):null;
+    const value=num(data.buckets?.long?.value);
+    return {items,sum,value,conflict:sum!==null && value!==null && Math.round(sum)!==Math.round(value)};
+  }
+  function valuation(data) {
+    const {sum,value,conflict}=holdings(data);
+    const cost=num(data.buckets?.long?.cost), profit=num(data.pnl?.stock);
+    const reason=failed(data.accounts?.kis)?'계좌 지연·실패':
+      conflict || data.trust123?.checks?.holdings==='mismatch'?'보유 합계 불일치':
+      sum===null || value===null?'평가 범위 미확인':cost===null || cost<0?'원금 미확인':
+      profit===null?'손익 미확인':Math.round(value-cost)!==Math.round(profit)?'평가액 − 원금 불일치':'';
+    return {value,cost,profit,reason,rate:!reason && cost>0?profit/cost*100:null};
+  }
+  function risk(data) {
+    const {items,sum,value,conflict}=holdings(data), a=data.accounts||{}, u=a.upbit;
+    const stocks=failed(a.kis)||conflict?null:value??sum;
+    const amounts=new Map();
+    for (const h of items) {
+      const key=String(h?.code || h?.name || '').trim();
+      const v=num(h?.value), prev=amounts.get(key);
+      amounts.set(key,prev===null || v===null || v<0?null:(prev??0)+v);
+    }
+    const equity=(code,name)=>failed(a.kis)?null:amounts.get(code)??amounts.get(name)??null;
+    const top=[...amounts.values()].sort((a,b)=>b-a).slice(0,2);
+    const combined=stocks>0 && sum!==null && !amounts.has('') && top.length===2?top[0]+top[1]:null;
+    const top2=combined===null?null:combined/stocks*100;
+    const top2Total=combined!==null && num(data.total)>0?combined/data.total*100:null;
+    const gross=num(u?.total), cash=num(u?.krw);
+    const coins=Array.isArray(u?.coins)?u.coins.map(c=>num(c?.value)):null;
+    const spot=coins && coins.every(v=>v!==null && v>=0)?coins.reduce((a,b)=>a+b,0):null;
+    const net=gross!==null && cash!==null && cash>=0?gross-cash:null;
+    const coin=failed(u) || (net!==null && (net<0 || spot!==null && Math.abs(net-spot)>1)) ? null:net??spot;
+    return {bases:[equity('005930','삼성전자'),equity('000660','SK하이닉스'),stocks,coin],top2,top2Total,
+      partialCoin:failed(a.binance) || !Array.isArray(a.binance?.positions) || !!a.binance.positions.length};
+  }
+  function impact(base,percent) {
+    const n=num(percent);
+    return finite(base) && base>=0 && n!==null && n>=0 && n<=100 ? -Math.round(base*n/100)||0 : null;
+  }
+  function effects(items,quotes,delta) {
+    const parts=[];
+    let sum=0;
+    for(const h of rows(items)) {
+      if (!h) continue;
+      const q=quotes.find(q=>h.code && q.code?String(h.code)===String(q.code):h.name && h.name===q.name);
+      const qty=num(h.qty), px=num(h.px)??num(q?.px), pct=num(q?.chg);
+      if (qty===null || qty<0 || !(px>0) || pct===null || pct<=-100) continue;
+      const gain=Math.round(qty*px*pct/(100+pct));
+      if (finite(gain)) {parts.push({name:h.name||q.name||h.code,gain});sum+=gain;}
+    }
+    return {parts,sum,missing:rows(items).length-parts.length,rest:finite(delta)?delta-sum:null};
+  }
+  function reconcile(z,p,today) {
+    const list=rows(z?.rows), valid=list.length && list.every(r=>Array.isArray(r) && r[0] && finite(r[1]));
+    const sum=valid?list.reduce((a,r)=>a+r[1],0):null;
+    const diff=sum!==null && finite(z.total)?z.total-sum:null;
+    const start=date(z?.start), end=date(z?.end), {days}=stockDays(p,today);
+    const out={start,end,sum,diff,cross:null};
+    // 거래 시작일을 포함한다. 명시적인 종료일·비용·직전 종가가 모두 있을 때만 주식분을 대조한다.
+    if (!days || !start || !end || end>=today || failed(z) || diff===null || !finite(z.cost) || z.cost<0) return out;
+    const a=days.indexOf(start), b=days.indexOf(end);
+    if (a<1 || b<a || !p.mv.slice(a-1,b+1).every(v=>finite(v) && v>=0)) return out;
+    const buys=p.stock_nb.slice(a,b+1);
+    if (!buys.every(finite)) return out;
+    return {...out,cross:z.total-(p.mv[b]-p.mv[a-1]-buys.reduce((x,y)=>x+y,0))};
+  }
+  function news(items,feed) {
+    const groups=new Map(), events=new Map();
+    const key=r=>String(r.title).normalize('NFC').replace(/\s+/g,' ').trim().toLowerCase();
+    for(const e of rows(feed?.events)) {
+      if (!e?.id || !Array.isArray(e.articles) || !e.articles.every(a=>a?.title)) continue;
+      if (e.title) events.set(key(e),e);
+      for(const a of e.articles) {
+        events.set(key(a),e);
+        if (a.url) events.set(a.url,e);
+      }
+    }
+    for (const row of items) {
+      const event=events.get(row.url)||events.get(key(row));
+      const id=event?'event:'+event.id:row.event_id?'id:'+row.event_id:'title:'+key(row);
+      if (!groups.has(id)) groups.set(id,{event,articles:[]});
+      groups.get(id).articles.push(row);
+    }
+    const stamp=a=>finite(a.ts)?a.ts:dataTimestamp(a.t)/1000;
+    return [...groups.values()].map(({event,articles})=>{
+      const all=event?.articles||articles;
+      const sorted=[...all].sort((a,b)=>stamp(b)-stamp(a));
+      const lead=sorted.find(a=>a.change!=='반복')||sorted[0];
+      const same=articles.find(r=>key(r)===key(lead));
+      const row={...lead,tone:lead.tone??event?.tone??same?.tone,cat:lead.cat??same?.cat??rows(event?.cats)[0]};
+      const first=event?.firstAt??Math.min(...sorted.map(stamp).filter(finite));
+      const added=rows(event?.added).filter(x=>typeof x==='string' && x.trim()).slice(0,2).join(' · ');
+      const extra=Math.max(articles.length-1,all.length-1,...articles.map(a=>Number.isSafeInteger(a.dup_n)?a.dup_n:0));
+      return {row,first,added,extra,changed:event?.changedAt??stamp(row)};
+    }).sort((a,b)=>b.changed-a.changed);
+  }
+  function sessions(quotes,today) {
+    const days=quotes.map(q=>{
+      const day=date(q?.trade_date), session=String(q?.session??'').toLowerCase().replace(/[\s_-]/g,'');
+      const expected=date(q?.expected_trade_date);
+      return day && day<=today && (!expected || day===expected) && ['regular','closed'].includes(session) &&
+        !failed(q) && num(q.last)>0 && num(q.chg)!==null && dataTimestamp(q.source_time)<=Date.now()+120000 ? day:'';
+    });
+    const day=[...days].sort().at(-1);
+    const primary=[], separate=[];
+    days.forEach((d,i)=>(d && d===day?primary:separate).push(i));
+    return {day,primary,separate};
+  }
+  function flow(value) {
+    const won=num(value), n=Math.abs(won);
+    if (won===null) return '자료 없음';
+    if (won===0) return '순매수 0원';
+    const amount=n>=1e8?fmt(n/1e8,1)+'억 원':n>=10000?fmt(n/10000,1)+'만 원':n<1?'1원 미만':fmt(n)+'원';
+    return (won>0?'순매수 ':'순매도 ')+amount;
+  }
+  return {sessions,flow,date,snapshotDay,anchor,history,mixed,score,risk,impact,valuation,effects,reconcile,news,failed};
+})();
+
+// Only complete, verified net EXTERNAL transfers across all accounts. End-of-day approximation.
+function verifiedReturn(h,f){
+  const unavailable=reason=>({reason,rate:null,marks:[]});
+  if(f?.verified!==true || f.scope!=='all-accounts-KRW' || f.stale || f.error || !Array.isArray(f.d) || !Array.isArray(f.net) || f.d.length!==f.net.length) return unavailable('전체 계좌 외부 입출금 내역 미확인');
+  if(h.rows.length<2 || h.gaps || h.rejected) return unavailable('연속 잔고 기록 부족');
+  const flows=new Map(),marks=[];
+  for(let i=0;i<f.d.length;i++){
+    const day=deskSummary.date(f.d[i]);
+    if(!day || flows.has(day) || !Number.isSafeInteger(f.net[i]))return unavailable('입출금 날짜·금액 확인 필요');
+    flows.set(day,f.net[i]);
+  }
+  let nav=1;
+  for(let i=1;i<h.rows.length;i++){
+    const {value,day}=h.rows[i],cash=flows.get(day),prev=h.rows[i-1].value;
+    if(cash===undefined || !(prev>0) || !(value>=0) || value<cash)return unavailable('일별 입출금 또는 기초 잔고 확인 필요');
+    nav*=(value-cash)/prev;
+    if(cash)marks.push({day,cash});
+  }
+  const rate=(nav-1)*100;
+  return Number.isFinite(rate)?{rate,marks}:unavailable('금액 범위 확인 필요');
+}
 
 const glyphs = {
   activity:'<path d="M2.5 12h4l3-7 4.5 14 3.5-9 2 2h2"/>',
@@ -2646,7 +3037,7 @@ function closeLineTip(){
       track.setAttribute('aria-valuenow',end);
       track.setAttribute('aria-valuetext',dayText(info.dates[end])+' · '+info.format(info.vals[end]));
       delete track.dataset.focusIndex;
-      overviewScrub();
+
     }
     lpCurrent.querySelector('.lp-pin').hidden=true;
     lpCurrent.querySelector('.lp-cross').hidden=true;
@@ -2744,12 +3135,12 @@ function showLineTip(track,index){
   pin.style.left=cross.style.left=xp+'%';pin.style.top=yp+'%';
   if(info.overview){
     const value=info.vals[index], start=info.vals[0], side=stockSide(value-start);
-    const text=dayText(info.dates[index])+' 기준 · '+info.format(value);
+    const text='기록 '+info.dates[index]+' · '+info.format(value)+' · 시작 대비 '+ovMoney(value-start);
     track.style.color=side?'var(--'+side+')':'var(--hero-chart)';
     track.setAttribute('aria-valuenow',index);
     track.setAttribute('aria-valuetext',text);
     track.closest('.hero-trend').querySelector('.trend-selection').textContent=text;
-    overviewScrub(info.dates[index],Math.round(value*10000),Math.round(start*10000));
+
     return;
   }
   if(!lpTooltip){
@@ -2948,10 +3339,10 @@ function e1425Time(data,cls) {
 }
 // 14 거래시간 안내: usTradingNotice 원문(‘아래 가격은…’)을 그대로 가격 위에 두고, 라벨이 있을 때만 한 줄 접기로 줄인다.
 function e14Hours(market) {
-  const notice = usTradingNotice(market), h = market?.trading_hours;
+  const notice = usTradingNotice(market).replace('아래 가격은 정규장 기준','거래일과 세션은 시세별 표기'), h = market?.trading_hours;
   if (!h?.label) return notice;
   return '<details class="e14-hours" data-fold="hours"><summary><span class="e14-hours-name"><b>나스닥 23/5 거래시간</b> · ' + esc(h.label) +
-    '</span><small class="e14-hours-scope">가격은 정규장 기준</small></summary>' + notice + '</details>';
+    '</span><small class="e14-hours-scope">정규장과 별도 시세 구분</small></summary>' + notice + '</details>';
 }
 // 14 가격 칸 정직 표식(기준본 도장 usQuoteStamp 뒤에 덧붙임): 26 미국 시장 신호와 같은 판정 문구만 쓴다.
 const e14OffSessions = new Set(['pre','premarket','post','postmarket','afterhours']);
@@ -2964,11 +3355,17 @@ function e14Flags(q) {
     price !== null && price <= 0 && !q.unit ? '가격 확인 필요' : '', e14OffSessions.has(session) ? '정규장 외 세션 표기' : '']
     .filter(Boolean).map(text => '<small class="e14-flag">' + text + '</small>').join('');
 }
-// 14 거래일 불일치(26과 같은 문장): 요약에 보이는 네 종목의 거래일만 비교한다.
+// 동일 거래일의 정규장 가격만 한 묶음으로 표시한다.
 function e14Days(usItems) {
-  const shown = [['MU','마이크론'],['NVDA','엔비디아'],['^SOX','반도체지수'],['^IXIC','나스닥']].map(([sym,name]) => usItems.find(item => item?.sym === sym || item?.k === name));
-  const days = [...new Set(shown.map(q => stockDate(q?.trade_date)).filter(Boolean))].sort();
-  return days.length > 1 ? '<p class="e14-days">종목별 거래일이 다릅니다(' + days.map(day => dayText(day)).join(', ') + '). 같은 날 값으로 비교하지 마세요.</p>' : '';
+  const names=[['MU','마이크론'],['NVDA','엔비디아'],['^SOX','반도체지수'],['^IXIC','나스닥']];
+  const quotes=names.map(([sym,name])=>usItems.find(item=>item?.sym===sym || item?.k===name));
+  const g=deskSummary.sessions(quotes,e1425Today());
+  const list=(positions,label,kind)=>positions.length?'<h3 class="digest-scope">'+label+'</h3><dl class="digest-quotes digest-us" data-session="'+kind+'">'+positions.map(i=>{
+    const q=quotes[i];
+    return digestQuote(names[i][1],marketQuote(q),stockPercent(q?.chg),stockSide(q?.chg),usQuoteStamp(q)+e14Flags(q));
+  }).join('')+'</dl>':'';
+  return (g.primary.length?list(g.primary,g.day+' · 정규장','regular'):'<p class="e14-days">비교 가능한 정규장 종가 없음</p>')+
+    list(g.separate,'별도 시세 · 다른 거래일, 시간외 또는 기준 미확인','other');
 }
 // 22 읽는 법(새 판정·매매 의견 없음, 단위·기준·막대 뜻만)
 const e22More = '<details class="e22-more" data-fold="more"><summary>읽는 법</summary><ul>' +
@@ -3006,7 +3403,7 @@ function stockIntraMini(data) {
     const price = num(item.px);
     return '<div class="intra-mini-row e15-row" data-e1425="' + i + '"><a class="e15-link" href="#stocks" data-tab-link="stocks" data-section="e22-card-' + i + '">' +
       '<span class="e15-name"><strong>' + esc(item.name || item.code || '종목') + '</strong>' + (item.code && item.name ? '<small>' + esc(item.code) + '</small>' : '') + '</span>' +
-      '<small class="e15-flow">외국인 순매수 <b class="' + stockSide(item.frgn_krw) + '"' + quoteWatch(item,'frgn_krw') + '>' + stockFlowAmount(item.frgn_krw) + '</b></small>' +
+      '<small class="e15-flow">외국인 <b class="' + stockSide(item.frgn_krw) + '"' + quoteWatch(item,'frgn_krw') + '>' + deskSummary.flow(item.frgn_krw) + '</b></small>' +
       '<strong class="e15-px"' + quoteWatch(item,'px') + '>' + stockWon(item.px) + '</strong>' +
       '<small class="e15-chg"><span class="e15-chg-label">전일 대비</span> <b class="' + stockSide(item.chg) + '"' + quoteWatch(item,'chg') + '>' + stockPercent(item.chg) + '</b></small>' +
       (price !== null && price <= 0 ? '<small class="e15-flag">가격 확인 필요</small>' : '') + '</a></div>';
@@ -4168,18 +4565,19 @@ function e1633SavedFailure(market) {
 }
 // 16: 기준은 같은 줄, 긴 근거는 기존 자료 정보 접기 안, 가격은 쉼표 뒤만 줄바꿈
 const e16Notes = '<ul class="e16-notes"><li>비트코인: 업비트 원화(KRW) 저장 시세, ‘24h’는 코인 탭 저장 시세와 같은 24시간 등락.</li>' +
-  '<li>김치프리미엄: 업비트 BTC와 바이낸스 BTC 원화 환산가 비교(저장된 계산값), 환율 시각·기간은 자료에 없음.</li>' +
-  '<li>공포·탐욕: Alternative.me 0~100 지수·분류, 기준일은 자료에 없음.</li>' +
+  '<li>김치프리미엄: 업비트 BTC와 바이낸스 BTC 원화 환산가 비교(저장된 계산값), 환율 기준시각은 별도 표기.</li>' +
+  '<li>공포·탐욕: Alternative.me 0~100 지수·분류, 발표시각은 별도 표기.</li>' +
   '<li>옆 시각은 자료를 저장한 시각이며 거래·발표 시각이 아닙니다. 24시간 거래라도 지금 시세라는 뜻은 아닙니다.</li></ul>';
 function e16Quotes(market,btc) {
   const fear = market.fng, v = num(fear?.v), px = num(btc?.px), label = coinFearLabel(fear?.label), failed = e1633SavedFailure(market);
   const flags = [failed === null ? '' : '저장 시세 수집 실패 · 마지막 성공 ' + failed, e1633TimeNote(market.asof,'저장','저장 시세'),
     px === null ? '' : px <= 0 ? '비트코인 가격 확인 필요' : px < 1 ? '비트코인 1원 미만 값 · 반올림 표시' : '',
     v !== null && (v < 0 || v > 100) ? '공포·탐욕 범위(0~100) 밖 값 · 자료 확인' : ''].filter(Boolean);
+  const indicatorTime=(name,at)=>'<small class="e16-note">'+name+' 시각 '+esc(String(at).includes(':') && kstIso(at)?dayText(at):'미확인')+'</small>';
   return '<dl class="digest-quotes e16-quotes"><div><dt>비트코인</dt><dd>' + esc(stockWon(btc?.px)).replace(/,/g,',<wbr>') + '</dd><small class="' + stockSide(btc?.chg) + '">' +
     '<span class="e16-basis"><span class="e16-vis" aria-hidden="true">24h</span><span class="e16-sr">24시간 등락</span></span> ' + esc(stockPercent(btc?.chg)) + '</small></div>' +
-    '<div><dt>김치프리미엄</dt><dd>' + esc(stockPercent(market.kimchi)) + '</dd><small class="e16-note">업비트 · 바이낸스</small></div>' +
-    '<div><dt>공포·탐욕</dt><dd>' + esc(fmt(fear?.v)) + (v === null ? '' : '<span class="e16-unit">/100</span>') + '</dd>' + (label ? '<small>' + esc(label) + '</small>' : '') + '</div></dl>' +
+    '<div><dt>김치프리미엄</dt><dd>' + esc(stockPercent(market.kimchi)) + '</dd>' + indicatorTime('환율',market.fx_asof) + '</div>' +
+    '<div><dt>공포·탐욕</dt><dd>' + esc(fmt(fear?.v)) + (v === null ? '' : '<span class="e16-unit">/100</span>') + '</dd>' + (label ? '<small>' + esc(label) + '</small>' : '') + indicatorTime('지수',fear?.asof) + '</div></dl>' +
     (flags.length ? '<p class="e16-flags">' + flags.map(text => '<span>' + esc(text) + '</span>').join('') + '</p>' : '');
 }
 function e16After(root,folds,focus) {
@@ -4563,10 +4961,11 @@ function sortedAlerts(alerts) {
   return (Array.isArray(alerts) ? alerts : []).filter(a => activityText(a?.text))
     .sort((a,b) => dataTimestamp(b.t) - dataTimestamp(a.t));
 }
-function scheduleCounts(rows,alerts,today) {
-  const near = rows.filter(({date,c}) => !c.until && date !== null && date >= today && date <= today + 3 * activityDayMs).length;
+function scheduleCounts(rows,alerts,today,now=Date.now()) {
+  const remaining=deskStage.remaining(rows,today,now);
+  const near=remaining.length;
   const warnings = alerts.filter(a => a.lvl === 'warn');
-  return {near,warnings};
+  return {near,warnings,remaining};
 }
 // 일정의 time(HH:MM, 한국시간)이 있을 때만 시각을 표시한다. 없으면 '시간 미상'이며 추정하지 않는다.
 function scheduleClock(c) {
@@ -4776,120 +5175,275 @@ let portfolio = null, passphrase = null, cachedKey = null, cachedParams = '';
 let busy = false, lastAttempt = 0, refreshTimer = 0, retryTimer = 0, failedDecryptions = 0;
 let loadVersion = 0;
 
-// data.t는 계좌 스냅샷, intra.asof는 시세 시각. 계좌 수집 실패·stale 표시·25분 이상 지연(freshness()·totalAsof()와 같은 기준)이면
-// 종목 기여 추정을 멈추고 마지막 정상 시각을 보인다. 공급기 계좌 필드는 더 늘리지 않는다.
-const accountStaleMs = 25 * 60000;
-function contributionBasis(data) {
-  const kis = data.accounts?.kis, check = accountCheck(data,'kis'), stamp = dataTimestamp(data.t);
-  const account = dayText(data.t) || '시각 미상', quote = dayText(data.intra?.asof) || '시각 미상';
-  const times = account === quote ? '계좌·시세 ' + account : '계좌 ' + account + ' · 시세 ' + quote;
-  if (check.failed) return {paused:'계좌 수집 실패',last:check.last,times};
-  if (kis?.stale === true || (Number.isFinite(stamp) && Date.now() - stamp >= accountStaleMs))
-    return {paused:'계좌 자료 지연',last:dayText(kis?.last_success || kis?.last_ok) || account,times};
-  return {paused:'',last:account,times};
-}
-// ── 요소09 '오늘 변동 상세'(#overview .overview-insights) 시작 ── 계산문(기여 루프·잔차)은 기준본 그대로, 마크업만 바꾼다.
-// 총자산 전일 대비 변화(계좌 기준·입출금 포함, 요약 '오늘 변동'과 같은 값)와 종목별 시세 기반 추정을 나눠 보인다.
-function overviewContributions(data,change) {
-  const quotes = stockIntraItems(data);
-  const parts = [];
-  let sum = 0;
-  const basis = contributionBasis(data), times = '<small class="ov-basis">' + esc(basis.times) + '</small>';
-  const asset = '<p class="e09-asset"><span class="e09-name">총자산 전일 대비</span> <b class="' + stockSide(change) + '">' +
-    (change === null ? '자료 없음' : stockSigned(change) + '원') + '</b> <small>계좌 기준 · 입출금 포함</small></p>';
-  const title = '<strong>종목별 기여 추정</strong><small class="e09-tag">시세 기반</small>';
-  if (basis.paused) return asset + '<div class="ov-contributions" data-paused="true">' + title + '<span class="ov-paused">추정 중지 · ' +
-    esc(basis.paused) + ' · 마지막 정상 ' + esc(basis.last) + '</span>' + times + '</div>';
-  const item = (name,gain) => `<li><span class="e09-name">${esc(name)}</span> <b class="${stockSide(gain)}">${stockSigned(gain)}원</b></li>`;
-  for (const h of Array.isArray(data.holdings) ? data.holdings : []) {
-    if (!h) continue;
-    const quote = quotes.find(q => h.code && q.code ? String(h.code) === String(q.code) : h.name && h.name === q.name);
-    const qty = num(h.qty), px = num(h.px) ?? num(quote?.px), chg = num(quote?.chg);
-    if (qty === null || px === null || chg === null || chg <= -100) continue;
-    const gain = Math.round(qty * px * chg / (100 + chg));
-    if (Number.isFinite(gain)) {
-      parts.push(item(h.name || quote.name || h.code,gain));
-      sum += gain;
-    }
-  }
-  const stocks = parts.length;
-  if (Number.isFinite(change)) parts.push(item('나머지 차이(코인·현금·시차 등)',change-sum));
-  return parts.length ? asset + '<div class="ov-contributions">' + title + (stocks ? '<ul class="e09-rows">' + parts.slice(0,stocks).join('') + '</ul>' : '') +
-    (parts.length > stocks ? '<ul class="e09-rows e09-rest">' + parts.slice(stocks).join('') + '</ul>' : '') + times + '</div>' : '';
-}
-// ── 요소09 상세 끝 ──
-let overviewRange='all', lastOverviewPeak=null;
+// 현황과 과거 조회는 별도 영역이다. 새로고침 시 선택과 열림 상태를 유지한다.
+const overviewPeriodsList={week:'1주',month:'1개월','3m':'3개월','6m':'6개월',ytd:'올해',all:'전체'};
+const overviewActions={today:'오늘',week:'1주',month:'1개월',ytd:'올해',custom:'직접 선택'};
+let overviewRange='all', scoreRange='ytd', baseAction='month', customBase='';
+const overviewPrefs=Object.create(null);
 try {
-  const saved=localStorage.getItem('overviewRange');
-  if(['week','month','all'].includes(saved)) overviewRange=saved;
+  const range=localStorage.getItem('overviewRange');
+  if (Object.hasOwn(overviewPeriodsList,range)) overviewRange=range;
+  customBase=deskSummary.date(localStorage.getItem('overviewBaseDate'));
+  const key=localStorage.getItem('overviewBaseAction');
+  if (Object.hasOwn(overviewActions,key)) baseAction=key;
+  else if (customBase) baseAction='custom';
+  Object.assign(overviewPrefs,JSON.parse(localStorage.getItem('overviewDisclosures')));
 } catch {}
-// ── 요소13 '자산 추이'(#overview .hero-trend 본문) 시작 ── 계산·linePlot 호출 원문 그대로. 표현만: 기록 범위·자료 확인(세기만)·읽기 안내.
-function e13Notes(d,v) {
-  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10), seen = new Set();
-  let undated = Math.max(0,v.length-d.length), empty = 0, dup = 0, back = 0, future = 0, prev = '';
-  d.forEach((day,i) => {
-    const date = stockDate(day);
-    if (!date) { undated++; return; }
-    if (num(v[i]) === null) { empty++; return; }
-    if (seen.has(date)) dup++;
-    else if (date > today) future++;
-    if (prev && date < prev) back++;
-    seen.add(date); prev = date;
-  });
-  const parts = [undated && '날짜 없는 값 '+undated+'개 제외',empty && '값 없는 날짜 '+empty+'개 제외',dup && '같은 날짜 '+dup+'개(마지막 값 사용)',
-    back && '날짜 역순 '+back+'곳(날짜순 정렬)',future && '미래 날짜 '+future+'개 포함'].filter(Boolean);
-  return parts.length ? '<p class="e13-warn">자료 확인: '+parts.join(' · ')+'</p>' : '';
+$('overview').addEventListener('toggle',({target})=>{
+  const key=target.dataset.disclosure;
+  if (!key || !target.isConnected) return;
+  overviewPrefs[key]=target.open;
+  try {localStorage.setItem('overviewDisclosures',JSON.stringify(overviewPrefs))} catch {}
+},true);
+
+function overviewClock(data) {
+  const stamp=dataTimestamp(data.t), elapsed=Date.now()-stamp;
+  const bad=deskSummary.failed(data) || Object.values(data.accounts||{}).some(deskSummary.failed);
+  if (bad || !deskSummary.snapshotDay(data.t) || !Number.isFinite(stamp) || !String(data.t).includes(':') || elapsed < -120000)
+    return {key:'invalid',label:'계좌 상태·시각 확인 필요 · 추정 보류',pause:true};
+  if (elapsed>=1500000) return {key:'paused',label:'25분 이상 경과 · 추정 보류 · 새로고침 필요',pause:true};
+  if (elapsed>300000) return {key:'delayed',label:'5분 초과 · 갱신 지연 · 새로고침 권장',pause:false};
+  return {key:'recent',label:'',pause:false};
 }
-// 13 스크럽 표시 전용: 과거 금액이 현재보다 길 때만 --e13-len·직전 높이를 더하고 해제 시 원래 '--e08-len:N'으로 복원(값·animateTotal 불변).
-function e13FitTotal(el,past) {
-  const line = el.parentElement, now = num(el.dataset.total), len = now === null ? 0 : fmt(now).length;
-  const kept = /;height:[\d.]+px$/.exec(line.getAttribute('style') || '');
-  const style = '--e08-len:'+len+(past !== null && fmt(past).length > len ? ';--e13-len:'+fmt(past).length+(kept ? kept[0] : ';height:'+line.getBoundingClientRect().height+'px') : '');
-  if (line.getAttribute('style') !== style) line.setAttribute('style',style);
+function overviewChecks(data) {
+  const checks=data.trust123?.checks, p=data.trust123?.pnl, coin=p?.coin;
+  const reasons=[];
+  if (!checks || !['holdings','ledger','cash','total'].every(k=>checks[k]==='match')) reasons.push('잔고·원장 대조 필요');
+  if (!p || p.series!=='match' || p.current!=='match' || !['recent','recorded'].includes(p.state)) reasons.push('손익 대조 미완료');
+  for (const [key,label] of [['deferred','종가 보류'],['invalid','이상 제외'],['duplicate','중복 제외'],['unidentified','식별자 없음']])
+    if (coin?.[key]>0) reasons.push(label+' '+fmt(coin[key])+'건');
+  if (p?.carried>0 || data.pure?.check?.carried>0) reasons.push('직전 종가 이월');
+  if (p && (p.carried==null || ['deferred','invalid','duplicate','unidentified'].some(key=>!Number.isSafeInteger(coin?.[key]))))
+    reasons.push('누락·제외 내역 미확인');
+  if (!deskSummary.date(p?.stock?.last) || !deskSummary.date(coin?.last)) reasons.push('거래 범위 미확인');
+  return reasons;
 }
-function overviewPeriods(data) {
-  const {d,v} = data.trend || {};
-  if (!Array.isArray(d) || !Array.isArray(v)) return '';
-  const history = new Map();
-  d.forEach((day,i) => {
-    const date = stockDate(day), value = num(v[i]);
-    if (date && value !== null) history.set(date,value);
+const ovNote=(text,warn=false)=>'<p class="ov-note'+(warn?' ov-caution':'')+'">'+esc(text)+'</p>';
+const ovMoney=value=>Number.isFinite(value)?stockSigned(value)+'원':'—';
+const ovLine=(name,value)=>'<div class="ov-line"><span>'+esc(name)+'</span><b>'+esc(value)+'</b></div>';
+function ovButtons(attr,labels,selected,label) {
+  return '<div class="ov-buttons" role="group" aria-label="'+label+'">'+Object.entries(labels).map(([key,title])=>
+    '<button type="button" data-'+attr+'="'+key+'" aria-pressed="'+(selected===key)+'">'+title+'</button>').join('')+'</div>';
+}
+function overviewContributions(data,h,clock,day) {
+  const invalid=!day || deskSummary.failed(data.intra) || stockDate(data.intra?.asof)!==day || dataTimestamp(data.intra?.asof)>Date.now()+120000;
+  const times='계좌 '+accountClock(data.t)+' · 시세 '+accountClock(data.intra?.asof);
+  const r=deskSummary.effects(data.holdings,invalid?[]:stockIntraItems(data),h.delta);
+  const trade=data.signals134?.profit?.periods?.[0], recorded=deskSummary.date(trade?.start)===day && Number.isFinite(trade?.cost);
+  const status=clock.pause?clock.label:invalid?'해당 날짜 시세 미확인':!Array.isArray(data.holdings)?'보유 목록 없음':'';
+  if (status) return ovNote('기여 추정 보류 · '+status,true)+
+    (invalid && Array.isArray(data.holdings)?ovNote('해당일 시세 미확인 '+r.missing+'종목'):'')+ovNote(times);
+  const p=data.pure, idx=Array.isArray(p?.d)?p.d.findIndex(d=>deskSummary.date(d)===day):-1;
+  const net=idx>=0 && Array.isArray(p.stock_nb) && p.stock_nb.length===p.d.length?p.stock_nb[idx]:null;
+  return ovLine('잔고 차이 · 입출금 포함',ovMoney(h.delta))+
+    r.parts.map(x=>ovLine(x.name,ovMoney(x.gain))).join('')+
+    ovLine('시세 기여 추정 합계 · '+r.parts.length+'종목',r.parts.length?ovMoney(r.sum):'산출 종목 없음')+
+    ovLine('설명되지 않은 차액',ovMoney(r.rest))+
+    ovNote('시세·수량 누락 '+r.missing+'종목 · 현재 수량과 전일 대비 등락률 기준',r.missing>0)+
+    ovLine('해당일 장부 순매수 · 비용 포함',ovMoney(net))+
+    ovNote('당일 매매 영향은 체결별 수량·가격이 없어 분리 불가'+(recorded?' · 장부상 비용 '+fmt(trade.cost)+'원':''))+
+    ovNote('차액에는 매매·입출금·코인·누락분·시점 차이가 포함될 수 있습니다. '+times);
+}
+function overviewPeriods(h,external) {
+  const net=verifiedReturn(h,external);
+  const first=h.rows[0], last=h.rows.at(-1);
+  const buttons=ovButtons('range',overviewPeriodsList,overviewRange,'총자산 추이 기간');
+  if (!first) return buttons+ovNote('선택 기간에 유효한 일별 잔고 없음',true);
+  // 일별 공백은 선을 끊어 표시한다. 금액은 원 단위로 유지한다.
+  const map=new Map(h.rows.map(x=>[x.day,x.value]));
+  const dates=h.gaps && h.gaps<3660 ? Array.from({length:h.rows.length+h.gaps},(_,i)=>
+    new Date(Date.parse(first.day)+i*86400000).toISOString().slice(0,10)):h.rows.map(x=>x.day);
+  const plot=linePlot({dates,values:dates.map(d=>map.get(d)??null),height:160,color:'var(--hero-chart)',label:'일별 잔고 · 입출금 포함',
+    format:v=>fmt(v)+'원',axis:true,axisFormat:v=>Math.abs(v)>=1e8?fmt(v/1e8,2)+'억':Math.abs(v)>=1e4?fmt(v/1e4,1)+'만':stockWon(v),overview:true});
+  const status=[h.partial?'일부 기간':'',h.gaps?'공백 '+h.gaps+'일':'',h.rejected?'오류·중복 제외 '+h.rejected+'건':''].filter(Boolean);
+  return buttons+ovNote(first.day+' ~ '+last.day+' · '+h.rows.length+'일 기록'+(status.length?' · '+status.join(' · '):''),!!status.length)+
+    '<div id="overview-chart">'+plot+'</div><div class="trend-selection" role="status"></div>'+
+    ovNote('← → 또는 드래그로 과거 기록 조회 · 상단 금액과 손익은 현재 계좌 기준')+
+    ovLine('잔고 증감률 · 입출금 포함',stockPercent(h.rate))+
+    ovLine('마지막 기록 · '+last.day,stockWon(last.value))+
+    ovLine('기간 고점 · '+h.peakDay,stockWon(h.peak))+
+    ovLine('마지막 기록 · 고점 대비',stockPercent(h.drawdown))+
+    (net.rate===null?ovNote('전체 계좌 수익률 보류 · '+net.reason):ovLine('입출금 보정 수익률 · 일말 기준 추정',stockPercent(net.rate))+net.marks.map(m=>ovLine(m.day+(m.cash>0?' 입금':' 출금'),ovMoney(m.cash))).join(''));
+}
+function overviewBase(data,day,reasons) {
+  const requested=baseAction==='custom'?customBase:deskSummary.anchor(baseAction,day);
+  const r=deskSummary.mixed(data.pure,requested,day);
+  const label=r.reason || (r.start+' 종가 → '+day+' 계좌 기준');
+  return '<div class="ov-base"><strong>기준일 손익 · 주식 + 업비트 보관 체결</strong>'+
+    '<div class="e11-pnl"><span class="base-amt '+stockSide(r.profit)+'">'+ovMoney(r.profit)+'</span>'+
+    '<span class="base-rate">'+(r.rate===null?'수익률 보류':'기간 수익률 '+stockPercent(r.rate))+'</span></div>'+
+    ovButtons('base',overviewActions,baseAction,'기준일 선택')+
+    '<label>기준일 <input type="date" id="base-date" aria-describedby="e11-used" max="'+day+'" value="'+requested+'"></label>'+
+    '<span class="e11-used" id="e11-used">'+esc(label)+'</span>'+
+    (!r.reason && r.rate===null?ovNote('기간가중 투자금이 0원 이하라 수익률 계산 보류',true):'')+
+    (reasons.length?ovNote('손익 검산 보류 · '+reasons.join(' · '),true):'')+
+    '<details class="e11-how"><summary>계산 범위와 제외 항목</summary>'+
+    ovNote('선택일 또는 직전 거래일 종가 이후 주식 평가액 변화에서 비용 포함 순매수를 빼고 업비트 원화 보관 체결 순현금흐름을 반영합니다. 코인 평가액·KRW-USDT·바이낸스·입출금·예수금은 제외합니다.')+
+    ovNote('손익을 기준일 주식 평가액과 이후 순매수의 남은 기간 가중 합계로 나눕니다.'+(Number.isFinite(r.capital)?' 기간가중 투자금 '+stockWon(r.capital):''))+
+    '</details><small>'+(data.external_daily?.verified===true?'전체 계좌 수익률은 자산 추이에서 별도 확인':'전체 계좌 투자수익률 산출 불가 · 외부 입출금 내역 미확인')+'</small></div>';
+}
+function e10Metric(v) {
+  const label=v.reason?'검산 보류 · '+v.reason:'평가액 − 원금 = 평가손익 일치'+(v.cost===0?' · 원금 0원':'');
+  return renderMetric('주식 평가손익',v.profit,v.rate,'원금 대비').replace('<div>','<div class="e10-metric">')
+    .replace(/<\/div>$/,'<small class="e10-basis">'+label+'</small></div>');
+}
+function overviewAllocation(data,risk,v) {
+  const a=data.accounts||{}, total=num(data.total), rows=[];
+  const add=(name,value,color)=>rows.push({name,value:num(value),color:'var(--'+color+')'});
+  if (Array.isArray(data.holdings)) data.holdings.forEach((h,i)=>add(h?.name||h?.code||'종목 미상',h?.value,['accent','down','up'][i%3]));
+  else add('주식',v.value,'accent');
+  add('증권 예수금',a.kis?.cash,'muted');
+  add('업비트 · 원화 포함',a.upbit?.total,'warn');
+  add('바이낸스 · 원화 환산',a.binance?.krw,'olive');
+  const known=rows.reduce((s,x)=>x.value===null?s:s+x.value,0);
+  const gross=rows.reduce((s,x)=>x.value>0?s+x.value:s,0);
+  const missing=rows.filter(x=>x.value===null).length;
+  const negative=known-gross;
+  let bars='',legend='';
+  rows.forEach(({name,value,color},i)=>{
+    const share=value>0?fmt(value/gross*100,1)+'%':value===0 && gross?'0%':value<0?'차감':'—';
+    const amount=stockWon(value), label=esc([name,amount,share].join(' · '));
+    if (value>0) bars+='<button type="button" data-asset="'+i+'" aria-label="'+label+'" style="flex:'+value/gross+' 1 0;--key:'+color+'"></button>';
+    legend+='<div data-asset="'+i+'" style="--key:'+color+'"><dt><button type="button" aria-label="'+label+'">'+esc(name)+'</button><small>'+share+'</small></dt><dd>'+amount+'</dd></div>';
   });
-  const rows = [...history].sort(([a],[b]) => a.localeCompare(b));
-  const n = rows.length;
-  if (!n) return '';
-  const [end,current] = rows[n-1];
-  const sessions = rows.slice(0,-1).filter(([date]) => {
-    const day = new Date(date).getUTCDay();
-    return day > 0 && day < 6;
-  });
-  const starts={week:sessions.at(-5) || rows[0],month:sessions.at(-20) || rows[0],all:rows[0]};
-  function chip(label,base,key) {
-    const partial=key==='week' && sessions.length<5 || key==='month' && sessions.length<20;
-    const rate=!partial && base[1]>0 && (n>1 || !key) ? (current/base[1]-1)*100 : null;
-    const basis=base[0]+' → '+end+(partial?' · 기간 자료 부족, 보유 기록 전체 표시':rate===null?' · 비교 자료 부족':'');
-    const sign=rate>0?'▲':rate<0?'▼':'';
-    const amount=rate===null?'—':fmt(Math.abs(rate),2)+'%';
-    const name=label+' '+(rate===null?'자료 없음':stockPercent(rate))+', '+basis;
-    const body=label+' <b><i aria-hidden="true" class="'+stockSide(rate)+'">'+sign+'</i> '+amount+'</b>';
-    return key ? `<li><button type="button" data-range="${key}" aria-controls="overview-chart" aria-pressed="${key===overviewRange}" title="${basis}" aria-label="${name}">${body}</button></li>`
-      : `<li class="ov-peak" title="${basis}" aria-label="${name}">${body}</li>`;
+  return '<section class="allocation"><header><h3>현재 계좌</h3><span id="allocation-tip" role="tooltip" hidden></span></header>'+
+    ovNote('막대·비율 기준은 확인된 양수 자산 합계 '+stockWon(gross))+
+    '<div class="allocation-rail" role="group" aria-label="양수 자산 비중">'+bars+'</div><dl>'+legend+'</dl>'+
+    ovLine('차감 항목 합계',stockWon(negative))+ovLine('확인 잔액 합계',stockWon(known))+
+    ovLine('미확인 차액 · 누락 '+missing+'항목',total===null?'—':ovMoney(total-known))+
+    ovLine('주식 평가액 / 매입 원금',stockWon(v.value)+' / '+stockWon(v.cost))+
+    ovLine('상위 2종목 / 주식 평가액',risk.top2===null?'확인 불가':fmt(risk.top2,1)+'%')+
+    ovLine('상위 주식 2종목 / 총자산',risk.top2Total===null?'확인 불가':fmt(risk.top2Total,1)+'%')+'</section>';
+}
+function overviewLeaders(data,r,day) {
+  const groups=data.signals134?.profit?.periods;
+  if (!Array.isArray(groups)) return ovNote('종목별 기여 장부 미제공');
+  const candidates=groups.map(z=>({z,check:deskSummary.reconcile(z,data.pure,day)}))
+    .filter(({check})=>check.start && check.diff===0);
+  const chosen=candidates.find(({check})=>check.end===r.end && check.start>r.start && check.cross===0 &&
+    data.pure.d.map(deskSummary.date).find(d=>d>r.start)===check.start) ||
+    candidates.find(x=>x.z===groups[({ytd:3,all:4})[scoreRange]]) || candidates.at(-1);
+  if (!chosen) return ovNote('종목 합계 대조 전 · 주요 기여도 보류');
+  const {z,check}=chosen;
+  const leaders=[...z.rows].sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3);
+  return '<h4>주요 기여 종목 · 별도 원화 장부</h4>'+
+    ovNote(check.start+' ~ '+(check.end||'종료일 미확인')+' · 기여액 절댓값 순 · 성적표와 기간이 다를 수 있습니다.')+
+    leaders.map(([name,v])=>ovLine(name,ovMoney(v))).join('');
+}
+function overviewScore(data,r,day) {
+  const buttons=ovButtons('score',overviewPeriodsList,scoreRange,'성적표와 시장 비교 기간');
+  if (r.reason) return buttons+ovNote(r.reason,true);
+  return buttons+ovNote((r.partial?'일부 기간 · ':'')+r.start+' ~ '+r.end+' · '+r.days+'거래일'+(r.late?' · 최근 종가 공백':'')+(r.broken?' · 결측 또는 0원 기준 제외':''),r.partial)+
+    ovLine('주식 연결 수익률 추정',stockPercent(r.rate))+
+    ovLine('상승일 / 전체 거래일',r.wins+' / '+r.days+'일 · '+fmt(r.wins/r.days*100,1)+'%')+
+    ovLine('최대 낙폭 (MDD)',stockPercent(r.mdd))+
+    (r.trough?ovNote(r.from+' 고점 → '+r.trough+' 저점 · '+(r.recovered?r.recovered+' 회복 · 고점 이후 '+Math.round((Date.parse(r.recovered)-Date.parse(r.from))/86400000)+'일':'아직 미회복')):'')+
+    ovLine('종료일 고점 대비 / 회복 필요',stockPercent(r.currentDD)+' / '+stockPercent(r.needed))+
+    ovNote('계좌 기준일을 제외한 일별 주식 평가액에서 장 종료 시 순매수액(비용 포함)을 빼고 전일 평가액으로 나눠 연결한 추정치입니다. 전체 계좌의 시간가중수익률이 아닙니다.')+
+    '<h4>월별 주식 수익률 · 실제 비교일</h4>'+r.months.map(m=>ovLine(m.month+' · '+m.start+' ~ '+m.end,stockPercent(m.rate))).join('')+
+    overviewLeaders(data,r,day);
+}
+function overviewMarket(r) {
+  const buttons=ovButtons('compare',overviewPeriodsList,scoreRange,'시장 비교와 성적표 기간');
+  if (!r.common) return buttons+ovNote(r.reason||r.warning,true);
+  const c=r.common;
+  return buttons+ovNote((c.partial?'일부 기간 · ':'')+c.start+' ~ '+c.end+' 공통 종가',c.partial)+
+    ovLine('동일 구간 주식 추정',stockPercent(c.rate))+
+    r.bench.map(b=>ovLine(b.name,stockPercent(b.rate)+' · 주식 차이 '+stockSigned(b.excess,2)+'%p')).join('')+
+    ovNote('주식 연결 수익률 추정치에서 같은 두 날짜의 지수 종가 등락률을 뺀 값입니다. 성적표와 기간 선택을 공유합니다.');
+}
+function overviewRisk(risk,inputs,clock) {
+  return ovNote('각 하락을 하나씩 적용한 원화 평가액 변화입니다. 현금은 제외하며 주문은 실행되지 않습니다.')+
+    ['삼성전자','SK하이닉스','주식 전체',risk.partialCoin?'코인 현물 · 확인분':'코인 현물 전체'].map((name,i)=>{
+      const base=clock.pause?null:risk.bases[i], pct=inputs[i]??[5,10,10,20][i];
+      return '<div class="ov-shock"><label for="shock-'+i+'">'+name+'<small>'+stockWon(base)+'</small></label>'+
+        '<span>− <input type="number" id="shock-'+i+'" data-shock="'+i+'" aria-label="'+name+' 하락률 퍼센트" value="'+esc(pct)+'" min="0" max="100" step="any" inputmode="decimal"> %</span>'+
+        '<output for="shock-'+i+'">'+(base===null?'산출 보류':ovMoney(deskSummary.impact(base,pct)))+'</output></div>';
+    }).join('')+
+    ovNote(clock.pause?clock.label:'0~100% 입력 · 업비트 현물 기준. 원화·USDT 잔고와 파생 포지션은 제외합니다.'+
+      (risk.partialCoin?' 바이낸스 노출액 미확인으로 전체 코인 영향 산출 보류.':''),clock.pause||risk.partialCoin);
+}
+function renderOverview(data) {
+  const card=$('overview'), active=document.activeElement;
+  const day=deskSummary.snapshotDay(data.t), clock=overviewClock(data), total=num(data.total);
+  const h=deskSummary.history(data,day,overviewRange), v=deskSummary.valuation(data), reasons=overviewChecks(data);
+  const risk=deskSummary.risk(data), r=deskSummary.score(data,day,scoreRange);
+  const before=num($('total-number')?.dataset.shown);
+  const inputs=Array.from(card.querySelectorAll('[data-shock]'),el=>el.value);
+  const folds=new Map(Array.from(card.querySelectorAll('details'),el=>[el.id||el.className,el.open]));
+  const focus=card.contains(active)?active:null;
+  const focusKey=focus?.closest('details')?.id||focus?.closest('details')?.className;
+  const selected=focus && ['range','base','score','compare'].find(k=>focus.dataset[k]);
+  const asset=focus?.closest('[data-asset]');
+  if (lpCurrent && card.contains(lpCurrent)) closeLineTip();
+  const plot=card.querySelector('[data-plot]');
+  if (plot) lpRecords.delete(Number(plot.dataset.plot));
+  function fold(id,cls,title,brief,body) {
+    const opened=folds.get(id)??overviewPrefs[id]===true;
+    return '<details id="'+id+'" class="ov-fold '+cls+'" data-disclosure="'+id+'"'+(opened?' open':'')+'>'+
+      '<summary class="asset-disclosure"><strong>'+title+'</strong><small>'+esc(brief)+'</small></summary><div class="ov-detail">'+body+'</div></details>';
   }
-  const high = rows.reduce((best,row) => row[1] >= best[1] ? row : best);
-  const peak = current>0 && current===high[1]
-    ? `<li class="ov-peak ov-record${lastOverviewPeak===current?'':' ov-glint'}" data-peak="${current}" title="${end} · 고점 대비 0.00%">🏆 최고 기록</li>`
-    : chip('고점 대비',high);
-  const visible=rows.slice(rows.indexOf(starts[overviewRange]));
-  const plot=linePlot({dates:visible.map(r=>r[0]),values:visible.map(r=>r[1]),height:120,color:'var(--hero-chart)',label:'총자산 추이',format:v=>fmt(v*10000)+'원',axis:true,axisFormat:v=>v.toLocaleString('ko-KR',{maximumFractionDigits:4}),overview:true});
-  const short = [sessions.length<5 && '1주',sessions.length<20 && '1개월'].filter(Boolean);
-  const range = '기록 '+dayText(rows[0][0])+(n>1?'~'+dayText(end):'')+' · 관측 '+n+'개'+(short.length?' · '+short.join('·')+' 기록 부족(—)':'')+
-    (overviewRange==='week' && sessions.length<5 || overviewRange==='month' && sessions.length<20 ? ' · 선택 기간 대신 전체 기록 표시' : '');
-  return '<div class="trend-heading"><span class="trend-caption">금액(만원)</span><span class="trend-selection"></span></div>'+
-    '<div id="overview-chart">'+plot+'</div><div class="range-dates"><span>'+dayText(visible[0][0])+'</span><span class="e13-how" aria-hidden="true"><span class="e13-idle">←→·끌어서 과거 조회</span><span class="e13-live">Esc·손 떼면 현재로</span></span><span>'+(visible.length>1?dayText(end):'')+'</span></div>'+
-    '<ul class="ov-periods" aria-label="기간 성과">'+chip('1주',starts.week,'week')+chip('1개월',starts.month,'month')+chip('전체',starts.all,'all')+peak+'</ul>'+
-    '<p class="e13-range">'+range+'</p>'+e13Notes(d,v);
+  const prior=h.prior?.day;
+  const daily=day===new Date(Date.now()+32400000).toISOString().slice(0,10) && prior===deskSummary.anchor('today',day);
+  const difference=renderMetric(daily?'오늘 잔고 증감':'잔고 증감',h.delta,h.prior?.value>0 && h.delta!==null?h.delta/h.prior.value*100:null,'')
+    .replace(/<\/div>$/,'<small>'+(prior?prior+' 대비':'이전 잔고 없음')+' · 입출금 포함</small></div>');
+  const checkText=[clock.label,v.reason,reasons[0]].filter(Boolean);
+  if (clock.pause && !v.reason) {v.reason='계좌 시각·수집 상태 확인';v.rate=null;}
+  const compact=r.reason?'계산 보류':(r.partial?'일부 · ':'')+stockPercent(r.rate)+' 추정';
+  card.innerHTML='<div class="overview-main"><div class="summary-label"><h2 class="readout-title">'+icon('wallet',20)+'총자산</h2>'+
+    '<button id="total-refresh" class="tool-btn icon-only total-refresh" type="button" title="총자산 새로고침" aria-label="총자산 새로고침">'+icon('refresh',16)+'</button>'+accountInfo(data.t,true)+maturityChip(data.maturity)+'</div>'+
+    '<div class="total" style="--e08-len:'+(total===null?0:fmt(total).length)+'"><span id="total-number" role="img" data-total="'+(total??'')+'"></span><span class="won">원</span></div>'+
+    '<p id="total-asof" class="total-asof" role="status" data-state="'+refreshResult.state+'" data-t="'+esc(data.t)+'">'+totalAsof(data.t)+'</p>'+
+    '<button type="button" id="ov-check" data-clock="'+clock.key+'" aria-controls="trust123">계좌 점검 · '+esc(checkText.slice(0,2).join(' · ')||'대조 내역 보기')+' →</button>'+
+    accountWarnings(data)+'<div class="readouts">'+difference+e10Metric(v)+'</div>'+overviewBase(data,day,[...(clock.pause?[clock.label]:[]),...reasons])+
+    '</div><div class="overview-side">'+
+    fold('trend','hero-trend','자산 추이',overviewPeriodsList[overviewRange]+' · '+h.rows.length+'일 기록',overviewPeriods(h,data.external_daily))+
+    fold('insights','overview-insights','잔고 변동 상세','시세 기여와 잔여 차액',overviewContributions(data,h,clock,day))+
+    fold('allocation','ov-composition','자산 구성',risk.top2===null?'상위 비중 미확인':'주식 상위 2종목 '+fmt(risk.top2,1)+'%',overviewAllocation(data,risk,v))+
+    fold('scorecard','ov-performance','투자 성적표','주식 · '+overviewPeriodsList[scoreRange]+' · '+compact,overviewScore(data,r,day))+
+    fold('benchmark','ov-benchmark','시장 대비',r.common?'코스피 · 코스닥':'공통 종가 대조 보류',overviewMarket(r))+
+    fold('stress','ov-risk','하락 시뮬레이션','독립 시나리오 4개',overviewRisk(risk,inputs,clock))+'</div>';
+  animateTotal(before,total);
+  for(const el of card.querySelectorAll('details:not([id])')) el.open=folds.get(el.className)??false;
+  $('ov-check').onclick=()=>{const panel=$('trust123');panel.open=true;panel.querySelector('summary').focus()};
+  const choose=(key,value)=>{
+    baseAction=key;
+    if (value) customBase=value;
+    try {
+      localStorage.setItem('overviewBaseAction',key);
+      if (customBase) localStorage.setItem('overviewBaseDate',customBase);
+    } catch {}
+    renderOverview(data);
+  };
+  $('base-date').onchange=e=>choose('custom',deskSummary.date(e.target.value));
+  for(const button of card.querySelectorAll('.ov-buttons button')) button.onclick=()=>{
+    const {base,range,score,compare}=button.dataset;
+    if (base) {
+      if (base==='custom' && !customBase) customBase=$('base-date').value;
+      choose(base);
+      if (base==='custom') $('base-date').focus({preventScroll:true});
+      return;
+    }
+    if (range) {
+      overviewRange=range;
+      try {localStorage.setItem('overviewRange',range)} catch {}
+    } else scoreRange=score||compare;
+    renderOverview(data);
+  };
+  for(const input of card.querySelectorAll('[data-shock]')) input.oninput=()=>{
+    const base=clock.pause?null:risk.bases[input.dataset.shock];
+    const amount=deskSummary.impact(base,input.value);
+    input.closest('.ov-shock').querySelector('output').textContent=base===null?'산출 보류':amount===null?'0~100 입력':ovMoney(amount);
+  };
+  if (focus) {
+    const next=focus.id?$(focus.id):selected?card.querySelector('[data-'+selected+'="'+focus.dataset[selected]+'"]'):
+      asset?card.querySelector('button[data-asset="'+asset.dataset.asset+'"]'):
+      focus.matches('.lp-track')?card.querySelector('.lp-track'):
+      ($(focusKey)||[...card.querySelectorAll('details')].find(el=>el.className===focusKey))?.querySelector('summary');
+    next?.focus({preventScroll:true});
+  }
 }
-// ── 요소13 끝 ──
+
 function maturityChip(maturity) {
   const due = activityDate(maturity?.date);
   if (due === null) return '';
@@ -4899,58 +5453,6 @@ function maturityChip(maturity) {
   const title = [maturity.label || '예금 만기',dayText(maturity.date),num(maturity.krw) === null ? '' : fmt(maturity.krw) + '원'].filter(Boolean).join(' · ');
   return '<span class="maturity-chip" title="'+esc(title)+'" aria-label="'+esc(title+' '+distance)+'">'+icon('calendar',14)+'예금 만기 <b>'+distance+'</b></span>';
 }
-function baseHistory(data) {
-  const src = data.base_hist && Array.isArray(data.base_hist.d) ? {d:data.base_hist.d,v:data.base_hist.v,k:1} : {d:data.trend?.d,v:data.trend?.v,k:10000};
-  if (!Array.isArray(src.d) || !Array.isArray(src.v)) return [];
-  const map = new Map();
-  src.d.forEach((day,i) => { const date = stockDate(day), v = num(src.v[i]); if (date && v !== null && v > 0) map.set(date,v*src.k); });
-  return [...map].sort(([a],[b]) => a.localeCompare(b));
-}
-// ── 요소11 '기준일·순수익/누적 수익률'(#overview .ov-base) 시작 ── 계산문 원문 그대로. 표현만: 비교 거래일·저장 상태 → 순수익 → 접기 근거, 미제공·사유 표기.
-function e11None(text) {
-  return '<div class="ov-base e11-none">📌 기준일 수익 · '+text+'</div>';
-}
-function overviewBase(data) {
-  const P = data.pure, total = num(data.total);
-  if (!P || !Array.isArray(P.d) || !P.d.length || num(P.now) === null) return e11None('순수익 기록 미제공');
-  const iso = v => { const t = String(v); return t.slice(0,4)+'-'+t.slice(4,6)+'-'+t.slice(6,8); };
-  const days = P.d.map(iso), today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10);
-  let saved = null, denied = false;
-  try { saved = localStorage.getItem('overviewBaseDate'); } catch { denied = true; }
-  const min = days[0] < '2026-01-02' ? '2026-01-01' : days[0];
-  const date = saved && saved >= min && saved <= today ? saved : (days.find(d => d >= '2026-11-26') || days[0]);
-  let k = -1;
-  for (let i = 0; i < days.length; i++) { if (days[i] <= date) k = i; else break; }
-  if (k >= 0 && (P.p == null || P.mv == null) || k + 1 < days.length && P.nb == null) return e11None('순수익 기록 일부 미제공');
-  const p0 = k < 0 ? 0 : num(P.p[k]), v0 = k < 0 ? 0 : num(P.mv[k]);
-  const profit = num(P.now) - p0;
-  const T = new Date(today+'T00:00:00Z'), B = new Date(date+'T00:00:00Z'), span = Math.max(1,(T-B)/864e5);
-  let denom = v0, inflow = 0;
-  for (let i = k + 1; i < days.length; i++) {
-    const nb = num(P.nb[i]) || 0, w = Math.max(0,Math.min(1,(T - new Date(days[i]+'T00:00:00Z'))/864e5/span));
-    denom += w * nb; inflow += nb;
-  }
-  const rate = denom > 1e6 ? profit / denom * 100 : null;
-  const tone = profit > 0 ? 'up' : profit < 0 ? 'down' : '';
-  const md = x => x.slice(5).replace('-','/');
-  const used = k >= 0 && days[k] !== date ? ' '+md(days[k])+' 종가(직전 거래일)' : ' '+md(date)+' 종가';
-  const tip = '기준일'+used+' 대비 주식 평가액 변화 − 순매수(매수−매도+수수료+세금) + 업비트 보관 체결 순현금흐름. 입출금·예수금·KRW-USDT·코인 평가액·바이낸스 제외. 수익률 = 손익 ÷ 투자금(기준일 평가액 + 이후 순매수, 기간 가중).';
-  const valid = x => /^\d{4}-\d{2}-\d{2}$/.test(x) && !Number.isNaN(Date.parse(x));
-  const compare = k < 0 ? '비교 거래일 없음(기록 전 · 0 기준)' : !valid(days[k]) ? '비교 날짜 미상' : md(days[k])+' 종가'+(days[k] !== date ? '(직전 거래일)' : '')+' 비교';
-  const state = saved && date === saved ? '고정됨' : denied ? '저장 불가 → 기본값' : saved ? '저장값 범위 밖 → 기본값' : '기본값';
-  const warns = [k >= 0 && p0 === null ? '기준일 손익 기록 없음 → 0으로 계산됨' : '',days.some((d,i) => !valid(d) || i && d < days[i-1]) ? '기록 날짜 형식·순서 확인 필요' : ''].filter(Boolean);
-  const basis = rate !== null ? '<span class="e11-nw">기간가중 투자금 '+fmt(Math.round(denom/1e4))+'만</span> 대비' :
-    (k >= 0 && v0 === null ? '<span class="e11-nw">기준일 평가액 기록 없음</span>으로' : !Number.isFinite(denom) ? '<span class="e11-nw">투자금 자료 없음</span>으로' : '<span class="e11-nw">투자금 100만 이하</span>라')+' 표시 안 함';
-  const open = $('overview').querySelector('.e11-how')?.open ? ' open' : '';
-  return '<div class="ov-base" title="'+esc(tip)+'"><label>📌 기준일 <input type="date" id="base-date" aria-label="누적 수익 기준일" aria-describedby="e11-used" min="'+min+'" max="'+today+'" value="'+date+'"></label>'+
-    '<span class="e11-used" id="e11-used">'+compare+' · '+state+'</span>'+
-    '<span class="e11-pnl"><span class="e11-k">순수익</span> <span class="base-amt '+tone+'">'+(profit>0?'+':'')+fmt(profit)+'원</span> '+
-    (rate===null?'<span class="base-rate">수익률 —</span>':'<span class="base-rate '+tone+'">'+(rate>0?'▲ ':rate<0?'▼ ':'')+fmt(Math.abs(rate),2)+'% 누적</span>')+'</span>'+
-    warns.map(w => '<span class="e11-warn">'+w+'</span>').join('')+
-    '<details class="e11-how"'+open+'><summary class="base-note">입출금·예수금 제외 · 코인은 업비트 보관 거래만 반영(미평가) · 수익률은 '+basis+'</summary>'+
-    '<p>'+esc(k < 0 || valid(days[k]) ? tip : tip.replace(used,' (날짜 미상)'))+'</p><p>기간가중 투자금은 위 ‘주식 평가손익’의 원금과 다른 기준이라 값이 다를 수 있습니다.</p></details></div>';
-}
-// ── 요소11 끝 ──
 function renderMetric(title,value,rate,comparison) {
   const text = value === null ? '자료 없음' : (value > 0 ? '+' : '') + fmt(value) + '원';
   const tone = v => v > 0 ? 'up' : v < 0 ? 'down' : '';
@@ -4959,26 +5461,6 @@ function renderMetric(title,value,rate,comparison) {
   return '<div><span class="metric-name">'+title+'</span><strong class="metric-amount '+tone(value)+'">'+text+'</strong>'+
     (change ? '<span class="metric-rate '+tone(rate)+'">'+change+'</span> <span class="metric-name">'+comparison+'</span>' : '')+'</div>';
 }
-// ── 요소10 '주식 평가손익'(#overview .readouts 둘째 칸) 시작 ── 라벨·금액·율·'원금 대비'는 기준본 renderMetric 그대로(같은 인자).
-// 기존 자료의 평가액(buckets.long.value)·원금(cost)이 있을 때만 그 값을 fmt 그대로 덧붙인다(새 계산·'미실현' 단정 없음, 0은 0원).
-function e10Metric(stock,rate,value,cost) {
-  const basis = [value === null ? '' : '<span>평가액 '+fmt(value)+'원</span>',cost === null ? '' : '<span>원금 '+fmt(cost)+'원</span>'].filter(Boolean).join(' · ');
-  return renderMetric('주식 평가손익',stock,rate,'원금 대비').replace(/^<div>/,'<div class="e10-metric">').replace(/<\/div>$/,(basis ? ' <small class="e10-basis">'+basis+'</small>' : '')+'</div>');
-}
-// ── 요소10 끝 ──
-const wideOverview = matchMedia('(min-width:768px)');
-const overviewPrefs = Object.create(null);
-try { Object.assign(overviewPrefs,JSON.parse(localStorage.getItem('overviewDisclosures'))); } catch {}
-const overviewOpen = key => typeof overviewPrefs[key] === 'boolean' ? overviewPrefs[key] : wideOverview.matches;
-$('overview').addEventListener('toggle',({target}) => {
-  const key = target.dataset.disclosure;
-  if (!key || target.open === overviewOpen(key)) return;
-  overviewPrefs[key] = target.open;
-  try { localStorage.setItem('overviewDisclosures',JSON.stringify(overviewPrefs)); } catch {}
-},true);
-wideOverview.addEventListener('change',() => {
-  for (const panel of $('overview').querySelectorAll('[data-disclosure]')) panel.open = overviewOpen(panel.dataset.disclosure);
-});
 let refreshResult = {state:'idle',label:''};
 function accountClock(t) {
   const local=kstIso(t);
@@ -5025,46 +5507,6 @@ document.addEventListener('click', e => {
   load();
 });
 let forceFreshLive = false;
-// ── 요소12 '자산 구성'(#overview .allocation) 시작 ── 계산·막대/범례 마크업 원문 그대로. 표현만: 현재 계좌 기준 시각, 7종목 이상이면 6번째 종목부터 접기(순서 유지).
-function overviewAllocation(data) {
-  const a = data.accounts || {}, total = num(data.total), rows = [];
-  const add = (name,raw,color) => rows.push({name,value:num(raw),color:'var(--'+color+')'});
-  const stocks = ['accent','down','up'];
-  if (Array.isArray(data.holdings)) data.holdings.forEach((h,i) => {
-    if (h) add(h.name || h.code || '주식',h.value,stocks[i % stocks.length]);
-  });
-  add('현금',a.kis?.cash,'muted');
-  const coins = [a.upbit?.total,a.binance?.krw].map(num).filter(v => v !== null);
-  add(coins.length === 1 ? '코인(확인분)' : '코인',coins.length ? coins.reduce((x,y) => x+y) : null,'warn');
-  const known = rows.reduce((sum,r) => sum+(r.value || 0),0);
-  if (total !== null && total !== known) add('기타',total-known,'hero-line');
-  const gross = rows.reduce((sum,r) => sum+Math.max(0,r.value),0);
-  let running = 0, rounded = 0, bars = '', legend = '';
-  const ends = [];
-  for (const [i,{name,value,color}] of rows.entries()) {
-    let share = '—';
-    if (total > 0 && value !== null) {
-      running += value;
-      const next = Math.round(running/total*1000);
-      share = fmt((next-rounded)/10,1)+'%';
-      rounded = next;
-    }
-    const amount = value === null ? '자료 없음' : fmt(value)+'원';
-    const label = esc([name,amount,share].join(' · '));
-    if (total > 0 && value > 0) bars += `<button type="button" data-asset="${i}" aria-label="${label}" style="flex:${value/gross} 1 0;--key:${color};--delay:${Math.min(i*75,450)}ms"></button>`;
-    legend += `<div data-asset="${i}" style="--key:${color}"><dt><button type="button" aria-label="${label}">${esc(name)}</button><small>${share}</small></dt><dd>${amount}</dd></div>`;
-    ends.push(legend.length);
-  }
-  const cut = total > 0 && gross > total;
-  if (cut) bars += `<i class="allocation-cut" style="width:${(1-total/gross)*100}%"></i>`;
-  const label = '자산 구성'+(cut ? ' (빗금은 차감분)' : '');
-  const held = Array.isArray(data.holdings) ? data.holdings.filter(Boolean).length : 0, time = dayText(data.t);
-  const prev = $('overview').querySelector('.e12-more'), open = (prev ? prev.open : wideOverview.matches) ? ' open' : '';
-  const list = held > 6 ? `<dl>${legend.slice(0,ends[4])}</dl><details class="e12-more"${open}><summary>종목 ${held-5}개 더 보기 · 전체 ${held}개</summary><dl>${legend.slice(ends[4],ends[held-1])}</dl></details><dl>${legend.slice(ends[held-1])}</dl>` : `<dl>${legend}</dl>`;
-  const basis = '<small class="e12-basis"><b>현재 계좌</b><span class="e12-time">'+(time ? ' '+esc(time)+' 기준' : ' 기준 · 시각 미상')+'</span><span class="e12-past"> 기준 · 차트 과거값 아님</span></small>';
-  return `<section class="allocation"><header><h3>${label}</h3>${basis}<span id="allocation-tip" role="tooltip" hidden></span></header><div class="allocation-rail${portfolio ? '' : ' alloc-intro'}" role="group" aria-label="${label}">${bars}</div>${list}</section>`;
-}
-// ── 요소12 끝 ──
 function highlightAsset(target) {
   const asset = target?.closest?.('[data-asset]'), tip = $('allocation-tip');
   if (!tip || (!asset && tip.hidden)) return;
@@ -5083,68 +5525,7 @@ for (const type of ['pointerout','focusout']) {
   });
 }
 $('overview').addEventListener('keydown',e => { if (e.key === 'Escape') highlightAsset(null); });
-function renderOverview(data) {
-  const total = num(data.total), previous = num(data.prev_total);
-  const before = num($('total-number')?.dataset.shown);
-  const change = total !== null && previous !== null ? total - previous : null;
-  const value = num(data.buckets?.long?.value), cost = num(data.buckets?.long?.cost);
-  const card = $('overview');
-  function disclosure(key) {
-    const open = card.querySelector('[data-disclosure="'+key+'"]')?.open ?? overviewOpen(key);
-    return ' data-disclosure="'+key+'"'+(open ? ' open' : '');
-  }
-  const active = document.activeElement;
-  const controls = ['#base-date','#total-refresh','.source-info summary','.hero-trend summary','.lp-track','.overview-insights summary','.e11-how > summary','.e12-more > summary'];
-  if (active?.dataset.range) controls.push('[data-range="'+CSS.escape(active.dataset.range)+'"]');
-  const asset = active?.closest('.allocation [data-asset]');
-  if (asset) {
-    const item = '[data-asset="'+asset.dataset.asset+'"]';
-    controls.push(asset===active ? 'button'+item : item+' button');
-  }
-  const focus = card.contains(active) && controls.find(s => active.matches(s));
-  const sourceOpen = card.querySelector('.source-info')?.open;
-  const periods=overviewPeriods(data), contributions=overviewContributions(data,change);
-  const trend=periods ? '<details class="hero-trend"'+disclosure('trend')+'><summary class="asset-disclosure">자산 추이</summary><div class="trend-body">'+periods+'</div></details>' : '';
-  const insights=contributions ? '<details class="overview-insights"'+disclosure('insights')+'><summary class="asset-disclosure">오늘 변동 상세</summary>'+contributions+'</details>' : '';
-  card.innerHTML = '<div class="overview-main"><div><div class="summary-label"><h2 class="readout-title">'+icon('wallet',20)+'총자산</h2>'+
-    '<button id="total-refresh" class="tool-btn icon-only total-refresh" type="button" title="총자산 새로고침" aria-label="총자산 새로고침">'+icon('refresh',16)+'</button>'+accountInfo(data.t,true)+maturityChip(data.maturity)+'</div>'+
-    accountWarnings(data)+
-    '<div class="total" style="--e08-len:'+(total === null ? 0 : fmt(total).length)+'"><span id="total-number" role="img" data-total="'+(total ?? '')+'" data-previous="'+(previous ?? '')+'"></span><span class="won">원</span></div>'+
-    '<p id="scrub-date" class="total-asof" hidden></p><p id="total-asof" class="total-asof" role="status" data-state="'+refreshResult.state+'" data-t="'+esc(String(data.t || ''))+'">'+totalAsof(data.t)+'</p>'+
-    '<div class="readouts">'+renderMetric('오늘 변동',change,change !== null && previous > 0 ? change / previous * 100 : null,'전일 대비')+
-    e10Metric(num(data.pnl?.stock),value !== null && cost > 0 ? (value/cost-1)*100 : null,value,cost)+'</div>'+overviewBase(data)+'</div>'+insights+'</div><div class="overview-side">'+overviewAllocation(data)+trend+'</div>';
-  animateTotal(before,total);
-  const chart=card.querySelector('.hero-trend');
-  if(chart){
-    chart.onanimationstart=e=>{
-      if(e.animationName!=='record-glint')return;
-      const peak=Number(e.target.dataset.peak);
-      if(peak===lastOverviewPeak)e.target.classList.remove('ov-glint');
-      lastOverviewPeak=peak;
-    };
-    chart.onclick=e=>{
-      const key=e.target.closest('button[data-range]')?.dataset.range;
-      if(!key || key===overviewRange)return;
-      closeLineTip();
-      lpRecords.delete(Number(chart.querySelector('.lp-track').dataset.plot));
-      overviewRange=key;
-      try {localStorage.setItem('overviewRange',key)} catch {}
-      const body=chart.querySelector('.trend-body');
-      body.classList.add('range-changed');
-      body.innerHTML=overviewPeriods(data);
-      body.querySelector('[aria-pressed=true]').focus({preventScroll:true});
-    };
-  }
-  const baseSel = $('base-date');
-  if (baseSel) baseSel.onchange = () => {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(baseSel.value)) return;
-    try { localStorage.setItem('overviewBaseDate',baseSel.value); } catch {}
-    renderOverview(data);
-  };
-  if (sourceOpen) card.querySelector('.source-info').open = true;
-  if (focus) (card.querySelector(focus) || $('total-refresh')).focus({preventScroll:true});
-}
-function renderTrust123(input) {
+function renderTrust123(input,data) {
   const panel = $('trust123');
   // 새로 고칠 때 summary 자체를 유지해 키보드 포커스와 열림 상태를 보존한다.
   if (!panel.firstElementChild) panel.innerHTML = '<summary><strong>자료·계좌 점검</strong><span></span></summary><div class="trust-grid"></div>';
@@ -5161,7 +5542,7 @@ function renderTrust123(input) {
     gap:'감시 공백', intentional:'의도적 중지', stopped:'중지 · 사유 미확인'};
   const alerts = [], delayed = [], pending = [];
   const stamp = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(v) ? v : '미확인';
-  const date = v => typeof v === 'string' && /^\d{8}$/.test(v) ? v.slice(0,4)+'.'+v.slice(4,6)+'.'+v.slice(6) : '';
+  const date = v => deskSummary.date(v).replaceAll('-','.');
   const count = v => Number.isSafeInteger(v) && v >= 0 ? fmt(v)+'건' : '미확인';
   const money = v => Number.isFinite(v) ? fmt(v)+'원' : '미확인';
   function badge(label, code) {
@@ -5191,7 +5572,22 @@ function renderTrust123(input) {
   const coverage = date(p.start) && date(p.end) ? date(p.start)+' – '+date(p.end) : '기간 미확인';
   const exclusions = [['deferred','종가 이후 보류'],['invalid','이상 제외'],['duplicate','중복 제외'],['unidentified','식별자 없음']]
     .filter(([k])=>Number.isSafeInteger(c[k]) && c[k]>0).map(([k,name])=>name+' '+count(c[k]));
-  if (exclusions.length || !date(c.last) || !date(s.last) || (Number.isSafeInteger(p.carried) && p.carried>0)) pending.push('거래 범위 확인 필요');
+  pending.push(...exclusions);
+  for (const [source,label] of [[s,'주식'],[c,'업비트']])
+    if (range(source).includes('미확인')) pending.push(label+' 거래 범위 미확인');
+  for (const [k,label] of [['deferred','종가 보류'],['invalid','이상 제외'],['duplicate','중복'],['unidentified','식별자']])
+    if (count(c[k])==='미확인') pending.push(label+' 건수 미확인');
+  if (p.carried!==0) pending.push('직전 종가 사용 '+count(p.carried));
+  if (!Number.isFinite(s.cost)) pending.push('주식 비용 미확인');
+  if (!Number.isFinite(p.sum_nb) || !Number.isFinite(p.cum_end) || coverage==='기간 미확인') pending.push('누적 손익 금액·기간 미확인');
+  if (stamp(t.asof)==='미확인' || stamp(t.account_at)==='미확인' || stamp(p.at)==='미확인') pending.push('계좌·손익 판정 시각 미확인');
+  if (!Number.isFinite(c.net) || !Number.isFinite(c.fees)) pending.push('업비트 금액·비용 미확인');
+  if (data) {
+    const v=deskSummary.valuation(data);
+    if (num(data.total)===null) pending.push('총자산 미확인');
+    if (v.reason) pending.push('주식 평가손익 · '+v.reason);
+    if (data.pure?.check?.carried>0 && p.carried===0) pending.push('주식 종가 이월');
+  }
   const profitCard = group('손익 검산',row('손익 자료',badge('손익 자료',p.state),stamp(p.at))+
     row('일별·누적 산식',badge('누적 검산',p.series),coverage+'<br>순매수 합 '+money(p.sum_nb)+' · 누적 기록 '+money(p.cum_end))+
     row('현재값 ↔ 잔고 평가액 − 누적 순매수',badge('현재 손익',p.current))+
@@ -5213,12 +5609,16 @@ function renderTrust123(input) {
     const trade = quote ? '<br>'+(day ? '거래일 '+day+' · ' : '')+'최근 거래 출처 '+stamp(f.trade_at)+' · '+badge(name+' 거래',f.trade_state) : '';
     return (k==='trades' ? '<h3>부동산</h3>' : '')+row(name,badge(name,f.state),clock+trade);
   }).join(''));
-  const lead = alerts[0] || delayed[0] || pending[0] || '점검 내역';
-  const other = alerts.length + delayed.length - 1;
-  headline.textContent = [lead,other>0 ? '외 주의 '+other+'항목' : '',
-    pending.length && (alerts.length || delayed.length) ? '추가 확인 '+pending.length+'항목' : ''].filter(Boolean).join(' · ');
-  headline.className = alerts.length ? 'trust-alert' : 'trust-late';
-  body.innerHTML = '<p class="trust-asof">판정 기준 '+stamp(t.asof)+' KST · 저장 자료 기준 · 시간 범위는 수집 성공이나 거래 완전성을 보장하지 않습니다.</p>'+
+  const issues=[...alerts,...delayed,...pending];
+  const scope=issue=>/거래 범위|원장|누적|손익|비용|종가|제외|식별자|중복|업비트 금액/.test(issue)?'기준일 손익':
+    /한국투자|바이낸스|업비트|예수금|수량|자산|계좌/.test(issue)?'계좌 잔고':'관련 자료';
+  headline.textContent=issues.length?issues[0]+' · 주의 '+alerts.length+' / 지연·중지 '+delayed.length+' / 추가 확인 '+pending.length:'저장된 대조 항목 일치';
+  headline.className=alerts.length?'trust-alert':issues.length?'trust-late':'';
+  const impact=data?'총자산 '+stockWon(data.total)+' · 주식 평가손익 '+stockWon(data.pnl?.stock)+' · 주식 거래비용 '+money(s.cost)+' · 업비트 흐름 '+money(c.net):'';
+  body.innerHTML='<div class="trust-actions"><strong>검산 대상 · '+impact+'</strong>'+
+    (issues.length?'<p>먼저 계좌 원본·수량, 다음으로 누락·중복 체결과 비용, 마지막으로 종가·자료 시각을 확인하세요. 새로고침 후 해당 대조가 모두 일치할 때까지 검산을 보류합니다.</p>'+
+      '<ol>'+issues.map(issue=>'<li>'+esc(issue)+' · '+scope(issue)+'</li>').join('')+'</ol>':'')+'</div>'+
+    '<p class="trust-asof">판정 기준 '+stamp(t.asof)+' KST · 저장 자료 기준 · 시간 범위는 수집 성공이나 거래 완전성을 보장하지 않습니다.</p>'+
     accountCard+profitCard+feedCard;
 }
 function digestCard(id,title,target,meta,body,asOf='',linkLabel='더보기',section='') {
@@ -5301,23 +5701,25 @@ function e1718Paint(root,html) {
   e1718Back(root,kept);
   return true;
 }
-// 17: 제목 → 출처 · 기사 시각 · 분류 · 톤(34 행 순서). 최근 5건·순서·중복·링크(activityUrl)·escape는 newsRows와 같다.
+// 17 사건별 대표 기사와 최초 보도 시각
 const e17Notes = '<ul class="e17-notes"><li>‘수집’은 뉴스 저장 시각이며 기사 시각이 아닙니다. HH:MM뿐이면 ‘날짜 미상’, 다른 해면 연도, 수집보다 늦으면 ‘미래 시각’.</li>' +
-  '<li>최근 5건만 보이며 전체·필터는 뉴스 탭에 있습니다. 호재·중립·악재는 자료 분류이며 투자 판단이 아닙니다. ↗ = 원문 링크(새 창).</li></ul>';
+  '<li>변경 시각순 최대 5개 사건을 묶어 보이며 전체·필터는 뉴스 탭에 있습니다. 호재·중립·악재는 자료 분류이며 투자 판단이 아닙니다. ↗ = 원문 링크(새 창).</li></ul>';
 function e17Body(news,feed) {
   if (!Array.isArray(feed?.items)) return '<p class="news-empty e17-empty">뉴스 미수집 · 기사 목록 자료가 없습니다</p>';
   const excluded = feed.items.length - news.length;
   const note = excluded > 0 ? '<p class="news-note e17-excluded e17-x">제목 없는 항목 ' + excluded + '건은 목록·건수에서 제외</p>' : '';
   if (!news.length) return '<p class="news-empty e17-empty">' + (excluded > 0 ? '표시할 기사 없음' : '수집된 기사 0건') + '</p>' + note;
   const asof = dataTimestamp(feed.asof), reference = Number.isFinite(asof) ? asof : Date.now();
-  return '<ul class="news-list e17-list">' + news.slice(0,5).map(row => {
-    const tone = newsTone(row), url = activityUrl(row.url), when = e1718When(row.t,reference), cat = activityText(row.cat);
+  return '<ul class="news-list e17-list">' + deskSummary.news(news,feed).slice(0,5).map(({row,first,extra,added}) => {
+    const time=row.t || (Number.isFinite(row.ts) && row.ts>0 && row.ts<1e11?new Date(row.ts*1000).toISOString():'');
+    const tone = newsTone(row), url = activityUrl(row.url), when = e1718When(time,reference), cat = activityText(row.cat);
     const shown = (when.pre ? '<span class="e17-x">' + esc(when.pre) + '</span>' : '') + esc(when.base || '시각 미상');
     const stamp = when.iso ? `<time class="news-stamp" datetime="${when.iso}">${shown}</time>` : `<span class="news-stamp">${shown}</span>`;
     const meta = esc(newsSource(row.src) || '출처 미상') + ' · ' + stamp + (when.future ? ' <b class="e17-flag e17-x">미래 시각</b>' : '') + (cat ? ' · ' + esc(cat) : '') +
       ` · <span class="news-tone"><i class="news-dot news-${tone}" aria-hidden="true"></i>${newsTones[tone]}</span>` +
       (url ? '<span class="e17-ext e17-x" aria-hidden="true"> ↗</span><span class="e17-sr e17-x"> 새 창</span>' : '');
-    const body = `<span class="news-title">${esc(row.title)}</span><span class="news-meta e17-meta">${meta}</span>`;
+    const lead=[activityText(row.change),added, '첫 보도 '+news02Stamp(first),extra?'추가 보도 '+extra+'건':''].filter(Boolean).join(' · ');
+    const body = `<span class="e17-event">${esc(lead)}</span><span class="news-title">${esc(row.title)}</span><span class="news-meta e17-meta">${meta}</span>`;
     return `<li data-e1425="${esc(url + '\n' + row.title)}">` + (url ? `<a class="news-row" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${body}</a>` : `<div class="news-row">${body}</div>`) + '</li>';
   }).join('') + '</ul>' + note;
 }
@@ -5328,7 +5730,7 @@ function e17After(root,news,feed,folds,focus) {
     const when = e1718When(feed?.asof,Date.now()), n = Array.isArray(feed?.items) ? news.length : null;
     stamp.insertAdjacentHTML('afterbegin','<span class="e17-x">수집 ' + esc(when.pre) + '</span>');
     stamp.insertAdjacentHTML('beforeend',(when.future ? '<span class="e17-x"> · 미래 시각</span>' : '') +
-      (n === null ? '' : '<span class="e17-x"> · ' + (n > 5 ? '최근 5건 / 전체 ' + n + '건' : '기사 ' + n + '건') + '</span>'));
+      (n === null ? '' : '<span class="e17-x"> · ' + ('기사 ' + n + '건 · 사건별 요약') + '</span>'));
   }
   root?.querySelector(':scope > .data-info > details.source-info')?.insertAdjacentHTML('beforeend',e17Notes);
   e1425Return(root,folds,focus);
@@ -5423,19 +5825,14 @@ const e36Notes = '<ul class="e36-notes"><li>‘주의’(warn)만 강조하고 �
 // ── 요소17·18·35·36 보조 함수 끝 ──
 function renderDigest(data,upcoming,today,news=newsArticles(data.news)) {
   const usItems = Array.isArray(data.us?.items) ? data.us.items : [];
-  // 2x2: 윗줄 종목(마이크론·엔비디아), 아랫줄 지수(반도체지수·나스닥). 자료에 없으면 추정 없이 —.
-  const us = [['MU','마이크론'],['NVDA','엔비디아'],['^SOX','반도체지수'],['^IXIC','나스닥']].map(([sym,name]) => {
-    const q = usItems.find(item => item?.sym === sym || item?.k === name);
-    return digestQuote(name,marketQuote(q),stockPercent(q?.chg),stockSide(q?.chg),usQuoteStamp(q)+e14Flags(q));
-  });
   const chipTopic = /반도체|하이닉스|삼성전자|마이크론|엔비디아|메모리|D램|DDR[45]|HBM|GPU|DRAM|semiconductor|Micron|Nvidia|Hynix/i;
   const lead = news.find(row => chipTopic.test((row.cat || '') + ' ' + row.title));
   const noLead = !Array.isArray(data.news?.items) ? '뉴스 미수집' :
     !news.length && data.news.items.length ? '표시할 기사 없음' : '관련 기사 없음';
-  const morning = e14Hours(data.us) + '<dl class="digest-quotes digest-us">'+us.join('')+'</dl>'+e14Days(usItems)+memoryDigest(data.dram)+
+  const morning = e14Hours(data.us)+e14Days(usItems)+memoryDigest(data.dram)+
     (lead ? '<div class="morning-article" aria-label="최신 반도체 기사">'+newsRows([lead])+'</div>' : '<p class="news-empty morning-article">'+noLead+'</p>');
   const e14Kept = [e1425Folds($('mini-us')), e1425Focus($('mini-us'))], e15Kept = [e1425Folds($('mini-intra')), e1425Focus($('mini-intra'))];
-  digestCard('mini-us','미국장 · 정규장 기준','stocks',cadence('Yahoo Finance · 10분마다 갱신',data.us?.asof),morning,data.us?.session || '마감일 미상','미국장 상세',
+  digestCard('mini-us','밤사이 미국장','stocks',cadence('Yahoo Finance · 10분마다 갱신',data.us?.asof),morning,data.us?.session || '마감일 미상','미국장 상세',
     usItems.some(item => item?.sym === 'MU' || item?.k === '마이크론') ? 'market-micron' : 'market');
   e1425Return($('mini-us'), ...e14Kept);
   digestCard('mini-intra',marketPhase(data.intra?.asof) === '장중' ? '종목 장중' : '종목 시세 · ' + (marketPhase(data.intra?.asof) || '시각 미상'),'stocks','한국투자증권 · 장중 2분마다 · 장외 1시간마다',stockIntraMini(data),dayText(data.intra?.asof) || '시각 미상','장중 상세','intra');
@@ -5453,6 +5850,11 @@ function renderDigest(data,upcoming,today,news=newsArticles(data.news)) {
 const badgeIds={news:'bad-count',stocks:'stocks-count',coin:'coin-count',schedule:'due-count',estate:'estate-count',ai:'ai-count'};
 function updateSignals(data=portfolio,due,today=todayInKorea()) {
   const now=Date.now();
+  if (data && !due) {
+    const agenda=privateView?{...data,alerts:[],catalysts:[]}:data;
+    due=scheduleRows(agenda.catalysts,today);
+    renderScheduleDigest(agenda,due.filter(row=>row.date!==null && row.date>=today),today,now);
+  }
   const signals=data && deskStage.signals({
     events:news02View(data.news)?.rows,intra:data.intra,bots:data.bots,
     due:due || scheduleRows(privateView?[]:data.catalysts,today),today,
@@ -5480,9 +5882,15 @@ function scheduleToday(rows,today) {
   const order = ({c}) => { const time = scheduleClock(c); return time.known ? activityText(c.time) : '99:99'; };
   return rows.filter(({c,date}) => !c.until && date === today).sort((a,b) => order(a).localeCompare(order(b)));
 }
-function renderScheduleDigest(data,upcoming,today) {
-  const {near,warnings} = scheduleCounts(upcoming,sortedAlerts(data.alerts),today);
+function renderScheduleDigest(data,upcoming,today,now=Date.now()) {
+  const {near,warnings,remaining}=scheduleCounts(upcoming,sortedAlerts(data.alerts),today,now);
   const latest = warnings[0];
+  const unknown=remaining.filter(({c})=>!scheduleClock(c).known).length;
+  const next=upcoming.filter(({date,c})=>!c.until && c.confirmed===true && scheduleClock(c).known &&
+    (date>today || date===today && !scheduleClock(c).passed)).sort((a,b)=>a.date-b.date || a.c.time.localeCompare(b.c.time))[0];
+  const lead=next?'<p class="digest-next"><strong>다음 확정</strong> '+esc(dayText(next.c.date)+' '+next.c.time+' · '+next.c.event)+'</p>':'';
+  const unknownLine=unknown?'<p class="schedule-status">남은 일정 중 시각 미상 '+unknown+'건</p>':'';
+
   const laterOpen = $('mini-calendar').querySelector('.schedule-later')?.open;
   const todays = scheduleToday(upcoming,today), later = upcoming.filter(row => !todays.includes(row));
   const clocks = todays.map(({c}) => scheduleClock(c));
@@ -5501,14 +5909,14 @@ function renderScheduleDigest(data,upcoming,today) {
   const undated = scheduleRows(data.catalysts,today).filter(row => row.date === null).length;
   const undatedLine = undated ? '<p class="activity-sub e18-undated e18-x"><a href="#schedule" data-tab-link="schedule" data-section="calendar">날짜 미정 일정 ' + undated + '건 · 일정 탭에서 보기</a></p>' : '';
   const alertState = Array.isArray(data.alerts) ? '' : data.alerts === undefined || data.alerts === null ? '미수집' : '형식 확인 필요';
-  const counts = '<div class="schedule-counts"><a href="#schedule" data-tab-link="schedule" data-section="calendar">3일 내 일정 ' + near +
-    '</a><span aria-hidden="true">·</span><a href="#schedule" data-tab-link="schedule" data-section="alerts" aria-label="주의 알림 ' + (alertState || warnings.length + '건') + ' · 알림 보기">주의 ' +
-    (alertState ? '<span class="e18-x">' + alertState + '</span>' : warnings.length) + '</a></div>';
+  const counts = '<div class="schedule-counts"><a href="#schedule" data-tab-link="schedule" data-section="calendar">오늘부터 3일 후까지 남은 일정 ' + near +
+    '</a>' + (privateView?'':'<span aria-hidden="true">·</span><a href="#schedule" data-tab-link="schedule" data-section="alerts" aria-label="주의 알림 ' + (alertState || warnings.length + '건') + ' · 알림 보기">주의 ' +
+    (alertState ? '<span class="e18-x">' + alertState + '</span>' : warnings.length) + '</a>')+'</div>';
   const when = latest ? e1718When(latest.t,Date.now()) : null;
   const warning = latest ? '<p class="digest-warn-date"><b>주의 · ' + (when.pre ? '<span class="e18-x">' + esc(when.pre) + '</span>' : '') + esc(dayText(latest.t) || '날짜 미상') +
     '</b> ' + (when.future ? '<span class="e18-x">미래 시각 </span>' : '') + esc(latest.text) + '</p>' : '';
   e1718Paint($('mini-calendar'),'<div class="digest-head schedule-digest-head"><h2>다음 일정</h2>' + counts + '</div>' +
-    e1633Head(sourceInfo('기관 발표 달력·기업 IR 및 계정 일정 · 공개 일정은 공지 변경에 따라 수동 갱신','공개 일정 확인 2026.12.02 KST'),e18Notes) + todayBlock + laterBlock + undatedLine + warning);
+    e1633Head(sourceInfo('기관 발표 달력·기업 IR 및 계정 일정 · 공개 일정은 공지 변경에 따라 수동 갱신','공개 일정 확인 2026.12.02 KST'),e18Notes) + lead + warning + unknownLine + todayBlock + laterBlock + undatedLine);
 }
 function renderCalendar(rows,today,byUser=false) {
   const calendar = $('calendar');
@@ -6818,13 +7226,14 @@ $('estateContent').addEventListener('click', event => {
   }
 });
 
-function estateDigest(e,highCount) {
-  const names = Array.isArray(e.gus) && e.gus.length ? e.gus : ['송파구','성동구','광진구','용산구','마포구','중구','종로구'];
+function estateDigest(e,highCount,tradeCount) {
   const weekly = estateRows(e.weekly?.series);
+  const names = Array.isArray(e.gus) && e.gus.length ? e.gus : [...new Set(weekly.map(row=>row.name).filter(Boolean))];
   const changes = names.map(gu => num(weekly.find(row => row.name === gu)?.chg1));
   const rates = names.map((gu,i) => `<div><dt>${esc(gu)}</dt><dd class="${estateRateTone(changes[i])}">${stockPercent(changes[i])}</dd></div>`).join('');
   const body = highCount !== null || changes.some(n => n !== null)
-    ? `<dl class="estate-digest-rates">${rates}<div class="estate-digest-high"><dt>최근 21일 신고가 · 필터 적용됨</dt><dd>${estateTradeCount(highCount,'건')}</dd></div></dl>`
+    ? `<h3 class="digest-scope">전체 ${names.length}개 지역 · 주간 변동률</h3><dl class="estate-digest-rates">${rates}</dl>
+      <dl class="estate-digest-high"><dt>선택 조건 · 최근 21일 신고가</dt><dd>${estateTradeCount(highCount,'건')} / 거래 ${estateTradeCount(highCount===null?null:tradeCount,'건')}</dd></dl>`
     : estateEmpty(e.asof || e.weekly?.base_date || e.trades?.asof);
   const meta = estateMeta(e,'weekly','한국부동산원 주간 매매 변동률') + ' / ' + estateMeta(e,'trades','국토교통부 신고가');
   const dates = '주간 시세 · ' + estateStamp(e.weekly?.base_date,'조사') + ' / 실거래 · ' + estateStamp(e.trades?.asof);
@@ -7360,7 +7769,7 @@ function renderEstate(e,today,filterChange=false) {
   const {complexes,recent} = selectEstateRows(e);
   const highCount = Array.isArray(e.trades?.recent) && Array.isArray(e.trades?.complexes)
     ? recent.filter(row => row.new_high === true).length : null;
-  estateDigest(e,highCount);
+  estateDigest(e,highCount,recent.length);
   const month = estateMonthNumber(e.trades?.cur_ym) ?? estateMonthNumber(e.weekly?.base_date?.slice(0,7)) ??
     estateMonthNumber(new Date(today).toISOString().slice(0,7));
   // 미리보기의 상대 시각은 고정된 샘플의 확인 시각을 기준으로 읽는다.
@@ -7386,6 +7795,7 @@ function renderEstate(e,today,filterChange=false) {
     $('estate-home').outerHTML = home;
     paintEstateJump(e);
     watchGuPanels();
+    protectSections();
     return;
   }
   const notes = [e.trades?.note,e.weekly?.note,'네이버 매물은 같은 집을 여러 중개사가 등록하면 중복 집계됩니다. 호가는 중개사 등록 가격입니다.'];
@@ -7932,31 +8342,17 @@ function animateTotal(before,after) {
   }
   el.innerHTML = [...label].map(update).join('');
 }
-function overviewScrub(date,won,baseWon) {
-  const el = $('total-number'), stamp = $('scrub-date');
-  if (!el || (!date && stamp.hidden)) return;
-  const amount = date ? won : num(el.dataset.total);
-  const base = date ? baseWon : num(el.dataset.previous);
-  const delta = amount !== null && base !== null ? amount-base : null;
-  stamp.hidden = !date;
-  stamp.textContent = date ? date.slice(5).replace('-','/')+' 과거 시점 · 손 떼면 현재로' : '';
-  animateTotal(num(el.dataset.shown),amount);
-  e13FitTotal(el,date ? amount : null);
-  document.querySelector('#overview .readouts > div').outerHTML = renderMetric(date ? '기간 변동' : '오늘 변동',
-    delta,delta !== null && base > 0 ? delta/base*100 : null,date ? '기간 시작 대비' : '전일 대비');
-}
 function freshness() {
   if (!portfolio) return;
   const minutes = Math.floor((Date.now() - dataTimestamp(portfolio.t)) / 60000);
-  const show = Number.isFinite(minutes) && minutes >= 25;
+  const show = Number.isFinite(minutes) && Date.now()-dataTimestamp(portfolio.t)>300000;
   const ago = minutes < 60 ? minutes+'분' : minutes < 1440 ? Math.floor(minutes/60)+'시간' : Math.floor(minutes/1440)+'일';
   for (const badge of document.querySelectorAll('.account-info .account-stale')) {
     badge.hidden = !show;
-    badge.textContent = show ? ago+' 전' : '';
+    badge.textContent = show ? ago+' 전 · '+(minutes>=25?'추정 보류':'갱신 지연') : '';
   }
-  // 같은 30초 점검에서 기여 추정 중지 여부가 바뀌면 자산 요약만 다시 그린다.
-  const shown = $('overview').querySelector('.ov-contributions');
-  if (shown && (shown.dataset.paused === 'true') !== Boolean(contributionBasis(portfolio).paused)) renderOverview(portfolio);
+  const shown=$('ov-check');
+  if (shown && shown.dataset.clock!==overviewClock(portfolio).key) renderOverview(portfolio);
 }
 // 내 종목 시세·수급 갱신 강조. 같은 종목의 직전 정상 관측값(화면 표시 문자열)과 비교하며 첫 로딩·같은 값·결측은 강조하지 않는다.
 // 같은 시각이나 더 이전 시각의 시세(예: 대체 자료)는 새 관측으로 보지 않는다. 타이머는 하나만 두고 렌더마다 교체한다.
@@ -8030,15 +8426,23 @@ function draw134(data){
  const rumors=(data.news?.items||[]).filter(i=>/마이크론|엔비디아|브로드컴/.test(i.title)&&/루머|소문|설이 |미확인|찌라시/.test(i.title)).slice(0,3);
  report.innerHTML='<h3>반도체 실적 상황판</h3>'+note('회사 발표·Yahoo Finance 집계 / 일정은 변경 가능 · — 는 미확인')+'<div class="tiles134">'+['MU','NVDA','AVGO'].map(earnings).join('')+'</div>'+note('미확인 보도 · 실적 수치에서 제외')+(rumors.length?rumors.map(i=>note(esc(i.title)+' · '+esc(i.src))).join(''):note('현재 뉴스에서 소문·루머로 명시된 기사 없음'));
  clock134();
- const opened=con.querySelector('details')?.open;
- function rank(list,unit,d){if(!list?.length)return note('해당 기간 집계 자료 없음');const max=Math.max(1,...list.map(v=>Math.abs(v[1])));
+ const opened=con.querySelector('details')?.open, focus=con.contains(document.activeElement)?document.activeElement:null;
+ const audit=z=>{
+   const check=deskSummary.reconcile({...z,end:z.end??p.end},data.pure,deskSummary.snapshotDay(data.t));
+   return note('거래 구간 '+(check.start||'시작일 미확인')+' ~ '+(check.end||'종료일 미확인')+' · 체결 장부 '+esc(p.book||'시각 미확인')+' KST'+(span134===4?' · 수집 시작 전 제외':''))+
+     (check.diff===null?note('종목 합계 검산 보류 · 금액 또는 행 누락'):row('종목 합계',sign(check.sum,0)+'원')+row('순기여 − 종목 합계',sign(check.diff,0)+'원'))+
+     note(check.cross===null?'기준일 손익 중 주식분 대조 보류 · 동일 시작·종료일, 비용 포함 순매수와 종가 필요':'동일 구간 주식분 차이 '+sign(check.cross,0)+'원 · 업비트 제외');
+ };
+
+ function rank(list,unit,d){if(!Array.isArray(list)||!list.length||!list.every(x=>Array.isArray(x)&&x[0]&&ok(x[1])))return note('해당 기간 집계 자료 없음 또는 일부 누락');const max=Math.max(1,...list.map(v=>Math.abs(v[1])));
  return list.map(([name,v],i)=>row(`${i+1}. ${esc(name)}`,`<b class="${v<0?'fall134':v>0?'rise134':''}">${sign(v,d)} ${unit}</b>`)+`<meter aria-label="${esc(name)} 기여 규모 절댓값" min="0" max="${max}" value="${Math.abs(v)}"></meter>`).join('')}
  function paint(open){const z=p?.periods?.[span134];con.innerHTML='<details '+(open?'open':'')+'><summary>기간별 수익 기여도</summary><div class="pick134">'+['오늘','최근 7일','이번 달','올해','투자 시작 이후'].map((v,i)=>`<button type="button" data-span134="${i}" aria-pressed="${i===span134}">${v}</button>`).join('')+'</div>'+
- (z?note(esc(z.start)+'부터 · 체결 장부 '+esc(p.book)+' KST'+(span134===4?' · 수집 시작 전 제외':''))+
- (ok(z.total)?row('국내주식 순기여',sign(z.total,0)+'원')+rank(z.rows,'원',0)+note(`거래비용 ${n(z.cost,0)}원 차감 완료 · 평가액 변화에서 순매수를 뺀 금액입니다. 입출금·배당 제외. 막대는 절댓값입니다.`):note('종가 또는 거래 장부 대조 필요'))+
+ (z?audit(z)+
+ (ok(z.total)?row('국내주식 순기여',sign(z.total,0)+'원')+rank(z.rows,'원',0)+note(`${ok(z.cost)?"거래비용 "+n(z.cost,0)+"원 차감":"거래비용 미확인"} · 평가액 변화에서 순매수를 뺀 금액입니다. 입출금·배당 제외. 막대는 절댓값입니다.`):note('종가 또는 거래 장부 대조 필요'))+
  '<article><strong>코인 · 별도 보관 기록</strong>'+note('보관 기간·누락 여부 확인 필요 · 주식과 합산하지 않음')+note('업비트 · 보관 기록 내 순수량이 맞는 원화 거래 (KRW-USDT 제외)')+rank(z.up?.rows,'원',0)+(z.up?.excluded?.length?note('수량 불일치 제외: '+esc(z.up.excluded.join(', '))):'')+note('바이낸스 · 보관된 USDT 정산만 표시 · 실현손익·수수료·펀딩·청산 내역별 수집 여부 확인 필요')+rank(z.bn?.rows,'USDT',4)+'</article>':note('거래 장부 갱신 또는 수량 대조 중 · 기여도 계산 보류'))+'</details>';
  con.querySelectorAll('[data-span134]').forEach(btn=>btn.onclick=()=>{span134=Number(btn.dataset.span134);paint(true);con.querySelector('[aria-pressed=true]').focus({preventScroll:true})})}
  paint(opened);
+ if (focus) con.querySelector(focus.matches('summary')?'summary':'[aria-pressed=true]')?.focus({preventScroll:true});
 }
 function clock134(){document.querySelectorAll('[data-next134]').forEach(el=>{const t=Number(el.dataset.next134)*1000,m=Math.ceil((t-Date.now())/60000);el.textContent=new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'short',timeStyle:'short'})+' KST · '+(m>0?`${Math.floor(m/1440)}일 ${Math.floor(m%1440/60)}시간 ${m%60}분 남음`:'발표 확인 중')})}
 setInterval(clock134,60000);
@@ -8053,7 +8457,7 @@ function render(data) {
   const changedQuotes = quoteChanges(data);
   const agenda=privateView?{...data,alerts:[],catalysts:[]}:data;
   renderOverview(data);
-  renderTrust123(data.trust123);
+  renderTrust123(data.trust123,data);
   try{draw134(data)}catch{for(const id of ["market134","reports134","contrib134"])$(id).textContent="추가 자료 확인 필요";}
   renderDigest(agenda,upcoming,today,articles);
   renderNews(data,articles,counts);
@@ -8406,7 +8810,8 @@ let privateView=true;
 const sensitiveSections=[
   '#overview','#trust123','#contrib134','#holdings','#thesis','#plan','#prediction',
   '.e22-mine','#intra .collection-warning','.coin-accounts','.coin-bots','.coin-bot-digest',
-  '#alerts','.digest-warn-date','#estate-reco','#estate-subs-fit','#estate-home',
+  '#alerts','.digest-warn-date','.schedule-counts a[data-section="alerts"]','.estate-digest-high',
+  '.estate-shortcuts [data-section="estate-recent"]','#estate-reco','#estate-subs-fit','#estate-home',
   '.estate-star','.estate-star-summary','.estate-complex-tools','#estate-filter',
   '[data-section="estate-home"]','[data-section="estate-subs-fit"]'
 ].join(',');
@@ -8434,11 +8839,11 @@ const privacyControl=deskStage.privacy(()=>localStorage,hidden=>{
     $('jump-list')?.replaceChildren();
     if (document.activeElement?.closest(sensitiveSections)) button.focus({preventScroll:true});
   }
-  protectSections();
   const today=todayInKorea(), data=hidden?{...portfolio,catalysts:[],alerts:[]}:portfolio;
   const rows=scheduleRows(data.catalysts,today);
   renderSchedule(data,rows,today);
   renderScheduleDigest(data,rows.filter(row=>row.date!==null && row.date>=today),today);
+  protectSections();
   updateSignals(data,rows,today);
 });
 glyphs.eye='<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>';
