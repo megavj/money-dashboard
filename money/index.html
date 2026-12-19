@@ -2210,6 +2210,62 @@ body:has(#tab-ai[aria-selected=true]) #headline {display:none!important}
 @media (forced-colors:active) {
   #aiContent button[aria-pressed=true] {outline:2px solid Highlight;text-decoration:underline}
 }
+
+/* 부동산 · 서울 전망 */
+#estate-outlook {padding-block:16px 4px;border-top:2px solid var(--accent);line-height:1.6;min-width:0}
+.outlook-head,.outlook-head .panel-name {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.outlook-head {align-items:center;justify-content:space-between;gap:10px 24px}
+#estate-outlook small,.outlook-note {color:var(--muted);font-size:12px}
+#estate-outlook :is(dl,dd,ul) {margin:0;padding:0;list-style:none}
+.outlook-strip {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:0 1 530px;text-align:center}
+.outlook-strip div {display:flex;align-items:baseline;justify-content:center;gap:8px}
+.outlook-strip div+div {border-left:1px solid var(--line)}
+.outlook-strip dt,.outlook-facts dt {color:var(--muted);font-size:13px}
+.outlook-strip dd {font-weight:700;font-size:16px;letter-spacing:-.035em}
+.outlook-lead {margin-top:6px;font-size:15px}
+#outlook-details {font-size:14px}
+#outlook-details>summary {cursor:pointer;font-size:13px;color:var(--accent);font-weight:600;padding:11px 0;min-height:44px}
+#outlook-details[open] {padding-bottom:14px}
+#outlook-details[open]>summary {border-bottom:1px solid var(--line)}
+#outlook-details h3 {font-size:16px;letter-spacing:-.035em;margin:18px 0 8px}
+.outlook-rules,.outlook-research {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 20px}
+.outlook-rules b {display:block;margin-bottom:4px}
+.outlook-rules span {font-weight:650;margin-right:4px}
+.outlook-note {margin-top:8px}
+.outlook-facts {display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline}
+.outlook-gu {display:grid;grid-template-columns:5em 9em 1fr 1fr;gap:2px 14px;padding:7px 0;border-top:1px solid var(--line);align-items:baseline}
+.outlook-gu b {font-weight:550;color:var(--accent)}
+.outlook-research {grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);gap:0 32px}
+.outlook-research table {margin-top:14px}
+.outlook-research th,.outlook-research td {padding-block:5px}
+.outlook-research li+li {border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.outlook-research a {text-underline-offset:3px}
+.outlook-buy {grid-column:1/-1;border-inline-start:2px solid var(--accent);padding-inline-start:12px;line-height:1.6;white-space:normal}
+.outlook-buy p+p {margin-top:3px}
+@media(max-width:960px){
+  .outlook-strip {flex:1 1 100%;border-block:1px solid var(--line);padding-block:7px}
+  .outlook-rules {grid-template-columns:1fr;font-size:13px}
+  .outlook-rules p {display:inline-block;margin-right:12px}
+}
+@media(max-width:767px){
+  .outlook-strip div {display:block}
+  .outlook-strip dt {font-size:12px}
+  .outlook-strip dd,.outlook-lead {font-size:14px}
+  .outlook-gu {grid-template-columns:auto 1fr;gap:3px 10px}
+  .outlook-gu span {grid-column:1/-1;color:var(--muted);font-size:13px}
+  .outlook-research {grid-template-columns:minmax(0,1fr)}
+  .outlook-research table {font-size:12px}
+  .outlook-facts {font-size:13px;gap:6px 10px}
+  .outlook-buy {padding-inline-start:9px}
+}
+@media(prefers-color-scheme:dark) and (forced-colors:none){
+  #estate-outlook,.outlook-buy {
+    --panel:#25221e;--line:#514b43;--text:#f6f0e6;--muted:#c9c0b3;
+    --accent:#efb586;--up:#ff9690;--down:#96c5ff;
+    background:var(--panel);color:var(--text)
+  }
+  .outlook-buy {padding-block:10px;padding-inline-end:10px}
+}
 </style>
 </head>
 <body>
@@ -6311,8 +6367,9 @@ function estateComplexSources(sources) {
   }).join(' ');
 }
 
-function estateComplexDetail({rd,hj,nv_shared},stamp) {
-  const sections = [];
+function estateComplexDetail(row,stamp,market) {
+  const {rd,hj,nv_shared} = row;
+  const sections = market ? [outlookBuy(row,market)] : [];
   const field = (label,value) => value ? '<dt>'+label+'</dt><dd>'+esc(value)+'</dd>' : '';
   const items = value => activityText(value).split('|').map(text => text.trim()).filter(Boolean);
   const list = (label,entries) => entries.length ? '<dt>'+label+'</dt><dd><ul>'+entries.map(text => '<li>'+esc(text)+'</li>').join('')+'</ul></dd>' : '';
@@ -6340,7 +6397,7 @@ function estateDetailTableRow(detail) {
   return '<tr class="estate-complex-detail-row"><td colspan="'+(estateComplexLabels.length+1)+'">'+detail+'</td></tr>';
 }
 
-function estateComplexRows(rows,openCards,openTable,stamp) {
+function estateComplexRows(rows,openCards,openTable,stamp,market) {
   const table = [], cards = [];
   for (const row of rows) {
     const key = JSON.stringify([row.gu, row.dong, row.apt]);
@@ -6350,7 +6407,7 @@ function estateComplexRows(rows,openCards,openTable,stamp) {
     const linked = estateAptLinks(row), star = estateStarButton(row);
     const badges = estateComplexBadges(row), station = estateStation(row.hj);
     const stationLine = station ? '<small class="estate-complex-station">'+esc(station)+'</small>' : '';
-    const detail = estateComplexDetail(row,stamp), expanded = openTable.has(key);
+    const detail = estateComplexDetail(row,stamp,market), expanded = openTable.has(key);
     const toggle = detail ? '<button class="estate-complex-toggle" data-complex-toggle type="button" aria-label="'+esc(row.apt+' 상세')+'" aria-expanded="'+expanded+'">상세</button>' : '';
     table.push(`<tr tabindex="-1" data-complex-key="${esc(key)}"><th scope="row"><b>${linked}</b>${star}${badges}<small>${esc(context)}</small>${stationLine}<small>12개월 거래 ${count}</small>${toggle}</th>
       ${estateComplexCells(row,estateTableMoney).map(value => '<td>' + value + '</td>').join('')}</tr>`);
@@ -6374,7 +6431,7 @@ function estateComplexMoreLabel(total,expanded) {
 
 // Keep manual choices in 전체 separate from a temporary district selection.
 const estateAllGroupOpen = new Map();
-function estateComplexes(e,complexes) {
+function estateComplexes(e,complexes,market) {
   const trades = e?.trades;
   const all = estateFilter.gus.length === estateDistricts.length;
   const scope = all ? 'all' : estateFilter.gus.join(',');
@@ -6405,7 +6462,7 @@ function estateComplexes(e,complexes) {
       : prior?.complexGus !== scope || oldGroup?.open !== false;
     const expanded = sameFilter && oldGroup?.querySelector('[data-complex-more]')?.getAttribute('aria-expanded') === 'true';
     const sorted = estateSortedComplexes(rows);
-    const shown = estateComplexRows(expanded ? sorted : sorted.slice(0,estateComplexPageSize),oldCards,oldTable,e.asof);
+    const shown = estateComplexRows(expanded ? sorted : sorted.slice(0,estateComplexPageSize),oldCards,oldTable,e.asof,market);
     const dealCounts = rows.map(row => num(row.nv_deal)).filter(value => value !== null);
     const total = dealCounts.length ? fmt(dealCounts.reduce((sum, count) => sum + count, 0)) + '건' : '자료 없음';
     const listId = 'estate-complex-list-' + index;
@@ -6454,7 +6511,7 @@ $('estateContent').addEventListener('click', event => {
     const estate = portfolio?.estate;
     const row = estate && estateComplexIndex(estate).get(JSON.parse(tr.dataset.complexKey).join('|'));
     if (!row) return;
-    tr.insertAdjacentHTML('afterend',estateDetailTableRow(estateComplexDetail(row,estate.asof)));
+    tr.insertAdjacentHTML('afterend',estateDetailTableRow(estateComplexDetail(row,estate.asof,outlookMarket(estate,todayInKorea()))));
   }
   toggle.setAttribute('aria-expanded',String(!open));
 });
@@ -6467,7 +6524,7 @@ $('estateContent').addEventListener('click', event => {
   const expanding = button.getAttribute('aria-expanded') !== 'true';
   const table = group.querySelector('tbody'), cards = group.querySelector('.estate-complex-cards');
   if (expanding) {
-    const rest = estateComplexRows(estateSortedComplexes(rows).slice(estateComplexPageSize),new Set(),new Set(),portfolio.estate.asof);
+    const rest = estateComplexRows(estateSortedComplexes(rows).slice(estateComplexPageSize),new Set(),new Set(),portfolio.estate.asof,outlookMarket(portfolio.estate,todayInKorea()));
     table.insertAdjacentHTML('beforeend',rest.table);
     cards.insertAdjacentHTML('beforeend',rest.cards);
   } else {
@@ -6801,6 +6858,242 @@ function estateNewActivity(e,month,now,today,rows) {
   return estatePanel('new','clock',title,info,asOf,estateStarSummary(e,today,month) + estateFailure(trades,'실거래') + list + changes + missing +
     estateFailure(e.subs,'청약') + estateUpcoming(e.subs,today));
 }
+// 검증된 원문만 등록한다. year는 전망 대상 연도, sign은 상승 1 또는 하락 -1.
+const outlookExperts = [];
+const outlookHorizons = [1,3,6];
+const outlookISO = day => new Date(day).toISOString().slice(0,10);
+const outlookFresh = (day,today) => day !== null && day <= today && today-day <= 15*activityDayMs;
+const outlookSigned = (v,digits=0) => (v>0?'+':'')+fmt(v,digits);
+const outlookPct = v => v===null ? '—' : outlookSigned(v,2)+'%';
+const outlookArray = a => Array.isArray(a) ? a : [];
+
+function outlookWeekly(row,base) {
+  const idx=outlookArray(row?.idx), dates=outlookArray(row?.dates);
+  const last=activityDate(dates.at(-1)), first=activityDate(dates.at(-13));
+  if(!row || (last!==null && last!==base)) return null;
+  const start=num(idx.at(-13)), end=num(idx.at(-1));
+  const span=first===null || base-first===84*activityDayMs;
+  const twelve=span && start>0 && end>0 ? (end/start-1)*100 : null;
+  return {one:num(row.chg1),four:num(row.chg4),twelve};
+}
+
+// Sum only districts observed at both ends. Never replace missing counts with zero.
+function outlookPair(rows,key) {
+  const pairs=rows.map(r=>r[key]).filter(Boolean);
+  if(!pairs.length) return null;
+  const sum=i=>pairs.reduce((s,p)=>s+p[i],0);
+  return [sum(0),sum(1),pairs.length];
+}
+function outlookCounts(a,b) {
+  const pair=[num(a),num(b)];
+  return pair.every(n=>Number.isSafeInteger(n) && n>=0) ? pair : null;
+}
+function outlookRisk(w,sale,volume) {
+  if(w?.one==null || w.four===null) return '판단 보류';
+  if(w.four<0 && w.one<0) return '하락 지속 위험';
+  if(w.one<0 || w.four<0) return '반전 주의';
+  if(sale && sale[1]>sale[0]) return '매물 증가 부담';
+  if(volume && volume[1]<volume[0]) return '거래 위축';
+  if(w.one>0 && w.four>0) return '추격 매수 주의';
+  return '방향 탐색';
+}
+function outlookMarket(e,today) {
+  const base=activityDate(e.weekly?.base_date);
+  const current=estateMonthNumber(outlookISO(today).slice(0,7));
+  const month=Math.min(current,estateMonthNumber(e.trades?.cur_ym)??current);
+  const fresh=outlookFresh(base,today);
+  const weekly=estateRows(e.weekly?.series);
+  const get=name=>fresh ? outlookWeekly(weekly.find(r=>r.name===name),base) : null;
+  const seoul=get('서울');
+  const hist=e.cnt_hist || {};
+  const days=Object.keys(hist).map(activityDate).filter(d=>d!==null && d<=today).sort((a,b)=>b-a);
+  const to=days[0];
+  const from=days.slice(1).filter(d=>to-d<=35*activityDayMs)
+    .sort((a,b)=>Math.abs(to-a-28*activityDayMs)-Math.abs(to-b-28*activityDayMs))[0];
+  const sample=outlookFresh(to,today) && from!==undefined ? [outlookISO(from),outlookISO(to)] : null;
+  const trades=estateRows(e.trades?.gus);
+  const staleTrades=month<current-1 || (e.trades?.asof!=null && !outlookFresh(estateReferenceDay(e.trades.asof,current),today));
+  const rows=guOrder.map(gu=>{
+    const w=get(gu);
+    const sales=date=>outlookArray(hist[date]?.[gu])[0];
+    const sale=sample && outlookCounts(sales(sample[0]),sales(sample[1]));
+    const series=estateRows(trades.find(r=>r.gu===gu)?.months);
+    const count=m=>series.find(r=>estateMonthNumber(r.ym)===m)?.n;
+    const volume=staleTrades ? null : outlookCounts(count(month-3),count(month-2));
+    return {gu,w,sale,volume,risk:outlookRisk(w,sale,volume)};
+  });
+  const rates=new Map();
+  for(const [ym,value] of outlookArray(e.mortgage?.pts).filter(Array.isArray)) {
+    const m=estateMonthNumber(ym);
+    if(m!==null && m<=current && m>=current-3 && num(value)>0) rates.set(m,num(value));
+  }
+  const rateMonth=Math.max(...rates.keys());
+  const rate=rates.get(rateMonth), prior=rates.get(rateMonth-1);
+  const rateChange=prior===undefined || rateMonth<current-2 ? null : rate-prior;
+  const sale=outlookPair(rows,'sale'), volume=outlookPair(rows,'volume');
+  const calls=[
+    [seoul?.one,seoul?.four],
+    [seoul?.four,sale && sale[0]-sale[1]],
+    [seoul?.twelve,rateChange===null ? null : -rateChange,volume && volume[1]-volume[0]]
+  ].map(values=>values.some(v=>!Number.isFinite(v)) ? '판단 보류' :
+    values.every(v=>v>0) ? '상승 우세' : values.every(v=>v<0) ? '하락 우세' : '혼조');
+  const stamp=e.hoga?.asof ?? e.asof;
+  return {base,today,month,current,fresh,seoul,rows,sample,sale,volume,rateMonth,rate,rateChange,calls,
+    askDay:stamp ? estateReferenceDay(stamp,current) : null, overallStamp:e.hoga?.asof==null, staleTrades};
+}
+
+function outlookWindow(data,current) {
+  const months=outlookArray(data?.months).map(estateMonthNumber);
+  const end=months.reduce((max,m)=>m!==null && m<=current ? Math.max(max,m):max,0)-2;
+  const complete=months.filter(m=>m!==null && m<=end && m>end-120);
+  const range=complete.length ? estateMonthLabel(Math.min(...complete))+' ~ '+estateMonthLabel(Math.max(...complete)) : '자료 부족';
+  return {months,end,range};
+}
+// At origin t the newest usable median is t-2. The score alone reads t and t+h.
+function outlookHits(data,gu,current,period=outlookWindow(data,current)) {
+  const {months,end}=period;
+  const values=outlookArray(estateRows(data?.series).find(r=>r.name===gu)?.med);
+  const prices=new Map();
+  months.forEach((m,i)=>{
+    if(m!==null && m<=end && m>end-120 && num(values[i])>0) prices.set(m,num(values[i]));
+  });
+  return outlookHorizons.map(h=>{
+    let hits=0,total=0;
+    for(const [t,price] of prices) {
+      const direction=Math.sign(prices.get(t-2)-prices.get(t-5));
+      const result=Math.sign(prices.get(t+h)-price);
+      if(!direction || !result) continue;
+      total++;
+      if(direction===result) hits++;
+    }
+    return [hits,total];
+  });
+}
+
+function outlookExpertList(e,today) {
+  const year=new Date(today).getUTCFullYear();
+  const link=(url,text)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(text)+' ↗</a>';
+  const entries=[];
+  for(const x of estateRows(outlookExperts)) {
+    const date=activityDate(x.date), url=activityUrl(activityText(x.url));
+    if(!url || date===null || date>today || !Number.isInteger(x.year) || x.year<new Date(date).getUTCFullYear() ||
+      ![1,-1].includes(x.sign) || ![x.name,x.scope,x.view].every(activityText)) continue;
+    const matches=estateRows(e.expertActuals).filter(a=>a.scope===x.scope && a.year===x.year);
+    const result=matches.length===1 && x.year<year && matches[0].finalized!==false ? matches[0] : null;
+    const source=activityUrl(activityText(result?.url)), change=num(result?.change);
+    const status=source && change!==null
+      ? link(source,'연간 '+outlookPct(change))+' · '+(Math.sign(change)===x.sign?'적중':'빗나감')
+      : '연간 확정치 판정 대기';
+    entries.push(`<li><b>${esc(x.name)}</b> · ${link(url,x.date)} · ${esc(x.scope)} ${x.year}년 ${x.sign>0?'상승':'하락'}
+      <p>${esc(x.view)}</p><small>${status}</small></li>`);
+  }
+  return entries.length ? '<ul>'+entries.join('')+'</ul>' : '<p>출처가 확인된 전망을 기다리고 있습니다.</p>';
+}
+
+function outlookBuy(c,market) {
+  const {today,fresh,askDay,rows}=market;
+  const wrap=body=>'<section class="outlook-buy"><h4>매수 전 확인 · 전용 84㎡급</h4>'+body+'</section>';
+  const hold=reason=>wrap('<p class="muted">비교 보류 · '+reason+'</p>');
+  const row=rows.find(r=>r.gu===c.gu);
+  if(!fresh || !row || row.risk==='판단 보류') return hold('최근 15일 내 지역 시세가 필요합니다.');
+  if(market.staleTrades) return hold('최근 15일 내 실거래 수집 자료가 필요합니다.');
+  const last=num(c.last84), high=num(c.hi84), ask=num(c.ask84_min), n=num(c.ask84_n);
+  const area=v=>num(typeof v==='string'?v.trim().replace(/\s*(㎡|m²|m2)$/i,''):v);
+  const inRange=v=>area(v)>=80 && area(v)<=86;
+  const day=activityDate(activityText(c.last84_d).replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3'));
+  if((c.price_kind && String(c.price_kind)!=='84') || [c.base_ar,c.last84_ar].some(v=>v!=null && !inRange(v)) ||
+      !(last>0) || day===null || day>today || today-day>90*activityDayMs)
+    return hold('90일 내 같은 면적대의 실거래가 필요합니다.');
+  if(c.nv_shared || !inRange(c.ask_area) || !(ask>0) || !Number.isSafeInteger(n) || n<1)
+    return hold('같은 면적대의 개별 단지 매매 호가를 확인하세요.');
+  if(!outlookFresh(askDay,today)) return hold('15일 내 호가 수집일을 확인하세요.');
+  const gap=ask-last;
+  const timing=row.w.one<0 || row.w.four<0 ? '1주·4주 하락이 멎고 같은 평형의 후속 거래가 확인될 때까지 관망하세요.' :
+    row.sale && row.sale[1]>row.sale[0] ? '매물 증가가 멎는지 보고, 낮아진 호가가 실거래로 이어지는지 확인하세요.' :
+    row.volume && row.volume[1]<row.volume[0] ? '거래량 회복과 같은 평형의 추가 계약을 먼저 확인하세요.' :
+    gap>0 ? '최근 거래 수준으로 호가가 낮아지거나 후속 계약이 뒷받침되는지 확인하세요.' :
+    '저가 매물의 거래 가능 여부와 같은 동·층대의 후속 계약을 확인한 뒤 협상을 검토하세요.';
+  return wrap(`<p>90일 내 최근 실거래 <b>${fmt(last)}만원</b> (${outlookISO(day)})${high>=last?' · 12개월 최고 '+fmt(high)+'만원':''}</p>
+    <p>최저 호가 <b>${fmt(ask)}만원</b> (${area(c.ask_area)}㎡ · ${fmt(n)}건 · ${market.overallStamp?'전체 기준 ':''}${outlookISO(askDay)}) · 실거래 대비 ${outlookSigned(gap)}만원 (${outlookPct(gap/last*100)})</p>
+    <p><b>${esc(row.gu)} · ${row.risk}</b> · 4주 ${outlookPct(row.w.four)} (${outlookISO(market.base)}). ${timing}</p>
+    <footer>한 건의 계약과 중복 가능한 호가 비교 · 층·향·수리 상태에 따라 차이</footer>`);
+}
+
+function outlookTarget(base,h) {
+  const d=new Date(base), year=d.getUTCFullYear(), month=d.getUTCMonth()+h;
+  const last=new Date(Date.UTC(year,month+1,0)).getUTCDate();
+  return outlookISO(Date.UTC(year,month,Math.min(d.getUTCDate(),last)));
+}
+function outlookEvidence(m) {
+  const {seoul:w,base,sample,sale,volume,month,rate,rateMonth,rateChange}=m;
+  const pair=p=>p ? p[2]+'개 구 '+fmt(p[0])+' → '+fmt(p[1])+'건' : '비교 자료 부족';
+  const rates=rate===undefined ? '자료 없음' : estateMonthLabel(rateMonth)+' '+fmt(rate,2)+'% · '+
+    (rateChange===null ? '전월 비교 보류' : '전월 대비 '+outlookSigned(rateChange,2)+'%p');
+  const rules=[
+    ['서울 1주·4주 변동률이 모두 양수','두 변동률이 모두 음수'],
+    ['서울 4주 상승과 매매 매물 감소','서울 4주 하락과 매매 매물 증가'],
+    ['서울 12주 상승·금리 하락·거래 증가','서울 12주 하락·금리 상승·거래 감소']
+  ];
+  return `<h3>방향이 바뀌는 조건</h3>
+    <div class="outlook-rules">${rules.map(([up,down],i)=>`<div><b>${outlookHorizons[i]}개월 · ${outlookTarget(base,outlookHorizons[i])}</b>
+      <p><span class="up">상방</span> ${up}</p><p><span class="down">하방</span> ${down}</p></div>`).join('')}</div>
+    <p class="outlook-note">갱신 때마다 각 기간의 조건을 다시 봅니다. 조건이 일부만 맞거나 보합이면 혼조, 필요한 수치가 없으면 판단 보류입니다.</p>
+    <h3>판단 근거</h3>
+    <dl class="outlook-facts">
+      <dt>서울 매매지수</dt><dd>1주 ${outlookPct(w.one)} · 4주 ${outlookPct(w.four)} · 12주 ${outlookPct(w.twelve)} (${outlookISO(base-84*activityDayMs)} ~ ${outlookISO(base)})</dd>
+      <dt>매매 매물</dt><dd>${sample?sample.join(' → ')+' · ':''}${pair(sale)}</dd>
+      <dt>거래량</dt><dd>${estateMonthLabel(month-3)} → ${estateMonthLabel(month-2)} · ${pair(volume)}</dd>
+      <dt>주담대 금리</dt><dd>${rates}</dd>
+    </dl>
+    <p class="outlook-note">한국부동산원 주간 지수 · 한국은행 월간 금리 · 국토교통부 거래량(최근 두 달 제외). 매물은 네이버 관심 단지 표본으로 중복 가능. 약 4주 전과 가장 가까운 기록을 비교하며, 두 시점에 모두 집계된 구만 합산합니다.</p>`;
+}
+function outlookDistricts(m) {
+  const delta=(label,p)=>label+' '+(p?outlookSigned(p[1]-p[0])+'건':'—');
+  return `<h3>관심 7개 구 · 위험 요인</h3><ul class="outlook-districts">${m.rows.map(({gu,risk,w,sale,volume})=>
+    `<li class="outlook-gu"><strong>${esc(gu)}</strong><b>${risk}</b><span>${w?'1주 '+outlookPct(w.one)+' · 4주 '+outlookPct(w.four):'주간 자료 부족'}</span>
+    <span>${delta('매물',sale)} · ${delta('거래',volume)}</span></li>`).join('')}</ul>`;
+}
+function outlookHistory(data,current) {
+  const period=outlookWindow(data,current);
+  const rows=guOrder.map(gu=>{
+    const cells=outlookHits(data,gu,current,period).map(([hits,total])=>'<td>'+(total?hits+' / '+total:'—')+'</td>').join('');
+    return '<tr><th scope="row">'+esc(gu)+'</th>'+cells+'</tr>';
+  }).join('');
+  return `<h3>과거 방향 적중 · 적중 수 / 검증 수</h3>
+    <p>전용 80~86㎡ 월별 실거래 중위가 · ${period.range} (최대 10년). 매월 5개월 전과 2개월 전을 비교해 방향을 정하고, 기준월부터 1·3·6개월 뒤까지의 방향과 대조했습니다.</p>
+    <table class="estate-market-table"><thead><tr><th scope="col">지역</th>${outlookHorizons.map(h=>'<th scope="col">'+h+'개월</th>').join('')}</tr></thead><tbody>${rows}</tbody></table>
+    <p class="outlook-note">최근 두 달·결측·보합 제외. 거래가 적거나 거래 단지 구성이 달라지면 중위가가 흔들립니다. 검증 기간이 겹치며 사후 정정이 반영될 수 있습니다. 단순 추세의 과거 기록으로, 위 전망의 적중 확률을 뜻하지 않습니다.</p>`;
+}
+function outlookTakeaway({seoul,calls,sale,volume}) {
+  if(calls[0]==='판단 보류') return '단기 판단은 다음 주간 지수 발표까지 보류합니다.';
+  const change='서울 4주 '+outlookPct(seoul.four)+' · ';
+  if(calls[0]==='혼조') return change+'단기 방향이 뚜렷하지 않습니다. 다음 주 지수와 매물 변화를 함께 보세요.';
+  if(calls[0]==='하락 우세') return change+'단기 하락세입니다. 매물 감소와 거래 회복을 확인하세요.';
+  if(sale && sale[1]>sale[0]) return change+'가격과 함께 표본 매물도 늘었습니다. 호가가 실제 계약으로 이어지는지 확인하세요.';
+  if(volume && volume[1]<volume[0]) return change+'가격은 올랐지만 거래는 줄었습니다. 다음 거래량을 확인하세요.';
+  return change+'단기 상승세입니다. 매물이 줄고 거래가 늘어나는지 확인하세요.';
+}
+function estateOutlook(e,m) {
+  const {fresh,base,seoul,calls,today}=m;
+  const valid=fresh && seoul;
+  const note=base===null ? '주간 기준일 미확인' : base>today ? '기준일 오류' :
+    !fresh ? '주간 기준일로부터 '+(today-base)/activityDayMs+'일 경과 (15일 초과)' : '서울 주간 자료 부족';
+  const brief=valid ? `<dl class="outlook-strip">${calls.map((call,i)=>
+    `<div><dt>${outlookHorizons[i]}개월</dt><dd class="${call==='상승 우세'?'up':call==='하락 우세'?'down':''}">${call}</dd></div>`).join('')}</dl>` : '';
+  const open=$('outlook-details')?.open;
+  return `<section class="panel" id="estate-outlook" tabindex="-1">
+    <div class="outlook-head"><div class="panel-name"><h2>서울 아파트 전망</h2><small>${base===null?'기준일 미상':outlookISO(base)+' 기준'}</small></div>${brief}</div>
+    <p class="outlook-lead">${valid?outlookTakeaway(m):'전망 보류 · '+note+'. 최신 주간 자료를 기다립니다.'}</p>
+    <details id="outlook-details"${open?' open':''}><summary>${valid?'전환 조건 · 7개 구 위험 · ':''}과거 검증 · 전문가 전망</summary>
+      ${valid?outlookEvidence(m)+outlookDistricts(m):''}
+      <div class="outlook-research"><div>${outlookHistory(e.long,m.current)}</div>
+      <div>${typeof outlookViews==='string'?outlookViews:'<h3>전문가 전망 · 연간 결과</h3>'}${outlookExpertList(typeof outlookArchive==='undefined'?e:{expertActuals:outlookArchive,...e},today)}</div></div>
+    </details></section>`;
+}
+
+outlookExperts.push(...[{"name": "한국건설산업연구원", "date": "2026-11-12", "scope": "수도권 주택 매매", "view": "+3% 전망. 공급 일정과 세제 변화가 변수입니다.", "url": "https://www.newsis.com/view/NISX20261112_0003866108", "year": 2027, "sign": 1}, {"name": "대한건설정책연구원", "date": "2026-12-01", "scope": "수도권 주택 매매", "view": "+2~3% 전망. 입주 부족에도 금리와 대출 규제가 상승 폭을 제한할 것으로 봅니다.", "url": "https://www.chosun.com/economy/real_estate/2026/12/01/RXMCCDDTDFHQHK3YCSTSOB3GLU/", "year": 2027, "sign": 1}, {"name": "한국건설산업연구원", "date": "2024-11-06", "scope": "수도권 주택 매매", "view": "+1% 전망. 실제 상승 폭과 방향 일치는 구분해 보세요.", "url": "https://news.bizwatch.co.kr/article/real_estate/2024/11/06/0026", "year": 2025, "sign": 1}, {"name": "한국건설산업연구원", "date": "2024-11-06", "scope": "전국 주택 매매", "view": "−1% 전망. 지방 약세를 예상했습니다.", "url": "https://news.bizwatch.co.kr/article/real_estate/2024/11/06/0026", "year": 2025, "sign": -1}]);
+const outlookArchive=[{"scope": "수도권 주택 매매", "year": 2025, "change": 2.89, "url": "https://www.fnnews.com/news/202601151824497072"}, {"scope": "전국 주택 매매", "year": 2025, "change": 1.02, "url": "https://www.fnnews.com/news/202601151824497072"}];
+const outlookViews=`<h3>서울 아파트 · 엇갈린 진단</h3><p class="outlook-note">2026.12.17 보도 기준 · 선별한 의견이며 자동 갱신되지 않습니다.</p><ul><li><b>조정 진입 · 김효선 KB국민은행</b><p>거래 감소와 매물 적체로 초고가 주택 중심의 조정이 시작됐다고 봅니다. 수도권 전체 급락을 뜻하진 않습니다.</p><a target="_blank" rel="noopener noreferrer" href="https://www.newsis.com/view/NISX20261216_0003910778">뉴시스 ↗</a></li><li><b>추세 단정은 이르다 · 이은형 대한건설정책연구원</b><p>일부 급매로 가격이 내렸지만, 연간 상승 폭을 감안하면 본격적인 하락장으로 단정하기 어렵다는 의견입니다.</p><a target="_blank" rel="noopener noreferrer" href="https://www.news1.kr/realestate/general/6390213">뉴스1 ↗</a></li></ul><h3>연간 전망과 결과</h3><p class="outlook-note">서울 아파트와 범위가 다릅니다. 한국부동산원 주택종합 연간 변동 방향만 비교하며, 같은 발표의 두 지역은 독립적인 예측이 아닙니다.</p>`;
 function renderEstate(e,today,filterChange=false) {
   const {complexes,recent} = selectEstateRows(e);
   const highCount = Array.isArray(e.trades?.recent) && Array.isArray(e.trades?.complexes)
@@ -6813,7 +7106,8 @@ function renderEstate(e,today,filterChange=false) {
   const estateToday = snapshot === null ? today : Math.floor((snapshot + 9 * 3600000) / activityDayMs) * activityDayMs;
   const shortcuts = estateShortcuts(highCount), panel = estateFilterPanel();
   const activity = estateNewActivity(e,month,snapshot ?? Date.now(),estateToday,recent);
-  const listings = estateListings(e,complexes), groups = estateComplexes(e,complexes), deals = estateRecent(e,recent,highCount);
+  const market = outlookMarket(e,today);
+  const listings = estateListings(e,complexes), groups = estateComplexes(e,complexes,market), deals = estateRecent(e,recent,highCount);
   const home = estateHomeCard(e,complexes);
   if (filterChange) {
     const oldListings = $('estate-listings');
@@ -6832,7 +7126,7 @@ function renderEstate(e,today,filterChange=false) {
     return;
   }
   const notes = [e.trades?.note,e.weekly?.note,'네이버 매물은 같은 집을 여러 중개사가 등록하면 중복 집계됩니다. 호가는 중개사 등록 가격입니다.'];
-  $('estateContent').innerHTML = estateReco(e.reco) + activity + shortcuts + v9SubsCard(e) + estatePresale(e.presale) + estateSubs(e,estateToday) + panel + groups + deals +
+  $('estateContent').innerHTML = estateOutlook(e,market) + estateReco(e.reco) + activity + shortcuts + v9SubsCard(e) + estatePresale(e.presale) + estateSubs(e,estateToday) + panel + groups + deals +
     v9LongCard(e) + estateTrends(e) + home + '<div class="estate-market-pair">' + estateWeekly(e) + listings + '</div>' +
     v9ListingHistoryCard(e) + v9MortgageCard(e) + estateNews(e) +
     '<aside class="estate-notes" aria-label="자료 주석">' + notes.filter(activityText).map(note => '<p>'+esc(note)+'</p>').join('') + '</aside>';
