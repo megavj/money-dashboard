@@ -3096,6 +3096,35 @@ html[data-private] #wb-toggle:disabled::after {content:"· 개인정보 숨김"}
     }
   }
 }
+html:not([data-private]) #desk #hybrid-summary{grid-template-areas:'hero assets' 'stocks focus' 'market pins';grid-template-columns:minmax(0,1.42fr) minmax(318px,1fr);align-items:stretch}
+#hybrid-summary .g2-assets{grid-area:assets;display:flex;flex-direction:column;justify-content:center}
+#hybrid-summary>.hc-pins{grid-area:pins;align-self:start}
+#hybrid-summary>#g2-market{grid-area:market;position:relative;isolation:isolate;margin:0;padding:var(--pad);border-radius:var(--radius);background:#112941;color:white;min-width:0;container-type:inline-size}
+#hybrid-summary #g2-market:before{content:'개별 종목  /  KRX';font-size:12px;letter-spacing:.12em;color:#eacf95;margin-bottom:14px;font-weight:650}
+#hybrid-summary .hc-hero{justify-content:center;min-height:218px}
+#hybrid-summary #hybrid-total{font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+#hybrid-summary .hc-legend{display:grid;grid-template-columns:1fr;gap:8px}
+#hybrid-summary .hc-legend span{display:flex;align-items:center;gap:8px;font-size:14px}
+#hybrid-summary .hc-legend b{margin-left:auto;font-variant-numeric:tabular-nums}
+#hybrid-summary #hybrid-holdings{align-self:stretch}
+#hybrid-summary .g2-scene{height:70px;min-height:0}
+#hybrid-summary #hybrid-focus a{padding:10px 0}
+@media(max-width:767px){html:not([data-private]) #desk #hybrid-summary{grid-template-columns:minmax(0,1fr);grid-template-areas:'hero' 'assets' 'stocks' 'focus' 'market' 'pins'}#hybrid-summary .hc-hero{min-height:0}#hybrid-summary .hc-legend{display:flex;flex-wrap:wrap;gap:8px 14px}#hybrid-summary .hc-legend span{font-size:13px;gap:5px}}
+html[data-private] #hybrid-summary :is(.g2-assets,#g2-market){display:none!important}
+#desk #hybrid-news .news-tone{font-size:13px;display:inline-flex;gap:5px;align-items:center;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:20px;padding:1px 8px}
+#hybrid-news .news-dot{width:8px;height:8px}
+@media(min-width:961px){#hybrid-news ul{grid-template-columns:repeat(2,minmax(0,1fr))}#hybrid-news li:first-child{grid-row:span 2;padding:22px}#hybrid-news .news-row{padding-block:14px}}
+.g3-pair{margin-top:18px;border-top:1px solid var(--line);padding:18px 0 0}.g3-pair svg{display:block;width:100%;height:145px;margin:12px 0;background:repeating-linear-gradient(0deg,transparent 0 34px,var(--line) 35px)}.g3-pair b{display:inline-block;color:var(--accent);font-size:14px}.g3-pair b+b{color:var(--blue)}.g3-pair small{font-size:13px;color:var(--muted)}
+#desk #wb5-summary{grid-template-columns:repeat(2,minmax(0,1fr))}#desk #wb5-summary>div:first-child{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;padding:11px 16px;gap:4px 14px;border-radius:14px}#desk #wb5-summary>div:first-child strong{font-size:16px}#desk #wb5-summary>div:first-child :is(h3,small){width:auto;font-size:13px}#desk #wb5-summary>div:first-child small{margin-left:auto}
+#desk .g3-day{display:inline-block;border-radius:8px;background:var(--accent-soft);color:var(--accent);padding:3px 8px;margin-right:8px;font-size:13px;font-variant-numeric:tabular-nums}#desk #hybrid-upcoming article{padding-block:14px}
+#desk .gu-top [data-gu-empty][aria-pressed=false]{border-color:transparent;background:transparent;color:var(--muted);font-weight:450}#desk .gu-top [data-gu-empty] small{font-weight:450}
+#desk #dashboard #aiContent #hybrid-ai:not([hidden]){grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:12px 16px;border-radius:15px}#desk #dashboard #aiContent #hybrid-ai strong{grid-row:1;grid-column:2;font-size:18px}
+@media(max-width:767px){#desk #aiContent .ai07-lanes{display:flex;overflow-x:auto;gap:6px;padding:3px 1px}#desk #aiContent .ai07-lanes button{flex:1 0 auto;padding:0 9px;min-height:44px;font-size:14px;border-radius:12px}#desk #aiContent .ai07-lanes svg{display:none}.g3-pair svg{height:112px}}
+#hybrid-summary .hc-hero{color:#fff;background:radial-gradient(120% 85% at 100% 0,rgba(45,212,191,.18),transparent 60%),radial-gradient(80% 60% at 0 100%,rgba(45,212,191,.07),transparent 70%),linear-gradient(160deg,#0e1c3f,#091430 50%,#050b1b);box-shadow:inset 0 1px 0 rgba(240,222,180,.8)}
+
+#hybrid-summary #g2-market{color:#fff;background:linear-gradient(165deg,#313a47,#1c222b);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(148,163,184,.3)}
+
+#hybrid-summary .hc-rail{height:12px;border-radius:999px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -4499,6 +4528,17 @@ function renderStockSignals(data) {
   });
   $('wb4-summary').innerHTML = quotes.join('') + '<article class="wb4-memory">' + groups.join('') +
     '<small>품목별 평균가 · USD · ' + esc(dayText(data.dram?.asof) || '수집 시각 미상') + '</small></article>';
+  if(typeof g2Closes==='function' && typeof g2Points==='function'){
+  host.querySelector('.g3-pair')?.remove();
+  const other=new Map(g2Closes(data.charts?.['000660']).map(p=>[p.day,p.price]));
+  const matched=g2Points(g2Closes(data.charts?.['005930']),'month').filter(p=>p.price>0&&other.get(p.day)>0);
+  if(matched.length>1){
+    const curves=[matched.map(p=>p.price),matched.map(p=>other.get(p.day))].map(series=>series.map(v=>100*(v/series[0]-1)));
+    const lo=Math.min(...curves.flat()),hi=Math.max(...curves.flat()),y=v=>10+80*(hi-v)/(hi-lo||1);
+    const lines=curves.map((series,i)=>`<polyline vector-effect="non-scaling-stroke" stroke-width="2.5" stroke="${i?'var(--blue)':'var(--accent)'}" ${i?'stroke-dasharray="6 3"':''} fill="none" points="${series.map((v,j)=>`${j*600/(series.length-1)},${y(v)}`).join(' ')}"/>`).join('');
+    $('wb4-summary').insertAdjacentHTML('afterend',`<section class="g3-pair"><h3>두 종목의 종가 변화율</h3><small>${esc(matched[0].day)} → ${esc(matched.at(-1).day)} · 첫 공통 거래일 0% 기준</small><svg viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 ${y(0)}H600" stroke="var(--muted)" opacity=".5"/>${lines}</svg><b>━ 삼성전자 ${stockSigned(curves[0].at(-1),2)}%</b>　<b>┄ SK하이닉스 ${stockSigned(curves[1].at(-1),2)}%</b></section>`);
+  }
+  }
   const details = memory.filter(stockMemoryKind).map(x =>
     '<p>' + product(x) + ' · ' + (valid(x) ? memoryPrice(x.avg) : '가격 미확인') +
     ' · ' + stockMemoryBasis(x.grp) + ' ' + stockPercent(x.chg) + '</p>').join('');
@@ -7495,7 +7535,7 @@ function hybridHero(data,{h=deskSummary.history(data,deskSummary.snapshotDay(dat
     '<div class="g2-delta"><span>잔고 증감</span><b class="'+stockSide(h.delta)+'">'+ovMoney(h.delta)+'</b>'+
     '<small>'+(h.prior?dayText(h.prior.day)+' 대비':'이전 기록 없음')+' · 입출금 포함</small></div>'+
     (warning?hybridLink('summary','trust123','<span>'+esc(warning)+'</span><b>점검 내역 '+icon('next',14)+'</b>','hybrid-caution'):'')+
-    '<section id="g2-market" aria-label="삼성전자 종가 추이">'+g2Market(data.charts?.['005930'],rows,range)+'</section></section>';
+    '</section>';
 }
 const hybridShortcuts=[
   ['stocks','intra','시세와 수급'],['stocks','market','미국 시장'],['schedule','calendar','월별 달력'],
@@ -7532,8 +7572,8 @@ function hybridSummary(data,due,articles,now,hidden,range,rows) {
         '<span>'+(h.code?g2Spark(data.charts?.[h.code]):'')+'</span><span class="g2-value">'+stockWon(value)+'<small class="'+stockSide(ret)+'">'+stockPercent(ret)+'</small></span>','hc-row');
     }).join(''):'<p class="hc-empty">보유 종목 자료 없음</p>')+'</section>';
   const h=deskSummary.history(data,deskSummary.snapshotDay(data.t),'month');
-  return hybridHero(data,{h,rows,range,clock,v})+focus+holdings+
-    '<div class="g2-side">'+hybridFavorites()+'<section class="g2-assets">'+hybridAllocation(data)+hybridPlot(h)+'</section></div>';
+  return hybridHero(data,{h,rows,range,clock,v})+'<section class="g2-assets">'+hybridAllocation(data)+hybridPlot(h)+'</section>'+focus+holdings+
+    '<section id="g2-market" aria-label="개별 종목 · 삼성전자 종가 추이">'+g2Market(data.charts?.['005930'],rows??g2Closes(data.charts?.['005930']),range??g2InitialRange(g2Closes(data.charts?.['005930'])))+'</section>'+hybridFavorites();
 }
 function renderHybrid(data,due,now,hidden) {
   const view=news02View(data.news), articles=view?.rows.length?(view.top.length?view.top:view.rows):newsArticles(data.news);
@@ -7560,12 +7600,12 @@ function renderHybrid(data,due,now,hidden) {
   const context={year:newsTabYear(reference),reference};
   const newsTime=dayText(data.news?.asof)||(view?news02Stamp(view.feed.asofTs):'시각 미상');
   paint(news,'<div class="hc-caption">'+(view?.rows.length?'주요 사건':'최근 기사')+'<small>수집 '+esc(newsTime)+'</small></div>'+
-    news02Range(data.news)+(articles.length?'<ul>'+articles.slice(0,4).map(item=>newsTabRow(item.lead?{...item.lead,t:item.lead.t||(Number.isFinite(item.lead.ts)?news02Stamp(item.lead.ts):''),title:item.title,tone:item.tone}:item,context)).join('')+
+    news02Range(data.news)+(articles.length?'<ul>'+articles.slice(0,7).map(item=>newsTabRow(item.lead?{...item.lead,t:item.lead.t||(Number.isFinite(item.lead.ts)?news02Stamp(item.lead.ts):''),title:item.title,tone:item.tone}:item,context)).join('')+
       '</ul><small>기사 제목 기준 자동 분류</small>':'<p class="hc-empty">표시할 기사 없음</p>'));
   const today=Date.parse(hybridDesk.focus(now).day);
   const next=due.filter(row=>row.start!==null && !wb6Past(row,today,now)).sort((a,b)=>a.date-b.date||
     (wb6Start(a.c)??Infinity)-(wb6Start(b.c)??Infinity)).slice(0,3);
-  paint(upcoming,next.map(({c,start,end})=>'<article><small>'+esc(dayText(c.date))+(end>start?' – '+esc(dayText(c.until)):scheduleClock(c).known?' · '+esc(c.time):' · 시각 미정')+
+  paint(upcoming,next.map(({c,start,end})=>'<article><small><b class="g3-day">'+(start<today?'진행 중':start===today?'오늘':'D−'+Math.round((start-today)/86400000))+'</b>'+esc(dayText(c.date))+(end>start?' – '+esc(dayText(c.until)):scheduleClock(c).known?' · '+esc(c.time):' · 시각 미정')+
     '</small><strong>'+esc(c.event)+'</strong><span>'+ (wb6Verified(c)?'확정':c.confirmed===true?'날짜 확정':'잠정')+'</span></article>').join(''));
 }
 
@@ -10561,8 +10601,7 @@ const ai07 = (() => {
     const priority=el('hybrid-ai');
     const first=feed.queue.find(row=>row.time<=now && !hidden.has(row.id) && !complete(row));
     priority.hidden=!!mode || !!filter || lane!==lanes[0] || !first;
-    priority.innerHTML=first ? '<span>검토 대기 · '+esc(first.grade || '등급 미지정')+'</span><strong>'+
-      esc(first.ko || first.title)+'</strong><span>검토 목록 열기 ↗</span>' : '';
+    priority.innerHTML=first ? '<span>검토 대기</span><strong title="'+esc(first.ko||first.title)+'">'+feed.queue.filter(row=>row.time<=now && !hidden.has(row.id) && !complete(row)).length+'건</strong><span>검토 목록 열기 ↗</span>' : '';
     const manage = el('ai07-manage'), box = el('ai07-hidden');
     manage.hidden = !hidden.size;
     manage.textContent = managing ? '숨김 관리 닫기' : `숨김 관리 ${hidden.size}`;
