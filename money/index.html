@@ -4326,7 +4326,7 @@ function stockIntraMini(data) {
     const price = num(item.px);
     return '<div class="intra-mini-row e15-row" data-e1425="' + i + '"><a class="e15-link" href="#stocks" data-tab-link="stocks" data-section="e22-card-' + i + '">' +
       '<span class="e15-name"><strong>' + esc(item.name || item.code || '종목') + '</strong>' + (item.code && item.name ? '<small>' + esc(item.code) + '</small>' : '') + '</span>' +
-      '<small class="e15-flow">외국인 <b class="' + stockSide(item.frgn_krw) + '"' + quoteWatch(item,'frgn_krw') + '>' + deskSummary.flow(item.frgn_krw) + '</b></small>' +
+      '<small class="e15-flow">외국인 추정 <b class="' + stockSide(item.frgn_krw) + '"' + quoteWatch(item,'frgn_krw') + '>' + deskSummary.flow(item.frgn_krw) + '</b></small>' +
       '<strong class="e15-px"' + quoteWatch(item,'px') + '>' + stockWon(item.px) + '</strong>' +
       '<small class="e15-chg"><span class="e15-chg-label">전일 대비</span> <b class="' + stockSide(item.chg) + '"' + quoteWatch(item,'chg') + '>' + stockPercent(item.chg) + '</b></small>' +
       (price !== null && price <= 0 ? '<small class="e15-flag">가격 확인 필요</small>' : '') + '</a></div>';
@@ -4375,7 +4375,7 @@ function stockIntraday(data) {
       row('계좌 평가가 <span class="asof-clock">' + (holding ? accountTime : '시각 미상') + '</span>', stockWon(holding?.px)) +
       row('매입 원금 대비 수익률', stockPercent(ret), ' class="' + stockSide(ret) + '"') + '</dl>' +
       (holding ? '' : '<p class="e22-none">보유 기록 없음</p>') + '</section></div>' +
-      flow('외국인 순매수',item.frgn_krw,item.frgn,quoteWatch(item,'frgn_krw frgn')) + flow('프로그램 순매수',item.prog_krw,undefined,quoteWatch(item,'prog_krw')) + '<dl class="intra-stats">' +
+      flow('외국인 추정(수량×시세)',item.frgn_krw,item.frgn,quoteWatch(item,'frgn_krw frgn')) + flow('프로그램 순매수',item.prog_krw,undefined,quoteWatch(item,'prog_krw')) + '<dl class="intra-stats">' +
       stat('거래량',unit(item.vol,'주')) + stat('거래량 전일 대비',unit(item.vol_rate,'%',2)) +
       stat('외국인 지분율',unit(item.frgn_own,'%',2)) + stat('52주 고점 대비',stockPercent(drawdown),stockSide(drawdown)) +
       stat('PER',unit(item.per,'배',2)) + stat('PBR',unit(item.pbr,'배',2)) + '</dl></article>';
@@ -4527,7 +4527,7 @@ function renderStockSignals(data) {
     if (v!==0 && Math.abs(v)<.01) return deskSummary.flow(v*1e8);
     return '<b class="' + stockSide(v) + '">' + stockSigned(v,Number.isInteger(v)?0:2) + '억 원</b>';
   };
-  const quoteStamp = deskSummary.snapshotDay(data.intra?.asof) ? dayText(data.intra.asof) : '시각 미상';
+
   const companies = [['005930','삼성전자'],['000660','SK하이닉스']];
   const quotes = companies.map(([code,name]) => {
     const q = items.find(x => String(x.code) === code) || {};
@@ -4536,7 +4536,7 @@ function renderStockSignals(data) {
       (num(q.px)>0 ? stockWon(q.px) : '시세 미제공') + ' <b class="' + stockSide(q.chg) + '">' + stockPercent(q.chg) + '</b></span></div>' +
       '<small>5거래일 순매수 · ' + (date ? '<span class="g35-date">' + date + ' 기준</span>' : '기준일 미상') + '</small>' +
       '<div><span>외국인 ' + formatFlow(flow.f5) + '</span><span>기관 ' + formatFlow(flow.i5) + '</span></div>' +
-      '<small>시세 기준 외국인 ' + (num(q.frgn_krw) === null ? '미제공' : deskSummary.flow(q.frgn_krw)) + ' · ' + esc(quoteStamp) + '</small></article>';
+      '<small>' + (date && !deskSummary.failed(flow) && num(flow.f1)!==null ? '외국인 일별 거래대금 순매수<br>'+esc(date)+' · '+formatFlow(flow.f1) : '일별 수급 미확인'+(num(q.frgn_krw)===null?'':'<br>시세 추정(수량×시세) '+deskSummary.flow(q.frgn_krw))) + '</small></article>';
   });
   const valid = x => num(x.avg)>0 && num(x.avg)<1e15;
   const product = x => esc(activityText(x.name) || activityText(x.grp) || '품목명 미상');
@@ -5988,7 +5988,7 @@ function coinGates(market) {
   const blocked=deskSummary.failed(market)?'수집 실패·지연':'';
   const premium=blocked || (num(market.kimchi)===null ? '값 미제공' :
     times.some(t=>!Number.isFinite(coinTimed(t))) ? '시각 미확인' :
-    times.some(t=>coinTimed(t)!==coinTimed(times[0])) ? '시각 불일치' :
+    times.some(t=>coinTimed(t)!==coinTimed(times[0])) ? (coinDelay(times[0])==='5분 초과'?'환율 5분 초과 · 시각 불일치':'시각 불일치') :
     coinDelay(times[0]) || (!(num(market.usdkrw)>0 && num(market.btc_usdt)>0 && num(btc?.px)>0 && !deskSummary.failed(btc)) ? '가격 미확인' : ''));
   const funding=blocked || (num(market.funding)===null ? '값 미제공' :
     !exchange || !contract || !(hours>0) ? '기준 미확인' : coinDelay(market.funding_asof));
@@ -6039,7 +6039,7 @@ function renderCoinSignals(market,quotes,live,reason) {
   };
   $('wb5-summary').innerHTML=cell(basis,regime,hold || `상승 ${up} · 보합 ${rows.length-up-down} · 하락 ${down}`+move,hold || reason)+
     cell('김치프리미엄',stockPercent(market.kimchi),g.premium,g.premium.includes('보류'))+
-    cell('선물 펀딩비',funding===null?'—':stockSigned(funding,4)+'%',g.funding,g.funding.includes('보류'));
+    cell('선물 펀딩비',funding===null?'—':stockSigned(funding,4)+'%',g.funding+' · 펀딩 주기 '+(num(market.funding_interval_hours)>0?num(market.funding_interval_hours)+'시간':'미확인'),g.funding.includes('보류'));
   const fear=num(market.fng?.v);
   if(fear!==null&&fear>=0&&fear<=100&&market.fng?.asof&&$('wb5-summary').firstElementChild){
     const note=document.createElement('small');note.textContent='공포·탐욕 '+fmt(fear)+'/100 · '+coinClock(market.fng.asof);$('wb5-summary').firstElementChild.append(note);
