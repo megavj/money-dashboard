@@ -3145,6 +3145,259 @@ html[data-private] #hybrid-summary :is(.g2-assets,#g2-market){display:none!impor
 :root[data-theme=dark] #desk :is(.hc-hero,#hybrid-news li:first-child,#wb5-summary>div:first-child,#hybrid-ai,#g2-market){outline:1px solid #86b4d277;outline-offset:-1px}
 :root[data-theme=dark] #desk .panel{border-color:#37516a}
 @media(max-width:767px){#desk #aiContent .ai07-lanes{margin:6px 0 0;padding-block:0}#desk .ai07-tools{margin:2px 0;gap:2px 8px}#desk .ai07-utilities{gap:6px;justify-content:space-between}#aiContent .ai07-utilities button,#ai07-brief>summary{min-height:44px;padding-block:0}#desk #dashboard #aiContent #hybrid-ai:not([hidden]){padding:7px 12px;min-height:44px;margin:0}#desk :is(.reco-meta,.coin-caption,.news-meta,.ai07-meta){font-size:13px;line-height:1.5}#desk .g35-note{gap:6px}#desk .g35-note .hybrid-caution{gap:4px}}
+
+/* Wealth Desk 3.6 · lux layer
+   구조와 브랜드는 그대로 두고 위계·카드·효과만 다듬는다.
+   금액과 경고는 항상 첫 프레임부터 최종값이고, 움직임은 #desk[data-motion]에서만 재생한다. */
+
+/* 1. 토큰 · 보조 글자는 모든 카드 표면에서 5.5:1 이상 */
+:root {
+  --muted:#52627a;
+  --shadow:0 1px 2px #1433610a,0 12px 30px -16px #14336126;
+  --lux-lift:0 2px 5px #1433610d,0 22px 44px -20px #14336140,inset 0 0 0 1px #00796524;
+  --lux-title:clamp(18px,1.4vw,20px); --lux-tile:16px; --lux-ctl:12px; --lux-track:#cdd8e4
+}
+:root[data-theme=dark] {
+  --muted:#b3c3d8; --line:#30465f;
+  --shadow:inset 0 1px 0 #ffffff0a,0 14px 32px -18px #000a;
+  --lux-lift:0 22px 44px -18px #000d,inset 0 0 0 1px #5fe4c83d; --lux-track:#40566f
+}
+
+/* 2. 셸 · 내비게이션 */
+#desk {background:radial-gradient(860px 400px at 84% -130px,color-mix(in srgb,var(--accent) 9%,transparent),transparent 74%) no-repeat}
+#tabbar .desk-tab[aria-selected=true] {box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent)}
+/* 배지와 겹치던 오른쪽 점 대신 왼쪽 막대로 현재 탭을 표시한다 */
+#tabbar .desk-tab::after,#tabbar .desk-tab[aria-selected=true]::after {
+  content:"";position:absolute;inset:15px auto 15px 0;width:3px;height:auto;border-radius:0 3px 3px 0;background:var(--accent)
+}
+#tabbar .desk-tab:not([aria-selected=true])::after {transform:scaleY(0)}
+
+/* 3. 머리글 · 검색과 잠금이 주 동작, 나머지는 조용한 도구 */
+#desk .header-actions button {background:none;border-color:transparent;box-shadow:none;border-radius:14px;color:var(--muted)}
+#desk .header-actions :is(#jump-open,#lock-button) {
+  background:var(--panel);border-color:var(--line);box-shadow:var(--shadow);color:var(--text)
+}
+#desk .header-actions :is(#jump-open,#lock-button):hover {
+  background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 36%,var(--line));color:var(--accent)
+}
+#desk .header-actions #g2-theme[aria-pressed=true]:not(:hover) {background:none;color:var(--muted)}
+/* 자료가 지연·실패일 때만 새로고침을 강조한다 */
+#desk .header-tools:has(#refresh-state:is([data-state=error],[data-state=delayed],[data-state=fail],[data-state=stale])) #refresh-button {
+  background:var(--warn-soft);color:var(--warn)
+}
+@media(min-width:1000px) {
+  #desk .header-actions {gap:2px}
+  #desk .header-actions #jump-open {margin-inline:8px}
+  #desk .header-actions #lock-button {margin-inline-start:8px}
+}
+
+/* 4. 히어로 · 물결은 기준 시각과 금액을 비켜 간다 */
+#hybrid-summary .hc-hero {box-shadow:inset 0 1px 0 #f0deb466,0 22px 40px -26px #050b1bcc}
+#hybrid-summary .g2-engraving {
+  opacity:.6;mask-image:radial-gradient(ellipse 62% 48% at 80% 62%,#000 12%,#0007 52%,transparent 80%)
+}
+#hybrid-summary .hc-hero .hc-caption small {color:#e6eef8;font-weight:500}
+#hybrid-summary .g2-delta :is(span,small) {color:#d5e1ef}
+#hybrid-summary .g2-delta .up {color:#ff9fab}
+#hybrid-summary .g2-delta .down {color:#95c8ff}
+#hybrid-summary .g35-note {background:#1d2436;border:1px solid #ffdfa638}
+#desk .g35-note #g35-refresh {background:#ffdfa61f;border-color:#ffdfa68c;border-radius:var(--lux-ctl)}
+#desk .g35-note #g35-refresh:hover {background:#ffdfa6;color:#2a1d05}
+
+/* 5. 요약 격자 · 브리핑이 두 행에 걸쳐 보유 주식 아래 빈칸을 없앤다 */
+@media(min-width:768px) {
+  html:not([data-private]) #desk #hybrid-summary {
+    grid-template-areas:"hero assets" "stocks focus" "market focus" "market pins";
+    grid-template-rows:auto auto 1fr auto
+  }
+  #hybrid-summary .g2-assets {justify-content:flex-start}
+  #hybrid-summary .hc-rail {margin:24px 0 20px}
+  #hybrid-summary .hc-legend {gap:11px}
+}
+#hybrid-summary .hc-rail {gap:3px;height:14px;border-radius:5px}
+#hybrid-summary .hc-rail i {min-width:8px;border-radius:3px}
+/* 보유 종목이 늘어 브리핑 칸이 길어지면 그림이 먼저 여백을 채운다 */
+#hybrid-summary .g2-scene {flex:1 0 70px;height:auto;max-height:190px;padding:13px 18px}
+#hybrid-summary .g2-scene::after {background:linear-gradient(90deg,#e4f6f3 36%,#e4f6f3b3 50%,transparent 70%)}
+#hybrid-summary .g2-scene time {color:#1f4350;font-weight:600}
+#hybrid-summary #hybrid-focus ol {flex:1 0 auto}
+#hybrid-summary #hybrid-focus li:nth-child(n+2) i,#hybrid-summary .g2-symbol i {
+  background:var(--surface);color:var(--plain);box-shadow:inset 0 0 0 1px var(--line)
+}
+#hybrid-summary :is(.hc-row,#hybrid-focus a) {position:relative;isolation:isolate}
+#hybrid-summary :is(.hc-row,#hybrid-focus a)::before {
+  content:"";position:absolute;z-index:-1;inset:5px -12px;border-radius:14px;background:var(--surface);opacity:0;pointer-events:none
+}
+#hybrid-summary #hybrid-holdings .hc-row:last-child::before {bottom:-12px}
+@media(hover:hover) {#hybrid-summary :is(.hc-row,#hybrid-focus a):hover::before {opacity:1}}
+
+/* 종가선 · 표시 구간의 첫 종가보다 오르면 빨강, 내리면 파랑, 같으면(.flat) 중립색.
+   스파크라인은 안쪽 선에 붙은 .up/.down이 공통 등락색을 그대로 쓴다 */
+#hybrid-summary .g2-spark {color:var(--plain)}
+#hybrid-summary #g2-chart {--trend:var(--plain);color:inherit}
+#hybrid-summary #g2-chart.up {--trend:var(--up)}
+#hybrid-summary #g2-chart.down {--trend:var(--down)}
+#hybrid-summary #g2-chart path[stroke] {stroke:var(--trend);stroke-width:2.2}
+#hybrid-summary #g2-fill stop {stop-color:var(--trend)}
+#hybrid-summary #g2-fill stop:first-child {stop-opacity:.16}
+
+/* 6. 개별 종목 · 히어로와 경쟁하지 않는 일반 카드 표면 */
+#hybrid-summary>#g2-market {background:var(--panel);color:var(--text)}
+#hybrid-summary #g2-market:before {color:var(--muted);letter-spacing:.06em}
+#hybrid-summary :is(.g2-market-head h3 span,#g2-day,.g2-plot,.g2-empty) {color:var(--muted)}
+#hybrid-summary .g2-stale {color:var(--warn);font-weight:600}
+#hybrid-summary .g2-level {border-color:var(--line)}
+#hybrid-summary #g2-chart:is(:focus-visible,:hover,[data-day]:not([data-day=""])) .g2-cursor {border-color:var(--muted)}
+#hybrid-summary .g2-cursor::after {
+  background:var(--trend);border-color:var(--panel);box-shadow:0 0 0 5px color-mix(in srgb,var(--trend) 18%,transparent)
+}
+#hybrid-summary .g2-ranges {padding:0;background:var(--surface)}
+#hybrid-summary .g2-ranges button {color:var(--muted)}
+#hybrid-summary .g2-ranges button:hover {color:var(--accent)}
+#hybrid-summary .g2-ranges button[aria-pressed=true] {
+  background:var(--accent);color:var(--panel);font-weight:700;box-shadow:inset 0 0 0 4px var(--surface)
+}
+
+/* 7. 공통 카드 · 일곱 탭이 카드 / 안쪽 타일 / 조작 단추 세 단계만 쓴다 */
+#desk :is(.ai07-card,.estate-filter,#hybrid-upcoming article,#g2-market) {
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)
+}
+#desk :is(#wb4-summary article,#wb5-summary>div:first-child,#wb5-summary>div,#hybrid-news li:first-child,#hybrid-favorites a,
+  .coin-quote,.coin-indicator,.intra-card,.mkt-hero,.mkt-index,.mkt-fut,.mkt-sec-val,.estate-sub-item,.estate-district-strip li,
+  .reco-item,.ov-shock,.wb5-ledger,.wb4-plan,.wb4-actual,.n02-intro,.n02-detail,.outlook-strip) {border-radius:var(--lux-tile)}
+#desk :is(#hybrid-focus h2,#hybrid-holdings h3,.hc-pins h3,.g2-assets h3,.sig134>h3,.panel-head h2,.panel-name h2,
+  .wb4-head h2,.wb5-head h2,.wb6-head h2,.outlook-head h2),#desk #hybrid-news>.hc-caption {
+  font-size:var(--lux-title);font-weight:720;line-height:1.36;letter-spacing:-.045em
+}
+#desk .folio-heading h2,#desk #page-summary .folio-heading h2 {font-size:clamp(19px,1.6vw,23px)}
+#desk .folio-heading::before {width:4px;height:18px}
+#desk #wb4-summary [data-wb4-code] h3 {font-size:16px}
+#desk #dashboard :is(#wb4-signals,#wb5-signals,#wb6-agenda) {padding:var(--pad)}
+#desk #hybrid-upcoming article small {background:none;padding:0;color:var(--plain)}
+#desk #coin-status.wb5-risk {margin:0 0 14px;padding:10px 14px;border:0;border-radius:var(--lux-ctl);line-height:1.55}
+#desk #wb5-summary>div:first-child strong {color:#f4f8ff}
+#desk .reco-hi.none {color:var(--muted);opacity:1}
+#desk .hybrid-more[open]>summary::after {background:var(--accent);color:var(--panel)}
+
+/* 8. 세그먼트와 슬라이더 · 선택은 채움색 하나로 통일 */
+#desk #dashboard #hybrid-coin,#desk #aiContent .ai07-lanes {
+  gap:4px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)
+}
+#desk #hybrid-coin a,#desk #aiContent .ai07-lanes button {
+  min-height:46px;border-color:transparent;border-radius:14px;background:none;color:var(--plain)
+}
+#desk #hybrid-coin a {padding-inline:4px}
+#desk #hybrid-coin a:not([aria-current=true]):hover,#desk #aiContent .ai07-lanes button:not([aria-pressed=true]):hover {
+  background:var(--accent-soft);color:var(--accent)
+}
+#desk #hybrid-coin a[aria-current=true],#desk #aiContent .ai07-lanes [aria-pressed=true] {
+  background:var(--accent);border-color:var(--accent);color:var(--panel);font-weight:720;box-shadow:0 6px 14px -8px var(--accent)
+}
+#desk #dashboard #aiContent #hybrid-ai:not([hidden]) {border-radius:18px}
+/* 손잡이 중심을 비교 그래프의 첫날(왼쪽 46px)·마지막 날(오른쪽 20px) 좌표에 맞춘다 */
+#desk #g35-point {width:calc(100% - 46px);margin:0 10px 0 36px}
+#desk input[type=range] {-webkit-appearance:none;appearance:none;background:none;cursor:pointer;forced-color-adjust:none}
+#desk input[type=range]::-webkit-slider-runnable-track {height:4px;border-radius:4px;background:var(--lux-track)}
+#desk input[type=range]::-moz-range-track {height:4px;border-radius:4px;background:var(--lux-track)}
+#desk input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance:none;box-sizing:border-box;width:20px;height:20px;margin-top:-8px;
+  border:5px solid var(--accent);border-radius:50%;background:var(--panel);box-shadow:0 2px 6px #14336140
+}
+#desk input[type=range]::-moz-range-thumb {
+  box-sizing:border-box;width:20px;height:20px;border:5px solid var(--accent);border-radius:50%;background:var(--panel);box-shadow:0 2px 6px #14336140
+}
+
+/* 저장 단추는 44px 누름 영역을 유지하고 테두리만 걷어 카드 모서리와 겹치지 않게 한다 */
+#desk #aiContent .ai07-save {top:6px;right:6px;background:none;border-color:transparent;box-shadow:none}
+#desk #aiContent .ai07-lanes {margin-bottom:10px}
+
+/* 9. 포커스와 펼침 · 펼친 내용은 흐림 없이 바로 보인다 */
+#desk :is(a,button,summary,select):focus-visible {box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 24%,transparent)}
+#desk details::details-content {opacity:1;transition:none}
+
+/* 10. 하단 내비게이션 · 화면 끝에 붙은 불투명 독이라 뒤 내용이 비치지 않는다 */
+@media(width < 1000px) {
+  #desk #tabbar {
+    inset:auto 0 0;max-width:none;margin-inline:0;border-width:1px 0 0;border-radius:20px 20px 0 0;
+    padding:6px max(8px,env(safe-area-inset-right,0px)) max(6px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));
+    box-shadow:0 -14px 32px -12px #0c254533
+  }
+  #tabbar .tab-row {max-width:570px;margin:0 auto}
+  #tabbar .tab-badge {right:3px;top:0}
+}
+
+/* 11. 다크 · 테두리는 한 단계로, 밝은 외곽선은 은은하게 */
+:root[data-theme=dark] #desk .panel {border-color:var(--line)}
+:root[data-theme=dark] #desk :is(.hc-hero,#hybrid-news li:first-child,#wb5-summary>div:first-child,#hybrid-ai,#g2-market) {outline-color:#86b4d23d}
+:root[data-theme=dark] #desk #hybrid-summary #g2-market {outline:0}
+
+/* 12. 효과 · 첫 진입과 직접 누른 동작에만, 반복 없음. data-wb는 motion.js가 달고 끝나면 지운다 */
+@media (prefers-reduced-motion:no-preference) {
+  /* 투명도 대신 위치만 옮겨 금액·경고가 흐려지는 순간을 없앤다 */
+  @keyframes wb-rise {from {transform:translateY(12px)}}
+  @keyframes wb-page {from {transform:translateY(5px)}}
+  @keyframes wb-lift {from {transform:translateY(14px)}}
+  @keyframes wb-drift {from {opacity:0;transform:translateX(40px)}}
+  /* 구간 비율은 처음부터 최종값이고, 왼쪽부터 드러나기만 한다 */
+  @keyframes wb-grow {from {clip-path:inset(0 100% 0 0 round 5px)} to {clip-path:inset(0 round 5px)}}
+
+  /* 요약 첫 진입: 물결, 배분 막대, 종가선, 종목 카드 */
+  #hybrid-summary #g2-market {--wb-delay:150ms}
+  #desk[data-motion] .hc-hero[data-wb=enter] .g2-engraving {animation:wb-drift 1000ms 100ms var(--wb-ease) backwards}
+  #desk[data-motion] .hc-rail[data-wb=rail] {animation:wb-grow 560ms 240ms var(--wb-ease) backwards}
+  #desk[data-motion] .g2-spark[data-wb=spark] {animation:wb-trace 480ms var(--wb-delay,200ms) var(--wb-ease) backwards}
+
+  /* 탭 이동: 첫 화면에 보이는 카드만 차례로 자리 잡는다 */
+  #desk[data-motion] [data-wb=card] {animation:wb-lift 360ms var(--wb-delay,0ms) var(--wb-ease) backwards}
+
+  /* 누름과 상태 전환 */
+  #desk[data-motion] :is(button,summary,.headline-chip,.hc-row,#hybrid-focus a,#hybrid-favorites a,#hybrid-coin a) {
+    transition:transform 150ms var(--wb-ease),translate 200ms var(--wb-ease),background-color 160ms,border-color 160ms,box-shadow 200ms
+  }
+  #desk[data-motion] :is(button:enabled,summary,.headline-chip,.hc-row,#hybrid-focus a,#hybrid-favorites a,#hybrid-coin a):active {
+    transform:scale(.985);transition-duration:70ms
+  }
+  /* 자동 갱신으로 색이 바뀌는 단추는 색 전환을 재생하지 않는다 */
+  #desk[data-motion] .header-actions #refresh-button {transition:transform 150ms var(--wb-ease)}
+  #desk[data-motion] :is(#hybrid-focus a,.hc-caption a,.hybrid-caution b)>svg,
+  #desk[data-motion] :is(.header-actions,#tabbar) svg {transition:transform 240ms var(--wb-ease)}
+  #desk[data-motion] #tabbar .desk-tab::after,
+  #desk[data-motion] .hybrid-more>summary::after {transition:transform 280ms var(--wb-ease),background-color 160ms}
+  #desk[data-motion] .hybrid-more[open]>summary::after {transform:rotate(180deg)}
+  #desk[data-motion] #hybrid-summary :is(.hc-row,#hybrid-focus a)::before {transition:opacity 180ms var(--wb-ease)}
+  #desk[data-motion] .g2-engraving {transition:opacity 500ms,transform 700ms var(--wb-ease)}
+  #desk[data-motion] input[type=range]::-webkit-slider-thumb {transition:transform 150ms var(--wb-ease)}
+  #desk[data-motion] input[type=range]:active::-webkit-slider-thumb {transform:scale(1.15)}
+  #desk[data-motion] details:not([open])::details-content {translate:0 -8px}
+  #desk[data-motion] details[open]::details-content {transition:translate 280ms var(--wb-ease)}
+
+  @media (hover:hover) and (pointer:fine) {
+    #desk[data-motion] #dashboard :is(.panel:not(.hybrid-simple),#hybrid-news,#hybrid-focus,#hybrid-holdings,#g2-market,.hc-pins,.g2-assets,
+      .ai07-card,.digest-card,.sig134,.estate-filter,#hybrid-upcoming article) {transition:box-shadow 240ms var(--wb-ease)}
+    #desk#desk[data-motion] #dashboard :is(.panel:not(.hybrid-simple),#hybrid-news,#hybrid-focus,#hybrid-holdings,#g2-market,.hc-pins,.g2-assets,
+      .ai07-card,.digest-card,.sig134,.estate-filter,#hybrid-upcoming article,.hybrid-more>summary):hover {box-shadow:var(--lux-lift)}
+    #desk#desk[data-motion] #hybrid-summary .hc-hero:hover {box-shadow:inset 0 1px 0 #f0deb48c,0 28px 48px -24px #050b1be6}
+    #desk[data-motion] .hc-hero:hover .g2-engraving {opacity:.85;transform:translate(-10px,3px)}
+    /* 포인터를 따라오는 빛 · 글자 뒤에서만 밝아지고, 위치는 motion.js가 실제로 움직일 때만 넘긴다 */
+    #desk[data-motion] .hc-hero::before {
+      content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 260ms;
+      background:radial-gradient(circle 260px at var(--wb-x) var(--wb-y),#8ff0da26,transparent 72%)
+    }
+    #desk[data-motion] .hc-hero[data-wb-light]:hover::before {opacity:1}
+    #desk[data-motion] #hybrid-favorites a:hover {translate:0 -2px;box-shadow:0 10px 20px -12px #14336159}
+    #desk[data-motion] :is(#hybrid-focus a:hover,.hc-caption a:hover,.hybrid-caution:hover b)>svg {transform:translateX(3px)}
+    #desk[data-motion] #tabbar .desk-tab:hover svg {transform:scale(1.1)}
+    #desk[data-motion] #refresh-button:hover svg {transform:rotate(70deg)}
+    #desk[data-motion] #g2-theme:hover svg {transform:rotate(-16deg)}
+  }
+}
+
+/* 13. 고대비 모드 */
+@media(forced-colors:active) {
+  #hybrid-summary #g2-chart path[stroke] {stroke:CanvasText}
+  #hybrid-summary .g2-cursor::after {background:Highlight}
+  #desk #hybrid-coin a[aria-current=true] {outline:2px solid Highlight;outline-offset:-3px}
+}
 </style>
 </head>
 <body>
@@ -7436,6 +7689,10 @@ function g2Points(rows,range) {
 function g2Line(points) {
   return points.map((p,i)=>(i?'L':'M')+p.x.toFixed(3)+' '+p.y.toFixed(3)).join('');
 }
+// 표시 구간의 첫 종가와 마지막 종가를 비교한 방향. 같으면 flat으로 두어 중립색을 쓴다.
+function g2Side(points) {
+  return stockSide(points.at(-1).price-points[0].price)||'flat';
+}
 function g2Plot(points) {
   if (points.length<2) return '<p class="g2-empty">'+(points.length?'기간 내 종가 1건 · 추이 표시 불가':'종가 자료 없음')+'</p>';
   const last=points.at(-1), line=g2Line(points);
@@ -7445,7 +7702,7 @@ function g2Plot(points) {
   const years=points[0].day.slice(0,4)!==last.day.slice(0,4);
   const tick=p=>'<time datetime="'+p.day+'">'+(years?p.day.slice(2).replaceAll('-','/'):dayText(p.day))+'</time>';
   const center=points.reduce((a,b)=>Math.abs(a.x-50)<Math.abs(b.x-50)?a:b);
-  return '<div class="g2-plot"><div id="g2-chart" tabindex="0" role="slider" aria-label="삼성전자 종가" aria-describedby="g2-hint" '+
+  return '<div class="g2-plot"><div id="g2-chart" class="'+g2Side(points)+'" tabindex="0" role="slider" aria-label="삼성전자 종가" aria-describedby="g2-hint" '+
     'aria-valuemin="0" aria-valuemax="'+(points.length-1)+'" aria-valuenow="'+(points.length-1)+'" aria-valuetext="'+last.day+' · '+stockWon(last.price)+'" '+
     'style="--px:100%;--py:'+last.y+'%">'+levels+
     '<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">'+
@@ -7531,8 +7788,9 @@ function g2Spark(chart) {
   const points=g2Points(g2Closes(chart),'month');
   if (points.length<2 || deskSummary.failed(chart)) return '';
   const first=points[0],last=points.at(-1);
+  // 방향은 svg가 아니라 선에 단다. 선은 currentColor라 공통 .up(빨강)/.down(파랑)을 그대로 따르고, flat은 svg의 중립색을 쓴다.
   return '<svg class="g2-spark" role="img" aria-label="종가 '+first.day+' '+stockWon(first.price)+' – '+last.day+' '+stockWon(last.price)+'" viewBox="0 0 100 100" preserveAspectRatio="none">'+
-    '<path d="'+g2Line(points)+'" fill="none" stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+    '<path class="'+g2Side(points)+'" d="'+g2Line(points)+'" fill="none" stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
 }
 
 // 달력상의 실제 간격을 유지하고 누락일은 잇지 않는다.
@@ -7650,6 +7908,48 @@ function g35Headlines(items,all,ctx){
     return extra.length?html.replace(/<\/li>\s*$/,()=>'<details class="g35-group"><summary>관련 보도 '+extra.length+'건 더 보기</summary>'+extra.join('')+'</details></li>'):html;
   }).join('');
 }
+// 코인 탭 구역 바로가기의 현재 위치. 누른 구역을 먼저 표시하고, 스크롤로 벗어나면 화면 위쪽에 걸린 구역을 따른다.
+let hybridCoinFollow;
+function hybridCoinNav() {
+  if(hybridCoinFollow) return hybridCoinFollow();
+  const nav=$('hybrid-coin'), page=$('page-coin');
+  if(!nav || !page) return;
+  const links=[...nav.querySelectorAll('[data-section]')];
+  const place=link=>$(link.dataset.section)?.getBoundingClientRect();
+  let picked=null;
+  function select(current) {
+    for(const link of links) {
+      if(link===current) link.setAttribute('aria-current','true');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  hybridCoinFollow=()=>{
+    if(page.hidden) { picked=null; return; }
+    // 숨김 모드에서 가려진 구역은 높이가 없어 후보에서 빠진다.
+    const shown=links.map(link=>({link,box:place(link)})).filter(row=>row.box?.height);
+    if(!shown.length) return;
+    const held=picked && shown.find(row=>row.link===picked.link);
+    if(held) {
+      // 이동 직후의 위치 보정은 사용자의 스크롤로 보지 않는다.
+      if(Date.now()<picked.until) picked.top=held.box.top;
+      if(Math.abs(held.box.top-picked.top)<60) return;
+    }
+    picked=null;
+    // 두 열의 윗선이 같으면 바로가기 순서가 앞선 구역을 고른다.
+    const passed=shown.filter(row=>row.box.top<window.innerHeight*.4).sort((a,b)=>b.box.top-a.box.top);
+    select((passed[0]||shown[0]).link);
+  };
+  nav.addEventListener('click',event=>{
+    const link=event.target.closest('[data-section]');
+    if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    picked={link,top:place(link)?.top??0,until:Date.now()+700};
+    select(link);
+  });
+  window.addEventListener('scroll',hybridCoinFollow,{passive:true});
+  new MutationObserver(hybridCoinFollow).observe(page,{attributeFilter:['hidden']});
+  select(links[0]);
+  hybridCoinFollow();
+}
 function renderHybrid(data,due,now,hidden) {
   const view=news02View(data.news), articles=view?.rows.length?(view.top.length?view.top:view.rows):newsArticles(data.news);
   const summary=$('hybrid-summary'), news=$('hybrid-news'), upcoming=$('hybrid-upcoming');
@@ -7684,6 +7984,7 @@ function renderHybrid(data,due,now,hidden) {
     (wb6Start(a.c)??Infinity)-(wb6Start(b.c)??Infinity)).slice(0,3);
   paint(upcoming,next.map(({c,start,end})=>'<article><small><b class="g3-day">'+(!wb6Verified(c)&&c.confirmed!==true?(end>start?'예상 기간':'잠정'):start<today?'진행 중':start===today?'오늘':'D−'+Math.round((start-today)/86400000))+'</b> '+esc(dayText(c.date))+(end>start?' – '+esc(dayText(c.until)):scheduleClock(c).known?' · '+esc(c.time):' · 시각 미정')+
     '</small><strong>'+esc(c.event)+'</strong><span>'+ (wb6Verified(c)?'확정':c.confirmed===true?'날짜 확정':'잠정')+'</span></article>').join(''));
+  hybridCoinNav();
 }
 
 function maturityChip(maturity) {
@@ -10899,16 +11200,31 @@ window.renderAI07 = ai07.render;
 const wbMotion = (() => {
   const desk = $('desk'), dashboard = $('dashboard'), toggle = $('wb-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let enabled = true, presented = false;
+  // Read when the pointer moves, so sync() keeps the only media change listener.
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  // Cards on every tab but the summary, which has its own one-time entrance.
+  const cards = '.panel:not(#hybrid-upcoming),#hybrid-upcoming>article,.hybrid-more>summary,' +
+    '#hybrid-coin,#hybrid-ai,.ai07-lanes,.ai07-card,.estate-filter';
+  let enabled = true, presented = false, lit = null;
 
   const masked = () => !desk.hidden && document.documentElement.hasAttribute('data-private');
   const allowed = () => enabled && !reduced.matches && !desk.hidden && !dashboard.hidden && !document.hidden && !masked();
   const summary = () => !$('page-summary').hidden && desk.dataset.mode === 'simple';
-  function clear() {
-    for (const node of document.querySelectorAll('[data-wb]')) delete node.dataset.wb;
+  const all = (root, selector) =>
+    [...(root?.querySelectorAll?.(selector) ?? [])].filter(node => typeof node.matches === 'function' && node.matches(selector));
+  function release(node) {
+    delete node.dataset.wb;
+    node.style?.removeProperty?.('--wb-delay');
   }
-  function mark(node, effect) {
-    if (node) node.dataset.wb = effect;
+  function clear() {
+    for (const node of document.querySelectorAll('[data-wb]')) release(node);
+    if (lit) delete lit.dataset.wbLight;
+    lit = null;
+  }
+  function mark(node, effect, delay) {
+    if (!node) return;
+    node.dataset.wb = effect;
+    if (delay !== undefined) node.style?.setProperty?.('--wb-delay', delay+'ms');
   }
   function draw(first = false) {
     if (allowed() && summary()) mark(document.querySelector('#g2-chart svg'), first ? 'draw' : 'redraw');
@@ -10916,15 +11232,33 @@ const wbMotion = (() => {
   function enter() {
     if (presented || !allowed() || !summary() || !document.querySelector('.hc-hero')) return false;
     presented = true;
-    for (const selector of ['.hc-hero','#hybrid-focus','#hybrid-holdings','.hc-pins','.g2-assets']) {
+    for (const selector of ['.hc-hero','#hybrid-focus','#hybrid-holdings','.hc-pins','.g2-assets','#g2-market']) {
       mark(document.querySelector(selector), 'enter');
     }
+    mark(document.querySelector('.hc-rail'), 'rail');
+    all(document, '.g2-spark').forEach((node, i) => mark(node, 'spark', 200+i*80));
     draw(true);
     return true;
   }
+  // Only cards already on screen move. Anything below the fold starts in its final place.
+  function reveal(page) {
+    const fold = globalThis.innerHeight || document.documentElement.clientHeight || 0;
+    all(page, cards).filter(node => !node.parentElement?.closest?.(cards))
+      .map(node => ({node, box:node.getBoundingClientRect?.()}))
+      .filter(({box}) => box?.height > 0 && box.bottom > 0 && box.top < fold)
+      .sort((a, b) => a.box.top-b.box.top || a.box.left-b.box.left)
+      .forEach(({node}, i) => mark(node, 'card', Math.min(i, 6)*45));
+  }
   function visit(key) {
+    const page = $('page-'+key);
     clear();
-    if (!enter() && allowed()) mark($('page-'+key), 'panel');
+    // A shortcut focuses its target card, and showVisit() measures that card again two frames later.
+    // Keep the page still then, or the card would come to rest under the header.
+    const landing = page.contains?.(document.activeElement);
+    if (!enter() && allowed() && !landing) {
+      mark(page, 'panel');
+      if (key !== 'summary') reveal(page);
+    }
     if (allowed()) mark($('tab-'+key), 'tab');
   }
   function sync() {
@@ -10943,8 +11277,21 @@ const wbMotion = (() => {
   desk.addEventListener('animationend', event => {
     if (!event.animationName.startsWith('wb-')) return;
     if (event.animationName === 'wb-rise' && event.target.matches('.hc-hero')) return;
-    delete event.target.dataset.wb;
+    release(event.target);
   });
+  // CSS draws the light behind the text and fades it on hover. This only hands over the position.
+  desk.addEventListener('pointermove', event => {
+    if (!fine.matches || event.pointerType === 'touch' || !allowed()) return;
+    const hero = event.target?.closest?.('.hc-hero');
+    if (!hero) return;
+    const box = hero.getBoundingClientRect();
+    hero.style.setProperty('--wb-x', Math.round(event.clientX-box.left)+'px');
+    hero.style.setProperty('--wb-y', Math.round(event.clientY-box.top)+'px');
+    if (lit === hero) return;
+    if (lit) delete lit.dataset.wbLight;
+    lit = hero;
+    hero.dataset.wbLight = '';
+  }, {passive:true});
   document.addEventListener('visibilitychange', sync);
   const observer = new MutationObserver(sync);
   observer.observe(document.documentElement, {attributeFilter:['data-private']});
