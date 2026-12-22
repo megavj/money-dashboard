@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta id="g2-chrome" name="theme-color" content="#f4f7fb">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.upbit.com/v1/ticker https://api.github.com/repos/megavj/money-dashboard/contents/d.json; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.upbit.com/v1/ticker https://api.github.com/repos/megavj/money-dashboard/contents/d.json https://api.github.com/repos/megavj/desk-sync/contents/state.json; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%2310213d' d='M0 7h8l6 17-4 10Zm13 0h8l6 17-4 10Z'/%3E%3Cpath fill='%2300bb9b' d='M10 34 20 7h7L17 34Zm13 0L33 7h7L30 34Z'/%3E%3C/svg%3E">
 <title>Wealth Desk · 투자 대시보드</title>
 <style>
@@ -3398,6 +3398,8 @@ html[data-private] #hybrid-summary :is(.g2-assets,#g2-market){display:none!impor
   #hybrid-summary .g2-cursor::after {background:Highlight}
   #desk #hybrid-coin a[aria-current=true] {outline:2px solid Highlight;outline-offset:-3px}
 }
+#desk #ai07-sync {margin:6px 0 0;font-size:12px;opacity:.75}
+#desk #ai07-sync:empty {display:none}
 </style>
 </head>
 <body>
@@ -8977,6 +8979,10 @@ try {
   const stored = JSON.parse(localStorage.getItem(estateStarStorage));
   if (Array.isArray(stored)) estateStars = new Set(stored.filter(key => typeof key === 'string'));
 } catch {}
+function reloadEstateStars() {
+  try { estateStars = new Set(JSON.parse(localStorage.getItem(estateStarStorage)).filter(key => typeof key === 'string')); } catch { return; }
+  if (portfolio) renderEstate(portfolio.estate || {},todayInKorea(),true);
+}
 const estateComplexMaps = new WeakMap();
 function estateComplexIndex(e) {
   const rows = e?.trades?.complexes;
@@ -10039,7 +10045,7 @@ $('estateContent').addEventListener('click',async event => {
     const key = star.dataset.estateStar;
     if (estateStars.has(key)) estateStars.delete(key);
     else estateStars.add(key);
-    try { localStorage.setItem(estateStarStorage,JSON.stringify([...estateStars])); } catch {}
+    try { localStorage.setItem(estateStarStorage,JSON.stringify([...estateStars])); deskSync.changed(); } catch {}
     renderEstate(portfolio.estate || {},todayInKorea(),true);
     const next = [...$('estate-complexes').querySelectorAll('[data-estate-star]')].find(btn => btn.dataset.estateStar===key && btn.getClientRects().length);
     (next || $('estate-stars-only'))?.focus({preventScroll:true});
@@ -10683,7 +10689,7 @@ const ai07 = (() => {
     try { return JSON.parse(window.localStorage.getItem(prefix + key)); } catch { return null; }
   }
   function write(key, value) {
-    try { window.localStorage.setItem(prefix + key, JSON.stringify(value)); }
+    try { window.localStorage.setItem(prefix + key, JSON.stringify(value)); if (typeof deskSync !== 'undefined') deskSync.changed(); }
     catch { el('ai07-feedback').textContent = '기기 저장이 차단되어 현재 화면에서만 변경됩니다.'; }
   }
   function stamp(value) {
@@ -10715,10 +10721,13 @@ const ai07 = (() => {
     return atob(data.slice(-8)).endsWith('\xff\xd9') ? value : '';
   }
 
-  // Session only. A feed outage or reorder does not change the reviewed material.
+  // 자료 내용이 바뀌면 검토를 다시 하도록 짧은 지문으로 비교한다. 조회수·별 개수는 계속 변하므로 넣지 않는다.
   function material(row) {
-    return JSON.stringify([row.rev,row.title,row.ko,row.time,row.lane,row.source,row.url,
-      row.reason,row.detail,row.transcript,row.metric,row.work]);
+    const source = JSON.stringify([row.rev,row.title,row.ko,row.time,row.lane,row.source,row.url,
+      row.reason,row.detail,row.transcript,row.work]);
+    let hash = 5381;
+    for (let i=0;i<source.length;i++) hash = (hash*33 ^ source.charCodeAt(i)) >>> 0;
+    return hash.toString(36);
   }
 
   function normalize(feed, reviews) {
@@ -10797,7 +10806,8 @@ const ai07 = (() => {
       <div id="ai07-hidden" hidden></div>
       <p id="ai07-feedback" role="status"></p>
       <div id="ai07-results"></div>
-      <div id="ai07-info"></div>`;
+      <div id="ai07-info"></div>
+      <p id="ai07-sync" role="status"></p>`;
   }
 
   function info(feed, now) {
@@ -10837,7 +10847,7 @@ const ai07 = (() => {
 
   function checklist(row) {
     return `<fieldset class="ai07-checks">
-      <legend>내 검토 · 이 화면에서만 유지</legend>
+      <legend>내 검토</legend>
       <div>${row.steps.map((label,i)=>`<label><input type="checkbox" data-action="check-${i}" data-value="${row.index}"${row.checks.has(i) ? ' checked' : ''}>${label}</label>`).join('')}</div>
     </fieldset>`;
   }
@@ -11086,7 +11096,7 @@ const ai07 = (() => {
       case 'save':
         if (saved.has(row.id)) saved.delete(row.id);
         else saved.add(row.id);
-        feedback.textContent = saved.has(row.id) ? '이 기기의 저장함에 추가했습니다.' : '저장을 해제했습니다.';
+        feedback.textContent = saved.has(row.id) ? '저장함에 추가했습니다.' : '저장을 해제했습니다.';
         write('saved',[...saved]);
         break;
       case 'hide':
@@ -11124,6 +11134,7 @@ const ai07 = (() => {
       else row.checks.delete(step);
       if (row.checks.size) state.reviews.set(row.id,{material:material(row),checks:row.checks});
       else state.reviews.delete(row.id);
+      write('checks',[...state.reviews].map(([id,item])=>[id,[item.material,[...item.checks].sort()]]));
       el('ai07-feedback').textContent = complete(row) ? '검토를 마쳤습니다. 검토 목록에서 ‘검토 완료’를 선택하면 다시 볼 수 있습니다.'
         : `내 검토 ${row.checks.size}/${row.steps.length} · 읽음 상태는 그대로입니다.`;
       draw();
@@ -11164,20 +11175,36 @@ const ai07 = (() => {
     if (active && state) draw();
   }
   const handlers = {click,input,change,keydown};
+  function restore() {
+    const entries = read('read'), checks = read('checks');
+    state.saved = new Set(strings(read('saved')));
+    state.hidden = new Set(strings(read('hidden')));
+    state.read = new Map(Array.isArray(entries) ? entries.filter(pair=>Array.isArray(pair) && pair.length===2 &&
+      typeof pair[0]==='string' && typeof pair[1]==='string') : []);
+    state.reviews = new Map((Array.isArray(checks) ? checks : []).filter(pair=>typeof pair?.[0]==='string' && typeof pair[1]?.[0]==='string' && Array.isArray(pair[1][1]))
+      .map(([id,[mark,steps]])=>[id,{material:mark,checks:new Set(steps.filter(n=>[0,1,2].includes(n)))}]));
+  }
+  // 다른 기기에서 바뀐 기록을 받아 현재 화면 위치 그대로 다시 그린다.
+  function reload() {
+    if (!state) return;
+    restore();
+    if (!state.hidden.size) state.managing = false;
+    state.feed = normalize(state.source,state.reviews);
+    draw();
+  }
   function render(feed) {
     if (!state) {
       const root = el('aiContent');
-      const entries = read('read');
-      const revisions = Array.isArray(entries) ? entries.filter(pair=>Array.isArray(pair) && pair.length===2 &&
-        typeof pair[0]==='string' && typeof pair[1]==='string') : [];
       state = {lane:lanes[0],mode:'',filter:'',query:'',limit:pageSize,managing:false,
-        queueStatus:'pending',evidence:'',reviews:new Map(),
-        saved:new Set(strings(read('saved'))),hidden:new Set(strings(read('hidden'))),read:new Map(revisions)};
+        queueStatus:'pending',evidence:''};
+      restore();
       root.innerHTML = controls();
       for (const [name,handler] of Object.entries(handlers)) root.addEventListener(name,handler);
     }
     el('ai07-feedback').textContent = '';
+    state.source = feed;
     state.feed = normalize(feed,state.reviews);
+    if (typeof deskSync !== 'undefined') el('ai07-sync').textContent = deskSync.status();
     draw();
   }
   function clear() {
@@ -11192,9 +11219,130 @@ const ai07 = (() => {
     return state.feed.picks.filter(row=>row.time<=now && !state.hidden.has(row.id))
       .slice(0,5).filter(row=>readStatus(row)==='안 읽음');
   }
-  return {render,clear,setActive,unreadPicks};
+  return {render,reload,clear,setActive,unreadPicks};
 })();
 window.renderAI07 = ai07.render;
+
+// 기기 간 기록 동기화. 항목마다 [값, 바꾼 시각]을 두고 늦게 바꾼 쪽을 따른다. 삭제도 null로 남겨 되살아나지 않게 한다.
+// 키는 암호화 자료 안에서만 받아 메모리에 두고, 잠그면 지운다. 연결이 안 되면 기록은 기기에 남았다가 다음 연결 때 올라간다.
+const deskSync = (() => {
+  const journalKey = 'folio.sync.v1', keepMs = 120 * 86400000, pollMs = 30000;
+  const sets = {s:'folio.ai07.saved', h:'folio.ai07.hidden', e:'estateStarsV9'};
+  const maps = {r:'folio.ai07.read', c:'folio.ai07.checks'};
+  let link = null, session = 0, sha = '', busy = false, again = false, timer = 0, poll = 0, label = '';
+
+  const load = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+  const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+  const valid = (key,cell) => /^[shrce]:./.test(key) && Array.isArray(cell) && Number.isFinite(cell[1]);
+  function clean(raw) {
+    return Object.fromEntries(Object.entries(raw && typeof raw==='object' ? raw : {}).filter(([key,cell])=>valid(key,cell)));
+  }
+  function current() {
+    const out = {};
+    for (const [kind,key] of Object.entries(sets)) {
+      const list = load(key);
+      if (Array.isArray(list)) for (const id of list) if (typeof id==='string' && id) out[kind+':'+id] = 1;
+    }
+    for (const [kind,key] of Object.entries(maps)) {
+      const list = load(key);
+      if (Array.isArray(list)) for (const pair of list) if (Array.isArray(pair) && typeof pair[0]==='string' && pair[0]) out[kind+':'+pair[0]] = pair[1];
+    }
+    return out;
+  }
+  // 첫 연결의 기존 기록은 가장 오래된 시각(1)으로 넣어 다른 기기 기록과 합친다.
+  function scan(now) {
+    const saved = load(journalKey), first = !saved, log = clean(saved), here = current();
+    for (const key of new Set([...Object.keys(log),...Object.keys(here)])) {
+      const value = here[key] ?? null, before = log[key];
+      if (before ? !same(before[0],value) : value!==null) log[key] = [value, first ? 1 : Math.max(now,(before?.[1] || 0)+1)];
+    }
+    return log;
+  }
+  function merge(a,b,now) {
+    const out = {...a};
+    for (const [key,cell] of Object.entries(b)) {
+      const mine = out[key];
+      if (!mine || cell[1]>mine[1] || cell[1]===mine[1] && JSON.stringify(cell[0])>JSON.stringify(mine[0])) out[key] = cell;
+    }
+    for (const [key,[value,at]] of Object.entries(out)) if (at>1 && now-at>keepMs && (value===null || /^[rc]:/.test(key))) delete out[key];
+    return Object.fromEntries(Object.entries(out).sort(([x],[y])=>x<y ? -1 : 1));
+  }
+  function store(log) {
+    const before = current(), lists = {s:[],h:[],e:[],r:[],c:[]};
+    for (const [key,[value]] of Object.entries(log)) if (value!==null) lists[key[0]].push(key[0] in maps ? [key.slice(2),value] : key.slice(2));
+    for (const [kind,key] of Object.entries({...sets,...maps})) localStorage.setItem(key,JSON.stringify(lists[kind]));
+    localStorage.setItem(journalKey,JSON.stringify(log));
+    const after = current(), moved = [...new Set([...Object.keys(before),...Object.keys(after)])].filter(key=>!same(before[key],after[key]));
+    if (moved.some(key=>key[0]!=='e')) ai07.reload();
+    if (moved.some(key=>key[0]==='e')) reloadEstateStars();
+  }
+  const encode = text => { let out=''; for (const byte of new TextEncoder().encode(text)) out+=String.fromCharCode(byte); return btoa(out); };
+  const decode = text => new TextDecoder().decode(Uint8Array.from(atob(text.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+  const call = (target,init={}) => fetch('https://api.github.com/repos/'+target.repo+'/contents/state.json',{...init,cache:'no-store',
+    signal:AbortSignal.timeout(15000),headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+target.token}});
+  function show(text) {
+    label = text;
+    const node = document.getElementById('ai07-sync');
+    if (node) node.textContent = label;
+  }
+  async function run() {
+    if (!link) return;
+    if (busy) { again = true; return; }
+    busy = true;
+    const mine = session, target = link;
+    try {
+      for (let attempt=0; attempt<4; attempt++) {
+        const got = await call(target);
+        if (mine!==session) return;
+        if (!got.ok && got.status!==404) throw new Error(String(got.status));
+        const file = got.ok ? await got.json() : null;
+        if (mine!==session) return;
+        sha = file?.sha || '';
+        // 내용을 읽지 못하면 덮어쓰지 않고 멈춘다.
+        const remote = file ? JSON.parse(decode(file.content)) : {v:1,entries:{}};
+        if (remote?.v!==1 || !remote.entries || typeof remote.entries!=='object') throw new Error('format');
+        const theirs = clean(remote.entries), now = Date.now(), log = merge(scan(now),theirs,now);
+        store(log);
+        if (!same(log,merge(theirs,{},now))) {
+          const put = await call(target,{method:'PUT',body:JSON.stringify({message:'sync',content:encode(JSON.stringify({v:1,entries:log})),...(sha ? {sha} : {})})});
+          if (mine!==session) return;
+          if (put.status===409 || put.status===422) { await new Promise(done=>setTimeout(done,300+Math.random()*700)); if (mine!==session) return; continue; }
+          if (!put.ok) throw new Error(String(put.status));
+        }
+        show('기기 간 동기화 '+new Date().toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false})+' 완료');
+        return;
+      }
+      throw new Error('conflict');
+    } catch (error) {
+      if (mine===session) show(/^40[13]$/.test(error.message) ? '동기화 권한 확인 필요 · 이 기기에만 저장 중' : '동기화 대기 중 · 연결되면 다시 반영합니다');
+    } finally {
+      busy = false;
+      if (again) { again = false; run(); }
+    }
+  }
+  function changed() {
+    if (!link) return;
+    try { localStorage.setItem(journalKey,JSON.stringify(scan(Date.now()))); } catch { return; }
+    clearTimeout(timer);
+    timer = setTimeout(run,700);
+  }
+  function connect(value) {
+    if (typeof value?.token!=='string' || !/^\w[\w-]*\/\w[\w.-]*$/.test(value?.repo || '')) return;
+    const fresh = !link;
+    link = {repo:value.repo,token:value.token};
+    if (!fresh) return;
+    session++;
+    poll = setInterval(()=>{ if (!document.hidden) run(); },pollMs);
+    run();
+  }
+  function disconnect() {
+    session++;
+    link = null; label = ''; again = false;
+    clearTimeout(timer); clearInterval(poll);
+  }
+  document.addEventListener('visibilitychange',()=>{ clearTimeout(timer); run(); });
+  return {connect,disconnect,changed,status:()=>label};
+})();
 
 // Mark only the current elements. A refresh replaces them without inheriting motion.
 const wbMotion = (() => {
@@ -11690,6 +11838,7 @@ async function load(fromForm=false) {
       return;
     }
     reportRefresh(result);
+    if (!previewMode) deskSync.connect(data.sync);
     $('notice').querySelector('span').textContent = '';
     if (!previewMode && fromForm) saveDeviceChoice();
     $('gate-message').textContent = '';
@@ -11726,6 +11875,7 @@ function clearDashboard() {
   clearTimeout(reversalTimer);
   reversalTimer=0;
   clearCoin();
+  deskSync.disconnect();
   ai07.clear();
   clearWb6();
   guObserver?.disconnect();
