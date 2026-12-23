@@ -9,7 +9,7 @@
 <meta id="g2-chrome" name="theme-color" content="#f4f7fb">
 <meta name="format-detection" content="telephone=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.upbit.com/v1/ticker https://api.github.com/repos/megavj/money-dashboard/contents/d.json https://api.github.com/repos/megavj/desk-sync/contents/state.json; img-src data:; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%2310213d' d='M0 7h8l6 17-4 10Zm13 0h8l6 17-4 10Z'/%3E%3Cpath fill='%2300bb9b' d='M10 34 20 7h7L17 34Zm13 0L33 7h7L30 34Z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23fff0c4'/%3E%3Cstop offset='.5' stop-color='%23d9a441'/%3E%3Cstop offset='1' stop-color='%23f3d58d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' rx='21' fill='%2310203a'/%3E%3Cg transform='translate(0 10)'%3E%3Cpath fill='url(%23g)' d='M14 28L28 22V37L48 43L68 37V22L82 16V68L77 73H19L14 68ZM28 47V62H68V47L48 53Z'/%3E%3Cpath fill='%23fff4d2' d='M48 2Q50 16 60 18Q50 20 48 34Q46 20 36 18Q46 16 48 2Z'/%3E%3C/g%3E%3C/svg%3E">
 <title>부자노트 · 투자 대시보드</title>
 <style>
 /* Wealth Desk · 앱과 모든 상세 화면이 같은 테마를 상속한다. */
@@ -2503,12 +2503,38 @@ html[data-private] .estate-digest-high {display:none!important}
 #desk {min-height:100vh;margin-inline-start:var(--rail)}
 #desk .shell:not(.tab-list) {width:min(100%,1440px);padding-inline:var(--gutter)}
 #desk:has(#tabbar[hidden]) {margin-inline-start:0}
-.g2-brand {display:inline-block;flex:none;white-space:nowrap;font-size:27px;font-weight:800;line-height:1.2;letter-spacing:-.055em;color:var(--text)}
-.g2-brand .g2-brand-gold {color:#80590f}
-[data-theme=dark] .g2-brand .g2-brand-gold {color:#edcf94}
+.g2-brand {--nb-width:148px;display:inline-block;flex:none;line-height:0}
+:root {--nb-foil-a:#b27a1c;--nb-foil-b:#7c520e;--nb-foil-c:#c18a2b;--nb-ink:#14233c;--nb-facet:#ffffff2e;--nb-spark:#c18a2b;--nb-glint:#e0a52f}
+:root[data-theme=dark] {--nb-foil-a:#f8e3ac;--nb-foil-b:#cf9c43;--nb-foil-c:#fff0c6;--nb-ink:#f3ead7;--nb-facet:#6b4a1430;--nb-spark:#ffe7a6;--nb-glint:#fffaf0}
+.nb-foil-a {stop-color:var(--nb-foil-a)}
+.nb-foil-b {stop-color:var(--nb-foil-b)}
+.nb-foil-c {stop-color:var(--nb-foil-c)}
+.nb-logo {display:block;width:var(--nb-width);height:auto;aspect-ratio:408/124;overflow:visible}
+.nb-note {fill:var(--nb-ink)}
+.nb-note-facet {fill:var(--nb-facet)}
+.nb-rich-lit {fill:#fff3c838}
+.nb-rich-shade {fill:#3f250035}
+.nb-sweep {transform:translateX(-90px)}
+.nb-star {fill:var(--nb-spark);transform-box:fill-box;transform-origin:center}
+.nb-glint {fill:var(--nb-glint);opacity:0;transform-box:fill-box;transform-origin:center}
+/* 진입 애니메이션은 목록 첫 자리에 그대로 두어 호버가 끝날 때 다시 재생되지 않게 한다. */
+@media(prefers-reduced-motion:no-preference) {
+  .nb-sweep {animation:nb-sweep-in 1.5s cubic-bezier(.45,.05,.25,1) .3s 1}
+  .nb-star {animation:nb-star-in .9s ease-out .35s 1}
+  .nb-glint {animation:nb-glint-in .9s ease-out .35s 1}
+  .g2-brand:hover .nb-sweep {animation:nb-sweep-in 1.5s cubic-bezier(.45,.05,.25,1) .3s 1,nb-sweep-hover 1.2s cubic-bezier(.45,.05,.25,1) 1}
+  .g2-brand:hover .nb-star {animation:nb-star-in .9s ease-out .35s 1,nb-star-hover .8s ease-out 1}
+  .g2-brand:hover .nb-glint {animation:nb-glint-in .9s ease-out .35s 1,nb-glint-hover .8s ease-out 1}
+}
+@keyframes nb-sweep-in {from {transform:translateX(-90px)} to {transform:translateX(480px)}}
+@keyframes nb-sweep-hover {from {transform:translateX(-90px)} to {transform:translateX(480px)}}
+@keyframes nb-star-in {45% {transform:scale(1.22)}}
+@keyframes nb-star-hover {45% {transform:scale(1.22)}}
+@keyframes nb-glint-in {0%,100% {opacity:0;transform:scale(.3) rotate(-20deg)} 45% {opacity:1;transform:none}}
+@keyframes nb-glint-hover {0%,100% {opacity:0;transform:scale(.3) rotate(-20deg)} 45% {opacity:1;transform:none}}
 #gate {background:radial-gradient(ellipse at 25% 0,var(--accent-soft),transparent 56%),var(--bg)}
 #gate-form {border-radius:var(--radius);box-shadow:0 18px 72px #071e3910;max-width:100%;min-width:0}
-#gate-form .g2-brand {margin-bottom:10px}
+#gate-form .g2-brand {--nb-width:184px;margin-bottom:10px}
 #gate-form .unlock {border-radius:14px;min-height:49px}
 #gate-form fieldset {border-block:1px solid var(--line);padding-block:6px 16px;margin-block:22px 12px}
 #gate-form legend {padding-right:12px}
@@ -2572,7 +2598,7 @@ html[data-private] .estate-digest-high {display:none!important}
 @media(max-width:1220px){
   :root {--rail:182px;--gap:17px;--gutter:22px;--pad:20px}
   #desk #tabbar {padding-inline:12px}
-  #tabbar .g2-brand {font-size:24px;padding-left:4px}
+  #tabbar .g2-brand {--nb-width:134px;padding-left:4px}
   #tabbar .desk-tab {padding-inline:13px;gap:10px;font-size:15px}
   .tab-stock-prefix,.tab-schedule-suffix {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   #desk .header-actions {gap:6px}
@@ -2586,7 +2612,7 @@ html[data-private] .estate-digest-high {display:none!important}
   :root {--rail:0px;--gutter:20px;--pad:19px}
   html {scroll-padding-bottom:calc(102px + env(safe-area-inset-bottom,0px))}
   #desk {padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-  #desk .identity .g2-brand {display:inline-block;font-size:22px}
+  #desk .identity .g2-brand {--nb-width:min(120px,32vw);display:inline-block}
   #desk .identity h1 {display:flex;align-items:center;gap:12px;font-size:20px}
   #desk #tabbar {
     inset:auto max(11px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(11px,env(safe-area-inset-left,0px));
@@ -3403,6 +3429,16 @@ html[data-private] #hybrid-summary :is(.g2-assets,#g2-market){display:none!impor
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <linearGradient id="nb-foil" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="204" y2="120"><stop class="nb-foil-a"/><stop class="nb-foil-b" offset=".3"/><stop class="nb-foil-a" offset=".52"/><stop class="nb-foil-c" offset=".7"/><stop class="nb-foil-b" offset="1"/></linearGradient>
+    <linearGradient id="nb-light"><stop stop-color="#e2a93d" stop-opacity="0"/><stop offset=".3" stop-color="#e8b44f" stop-opacity=".8"/><stop offset=".5" stop-color="#fffdf3"/><stop offset=".7" stop-color="#e8b44f" stop-opacity=".8"/><stop offset="1" stop-color="#e2a93d" stop-opacity="0"/></linearGradient>
+    <path id="nb-rich" d="M14 28L28 22V37L48 43L68 37V22L82 16V68L77 73H19L14 68ZM28 47V62H68V47L48 53ZM6 82H94V91L90 95H55V114L41 120V95H2V86ZM104 34L108 30H162V39L158 43H140V54L164 96L153 104L133 72L113 106L102 98L126 56V43H104ZM172 22L186 16V60H204V69L200 73H186V114L172 120Z"/>
+    <path id="nb-rich-lit" d="M14 28L21 25V73H19L14 68ZM28 37L48 43V53L28 47ZM48 62H68L77 73H48ZM126 56L129.500 64L107.500 102L102 98ZM172 22L179 19V117L172 120Z"/>
+    <path id="nb-rich-shade" d="M75 19L82 16V68L77 73H75ZM48 43L68 37V47L48 53ZM48 95H55V114L48 117ZM140 54L164 96L158.500 100L136.500 63ZM179 73H186V114L179 117Z"/>
+    <path id="nb-note" d="M226 28L240 22V52H296V61L292 65H231L226 60ZM253 79L267 73V102H308V111L304 115H212V106L216 102H253ZM328 30L334 24H396V32L392 36H342V47H388V54L384 58H342V70H396V78L392 82H333L328 77ZM320 102H404V111L400 115H316V106Z"/>
+    <path id="nb-note-facet" d="M233 25L240 22V52L233 59ZM260 76L267 73V102H260ZM328 30L334 24H335V82H333L328 77Z"/>
+    <clipPath id="nb-clip"><use href="#nb-rich"/><use href="#nb-note"/></clipPath>
+  </defs>
   <symbol id="g2-engrave" viewBox="0 0 520 220" preserveAspectRatio="xMaxYMin slice">
     <defs>
       <linearGradient id="g2-gold"><stop stop-color="#60e1c5" stop-opacity="0"/><stop offset=".58" stop-color="#f7d89e" stop-opacity=".55"/><stop offset="1" stop-color="#f9e6b9"/></linearGradient>
@@ -3438,7 +3474,7 @@ html[data-private] #hybrid-summary :is(.g2-assets,#g2-market){display:none!impor
 </svg>
 <div id="gate" class="gate" hidden>
   <form id="gate-form" class="gate-box">
-    <span class="g2-brand"><span class="g2-brand-gold">부자</span>노트</span>
+    <span class="g2-brand"><svg class="nb-logo" role="img" aria-label="부자노트" viewBox="0 0 408 124" focusable="false"><use href="#nb-rich" fill="url(#nb-foil)"/><use href="#nb-rich-lit" class="nb-rich-lit"/><use href="#nb-rich-shade" class="nb-rich-shade"/><use href="#nb-note" class="nb-note"/><use href="#nb-note-facet" class="nb-note-facet"/><g clip-path="url(#nb-clip)"><g class="nb-sweep"><rect y="-10" width="56" height="150" transform="skewX(-22)" fill="url(#nb-light)"/></g></g><path class="nb-star" d="M48 2Q50 16 60 18Q50 20 48 34Q46 20 36 18Q46 16 48 2Z"/><path class="nb-glint" d="M48-5Q48.6 17.4 72 18Q48.6 18.6 48 41Q47.4 18.6 24 18Q47.4 17.4 48-5Z"/></svg></span>
     <p>비밀문구를 입력해 투자 현황을 확인하세요.</p>
     <label for="password">비밀문구</label><input type="password" id="password" autocomplete="current-password" required aria-describedby="caps-note gate-message"><p id="caps-note" class="gate-caps" role="status"></p>
     <fieldset class="device-choice"><legend>기기 선택</legend>
@@ -3458,7 +3494,7 @@ html[data-private] #hybrid-summary :is(.g2-assets,#g2-market){display:none!impor
   <header class="mast">
     <div class="mast-inner shell">
       <div class="identity">
-        <h1><span class="g2-brand"><span class="g2-brand-gold">부자</span>노트</span><span id="g2-title">자산 요약</span></h1>
+        <h1><span class="g2-brand"><svg class="nb-logo" role="img" aria-label="부자노트" viewBox="0 0 408 124" focusable="false"><use href="#nb-rich" fill="url(#nb-foil)"/><use href="#nb-rich-lit" class="nb-rich-lit"/><use href="#nb-rich-shade" class="nb-rich-shade"/><use href="#nb-note" class="nb-note"/><use href="#nb-note-facet" class="nb-note-facet"/><g clip-path="url(#nb-clip)"><g class="nb-sweep"><rect y="-10" width="56" height="150" transform="skewX(-22)" fill="url(#nb-light)"/></g></g><path class="nb-star" d="M48 2Q50 16 60 18Q50 20 48 34Q46 20 36 18Q46 16 48 2Z"/><path class="nb-glint" d="M48-5Q48.6 17.4 72 18Q48.6 18.6 48 41Q47.4 18.6 24 18Q47.4 17.4 48-5Z"/></svg></span><span id="g2-title">자산 요약</span></h1>
         <span id="sample-label" class="meta-tag" hidden>미리보기</span>
       </div>
       <div class="header-tools">
@@ -3478,7 +3514,7 @@ html[data-private] #hybrid-summary :is(.g2-assets,#g2-market){display:none!impor
   </header>
   <div class="shell headline" id="headline" hidden><p id="headline-text"></p><div id="headline-when" class="hl-links" role="group" aria-label="브리핑 바로가기"></div></div>
   <nav class="desk-tabs" id="tabbar" aria-label="현황판" hidden>
-    <span class="g2-brand"><span class="g2-brand-gold">부자</span>노트</span>
+    <span class="g2-brand"><svg class="nb-logo" role="img" aria-label="부자노트" viewBox="0 0 408 124" focusable="false"><use href="#nb-rich" fill="url(#nb-foil)"/><use href="#nb-rich-lit" class="nb-rich-lit"/><use href="#nb-rich-shade" class="nb-rich-shade"/><use href="#nb-note" class="nb-note"/><use href="#nb-note-facet" class="nb-note-facet"/><g clip-path="url(#nb-clip)"><g class="nb-sweep"><rect y="-10" width="56" height="150" transform="skewX(-22)" fill="url(#nb-light)"/></g></g><path class="nb-star" d="M48 2Q50 16 60 18Q50 20 48 34Q46 20 36 18Q46 16 48 2Z"/><path class="nb-glint" d="M48-5Q48.6 17.4 72 18Q48.6 18.6 48 41Q47.4 18.6 24 18Q47.4 17.4 48-5Z"/></svg></span>
     <div class="tab-row"><div class="shell tab-list" id="g2-tabs" role="tablist" aria-label="현황판 보기">
       <button type="button" role="tab" class="desk-tab" id="tab-summary" aria-controls="page-summary" aria-selected="true">요약</button>
       <button type="button" role="tab" class="desk-tab" id="tab-news" aria-controls="page-news" aria-selected="false" tabindex="-1">뉴스<span class="tab-badge" role="img" id="bad-count" hidden></span></button>
