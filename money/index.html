@@ -10,7 +10,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.upbit.com/v1/ticker https://api.github.com/repos/megavj/money-dashboard/contents/d.json https://api.github.com/repos/megavj/desk-sync/contents/state.json; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%2310213d' d='M0 7h8l6 17-4 10Zm13 0h8l6 17-4 10Z'/%3E%3Cpath fill='%2300bb9b' d='M10 34 20 7h7L17 34Zm13 0L33 7h7L30 34Z'/%3E%3C/svg%3E">
-<title>Wealth Desk · 투자 대시보드</title>
+<title>부자노트 · 투자 대시보드</title>
 <style>
 /* Wealth Desk · 앱과 모든 상세 화면이 같은 테마를 상속한다. */
 :root {
@@ -2503,8 +2503,9 @@ html[data-private] .estate-digest-high {display:none!important}
 #desk {min-height:100vh;margin-inline-start:var(--rail)}
 #desk .shell:not(.tab-list) {width:min(100%,1440px);padding-inline:var(--gutter)}
 #desk:has(#tabbar[hidden]) {margin-inline-start:0}
-.g2-brand {display:inline-flex;align-items:center;gap:9px;white-space:nowrap;font-size:23px;font-weight:760;line-height:1.2;letter-spacing:-.06em;color:var(--text)}
-.g2-brand svg {width:38px;height:38px;flex:none}
+.g2-brand {display:inline-block;flex:none;white-space:nowrap;font-size:27px;font-weight:800;line-height:1.2;letter-spacing:-.055em;color:var(--text)}
+.g2-brand .g2-brand-gold {color:#80590f}
+[data-theme=dark] .g2-brand .g2-brand-gold {color:#edcf94}
 #gate {background:radial-gradient(ellipse at 25% 0,var(--accent-soft),transparent 56%),var(--bg)}
 #gate-form {border-radius:var(--radius);box-shadow:0 18px 72px #071e3910;max-width:100%;min-width:0}
 #gate-form .g2-brand {margin-bottom:10px}
@@ -2571,8 +2572,7 @@ html[data-private] .estate-digest-high {display:none!important}
 @media(max-width:1220px){
   :root {--rail:182px;--gap:17px;--gutter:22px;--pad:20px}
   #desk #tabbar {padding-inline:12px}
-  #tabbar .g2-brand {font-size:20px;gap:7px;padding-left:4px}
-  #tabbar .g2-brand svg {width:32px;height:32px}
+  #tabbar .g2-brand {font-size:24px;padding-left:4px}
   #tabbar .desk-tab {padding-inline:13px;gap:10px;font-size:15px}
   .tab-stock-prefix,.tab-schedule-suffix {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   #desk .header-actions {gap:6px}
@@ -2586,9 +2586,8 @@ html[data-private] .estate-digest-high {display:none!important}
   :root {--rail:0px;--gutter:20px;--pad:19px}
   html {scroll-padding-bottom:calc(102px + env(safe-area-inset-bottom,0px))}
   #desk {padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-  #desk .identity .g2-brand {display:inline-flex;font-size:21px;gap:7px}
+  #desk .identity .g2-brand {display:inline-block;font-size:22px}
   #desk .identity h1 {display:flex;align-items:center;gap:12px;font-size:20px}
-  #desk .g2-brand svg {width:30px;height:30px}
   #desk #tabbar {
     inset:auto max(11px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(11px,env(safe-area-inset-left,0px));
     width:auto;max-width:570px;overflow:visible;margin-inline:auto;padding:6px 7px;
@@ -3404,10 +3403,6 @@ html[data-private] #hybrid-summary :is(.g2-assets,#g2-market){display:none!impor
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-  <symbol id="brand-glyph" viewBox="0 0 40 40">
-    <path fill="currentColor" d="M0 7h8l6 17-4 10Zm13 0h8l6 17-4 10Z"/>
-    <path fill="#00bb9b" d="M10 34 20 7h7L17 34Zm13 0L33 7h7L30 34Z"/>
-  </symbol>
   <symbol id="g2-engrave" viewBox="0 0 520 220" preserveAspectRatio="xMaxYMin slice">
     <defs>
       <linearGradient id="g2-gold"><stop stop-color="#60e1c5" stop-opacity="0"/><stop offset=".58" stop-color="#f7d89e" stop-opacity=".55"/><stop offset="1" stop-color="#f9e6b9"/></linearGradient>
@@ -3443,7 +3438,7 @@ html[data-private] #hybrid-summary :is(.g2-assets,#g2-market){display:none!impor
 </svg>
 <div id="gate" class="gate" hidden>
   <form id="gate-form" class="gate-box">
-    <span class="g2-brand"><svg aria-hidden="true"><use href="#brand-glyph"/></svg>Wealth Desk</span>
+    <span class="g2-brand"><span class="g2-brand-gold">부자</span>노트</span>
     <p>비밀문구를 입력해 투자 현황을 확인하세요.</p>
     <label for="password">비밀문구</label><input type="password" id="password" autocomplete="current-password" required aria-describedby="caps-note gate-message"><p id="caps-note" class="gate-caps" role="status"></p>
     <fieldset class="device-choice"><legend>기기 선택</legend>
@@ -3463,7 +3458,7 @@ html[data-private] #hybrid-summary :is(.g2-assets,#g2-market){display:none!impor
   <header class="mast">
     <div class="mast-inner shell">
       <div class="identity">
-        <h1><span class="g2-brand"><svg aria-hidden="true"><use href="#brand-glyph"/></svg>Wealth Desk</span><span id="g2-title">자산 요약</span></h1>
+        <h1><span class="g2-brand"><span class="g2-brand-gold">부자</span>노트</span><span id="g2-title">자산 요약</span></h1>
         <span id="sample-label" class="meta-tag" hidden>미리보기</span>
       </div>
       <div class="header-tools">
@@ -3483,7 +3478,7 @@ html[data-private] #hybrid-summary :is(.g2-assets,#g2-market){display:none!impor
   </header>
   <div class="shell headline" id="headline" hidden><p id="headline-text"></p><div id="headline-when" class="hl-links" role="group" aria-label="브리핑 바로가기"></div></div>
   <nav class="desk-tabs" id="tabbar" aria-label="현황판" hidden>
-    <span class="g2-brand"><svg aria-hidden="true"><use href="#brand-glyph"/></svg>Wealth Desk</span>
+    <span class="g2-brand"><span class="g2-brand-gold">부자</span>노트</span>
     <div class="tab-row"><div class="shell tab-list" id="g2-tabs" role="tablist" aria-label="현황판 보기">
       <button type="button" role="tab" class="desk-tab" id="tab-summary" aria-controls="page-summary" aria-selected="true">요약</button>
       <button type="button" role="tab" class="desk-tab" id="tab-news" aria-controls="page-news" aria-selected="false" tabindex="-1">뉴스<span class="tab-badge" role="img" id="bad-count" hidden></span></button>
