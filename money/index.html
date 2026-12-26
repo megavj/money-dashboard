@@ -9,7 +9,7 @@
 <meta id="g2-chrome" name="theme-color" content="#f4f7fb">
 <meta name="format-detection" content="telephone=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.upbit.com/v1/ticker https://api.github.com/repos/megavj/money-dashboard/contents/d.json https://api.github.com/repos/megavj/desk-sync/contents/state.json; img-src data:; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23fff0c4'/%3E%3Cstop offset='.5' stop-color='%23d9a441'/%3E%3Cstop offset='1' stop-color='%23f3d58d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' rx='21' fill='%2310203a'/%3E%3Cg transform='translate(0 10)'%3E%3Cpath fill='url(%23g)' d='M14 28L28 22V37L48 43L68 37V22L82 16V68L77 73H19L14 68ZM28 47V62H68V47L48 53Z'/%3E%3Cpath fill='%23fff4d2' d='M48 2Q50 16 60 18Q50 20 48 34Q46 20 36 18Q46 16 48 2Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M26.8 11.6L2.4 36L29.3 36Z' fill='%230f9d7f' stroke='%230f9d7f' stroke-width='.6' stroke-linejoin='round'/%3E%3Cpath d='M26.8 11.6L50 11.6L29.3 36Z' fill='%2358dcb8' stroke='%2358dcb8' stroke-width='.6' stroke-linejoin='round'/%3E%3Cpath d='M50 11.6L29.3 36L70.7 36Z' fill='%23b9f7e2' stroke='%23b9f7e2' stroke-width='.6' stroke-linejoin='round'/%3E%3Cpath d='M50 11.6L73.2 11.6L70.7 36Z' fill='%232fc49d' stroke='%232fc49d' stroke-width='.6' stroke-linejoin='round'/%3E%3Cpath d='M73.2 11.6L97.6 36L70.7 36Z' fill='%230b7f69' stroke='%230b7f69' stroke-width='.6' stroke-linejoin='round'/%3E%3Cpath d='M2.4 36L29.3 36L50 88.4Z' fill='%230a6b5a'/%3E%3Cpath d='M29.3 36L70.7 36L50 88.4Z' fill='%2323b28d' stroke='%2323b28d' stroke-width='.6' stroke-linejoin='round'/%3E%3Cpath d='M97.6 36L70.7 36L50 88.4Z' fill='%230a5a4e'/%3E%3Cpath d='M50 36L70.7 36L50 88.4Z' fill='%237cebca' opacity='.55'/%3E%3Cpath d='M48.5 36H51.5L50 81.1Z' fill='%23f2fffb'/%3E%3C/svg%3E">
 <title>부자노트 · 투자 대시보드</title>
 <style>
 /* Wealth Desk · 앱과 모든 상세 화면이 같은 테마를 상속한다. */
@@ -2504,37 +2504,24 @@ html[data-private] .estate-digest-high {display:none!important}
 #desk .shell:not(.tab-list) {width:min(100%,1440px);padding-inline:var(--gutter)}
 #desk:has(#tabbar[hidden]) {margin-inline-start:0}
 .g2-brand {--nb-width:148px;display:inline-block;flex:none;line-height:0}
-:root {--nb-foil-a:#b27a1c;--nb-foil-b:#7c520e;--nb-foil-c:#c18a2b;--nb-ink:#14233c;--nb-facet:#ffffff2e;--nb-spark:#c18a2b;--nb-glint:#e0a52f}
-:root[data-theme=dark] {--nb-foil-a:#f8e3ac;--nb-foil-b:#cf9c43;--nb-foil-c:#fff0c6;--nb-ink:#f3ead7;--nb-facet:#6b4a1430;--nb-spark:#ffe7a6;--nb-glint:#fffaf0}
-.nb-foil-a {stop-color:var(--nb-foil-a)}
-.nb-foil-b {stop-color:var(--nb-foil-b)}
-.nb-foil-c {stop-color:var(--nb-foil-c)}
-.nb-logo {display:block;width:var(--nb-width);height:auto;aspect-ratio:408/124;overflow:visible}
-.nb-note {fill:var(--nb-ink)}
-.nb-note-facet {fill:var(--nb-facet)}
-.nb-rich-lit {fill:#fff3c838}
-.nb-rich-shade {fill:#3f250035}
+:root {--nb-ink:#0b2f2b;--nb-deep-l:#0a6b5a;--nb-deep-r:#064c43}
+:root[data-theme=dark] {--nb-ink:#effdf8;--nb-deep-l:#0d7a67;--nb-deep-r:#0a6354}
+.nb-logo {display:block;width:var(--nb-width);height:auto;aspect-ratio:358.6/84;overflow:visible}
+.nb-word {fill:var(--nb-ink)}
+.nb-deep-l {fill:var(--nb-deep-l)}
+.nb-deep-r {fill:var(--nb-deep-r)}
 .nb-sweep {transform:translateX(-90px)}
-.nb-star {fill:var(--nb-spark);transform-box:fill-box;transform-origin:center}
-.nb-glint {fill:var(--nb-glint);opacity:0;transform-box:fill-box;transform-origin:center}
 /* 진입 애니메이션은 목록 첫 자리에 그대로 두어 호버가 끝날 때 다시 재생되지 않게 한다. */
 @media(prefers-reduced-motion:no-preference) {
   .nb-sweep {animation:nb-sweep-in 1.5s cubic-bezier(.45,.05,.25,1) .3s 1}
-  .nb-star {animation:nb-star-in .9s ease-out .35s 1}
-  .nb-glint {animation:nb-glint-in .9s ease-out .35s 1}
   .g2-brand:hover .nb-sweep {animation:nb-sweep-in 1.5s cubic-bezier(.45,.05,.25,1) .3s 1,nb-sweep-hover 1.2s cubic-bezier(.45,.05,.25,1) 1}
-  .g2-brand:hover .nb-star {animation:nb-star-in .9s ease-out .35s 1,nb-star-hover .8s ease-out 1}
-  .g2-brand:hover .nb-glint {animation:nb-glint-in .9s ease-out .35s 1,nb-glint-hover .8s ease-out 1}
 }
-@keyframes nb-sweep-in {from {transform:translateX(-90px)} to {transform:translateX(480px)}}
-@keyframes nb-sweep-hover {from {transform:translateX(-90px)} to {transform:translateX(480px)}}
-@keyframes nb-star-in {45% {transform:scale(1.22)}}
-@keyframes nb-star-hover {45% {transform:scale(1.22)}}
-@keyframes nb-glint-in {0%,100% {opacity:0;transform:scale(.3) rotate(-20deg)} 45% {opacity:1;transform:none}}
-@keyframes nb-glint-hover {0%,100% {opacity:0;transform:scale(.3) rotate(-20deg)} 45% {opacity:1;transform:none}}
+@keyframes nb-sweep-in {from {transform:translateX(-90px)} to {transform:translateX(440px)}}
+@keyframes nb-sweep-hover {from {transform:translateX(-90px)} to {transform:translateX(440px)}}
 #gate {background:radial-gradient(ellipse at 25% 0,var(--accent-soft),transparent 56%),var(--bg)}
 #gate-form {border-radius:var(--radius);box-shadow:0 18px 72px #071e3910;max-width:100%;min-width:0}
-#gate-form .g2-brand {--nb-width:184px;margin-bottom:10px}
+#gate-form .g2-brand {--nb-width:208px;margin-bottom:8px}
+#gate-form .nb-tag {margin:0 0 18px;color:var(--accent);font-size:15px;font-weight:600;letter-spacing:-.01em}
 #gate-form .unlock {border-radius:14px;min-height:49px}
 #gate-form fieldset {border-block:1px solid var(--line);padding-block:6px 16px;margin-block:22px 12px}
 #gate-form legend {padding-right:12px}
@@ -2612,7 +2599,7 @@ html[data-private] .estate-digest-high {display:none!important}
   :root {--rail:0px;--gutter:20px;--pad:19px}
   html {scroll-padding-bottom:calc(102px + env(safe-area-inset-bottom,0px))}
   #desk {padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-  #desk .identity .g2-brand {--nb-width:min(120px,32vw);display:inline-block}
+  #desk .identity .g2-brand {--nb-width:min(129px,33vw);display:inline-block}
   #desk .identity h1 {display:flex;align-items:center;gap:12px;font-size:20px}
   #desk #tabbar {
     inset:auto max(11px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(11px,env(safe-area-inset-left,0px));
@@ -3448,14 +3435,10 @@ html[data-private] #hybrid-summary :is(.g2-assets,#g2-market){display:none!impor
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
   <defs>
-    <linearGradient id="nb-foil" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="204" y2="120"><stop class="nb-foil-a"/><stop class="nb-foil-b" offset=".3"/><stop class="nb-foil-a" offset=".52"/><stop class="nb-foil-c" offset=".7"/><stop class="nb-foil-b" offset="1"/></linearGradient>
-    <linearGradient id="nb-light"><stop stop-color="#e2a93d" stop-opacity="0"/><stop offset=".3" stop-color="#e8b44f" stop-opacity=".8"/><stop offset=".5" stop-color="#fffdf3"/><stop offset=".7" stop-color="#e8b44f" stop-opacity=".8"/><stop offset="1" stop-color="#e2a93d" stop-opacity="0"/></linearGradient>
-    <path id="nb-rich" d="M14 28L28 22V37L48 43L68 37V22L82 16V68L77 73H19L14 68ZM28 47V62H68V47L48 53ZM6 82H94V91L90 95H55V114L41 120V95H2V86ZM104 34L108 30H162V39L158 43H140V54L164 96L153 104L133 72L113 106L102 98L126 56V43H104ZM172 22L186 16V60H204V69L200 73H186V114L172 120Z"/>
-    <path id="nb-rich-lit" d="M14 28L21 25V73H19L14 68ZM28 37L48 43V53L28 47ZM48 62H68L77 73H48ZM126 56L129.500 64L107.500 102L102 98ZM172 22L179 19V117L172 120Z"/>
-    <path id="nb-rich-shade" d="M75 19L82 16V68L77 73H75ZM48 43L68 37V47L48 53ZM48 95H55V114L48 117ZM140 54L164 96L158.500 100L136.500 63ZM179 73H186V114L179 117Z"/>
-    <path id="nb-note" d="M226 28L240 22V52H296V61L292 65H231L226 60ZM253 79L267 73V102H308V111L304 115H212V106L216 102H253ZM328 30L334 24H396V32L392 36H342V47H388V54L384 58H342V70H396V78L392 82H333L328 77ZM320 102H404V111L400 115H316V106Z"/>
-    <path id="nb-note-facet" d="M233 25L240 22V52L233 59ZM260 76L267 73V102H260ZM328 30L334 24H335V82H333L328 77Z"/>
-    <clipPath id="nb-clip"><use href="#nb-rich"/><use href="#nb-note"/></clipPath>
+    <linearGradient id="nb-light"><stop stop-color="#7cebca" stop-opacity="0"/><stop offset=".3" stop-color="#a6f5dc" stop-opacity=".8"/><stop offset=".5" stop-color="#fbfffd"/><stop offset=".7" stop-color="#a6f5dc" stop-opacity=".8"/><stop offset="1" stop-color="#7cebca" stop-opacity="0"/></linearGradient>
+    <g id="nb-gem"><path d="M26.8 11.6L2.4 36L29.3 36Z" fill="#0f9d7f" stroke="#0f9d7f" stroke-width=".6" stroke-linejoin="round"/><path d="M26.8 11.6L50 11.6L29.3 36Z" fill="#58dcb8" stroke="#58dcb8" stroke-width=".6" stroke-linejoin="round"/><path d="M50 11.6L29.3 36L70.7 36Z" fill="#b9f7e2" stroke="#b9f7e2" stroke-width=".6" stroke-linejoin="round"/><path d="M50 11.6L73.2 11.6L70.7 36Z" fill="#2fc49d" stroke="#2fc49d" stroke-width=".6" stroke-linejoin="round"/><path d="M73.2 11.6L97.6 36L70.7 36Z" fill="#0b7f69" stroke="#0b7f69" stroke-width=".6" stroke-linejoin="round"/><path d="M2.4 36L29.3 36L50 88.4Z" class="nb-deep-l"/><path d="M29.3 36L70.7 36L50 88.4Z" fill="#23b28d" stroke="#23b28d" stroke-width=".6" stroke-linejoin="round"/><path d="M97.6 36L70.7 36L50 88.4Z" class="nb-deep-r"/><path d="M50 36L70.7 36L50 88.4Z" fill="#7cebca" opacity=".55"/><path d="M48.5 36H51.5L50 81.1Z" fill="#f2fffb"/></g>
+    <path id="nb-word" transform="translate(114.22 72.88)" d="M15.84 -37.37V-42.31H45.39V-37.37ZM12.58 -23.05Q11.71 -22.99 11.71 -23.86V-46.41L11.49 -48.74Q11.32 -49.61 12.24 -49.61H18.67Q19.54 -49.61 19.22 -48.81Q19.01 -48.32 18.82 -47.88Q18.62 -47.43 18.33 -46.98V-25.11Q18.33 -24.17 17.74 -23.76Q17.14 -23.36 15.38 -23.25L12.58 -23.05ZM43.77 -23.05Q42.9 -22.99 42.9 -23.86V-46.41L42.68 -48.74Q42.62 -49.61 43.49 -49.61H49.85Q50.72 -49.61 50.4 -48.81Q50.19 -48.32 49.96 -47.88Q49.73 -47.43 49.51 -46.98V-25.11Q49.51 -24.17 48.92 -23.76Q48.32 -23.36 46.56 -23.25L43.77 -23.05ZM15.84 -24.96V-29.94H45.22V-24.96ZM4.03 -12.02Q3.16 -11.99 2.91 -12.81L1.84 -17.05Q1.72 -17.53 1.85 -17.7Q1.98 -17.87 2.46 -17.85Q5.88 -17.66 10.16 -17.55Q14.44 -17.44 19.2 -17.36Q23.95 -17.28 28.89 -17.27Q33.82 -17.27 38.56 -17.31Q43.3 -17.35 47.53 -17.44Q51.77 -17.53 55.13 -17.69L52.11 -16.56L55.55 -19.25Q55.96 -19.58 56.22 -19.56Q56.49 -19.53 56.77 -19.13Q57.54 -18.01 58.31 -16.56Q59.08 -15.1 59.63 -13.58Q59.83 -12.94 59.78 -12.63Q59.73 -12.32 59.22 -12.25Q58.71 -12.18 57.52 -12.2Q52.13 -12.3 46.17 -12.37Q40.21 -12.43 34.2 -12.42Q28.19 -12.4 22.59 -12.36Q16.98 -12.32 12.22 -12.23Q7.46 -12.14 4.03 -12.02ZM28.14 6.82Q27.27 6.87 27.27 6.01V-15.13H34.35V4.86Q34.35 5.81 33.75 6.18Q33.16 6.56 31.4 6.68L28.14 6.82ZM65.26 -6.23Q64.59 -5.76 64.02 -6.32L61.69 -8.69Q61.4 -9.03 61.4 -9.26Q61.4 -9.5 61.81 -9.77Q64.93 -12.17 67.83 -15.59Q70.74 -19.02 73.05 -23.18Q75.37 -27.35 76.8 -32.07Q78.23 -36.8 78.39 -41.81L85.63 -41.91Q85.47 -37.99 84.28 -33.88Q83.09 -29.78 81.12 -25.76Q79.16 -21.75 76.61 -18.09Q74.06 -14.42 71.17 -11.4Q68.28 -8.38 65.26 -6.23ZM93.07 -6.91Q92.54 -6.92 92.28 -7.1Q92.02 -7.27 91.74 -7.64Q90.6 -9.61 89.02 -11.81Q87.44 -14.02 85.64 -16.23Q83.84 -18.43 82.01 -20.49Q80.17 -22.55 78.53 -24.17L80.21 -27.48Q82.2 -26.17 84.58 -24.4Q86.95 -22.64 89.28 -20.68Q91.6 -18.72 93.56 -16.76Q95.52 -14.8 96.68 -13.11Q97.84 -11.42 97.85 -10.27Q97.86 -9.28 97.24 -8.49Q96.63 -7.7 95.56 -7.3Q94.48 -6.9 93.07 -6.91ZM66.65 -40.14Q65.78 -40.08 65.53 -40.95L64.67 -44.45Q64.49 -44.98 64.63 -45.15Q64.76 -45.32 65.23 -45.25Q67.7 -45.12 70.74 -45.02Q73.78 -44.92 77.16 -44.89Q80.55 -44.85 83.92 -44.89Q87.28 -44.93 90.37 -45.04Q93.45 -45.14 95.91 -45.28L92.42 -44.67L95.72 -46.24Q96.19 -46.45 96.4 -46.35Q96.6 -46.25 96.85 -45.83Q97.32 -44.88 97.72 -43.8Q98.12 -42.72 98.4 -41.64Q98.56 -41 98.48 -40.69Q98.4 -40.37 97.89 -40.3Q97.38 -40.23 96.2 -40.25Q92.08 -40.4 87.87 -40.46Q83.67 -40.53 79.72 -40.52Q75.78 -40.52 72.43 -40.41Q69.09 -40.3 66.65 -40.14ZM104.44 6.74Q103.57 6.8 103.57 5.93V-48.7L103.48 -51.71Q103.41 -52.58 104.28 -52.58H111.02Q111.9 -52.58 111.6 -51.78Q111.32 -51.21 110.99 -50.64Q110.67 -50.08 110.31 -49.55V4.78Q110.31 5.72 109.71 6.1Q109.11 6.48 107.35 6.6L104.44 6.74ZM107.32 -20.66V-25.32H114.66L117.68 -27.03Q118.48 -27.5 118.81 -26.69Q119.31 -25.56 119.69 -23.99Q120.07 -22.42 120.26 -21.12Q120.43 -20.25 119.56 -20.26ZM136.26 -25.63Q138.68 -25.58 141.87 -25.56Q145.06 -25.54 148.55 -25.63Q152.03 -25.73 155.45 -25.89Q158.86 -26.05 161.77 -26.26Q164.69 -26.46 166.68 -26.72L162.34 -24.48L166.95 -27.79Q167.37 -28.12 167.63 -28.11Q167.89 -28.1 168.29 -27.76Q169.36 -26.83 170.33 -25.5Q171.3 -24.16 172.03 -22.69Q172.47 -21.83 172.21 -21.57Q171.94 -21.31 170.14 -21.17Q167.03 -20.98 163.31 -20.86Q159.6 -20.74 155.69 -20.68Q151.79 -20.63 148.1 -20.6Q144.41 -20.58 141.38 -20.65Q138.35 -20.71 136.46 -20.84ZM131.15 -19.03Q130.28 -18.97 130.28 -19.84V-43.63L130.05 -46.59Q129.98 -47.46 130.85 -47.46H137.91Q138.79 -47.46 138.43 -46.67L137.28 -44.18V-21.2Q137.28 -20.25 136.68 -19.82Q136.08 -19.38 134.32 -19.25L131.15 -19.03ZM123.72 -0.58Q122.85 -0.54 122.6 -1.37L121.53 -5.58Q121.41 -6.11 121.55 -6.28Q121.68 -6.45 122.15 -6.37Q125.58 -6.24 129.86 -6.1Q134.14 -5.97 138.91 -5.91Q143.67 -5.86 148.57 -5.85Q153.47 -5.85 158.21 -5.89Q162.95 -5.93 167.17 -6.02Q171.4 -6.11 174.74 -6.27L171.8 -5.14L175.24 -7.89Q175.64 -8.22 175.91 -8.16Q176.17 -8.11 176.46 -7.71Q177.22 -6.59 178 -5.1Q178.77 -3.61 179.32 -2.08Q179.52 -1.44 179.47 -1.13Q179.42 -0.82 178.91 -0.75Q178.4 -0.69 177.22 -0.71Q171.82 -0.81 165.87 -0.87Q159.92 -0.94 153.91 -0.95Q147.89 -0.96 142.26 -0.92Q136.63 -0.88 131.89 -0.79Q127.15 -0.7 123.72 -0.58ZM146.86 -3.17 146.64 -14.05 146.49 -17.15Q146.48 -18.02 147.35 -18.02H153.66Q154.19 -18.02 154.3 -17.85Q154.41 -17.68 154.28 -17.21Q154.21 -16.91 154.06 -16.61Q153.9 -16.31 153.72 -16.03L153.47 -3.17ZM193.84 -15.62Q192.98 -15.64 192.98 -16.5V-44.86H199.8V-17.13Q199.8 -16.27 198.93 -16.07Q198.07 -15.93 197.18 -15.84Q196.28 -15.76 195.45 -15.72Q194.61 -15.68 193.84 -15.62ZM196.9 -21.78Q198.69 -21.73 201.86 -21.72Q205.03 -21.7 208.97 -21.72Q212.92 -21.74 216.98 -21.86Q221.04 -21.98 224.67 -22.22Q228.3 -22.46 230.81 -22.85L226.12 -20.49L231.04 -23.83Q231.77 -24.24 232.44 -23.75Q233.56 -22.8 234.46 -21.62Q235.36 -20.45 236.06 -19Q236.49 -18.12 236.22 -17.86Q235.95 -17.6 234.15 -17.46Q230.2 -17.23 225.75 -17.1Q221.3 -16.98 216.84 -16.92Q212.39 -16.86 208.43 -16.86Q204.47 -16.86 201.49 -16.95Q198.52 -17.04 197.03 -17.12ZM192.83 -42.06Q191.96 -42.05 191.71 -42.92L190.68 -46.85Q190.56 -47.37 190.69 -47.55Q190.82 -47.72 191.29 -47.65Q195.48 -47.45 200.32 -47.39Q205.15 -47.32 210.11 -47.35Q215.08 -47.37 219.86 -47.48Q224.65 -47.58 228.74 -47.79L225.98 -47.13L229.56 -48.7Q230.36 -49.03 230.91 -48.37Q231.59 -47.47 232.31 -46.11Q233.04 -44.75 233.63 -43.52Q234.1 -42.65 233.83 -42.39Q233.57 -42.14 231.77 -42.2Q227.3 -42.27 222.03 -42.3Q216.75 -42.33 211.39 -42.33Q206.03 -42.33 201.22 -42.27Q196.42 -42.2 192.83 -42.06ZM196.42 -34.71Q201.63 -34.66 206.97 -34.66Q212.32 -34.66 217.55 -34.76Q222.79 -34.87 227.44 -35.12L223.93 -34.4L227.56 -36.02Q228.37 -36.45 228.93 -35.75Q229.6 -34.86 230.32 -33.63Q231.04 -32.4 231.62 -31.15Q232.05 -30.29 231.79 -30.04Q231.52 -29.78 229.72 -29.85Q224.55 -29.98 218.63 -30.01Q212.7 -30.05 206.95 -30.05Q201.2 -30.06 196.42 -29.98ZM186.67 -0.65Q185.8 -0.62 185.55 -1.45L184.48 -5.71Q184.36 -6.18 184.49 -6.35Q184.62 -6.52 185.1 -6.5Q188.52 -6.32 192.81 -6.21Q197.09 -6.1 201.85 -6.02Q206.62 -5.93 211.52 -5.93Q216.42 -5.92 221.16 -5.97Q225.89 -6.01 230.12 -6.1Q234.34 -6.19 237.69 -6.35L234.74 -5.22L238.18 -7.97Q238.59 -8.3 238.85 -8.27Q239.12 -8.24 239.4 -7.79Q240.17 -6.67 240.94 -5.2Q241.72 -3.74 242.27 -2.21Q242.47 -1.58 242.42 -1.26Q242.37 -0.95 241.86 -0.89Q241.35 -0.82 240.16 -0.84Q234.77 -0.94 228.82 -1Q222.86 -1.07 216.85 -1.05Q210.84 -1.04 205.21 -1Q199.58 -0.96 194.84 -0.87Q190.1 -0.77 186.67 -0.65Z"/>
+    <clipPath id="nb-clip"><path d="M26.8 11.6L73.2 11.6L97.6 36L50 88.4L2.4 36Z"/><use href="#nb-word"/></clipPath>
   </defs>
   <symbol id="g2-engrave" viewBox="0 0 520 220" preserveAspectRatio="xMaxYMin slice">
     <defs>
@@ -3492,7 +3475,8 @@ html[data-private] #hybrid-summary :is(.g2-assets,#g2-market){display:none!impor
 </svg>
 <div id="gate" class="gate" hidden>
   <form id="gate-form" class="gate-box">
-    <span class="g2-brand"><svg class="nb-logo" role="img" aria-label="부자노트" viewBox="0 0 408 124" focusable="false"><use href="#nb-rich" fill="url(#nb-foil)"/><use href="#nb-rich-lit" class="nb-rich-lit"/><use href="#nb-rich-shade" class="nb-rich-shade"/><use href="#nb-note" class="nb-note"/><use href="#nb-note-facet" class="nb-note-facet"/><g clip-path="url(#nb-clip)"><g class="nb-sweep"><rect y="-10" width="56" height="150" transform="skewX(-22)" fill="url(#nb-light)"/></g></g><path class="nb-star" d="M48 2Q50 16 60 18Q50 20 48 34Q46 20 36 18Q46 16 48 2Z"/><path class="nb-glint" d="M48-5Q48.6 17.4 72 18Q48.6 18.6 48 41Q47.4 18.6 24 18Q47.4 17.4 48-5Z"/></svg></span>
+    <span class="g2-brand"><svg class="nb-logo" role="img" aria-label="부자노트" viewBox="0 8 358.6 84" focusable="false"><use href="#nb-gem"/><use href="#nb-word" class="nb-word"/><g clip-path="url(#nb-clip)"><g class="nb-sweep"><rect y="-10" width="56" height="130" transform="skewX(-22)" fill="url(#nb-light)"/></g></g></svg></span>
+    <p class="nb-tag">매일 다듬는 나의 부</p>
     <p>비밀문구를 입력해 투자 현황을 확인하세요.</p>
     <label for="password">비밀문구</label><input type="password" id="password" autocomplete="current-password" required aria-describedby="caps-note gate-message"><p id="caps-note" class="gate-caps" role="status"></p>
     <fieldset class="device-choice"><legend>기기 선택</legend>
@@ -3512,7 +3496,7 @@ html[data-private] #hybrid-summary :is(.g2-assets,#g2-market){display:none!impor
   <header class="mast">
     <div class="mast-inner shell">
       <div class="identity">
-        <h1><span class="g2-brand"><svg class="nb-logo" role="img" aria-label="부자노트" viewBox="0 0 408 124" focusable="false"><use href="#nb-rich" fill="url(#nb-foil)"/><use href="#nb-rich-lit" class="nb-rich-lit"/><use href="#nb-rich-shade" class="nb-rich-shade"/><use href="#nb-note" class="nb-note"/><use href="#nb-note-facet" class="nb-note-facet"/><g clip-path="url(#nb-clip)"><g class="nb-sweep"><rect y="-10" width="56" height="150" transform="skewX(-22)" fill="url(#nb-light)"/></g></g><path class="nb-star" d="M48 2Q50 16 60 18Q50 20 48 34Q46 20 36 18Q46 16 48 2Z"/><path class="nb-glint" d="M48-5Q48.6 17.4 72 18Q48.6 18.6 48 41Q47.4 18.6 24 18Q47.4 17.4 48-5Z"/></svg></span><span id="g2-title">자산 요약</span></h1>
+        <h1><span class="g2-brand"><svg class="nb-logo" role="img" aria-label="부자노트" viewBox="0 8 358.6 84" focusable="false"><use href="#nb-gem"/><use href="#nb-word" class="nb-word"/><g clip-path="url(#nb-clip)"><g class="nb-sweep"><rect y="-10" width="56" height="130" transform="skewX(-22)" fill="url(#nb-light)"/></g></g></svg></span><span id="g2-title">자산 요약</span></h1>
         <span id="sample-label" class="meta-tag" hidden>미리보기</span>
       </div>
       <div class="header-tools">
@@ -3532,7 +3516,7 @@ html[data-private] #hybrid-summary :is(.g2-assets,#g2-market){display:none!impor
   </header>
   <div class="shell headline" id="headline" hidden><p id="headline-text"></p><div id="headline-when" class="hl-links" role="group" aria-label="브리핑 바로가기"></div></div>
   <nav class="desk-tabs" id="tabbar" aria-label="현황판" hidden>
-    <span class="g2-brand"><svg class="nb-logo" role="img" aria-label="부자노트" viewBox="0 0 408 124" focusable="false"><use href="#nb-rich" fill="url(#nb-foil)"/><use href="#nb-rich-lit" class="nb-rich-lit"/><use href="#nb-rich-shade" class="nb-rich-shade"/><use href="#nb-note" class="nb-note"/><use href="#nb-note-facet" class="nb-note-facet"/><g clip-path="url(#nb-clip)"><g class="nb-sweep"><rect y="-10" width="56" height="150" transform="skewX(-22)" fill="url(#nb-light)"/></g></g><path class="nb-star" d="M48 2Q50 16 60 18Q50 20 48 34Q46 20 36 18Q46 16 48 2Z"/><path class="nb-glint" d="M48-5Q48.6 17.4 72 18Q48.6 18.6 48 41Q47.4 18.6 24 18Q47.4 17.4 48-5Z"/></svg></span>
+    <span class="g2-brand"><svg class="nb-logo" role="img" aria-label="부자노트" viewBox="0 8 358.6 84" focusable="false"><use href="#nb-gem"/><use href="#nb-word" class="nb-word"/><g clip-path="url(#nb-clip)"><g class="nb-sweep"><rect y="-10" width="56" height="130" transform="skewX(-22)" fill="url(#nb-light)"/></g></g></svg></span>
     <div class="tab-row"><div class="shell tab-list" id="g2-tabs" role="tablist" aria-label="현황판 보기">
       <button type="button" role="tab" class="desk-tab" id="tab-summary" aria-controls="page-summary" aria-selected="true">요약</button>
       <button type="button" role="tab" class="desk-tab" id="tab-news" aria-controls="page-news" aria-selected="false" tabindex="-1">뉴스<span class="tab-badge" role="img" id="bad-count" hidden></span></button>
