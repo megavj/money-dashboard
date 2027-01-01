@@ -3085,6 +3085,8 @@ html[data-private] #hybrid-coin :is([data-section=coin-balance],[data-section=co
 .ai07-facts {display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted)}
 .ai07-card.is-full details:not([open]) .ai07-reason {-webkit-line-clamp:3}
 
+.answer-run {white-space:nowrap}
+
 /* WB demo keeps all prices static, including the expert view. */
 #total-number [data-from], .coin-flash, .quote-flash, .alloc-intro button::before,
 body.busy #refresh-button svg, body.busy .total-refresh svg, .total-refresh.spinning svg,
@@ -4154,7 +4156,7 @@ const hybridDesk=(()=>{
     const add=(weight,tab,section,title,note)=>options.push({weight,tab,section,title,note});
     const next=!hidden && deskStage.remaining(due,Date.parse(f.day),now)[0];
     if(next) add(next.date===Date.parse(f.day)?100:62,'schedule','wb6-agenda',next.c.event,
-      new Date(next.date).toISOString().slice(5,10).replace('-','/')+' '+(next.c.time||'시각 미정')+(next.c.confirmed===true?'':' · 잠정'));
+      new Date(next.date).toISOString().slice(5,10).replace('-','/')+' '+(next.c.time||'시각 미정')+(next.c.confirmed===true?'':' · 예상'));
     const age=now-dataTimestamp(data.intra?.asof);
     if (!deskSummary.failed(data.intra) && age>=0 && age<86400000 && !krIdleDay(data.intra,now)) {
       const leader=rows(data.intra?.items).map((q,i)=>({q,i,n:num(q.chg)}))
@@ -6601,6 +6603,11 @@ function sortedAlerts(alerts) {
   return (Array.isArray(alerts) ? alerts : []).filter(a => activityText(a?.text))
     .sort((a,b) => dataTimestamp(b.t) - dataTimestamp(a.t));
 }
+// 지난 날짜의 알림 문구에 남은 '오늘'은 '당일'로 읽힌다. 원문(e36Key)은 바꾸지 않는다.
+function alertText(a) {
+  const day=stockDate(a?.t), today=new Date(Date.now()+32400000).toISOString().slice(0,10);
+  return day && day<today ? String(a.text).replace(/ 오늘 (?=[+-])/,' 당일 ') : a.text;
+}
 // #36 원자료의 해결 표시는 우선한다. 로컬 표시는 같은 알림에만 적용한다.
 const e36Local = new Map();
 const e36Key = a => JSON.stringify([a.id,a.t,a.lvl,a.src,a.text,a.url]);
@@ -6693,7 +6700,7 @@ function activityAlerts(rows,feed) {
     const state = e36State(a), original = e36Source(a);
     const source = activityText(a.src) || '출처 미상';
     const url = activityUrl(a.url);
-    const text = esc(a.text);
+    const text = esc(alertText(a));
     const s = dataTimestamp(a.t), when = e1718When(a.t,now), pre = when.pre ? '<span class="e36-x">' + esc(when.pre) + '</span>' : '';
     let stamp = '<span class="activity-sub">' + pre + (dayText(a.t) || '날짜 미상') + '</span>';
     if (Number.isFinite(s)) {
@@ -7412,8 +7419,8 @@ function renderHybrid(data,due,now,hidden) {
   const upcomingRank=row=>upcomingEstimated(row)||row.start>today?2:row.start===today?0:1;
   const next=due.filter(row=>row.start!==null && !wb6Past(row,today,now)).sort((a,b)=>upcomingRank(a)-upcomingRank(b)||a.date-b.date||
     (wb6Start(a.c)??Infinity)-(wb6Start(b.c)??Infinity)).slice(0,3);
-  paint(upcoming,next.map(({c,start,end})=>'<article><small><b class="g3-day">'+(!wb6Verified(c)&&c.confirmed!==true?(end>start?'예상 기간':'잠정'):start<today?'진행 중':start===today?'오늘':'D−'+Math.round((start-today)/86400000))+'</b> '+esc(dayText(c.date))+(end>start?' – '+esc(dayText(c.until)):scheduleClock(c).known?' · '+esc(c.time):' · 시각 미정')+
-    '</small><strong>'+esc(c.event)+'</strong><span>'+ (wb6Verified(c)?'확정':c.confirmed===true?'날짜 확정':'잠정')+'</span></article>').join(''));
+  paint(upcoming,next.map(({c,start,end})=>'<article><small><b class="g3-day">'+(!wb6Verified(c)&&c.confirmed!==true&&end>start?'예상 기간':start<today?'진행 중':start===today?'오늘':'D−'+Math.round((start-today)/86400000))+'</b> '+esc(dayText(c.date))+(end>start?' – '+esc(dayText(c.until)):scheduleClock(c).known?' · '+esc(c.time):' · 시각 미정')+
+    '</small><strong>'+esc(c.event)+'</strong><span>'+ (wb6Verified(c)?'확정':c.confirmed===true?'날짜 확정':'예상')+'</span></article>').join(''));
 }
 
 function maturityChip(maturity) {
@@ -7893,7 +7900,7 @@ function renderScheduleDigest(data,upcoming,today,now=Date.now()) {
     (alertState ? '<span class="e18-x">' + alertState + '</span>' : warnings.length) + '</a>')+'</div>';
   const when = latest ? e1718When(latest.t,Date.now()) : null;
   const warning = latest ? '<p class="digest-warn-date"><b>주의 · ' + (when.pre ? '<span class="e18-x">' + esc(when.pre) + '</span>' : '') + esc(dayText(latest.t) || '날짜 미상') +
-    '</b> ' + (when.future ? '<span class="e18-x">미래 시각 </span>' : '') + esc(latest.text) + '</p>' : '';
+    '</b> ' + (when.future ? '<span class="e18-x">미래 시각 </span>' : '') + esc(alertText(latest)) + '</p>' : '';
   e1718Paint($('mini-calendar'),'<div class="digest-head schedule-digest-head"><h2>다음 일정</h2>' + counts + '</div>' +
     e1633Head(sourceInfo('기관 발표 달력·기업 IR 및 계정 일정 · 공개 일정은 공지 변경에 따라 수동 갱신','공개 일정 확인 2026.12.02 KST'),e18Notes) + lead + warning + unknownLine + todayBlock + laterBlock + undatedLine);
 }
@@ -9726,13 +9733,18 @@ function outlookMarket(e,today) {
   const to=days[0];
   const from=days.slice(1).filter(d=>to-d<=35*activityDayMs)
     .sort((a,b)=>Math.abs(to-a-28*activityDayMs)-Math.abs(to-b-28*activityDayMs))[0];
-  const sample=outlookFresh(to,today) && from!==undefined ? [outlookISO(from),outlookISO(to)] : null;
+  // 공급기가 같은 단지끼리 맞춘 비교(same)를 우선한다. 없으면 구 합계를 쓰되 단지 수가 다른 구는 뺀다.
+  const same=estateFailed(e.listings) ? null : e.listings?.same, sameTo=activityDate(same?.to);
+  const basket=same?.gus && activityDate(same.from)!==null && sameTo!==null && sameTo<=today && outlookFresh(sameTo,today) ? same : null;
+  const sample=basket ? [basket.from,basket.to] : outlookFresh(to,today) && from!==undefined ? [outlookISO(from),outlookISO(to)] : null;
   const trades=estateRows(e.trades?.gus);
   const staleTrades=estateFailed(e.trades) || month<current-1 || (e.trades?.asof!=null && !outlookFresh(outlookDay(e.trades.asof),today));
   const rows=guOrder.map(gu=>{
     const w=get(gu);
     const sales=date=>estateFailed(hist[date])?null:estateHistoryCount(hist[date]?.[gu]);
-    const sale=sample && outlookCounts(sales(sample[0]),sales(sample[1]));
+    const size=date=>num(hist[date]?.[gu]?.[2]);
+    const sale=basket ? outlookCounts(basket.gus[gu]?.[0],basket.gus[gu]?.[1]) :
+      sample && size(sample[0])===size(sample[1]) ? outlookCounts(sales(sample[0]),sales(sample[1])) : null;
     const series=estateRows(trades.find(r=>r.gu===gu)?.months);
     const count=m=>series.find(r=>estateMonthNumber(r.ym)===m)?.n;
     const volume=staleTrades ? null : outlookCounts(count(month-3),count(month-2));
@@ -9943,7 +9955,7 @@ function outlookEvidence(m) {
       <dt>거래량</dt><dd>${estateMonthLabel(month-3)} → ${estateMonthLabel(month-2)} · ${pair(volume)}</dd>
       <dt>주담대 금리</dt><dd>${rates}</dd>
     </dl>
-    <p class="outlook-note">한국부동산원 주간 지수 · 한국은행 월간 금리 · 국토교통부 거래량(최근 두 달 제외). 매물은 네이버 관심 단지 표본으로 중복 가능. 약 4주 전과 가장 가까운 기록을 비교하며, 두 시점에 모두 집계된 구만 합산합니다.</p>`;
+    <p class="outlook-note">한국부동산원 주간 지수 · 한국은행 월간 금리 · 국토교통부 거래량(최근 두 달 제외). 매물은 네이버 관심 단지 표본으로 중복 가능. 두 날짜에 모두 있는 같은 단지끼리만 비교하며, 단지별 기록은 12월 22일부터라 비교 기간이 4주가 될 때까지 점차 늘어납니다.</p>`;
 }
 function outlookDistricts(m) {
   const delta=(label,p)=>label+' '+(p?outlookSigned(p[1]-p[0])+'건':'—');
@@ -10024,7 +10036,7 @@ function answerPrice(e,m) {
   const streak=run.n>1?' · '+run.n+'주 '+(run.full?'이상 ':'')+'연속 '+(run.sign<0?'하락':'상승'):'';
   const rows=m.rows.map(r=>{
     const [w,t]=answerTrend(r.w?.four), s=answerStreak(row(r.gu));
-    return `<li><b>${esc(r.gu)}</b><span class="${t}">${w}</span><small>4주 ${outlookPct(r.w?.four??null)}${s.n>1?' · '+s.n+'주'+(s.full?'+':'')+' 연속':''}</small></li>`;
+    return `<li><b>${esc(r.gu)}</b><span class="${t}">${w}</span><small>4주 ${outlookPct(r.w?.four??null)}${s.n>1?' · <span class="answer-run">'+s.n+'주'+(s.full?'+':'')+' 연속'+(t?'':s.sign<0?' 약세':' 강세')+'</span>':''}</small></li>`;
   }).join('');
   return `<p class="answer-main">서울 아파트는 <b class="${tone}">${word}</b> 중입니다.</p>
     <p>최근 4주 ${outlookPct(m.seoul.four)}, 지난주 ${outlookPct(m.seoul.one)}${streak}</p>
@@ -10077,7 +10089,7 @@ function answerSignals(m) {
   const pair=p=>p?fmt(p[0])+'건 → '+fmt(p[1])+'건':'자료 부족';
   return '<ul class="answer-signals">'+
     line('가격','서울 지난주 '+outlookPct(m.seoul?.one??null),'주간 하락이 멈추면',m.seoul?.one==null?null:m.seoul.one>=0)+
-    line('매물',pair(m.sale),'쌓인 매물이 줄기 시작하면',m.sale?m.sale[1]<m.sale[0]:null)+
+    line('매물',pair(m.sale),(m.sale && m.sample?answerDay(m.sample[0])+'→'+answerDay(m.sample[1])+' 같은 단지 · ':'')+'쌓인 매물이 줄기 시작하면',m.sale?m.sale[1]<m.sale[0]:null)+
     line('거래량',pair(m.volume),(m.volume?estateMonthLabel(m.month-3)+'→'+estateMonthLabel(m.month-2)+' · ':'')+'거래가 늘어나면',m.volume?m.volume[1]>m.volume[0]:null)+
     line('대출 금리',m.rate===undefined?'자료 부족':fmt(m.rate,2)+'%'+(m.rateChange===null?'':' (전월 '+outlookSigned(m.rateChange,2)+'%p)'),'금리가 내려가면',m.rateChange===null || m.rate===undefined?null:m.rateChange<0)+'</ul>';
 }
