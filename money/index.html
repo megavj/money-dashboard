@@ -3076,11 +3076,15 @@ html[data-private] #hybrid-coin :is([data-section=coin-balance],[data-section=co
 #hybrid-btc {margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
 #hybrid-btc small {color:var(--muted)}
 
-/* AI 추천: 분야 단추와 판단 정보 */
-.ai07-cats {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.ai07-cats[hidden] {display:none}
-#aiContent .ai07-cats button {min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--text);font-size:14px}
-#aiContent .ai07-cats button[aria-pressed=true] {background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+#answer-more {margin:12px 0}
+#answer-more>summary {display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:14px;color:var(--accent);font-weight:700;font-size:15px;cursor:pointer}
+#answer-more[open]>summary {margin-bottom:12px}
+
+/* AI 추천: 판단 정보 */
+#ai07-filter-label {font-size:14px;font-weight:700;color:var(--text)}
+#ai07-filter-label[hidden] {display:none}
+#aiContent #ai07-filter {border:1px solid var(--accent);border-radius:12px;padding-inline:12px;font-weight:700;color:var(--accent)}
+#desk #aiContent .ai07-tools {margin-block:8px;row-gap:8px}
 .ai07-what {font-size:15px;line-height:1.6;color:var(--text)}
 .ai07-facts {display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted)}
 .ai07-card.is-full details:not([open]) .ai07-reason {-webkit-line-clamp:3}
@@ -10078,9 +10082,12 @@ function answerReco(e,m) {
       <p><b>좋은 점</b> ${esc(good||'자료 없음')}</p>
       <p><b>걱정되는 점</b> ${esc(p.warn.join(' · ')||'자료에서 특별히 걸리는 점은 없음. 현장 확인은 필요')}</p>
       ${link?`<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">단지 정보 보기 ↗</a>`:''}</li>`;
-  }).join('');
+  });
+  // 1·2위만 먼저 보이고 나머지는 접는다. 자료가 갱신돼도 펼친 상태를 유지한다.
+  const rest=cards.slice(2), open=$('answer-more')?.open;
   return `<p class="answer-main">${go?'지금 볼 만한 곳은 <b>'+go+'곳</b>입니다.':'지금 바로 살 만한 곳은 <b>없습니다</b>. 아래는 지켜볼 순서입니다.'}</p>
-    <ol class="answer-picks">${cards}</ol>
+    <ol class="answer-picks">${cards.slice(0,2).join('')}</ol>
+    ${rest.length?`<details id="answer-more"${open?' open':''}><summary>나머지 ${rest.length}곳 보기</summary><ol class="answer-picks" start="3">${rest.join('')}</ol></details>`:''}
     <small>예산 20~25억·선호 생활권 후보 ${fmt(estateRows(e.reco.items).length)}곳 중 5곳 · 기존 점수에 동네 4주 흐름과 실거래가 오래된 정도를 더해 순서를 정했습니다. 매수 전 현장과 대출 조건을 확인하세요.</small>`;
 }
 
@@ -10336,9 +10343,8 @@ const ai07 = (() => {
         ${lanes.map((lane,i)=>`<button type="button" id="ai07-lane-${i}" data-action="lane" data-lane="${lane}" aria-pressed="${i===0}">
           <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[i]}"/></svg>${lane}</button>`).join('')}
       </div>
-      <div class="ai07-cats" id="ai07-cats" role="group" aria-label="추천 분야"></div>
       <div class="ai07-tools">
-        <select id="ai07-filter"></select>
+        <label id="ai07-filter-label" for="ai07-filter">분야</label><select id="ai07-filter"></select>
         <span id="ai07-count" role="status"></span>
         <div class="ai07-utilities">
           <button type="button" id="ai07-queue" data-wb8 data-action="queue" aria-pressed="false" aria-controls="ai07-queue-tools ai07-results" title="상태·근거별 검토 목록 보기 또는 닫기">검토 목록</button>
@@ -10539,10 +10545,8 @@ const ai07 = (() => {
       select.innerHTML = filters[lane].map((label,i)=>`<option value="${i ? label : ''}">${label}</option>`).join('');
     }
     select.value = filter;
-    select.hidden = !!mode || !filters[lane].length || lane===lanes[0];
-    const chips = el('ai07-cats');
-    chips.hidden = !!mode || lane!==lanes[0];
-    chips.innerHTML = filters.맞춤추천.map((label,i)=>`<button type="button" data-action="cat" data-cat="${i ? label : ''}" aria-pressed="${filter===(i ? label : '')}">${label}</button>`).join('');
+    select.hidden = el('ai07-filter-label').hidden = !!mode || !filters[lane].length;
+    el('ai07-filter-label').textContent = lane===lanes[0] ? '분야' : '종류';
     el('ai07-search').hidden = !search;
     el('ai07-find').setAttribute('aria-expanded',String(search));
     el('ai07-find').textContent = search ? '검색 닫기' : '전체 검색';
@@ -10635,12 +10639,6 @@ const ai07 = (() => {
     feedback.textContent = '';
     switch (action) {
       case 'lane': return switchView(lane);
-      case 'cat':
-        state.filter = cats.includes(button.dataset.cat) ? button.dataset.cat : '';
-        state.limit = pageSize;
-        draw();
-        el('ai07-cats').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
-        return;
       case 'queue': {
         switchView(state.lane,state.mode==='queue'?'':'queue');
         if (button.id==='hybrid-ai') el('ai07-queue-status').focus();
