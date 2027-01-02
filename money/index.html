@@ -3480,6 +3480,116 @@ html[data-private] #hybrid-summary :is(.g2-assets,#g2-market){display:none!impor
 }
 #desk .hc-hero .lux-jump{margin:6px 0 0;position:relative}#desk .hc-hero .lux-jump a{color:#ffe4ac;border-color:#e4bb705c;padding:6px 12px}
 
+/* D6 | matched columns, clear dates, warnings before opinions */
+#desk #dashboard :is(.folio-heading h2,.hc-caption h2,.hc-caption h3){letter-spacing:-.035em;text-wrap:balance}
+#desk #dashboard :is(.g2-delta span,.g2-delta small,.hc-caption small,.g2-profit small,.g2-columns span,.g2-value small,.g2-symbol small,.lux-jump small,.wb4-memory small,.wb6-head small,.wb6-when span,.wb6-when b,.wb6-head h2 small,.wb6-macro a,#answer-reco>small,.ai07-flags span,.ai07-evidence),#desk .desk-tab,#desk .desk-tab span,#desk #refresh-text,#desk #sample-label,#desk #hybrid-mode{font-size:13px}
+#desk #dashboard :is(.hc-hero,.g2-value,.g2-profit,.d6-pair,.answer-cost,#hybrid-upcoming){font-variant-numeric:tabular-nums lining-nums}
+#desk #dashboard .g2-profit{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px;font-size:14px}
+#desk #dashboard .g2-profit b{font-size:clamp(16px,1.4vw,20px);letter-spacing:-.028em}
+#desk #dashboard .g2-profit small{white-space:nowrap}
+#desk #hybrid-summary .g35-note{background:#12263e;border:0;margin-top:10px;padding:6px 12px;gap:6px}
+#desk #hybrid-summary .hybrid-caution{gap:3px 12px;word-break:keep-all}
+#desk #hybrid-summary .hybrid-caution strong{font-weight:800}
+#desk #dashboard .g2-delta{row-gap:4px;flex-wrap:wrap}
+#desk #dashboard .g2-value{font-size:clamp(15px,1.35vw,18px);letter-spacing:-.035em}
+#desk #dashboard .g2-value small{font-weight:650}
+#desk #dashboard .g2-columns{line-height:1.4;word-break:keep-all}
+#desk #hybrid-news .news-title{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;letter-spacing:-.028em;line-height:1.48}
+#desk #hybrid-news .news-stamp{white-space:nowrap;font-variant-numeric:tabular-nums}
+#desk #hybrid-news .news-meta{margin-top:7px;line-height:1.55}
+#desk #hybrid-news>small{display:none} /* same classification note above articles */
+#desk #hybrid-news li:first-child {grid-column:1/-1;grid-row:auto;margin-bottom:6px;padding:14px clamp(16px,2vw,30px)}
+#desk #hybrid-news li:first-child .news-title{font-size:clamp(19px,1.65vw,25px);text-wrap:balance}
+#desk #hybrid-news li:not(:first-child){border-top:1px solid var(--line);border-bottom:0;padding-block:8px}
+#desk #wb4-summary:has(.d6-pair){display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);gap:16px;align-items:stretch}
+#desk #wb4-summary .d6-pair{table-layout:fixed;border-spacing:0;width:100%;min-width:0;border-collapse:collapse;line-height:1.42;color:var(--text);font-size:14px;letter-spacing:-.02em}
+#desk .d6-pair :is(th,td){padding:8px 10px;text-align:right;vertical-align:middle;overflow-wrap:anywhere;border:0}
+#desk .d6-pair tr>:first-child{text-align:left;font-size:14px;color:var(--plain);font-weight:570;width:23%}
+#desk .d6-pair thead th:not(:first-child){font-size:clamp(15px,1.2vw,18px);font-weight:750;white-space:nowrap}
+#desk .d6-pair thead{border-bottom:1px solid var(--line)}
+#desk .d6-pair tbody:first-of-type td{font-size:clamp(16px,1.45vw,22px);font-weight:750;letter-spacing:-.04em;padding-bottom:14px}
+#desk .d6-pair tbody:first-of-type b{display:block;font-size:14px;letter-spacing:0;margin-top:2px}
+#desk .d6-pair th[scope=rowgroup]{width:auto;background:var(--surface);color:var(--text);font-size:14px;font-weight:720;text-align:left;padding-block:7px}
+#desk .d6-pair th span{float:right;color:var(--muted);font-size:13px;white-space:nowrap;font-weight:540;letter-spacing:-.015em}
+#desk .d6-pair td b{font-size:clamp(14px,1.2vw,17px);font-weight:680;font-variant-numeric:tabular-nums}
+#desk .d6-pair tr+tr+tr{border-top:1px solid var(--line)}
+#desk #wb4-summary:has(.d6-pair) .wb4-memory{align-content:center;gap:18px;padding:20px}
+#desk #wb4-summary article[data-wb4-code] small{font-size:13px;word-break:keep-all;overflow-wrap:anywhere}
+#desk #hybrid-upcoming article small{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:580;line-height:1.4}
+#desk #hybrid-upcoming article :is(time,em){white-space:nowrap;font-variant-numeric:tabular-nums;font-style:normal}
+#desk #hybrid-upcoming article time{font-size:15px;font-weight:710;color:var(--text)}
+#desk #hybrid-upcoming article em{color:var(--muted)}
+#desk #hybrid-upcoming article .g3-day{margin:0;white-space:nowrap}
+#desk #hybrid-upcoming article strong{word-break:keep-all;overflow-wrap:anywhere}
+#desk #hybrid-upcoming article>span{font-size:13px;white-space:nowrap}
+#desk #estate-answer .answer-pick .d6-risk{padding:9px 12px;color:var(--warn);background:var(--warn-soft);line-height:1.6;font-size:14px;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;border-radius:8px;margin:8px 0}
+#desk #estate-answer .answer-pick .d6-risk b{color:inherit;margin-right:5px}
+#desk #estate-answer .answer-cost{line-height:1.6;word-break:keep-all}
+#desk #estate-answer .answer-cost b{font-size:18px;white-space:nowrap}
+#desk #estate-filter:not([open]) .estate-filter-summary>span:last-child{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;margin-top:4px}
+#desk #estate-filter:not([open])>summary{height:auto;max-height:none;align-items:start}
+#desk #aiContent #ai07-info{font-size:13px;line-height:1.5;padding:4px 0 6px;display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap}
+#desk #aiContent .ai07-warnings{margin:0;border:none;padding:5px 10px;font-size:13px;font-weight:620;border-radius:7px;word-break:keep-all}
+#desk #aiContent .ai07-tools{margin:2px 0;gap:2px 10px}
+#desk #aiContent .ai07-utilities{justify-content:flex-start;gap:6px}
+#desk #aiContent .ai07-utilities button{margin:0;padding-inline:7px;min-height:44px}
+#desk #aiContent .ai07-reason{line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+#desk #aiContent .ai07-copy>strong{font-size:17px;line-height:1.45;text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}
+#desk #page-ai:not([hidden]):has(#hybrid-ai:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center}
+#desk #page-ai:has(#hybrid-ai:not([hidden])) #aiContent{display:contents}
+#desk #page-ai:has(#hybrid-ai:not([hidden])) #aiContent>:not(#hybrid-ai){grid-column:1/-1;min-width:0}
+#desk #page-ai:has(#hybrid-ai:not([hidden])) .folio-heading{margin:0;min-width:0}
+#desk #dashboard #aiContent #hybrid-ai:not([hidden]){width:auto;display:flex;min-height:44px;align-items:center;gap:5px;margin:0;padding:0 12px;border:0;border-radius:10px;box-shadow:none;background:var(--accent-soft);color:var(--accent)}
+#desk #dashboard #aiContent #hybrid-ai:not([hidden]) :is(span,strong){color:inherit;font-size:14px;white-space:nowrap}
+#desk #dashboard #aiContent #hybrid-ai:not([hidden]) span:last-child{font-size:18px}
+#desk #aiContent .ai07-lanes{margin:8px 0 4px}
+#desk #aiContent #ai07-brief>summary{min-height:44px}
+#desk #aiContent #ai07-results{gap:10px}
+@media(max-width:960px){
+#desk #wb4-summary:has(.d6-pair){grid-template-columns:minmax(0,1fr);gap:12px}
+#desk #wb4-summary:has(.d6-pair) .wb4-memory{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:10px}
+#desk #wb4-summary:has(.d6-pair) .wb4-memory small{grid-column:1/-1}
+#desk #hybrid-upcoming article{display:grid;grid-template-columns:104px minmax(0,1fr);gap:3px 10px;padding:12px;align-items:center}
+#desk #hybrid-upcoming article small{grid-column:1;grid-row:1/3;flex-direction:column;gap:2px;align-items:flex-start}
+#desk #hybrid-upcoming article time{font-size:14px}
+#desk #hybrid-upcoming article strong{grid-column:2;grid-row:1;align-self:end;font-size:16px}
+#desk #hybrid-upcoming article>span{grid-column:2;grid-row:2;align-self:start;justify-self:start}
+}
+@media(max-width:600px){
+#desk .d6-pair :is(th,td){padding:7px 4px}
+#desk .d6-pair tr>:first-child{width:21%;font-size:13px}
+#desk .d6-pair th[scope=rowgroup]{padding-inline:6px;font-size:13px}
+#desk #dashboard .g2-profit small{flex-basis:100%}
+#desk #page-ai:has(#hybrid-ai:not([hidden])) .folio-heading h2{font-size:18px}
+#desk #aiContent .ai07-utilities{justify-content:space-between}
+#desk #aiContent #ai07-info{gap:3px}
+#desk #aiContent #ai07-info ul{width:100%}
+#desk #dashboard #aiContent .ai07-lanes button{min-height:44px;font-size:13px}
+#desk #hybrid-news li:first-child{padding-block:10px}
+#desk #hybrid-news .nf-head{line-height:1.45}
+#desk #dashboard .g2-profit b{margin-left:auto}
+#desk #dashboard .g2-profit small{text-align:right;white-space:normal}
+#desk #dashboard #aiContent .ai07-lanes{padding:0;margin-block:4px}
+#desk #dashboard #aiContent .ai07-tools{margin:0;row-gap:0}
+#desk #dashboard #aiContent #ai07-info{padding:0;gap:1px}
+#desk #dashboard #aiContent #ai07-results{row-gap:6px}
+#desk #dashboard #aiContent .ai07-lanes button{padding-block:4px}
+#desk .wb6-counts{word-break:keep-all}
+}
+#desk #page-ai:has(#hybrid-ai:not([hidden])) .folio-heading{grid-area:1/1}
+#desk #dashboard #aiContent #hybrid-ai:not([hidden]){grid-area:1/2}
+/* First-screen secondary labels share the same type floor in both reading modes. */
+#desk :is(#jump-open>kbd,.asof>.auto-label,#headline-text>.hl-meta,.headline-chip>.hl-pill),
+#desk #dashboard :is(#hybrid-btc>small,#hybrid-focus small,.g2-market-head h3>span,#page-summary div>small,#total-asof,#total-asof>.total-asof-time,#total-asof>b,#wb6-agenda>small,#wb6-results h3 span,#wb6-results article>a,.ai07-copy>.ai07-meta,.asset-disclosure small,.data-info>.data-asof,.e10-metric>.e10-basis,.e11-how>summary,.g2-level>span,.g2-ranges>button,.g2-readout>#g2-day,.g2-scene>time,.maturity-chip>b,.news-chip>.nf-n,.news-meta>.news-stamp,.news-meta>.news-tone,.news-meta>.nf-cat,.news-row>.news-meta,.nf-group-head>#newsToneHint,.ov-base>#e11-used,.ov-base>.ov-note,.ov-base>small,.source-info>summary,.summary-label>.maturity-chip,.hybrid-more>summary small,.wb6-file small){font-size:13px}
+#desk #dashboard #aiContent .ai07-tools{row-gap:4px}
+#desk #dashboard #aiContent .ai07-meta{line-height:1.5}
+#desk #dashboard .answer-pick .d6-risk b{white-space:nowrap}
+#desk #dashboard .d6-pair th[scope=rowgroup] span{white-space:nowrap}
+@media(max-width:370px){#desk #dashboard #aiContent #hybrid-ai:not([hidden]){padding-inline:7px}
+
+}
+
+
 </style>
 </head>
 <body>
@@ -4871,7 +4981,16 @@ function renderStockSignals(data) {
       (first ? '<span>' + product(first) + ' <b>' + memoryPrice(first.avg) + '</b></span>' :
         '<span>' + (rows.length ? '가격 확인 필요' : '가격 미제공') + '</span>') + '</div>';
   });
-  $('wb4-summary').innerHTML = quotes.join('') + '<article class="wb4-memory">' + groups.join('') +
+  // Only align observations sharing the same verified day. Otherwise keep both original cards.
+  const pair = companies.map(([code,name])=>({code,name,q:items.find(x=>String(x.code)===code)||{},f:data.flows?.[code]||{}}));
+  const day = deskSummary.date(pair[0].f.date);
+  const aligned = day && !deskSummary.failed(data.flows) && pair.every(({f})=>!deskSummary.failed(f) && deskSummary.date(f.date)===day && num(f.f1)!==null);
+  const saleRow = (label, key) => `<tr><th scope="row">${label}</th>${pair.map(({f})=>`<td>${formatFlow(f[key])}</td>`).join('')}</tr>`;
+  const comparison = aligned ? `<table class="d6-pair" aria-label="두 종목 시세와 순매수 비교"><thead><tr><th scope="col">종목</th>${pair.map(({name,code})=>`<th scope="col" data-wb4-code="${code}">${name}</th>`).join('')}</tr></thead>
+    <tbody><tr><th scope="row">시세</th>${pair.map(({q})=>`<td>${num(q.px)>0?stockWon(q.px):'시세 미제공'}<b class="${stockSide(q.chg)}">${stockPercent(q.chg)}</b></td>`).join('')}</tr></tbody>
+    <tbody><tr><th scope="rowgroup" colspan="3">5거래일 순매수 <span>${esc(day)} 기준</span></th></tr>${saleRow('외국인','f5')}${saleRow('기관','i5')}</tbody>
+    <tbody><tr><th scope="rowgroup" colspan="3">일별 거래대금 순매수 <span>${esc(day)}</span></th></tr>${saleRow('외국인','f1')}</tbody></table>` : quotes.join('');
+  $('wb4-summary').innerHTML = comparison + '<article class="wb4-memory">' + groups.join('') +
     '<small>품목별 평균가 · USD · ' + esc(dayText(data.dram?.asof) || '수집 시각 미상') + '</small></article>';
   if(typeof g2Closes==='function' && typeof g2Points==='function'){
   if(host.g35Observer)host.g35Observer.disconnect();
@@ -7310,7 +7429,7 @@ function hybridHero(data,{h=deskSummary.history(data,deskSummary.snapshotDay(dat
     '<strong id="hybrid-total" style="--digits:'+Math.max(total.length,8)+'">'+total+(value===null?'':'<small>원</small>')+'</strong>'+
     '<div class="g2-delta"><span>잔고 증감</span><b class="'+stockSide(h.delta)+'">'+ovMoney(h.delta)+'</b>'+
     '<small>'+(h.prior?dayText(h.prior.day)+' 대비':'이전 기록 없음')+' · 입출금 포함</small></div>'+
-    (warning?'<div class="g35-note">'+hybridLink('summary','trust123','<span><strong>'+(/지연|경과/.test(warning)?'지연':/자료 없음|누락/.test(warning)?'자료 없음':'확인 필요')+'</strong> · '+esc(warning)+'</span><b>점검 내역 '+icon('next',14)+'</b>','hybrid-caution')+'<button type="button" id="g35-refresh">새로고침</button></div>':'')+
+    (warning?'<div class="g35-note">'+hybridLink('summary','trust123','<span><strong>'+(/지연|경과/.test(warning)?'지연':/자료 없음|누락/.test(warning)?'자료 없음':'확인 필요')+'</strong> · '+esc(warning.replace(/ · 새로고침 필요$/,''))+'</span><b>점검 내역 '+icon('next',14)+'</b>','hybrid-caution')+'<button type="button" id="g35-refresh">새로고침</button></div>':'')+
     '<nav class="lux-jump" aria-label="요약 바로가기">'+hybridLink('summary','hybrid-focus','오늘의 브리핑 ↓')+'</nav></section>';
 }
 const hybridShortcuts=[
@@ -7423,7 +7542,7 @@ function renderHybrid(data,due,now,hidden) {
   const upcomingRank=row=>upcomingEstimated(row)||row.start>today?2:row.start===today?0:1;
   const next=due.filter(row=>row.start!==null && !wb6Past(row,today,now)).sort((a,b)=>upcomingRank(a)-upcomingRank(b)||a.date-b.date||
     (wb6Start(a.c)??Infinity)-(wb6Start(b.c)??Infinity)).slice(0,3);
-  paint(upcoming,next.map(({c,start,end})=>'<article><small><b class="g3-day">'+(!wb6Verified(c)&&c.confirmed!==true&&end>start?'예상 기간':start<today?'진행 중':start===today?'오늘':'D−'+Math.round((start-today)/86400000))+'</b> '+esc(dayText(c.date))+(end>start?' – '+esc(dayText(c.until)):scheduleClock(c).known?' · '+esc(c.time):' · 시각 미정')+
+  paint(upcoming,next.map(({c,start,end})=>'<article><small><b class="g3-day">'+(!wb6Verified(c)&&c.confirmed!==true&&end>start?'예상 기간':start<today?'진행 중':start===today?'오늘':'D−'+Math.round((start-today)/86400000))+'</b><time>'+esc(dayText(c.date))+(end>start?' – '+esc(dayText(c.until)):'')+'</time>'+(end>start?'':'<em>'+(scheduleClock(c).known?esc(c.time):'시각 미정')+'</em>')+
     '</small><strong>'+esc(c.event)+'</strong><span>'+ (wb6Verified(c)?'확정':c.confirmed===true?'날짜 확정':'예상')+'</span></article>').join(''));
 }
 
@@ -10080,7 +10199,7 @@ function answerReco(e,m) {
       <p class="answer-place">${esc([r.gu,r.dong].filter(Boolean).join(' '))}${num(r.base_ar)?' · 전용 '+fmt(r.base_ar)+'㎡':''}</p>
       <p class="answer-cost">최저 호가 <b>${answerEok(p.ask)}</b>${p.last>0?' · 최근 실거래 '+answerEok(p.last)+(p.day===null?'':' ('+answerDay(p.day)+')'):''}</p>
       <p><b>좋은 점</b> ${esc(good||'자료 없음')}</p>
-      <p><b>걱정되는 점</b> ${esc(p.warn.join(' · ')||'자료에서 특별히 걸리는 점은 없음. 현장 확인은 필요')}</p>
+      <p class="d6-risk"><b>걱정되는 점</b> ${esc(p.warn.join(' · ')||'자료에서 특별히 걸리는 점은 없음. 현장 확인은 필요')}</p>
       ${link?`<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">단지 정보 보기 ↗</a>`:''}</li>`;
   });
   // 1·2위만 먼저 보이고 나머지는 접는다. 자료가 갱신돼도 펼친 상태를 유지한다.
@@ -10366,8 +10485,8 @@ const ai07 = (() => {
       <input id="ai07-search" type="search" placeholder="전체 기간 · 제목, 요약, 출처, 업무 검색" aria-label="AI 전체 검색" autocomplete="off" hidden>
       <div id="ai07-hidden" hidden></div>
       <p id="ai07-feedback" role="status"></p>
-      <div id="ai07-results"></div>
       <div id="ai07-info"></div>
+      <div id="ai07-results"></div>
       <p id="ai07-sync" role="status"></p>`;
   }
 
@@ -10559,7 +10678,7 @@ const ai07 = (() => {
     const priority=el('hybrid-ai');
     const first=feed.queue.find(row=>row.time<=now && !hidden.has(row.id) && !complete(row));
     priority.hidden=!!mode || !!filter || lane!==lanes[0] || !first;
-    priority.innerHTML=first ? '<span>검토 대기</span><strong title="'+esc(first.ko||first.title)+'">'+feed.queue.filter(row=>row.time<=now && !hidden.has(row.id) && !complete(row)).length+'건</strong><span>대기 건 확인하기 ↗</span>' : '';
+    priority.innerHTML=first ? '<span>검토 대기</span><strong title="'+esc(first.ko||first.title)+'">'+feed.queue.filter(row=>row.time<=now && !hidden.has(row.id) && !complete(row)).length+'건</strong><span aria-hidden="true">›</span>' : '';
     const manage = el('ai07-manage'), box = el('ai07-hidden');
     manage.hidden = !hidden.size;
     manage.textContent = managing ? '숨김 관리 닫기' : `숨김 관리 ${hidden.size}`;
